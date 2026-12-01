@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평수↔㎡ · 퍼센트·할인율 · 만 나이·영업일 계산기 | 롱스네이크</title>
+<meta name="description" content="1평=3.305785㎡로 평↔제곱미터를 환산하고, 할인율·증감률·비율을 계산하며, 2026년 공휴일을 제외한 영업일 수와 만 나이·D-day를 탭으로 계산합니다. 부동산·쇼핑·계약 일정에 쓰는 생활 계산기입니다.">
+<meta name="keywords" content="평수 계산기, 제곱미터 평, 1평 몇 제곱미터, 할인율 계산, 퍼센트 계산기, 증감률, 만 나이 계산, 영업일 계산, D-day 계산, 2026 공휴일">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/12-unit-date-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="평수 · 퍼센트 · 만 나이 계산기">
+<meta property="og:description" content="평↔㎡, 할인율·증감률, 공휴일 제외 영업일과 만 나이를 탭으로 한 번에.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/12-unit-date-calc/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "평수 · 퍼센트 · 만 나이·영업일 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/12-unit-date-calc/",
+  "description": "평↔제곱미터(1평=3.305785㎡) 환산, 할인율·증감률·비율 계산, 2026년 공휴일을 제외한 영업일 수와 만 나이·D-day를 계산하는 브라우저 도구.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "유틸리티",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "평 ↔ ㎡ 양방향 환산과 평형별 표",
+    "할인가·증감률·비율 계산",
+    "2026년 공휴일 22일 반영 영업일 계산",
+    "만 나이와 다음 생일 D-day",
+    "모든 계산 브라우저 내 처리"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "문서·생활",
+      "item": "https://jackdinealkim.github.io/daily-tools/#doc"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "평수 · 퍼센트 · 만 나이·영업일 계산기",
+      "item": "https://jackdinealkim.github.io/daily-tools/12-unit-date-calc/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "84㎡는 몇 평인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "25.4평입니다(84 ÷ 3.305785). 부동산에서 34평형이라고 부르는 것은 공급면적 기준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "1평은 정확히 몇 ㎡인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3.305785㎡(400/121)입니다. 3.3으로 어림하면 30평에서 0.17㎡ 차이가 납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "영업일 계산에 토요일이 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "포함하지 않습니다. 토·일요일과 공휴일을 뺍니다. 회사가 토요일 격주 근무라면 그 날은 직접 더해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만 나이가 하루 차이로 다르게 나옵니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "생일 전날까지는 이전 나이입니다. 기준일이 생일이면 새 나이, 하루 전이면 이전 나이입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "퍼센트 할인가 계산이 안 맞습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "할인 모드에서는 첫 칸이 정가, 둘째 칸이 할인율(%)입니다. 두 칸이 뒤바뀌면 엉뚱한 값이 나옵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 생년월일이 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저장되지 않습니다. 브라우저 메모리에서만 계산합니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#doc">문서·생활</a><span>/</span>
+      <span>12 평수·날짜 계산</span>
+    </nav>
+    <h1 class="h1">평과 ㎡, 퍼센트,<br><em>날짜까지 한 화면에.</em></h1>
+    <p class="lede">부동산 면적, 쇼핑 할인, 계약 일정. 자주 쓰는데 계산기가 따로 있는 세 가지를 탭으로 묶었습니다. <strong>1평 = 3.305785㎡</strong>, 2026년 공휴일 22일을 반영한 영업일 계산까지 한 자리에서 확인하세요.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>입력값은 기기 안에서만.</b> 면적·금액·생년월일은 서버로 전송되지 않고 저장되지도 않습니다.</span></p>
+  </section>
+  <section class="wrap" aria-label="단위·날짜 계산기">
+    <div class="workspace">
+      <div class="tabs" role="tablist" aria-label="계산 종류">
+        <button class="tab" role="tab" id="tab-area" aria-controls="pane-area" aria-selected="true"><span class="tab__no">01</span>평수 · ㎡</button>
+        <button class="tab" role="tab" id="tab-pct" aria-controls="pane-pct" aria-selected="false"><span class="tab__no">02</span>퍼센트 · 할인</button>
+        <button class="tab" role="tab" id="tab-date" aria-controls="pane-date" aria-selected="false"><span class="tab__no">03</span>날짜 · 나이</button>
+      </div>
+
+      <!-- 평수 -->
+      <div class="pane" id="pane-area" role="tabpanel" aria-labelledby="tab-area">
+        <div class="calc">
+          <div class="calc__form">
+            <span class="fld__label">면적</span>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="ar-val" type="text" inputmode="decimal" value="84" aria-label="면적">
+              <select class="sel" id="ar-unit" aria-label="단위">
+                <option value="sqm" selected>㎡</option>
+                <option value="pyeong">평</option>
+              </select>
+            </div>
+            <div class="fld">
+              <span class="fld__label">빠른 선택</span>
+              <div class="chips" id="ar-quick">
+                <button type="button" class="chip" data-v="59">59㎡</button>
+                <button type="button" class="chip" data-v="74">74㎡</button>
+                <button type="button" class="chip" data-v="84">84㎡</button>
+                <button type="button" class="chip" data-v="101">101㎡</button>
+                <button type="button" class="chip" data-v="30">30평</button>
+              </div>
+            </div>
+            <p class="calc__note">1평 = 3.305785㎡ (400/121). 아파트 84㎡는 25.4평입니다.</p>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k" id="ar-out-k">평</span>
+              <span class="out-big" id="ar-out">—<small>평</small></span>
+              <p class="out-sub" id="ar-sub">—</p>
+            </div>
+            <div class="tbl-wrap">
+              <table class="tbl" id="ar-table">
+                <thead><tr><th>㎡</th><th>평</th><th>㎡</th><th>평</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 퍼센트 -->
+      <div class="pane" id="pane-pct" role="tabpanel" aria-labelledby="tab-pct" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <div class="fld">
+              <span class="fld__label" id="lbl-pctmode">계산 종류</span>
+              <div class="seg" role="group" aria-labelledby="lbl-pctmode" id="seg-pct">
+                <button type="button" data-m="change" aria-pressed="true">증감률</button>
+                <button type="button" data-m="discount" aria-pressed="false">할인</button>
+                <button type="button" data-m="share" aria-pressed="false">비율</button>
+              </div>
+            </div>
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label" id="p-a-label">이전 값</span>
+                <input class="ipt ipt--num" id="p-a" type="text" inputmode="numeric" value="100,000">
+              </label>
+              <label class="fld">
+                <span class="fld__label" id="p-b-label">이후 값</span>
+                <input class="ipt ipt--num" id="p-b" type="text" inputmode="numeric" value="120,000">
+              </label>
+            </div>
+            <p class="calc__note" id="p-note">이전 값에서 이후 값으로 얼마나 변했는지(증감률)를 계산합니다.</p>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k" id="p-out-k">증감률</span>
+              <span class="out-big" id="p-out">—<small>%</small></span>
+              <p class="out-sub" id="p-sub">—</p>
+            </div>
+            <div class="kv" id="p-kv"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 날짜 -->
+      <div class="pane" id="pane-date" role="tabpanel" aria-labelledby="tab-date" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <span class="fld__label">만 나이</span>
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label">생년월일</span>
+                <input class="ipt ipt--date" type="date" id="d-birth" value="1986-05-09">
+              </label>
+              <label class="fld">
+                <span class="fld__label">기준일</span>
+                <input class="ipt ipt--date" type="date" id="d-ref">
+              </label>
+            </div>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">만 나이</span>
+              <span class="out-big" id="d-age">—<small>세</small></span>
+              <p class="out-sub" id="d-age-sub">—</p>
+            </div>
+            <div class="kv" id="d-age-kv"></div>
+          </div>
+        </div>
+
+        <div class="calc" style="border-top:1px solid var(--line)">
+          <div class="calc__form">
+            <span class="fld__label">영업일 · D-day</span>
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label">시작일</span>
+                <input class="ipt ipt--date" type="date" id="d-from">
+              </label>
+              <label class="fld">
+                <span class="fld__label">종료일</span>
+                <input class="ipt ipt--date" type="date" id="d-to">
+              </label>
+            </div>
+            <p class="calc__note">영업일은 토·일요일과 2026년 공휴일(22일)을 제외하고 셉니다. 두 날짜는 세지 않습니다.</p>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">영업일</span>
+              <span class="out-big" id="d-biz">—<small>일</small></span>
+              <p class="out-sub" id="d-biz-sub">—</p>
+            </div>
+            <div class="kv" id="d-biz-kv"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>공휴일 기준.</b> 2026년 법정 공휴일·대체공휴일·선거일 22일을 넣었습니다(1/1, 2/16~18, 3/1~2, 5/1, 5/5, 5/24~25, 6/3, 6/6, 7/17, 8/15·17, 9/24~26, 10/3·5·9, 12/25). 임시공휴일이 지정되면 직접 빼 주세요.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">탭마다 필요한 칸만 있습니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>평수·㎡</h3>
+        <p>숫자를 넣고 단위를 고르면 반대쪽이 바로 나옵니다. 84㎡ → 25.4평.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>퍼센트·할인</h3>
+        <p>증감률·할인·비율 중 고르고 두 값을 넣습니다. 할인은 정가와 할인율을 넣습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>날짜</h3>
+        <p>생년월일로 만 나이를, 시작·종료일로 영업일과 D-day를 계산합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="guide-h">가이드 — 숫자가 어긋나는 지점</h2>
+      <p class="sec__note">면적·할인·날짜에서 자주 틀리는 부분만 골랐습니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>평과 ㎡, 그리고 전용면적</h3>
+        <p>1평은 3.305785㎡입니다. 84㎡ 아파트를 '34평'이라고 부르는 것은 <strong>공급면적</strong> 기준이고, 실제 집 안 넓이인 전용면적 84㎡는 25.4평입니다. 분양 광고의 '34평형'과 등기부의 전용면적은 다르니, 계약할 때는 등기부등본의 전용면적을 확인하세요.</p>
+        <table class="tbl" style="margin-top:10px">
+          <thead><tr><th>전용면적</th><th>평</th><th>흔히 부르는 평형</th></tr></thead>
+          <tbody>
+            <tr><td>59㎡</td><td class="num">17.8평</td><td>24~25평형</td></tr>
+            <tr><td>74㎡</td><td class="num">22.4평</td><td>30평형</td></tr>
+            <tr><td>84㎡</td><td class="num">25.4평</td><td>34평형</td></tr>
+            <tr><td>101㎡</td><td class="num">30.6평</td><td>40평형</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article>
+        <h3>증감률과 퍼센트포인트</h3>
+        <p>100에서 120으로 오르면 증감률은 20%입니다. 그런데 '금리 2%에서 3%로'는 50%가 올랐지만, 사람들이 말하는 '1%p 올랐다'와는 다른 표현입니다. <strong>비율의 변화는 %p</strong>, <strong>값의 변화는 %</strong>로 씁니다.</p>
+        <p>할인율은 정가 기준입니다. 10,000원에서 20% 할인하면 8,000원이고, 8,000원에서 다시 20%를 올리면 9,600원입니다. 할인과 할증은 기준이 달라서 원래 값으로 돌아오지 않습니다.</p>
+      </article>
+      <article>
+        <h3>영업일의 기준</h3>
+        <p>영업일 계산은 '토·일요일과 공휴일을 뺀 날'입니다. 2026년에는 노동절(5/1)과 제헌절(7/17)이 새로 공휴일이 되어, 예년 기준으로 계산하면 하루씩 어긋납니다. 6월 3일 지방선거일도 공휴일입니다.</p>
+        <ul class="plain">
+          <li>은행 영업일은 공휴일 외에 연말·연초 휴무가 따로 있을 수 있습니다.</li>
+          <li>관공서 접수 마감은 '도착일' 기준인 경우가 많아, 택배·우편 소요일을 빼고 계산해야 합니다.</li>
+          <li>임시공휴일이 지정되면 이 계산기에는 반영되지 않습니다.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>만 나이와 세는 나이</h3>
+        <p>2023년 6월부터 법적 나이는 만 나이로 통일됐습니다. 태어난 날을 0세로 보고 생일마다 한 살을 더합니다. 12월 31일에 태어난 아이는 1월 1일에 두 살이 되던 '세는 나이'와 달리, 만 나이는 생일 전날까지 0세입니다.</p>
+        <p>병역·학교 입학·연금 수급 같은 행정 기준은 여전히 만 나이를 씁니다. 계산 결과가 하루 차이로 바뀌는 날(생일 전날)에는 기준일을 정확히 넣으세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 해 주지 못하는 일을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>2026년 공휴일만 반영</b>합니다. 다른 연도는 주말만 뺍니다.</li>
+      <li><b>임시공휴일</b>은 반영되지 않습니다.</li>
+      <li><b>은행·관공서 자체 휴무</b>는 별도입니다.</li>
+      <li><b>평 환산은 소수 넷째 자리</b>에서 반올림해 표시합니다.</li>
+      <li><b>음수·0 입력</b>은 계산하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>84㎡는 몇 평인가요?</summary>
+        <p class="faq__a">25.4평입니다(84 ÷ 3.305785). 부동산에서 '34평형'이라고 부르는 것은 공급면적 기준이고, 전용면적 84㎡ 자체는 25.4평입니다.</p>
+      </details>
+      <details>
+        <summary>1평은 정확히 몇 ㎡인가요?</summary>
+        <p class="faq__a">3.305785㎡(400/121)입니다. 6자×6자(약 1.818m×1.818m) 정사각형이 1평입니다. 3.3으로 어림하면 30평에서 0.17㎡ 차이가 납니다.</p>
+      </details>
+      <details>
+        <summary>영업일 계산에 토요일이 포함되나요?</summary>
+        <p class="faq__a">포함하지 않습니다. 토·일요일과 공휴일을 뺍니다. 회사가 토요일 격주 근무라면 그 날은 직접 더해야 합니다.</p>
+      </details>
+      <details>
+        <summary>만 나이가 하루 차이로 다르게 나옵니다.</summary>
+        <p class="faq__a">생일 전날까지는 이전 나이입니다. 기준일이 생일이면 새 나이, 하루 전이면 이전 나이입니다. 기준일을 오늘로 두고 계산하면 정확합니다.</p>
+      </details>
+      <details>
+        <summary>퍼센트 할인가 계산이 안 맞습니다.</summary>
+        <p class="faq__a">할인 모드에서는 첫 칸이 정가, 둘째 칸이 할인율(%)입니다. 19,900원에 30%면 13,930원입니다. 두 칸이 뒤바뀌면 엉뚱한 값이 나옵니다.</p>
+      </details>
+      <details>
+        <summary>입력한 생년월일이 저장되나요?</summary>
+        <p class="faq__a">저장되지 않습니다. 브라우저 메모리에서만 계산합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">부동산·금액·계약 서류까지 이어서.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../08-realestate-calc/">
+        <span class="row__no">08</span>
+        <span class="row__name">전월세 · 중개수수료</span>
+        <span class="row__desc">전세↔월세 환산과 복비 상한</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../10-korean-amount/">
+        <span class="row__no">10</span>
+        <span class="row__name">숫자 → 한글 금액</span>
+        <span class="row__desc">계약서 금액 표기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액</span>
+        <span class="row__desc">월급 실수령으로 생활비 가늠하기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 합치기 · 분할 · 이미지→PDF (무료·설치 없이) | 롱스네이크</title>
+<meta name="description" content="여러 PDF를 원하는 순서로 합치고, 필요한 페이지만 새 PDF로 뽑거나 페이지별 ZIP으로 나누고, JPG·PNG 사진을 A4 PDF로 묶습니다. PDF는 서버로 업로드하지 않고 브라우저 안에서만 처리합니다. 회원가입·워터마크 없음.">
+<meta name="keywords" content="PDF 합치기, PDF 병합, PDF 분할, PDF 페이지 추출, PDF 나누기, 이미지 PDF 변환, 사진 PDF 만들기, 무료 PDF 편집, PDF 용량">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/03-pdf-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="PDF 합치기 · 분할 · 이미지→PDF — 브라우저에서 바로">
+<meta property="og:description" content="순서 바꿔 합치고, 페이지만 골라 뽑고, 사진을 A4 PDF로. 파일은 서버로 가지 않습니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/03-pdf-tools/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF 합치기 · 분할 · 이미지→PDF 변환기",
+  "url": "https://jackdinealkim.github.io/daily-tools/03-pdf-tools/",
+  "description": "여러 PDF를 순서대로 병합하고, 선택한 페이지만 추출하거나 페이지별 ZIP으로 분할하며, JPG·PNG 이미지를 A4 PDF로 묶는 브라우저 도구. pdf-lib를 페이지에 내려받아 클라이언트에서만 처리하고 파일을 서버로 보내지 않는다.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "유틸리티",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "PDF 여러 개를 원하는 순서로 합치기 (페이지 수 표시·순서 변경)",
+    "선택한 페이지만 새 PDF로 추출",
+    "페이지별로 잘라 ZIP 한 파일로 내려받기",
+    "JPG·PNG 사진을 A4 PDF 한 파일로 (여백 선택)",
+    "암호 걸린 PDF는 열지 않고 안내, 서버 전송 없음"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "이미지·PDF",
+      "item": "https://jackdinealkim.github.io/daily-tools/#image-file"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF 합치기 · 분할 · 이미지→PDF 변환기",
+      "item": "https://jackdinealkim.github.io/daily-tools/03-pdf-tools/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "PDF가 서버로 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 페이지에 함께 내려받은 pdf-lib가 브라우저 안에서 파일을 읽고 새 PDF를 만듭니다. 업로드 요청이 없고, 인터넷을 끊어도 이미 열어 둔 페이지에서는 병합·분할이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "합친 PDF의 용량이 원본보다 커지는 이유는?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "pdf-lib가 원본의 압축 스트림을 그대로 복사하지 않고 일부를 다시 쓰기 때문입니다. 보통은 비슷하지만 이미 최적화된 PDF 여러 개를 합치면 조금 커질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "암호가 걸린 PDF는 왜 안 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비밀번호를 입력받아 복호화하는 기능을 넣지 않았습니다. 비밀번호를 페이지에서 처리하면 그 값을 다루는 책임이 생기기 때문입니다. 암호를 푼 사본을 만든 뒤 사용해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "여러 PDF에서 필요한 페이지만 모을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "분할 탭에서 각 PDF의 필요한 페이지만 뽑아 저장한 뒤, 그 파일들을 합치기 탭에 올려 하나로 묶으면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 회전돼서 들어갑니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "휴대폰 사진의 회전 정보를 브라우저가 읽어 바로 세운 뒤 페이지에 넣습니다. 그래도 눕는다면 사진 앱에서 방향을 저장한 뒤 다시 올려 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과에 워터마크가 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "붙지 않습니다. 로고·서명·추적용 문구를 넣지 않고 페이지만 그대로 복사합니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#image-file">이미지·PDF</a><span>/</span>
+      <span>03 PDF 도구</span>
+    </nav>
+    <h1 class="h1">PDF를 묶고, 자르고,<br><em>사진으로 만듭니다.</em></h1>
+    <p class="lede">제출 서류가 스캔본·사진·PDF로 흩어져 있을 때, 한 파일로 정리하는 데 필요한 세 가지를 한 화면에 두었습니다. 순서를 바꿔 합치고, 필요한 페이지만 뽑고, 사진을 A4 PDF로 묶습니다. <strong>PDF는 서버로 올리지 않고 브라우저 안에서만 다시 씁니다.</strong></p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>100% 브라우저 로컬 처리.</b> 계약서·주민등록등본 같은 PDF를 서버에 올리지 않습니다. 병합·분할은 지금 쓰는 기기의 메모리에서 끝나고, 페이지를 닫으면 남는 사본이 없습니다.</span></p>
+  </section>
+  <section class="wrap" aria-label="PDF 작업대">
+    <div class="workspace">
+      <div class="tabs" role="tablist" aria-label="PDF 작업 종류">
+        <button class="tab" role="tab" id="tab-merge" aria-controls="pane-merge" aria-selected="true"><span class="tab__no">01</span>합치기</button>
+        <button class="tab" role="tab" id="tab-split" aria-controls="pane-split" aria-selected="false"><span class="tab__no">02</span>분할 · 페이지 추출</button>
+        <button class="tab" role="tab" id="tab-img" aria-controls="pane-img" aria-selected="false"><span class="tab__no">03</span>이미지 → PDF</button>
+      </div>
+
+      <!-- 01 merge -->
+      <div class="pane" id="pane-merge" role="tabpanel" aria-labelledby="tab-merge">
+        <div class="ws__head">
+          <span class="ws__title">Merge</span>
+          <span class="ws__hint">PDF 여러 개 · 위에서 아래 순서로 합칩니다 · 파일당 100MB 이하</span>
+        </div>
+        <div class="drop" id="drop-merge" role="button" tabindex="0" aria-label="합칠 PDF 파일 선택 또는 끌어다 놓기">
+          <span class="drop__plus" aria-hidden="true">+</span>
+          <span class="drop__main">합칠 PDF를 끌어다 놓거나, 눌러서 선택</span>
+          <span class="drop__sub">여러 개를 한 번에 골라도 됩니다 · 올린 순서대로 쌓입니다</span>
+          <span class="drop__formats">PDF</span>
+          <input type="file" id="file-merge" accept="application/pdf,.pdf" multiple>
+        </div>
+        <div class="queue" id="queue-merge"></div>
+        <div class="summary" id="sum-merge" hidden aria-live="polite">
+          <div class="stats">
+            <div><span class="stat__k">파일</span><span class="stat__v" id="m-count">0개</span></div>
+            <div><span class="stat__k">전체 쪽수</span><span class="stat__v" id="m-pages">0쪽</span></div>
+            <div><span class="stat__k">예상 크기</span><span class="stat__v" id="m-size">—</span></div>
+          </div>
+          <div class="summary__acts">
+            <button type="button" class="btn" id="m-run">PDF로 합치기<span class="btn__arw" aria-hidden="true">↓</span></button>
+            <button type="button" class="btn btn--ghost" id="m-clear">전체 비우기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 split -->
+      <div class="pane" id="pane-split" role="tabpanel" aria-labelledby="tab-split" hidden>
+        <div class="ws__head">
+          <span class="ws__title">Split</span>
+          <span class="ws__hint">PDF 한 개 · 페이지를 눌러 선택 · 아무것도 고르지 않으면 전체</span>
+        </div>
+        <div class="drop" id="drop-split" role="button" tabindex="0" aria-label="나눌 PDF 파일 선택 또는 끌어다 놓기">
+          <span class="drop__plus" aria-hidden="true">+</span>
+          <span class="drop__main">나눌 PDF를 끌어다 놓거나, 눌러서 선택</span>
+          <span class="drop__sub">올리면 페이지 번호가 격자로 펼쳐집니다</span>
+          <span class="drop__formats">PDF</span>
+          <input type="file" id="file-split" accept="application/pdf,.pdf">
+        </div>
+        <div id="split-body" hidden>
+          <div class="settings">
+            <div class="field" style="grid-column:1/-1">
+              <span class="field__label">페이지 선택 <span id="sp-file" class="mono" style="text-transform:none;letter-spacing:0;color:var(--faint)"></span></span>
+              <div class="chips" id="sp-chips"></div>
+              <p class="field__note" id="sp-note">페이지를 누르면 주황색으로 선택됩니다. 선택한 페이지만 새 PDF로 뽑습니다.</p>
+            </div>
+            <div class="field">
+              <span class="field__label">빠른 선택</span>
+              <div class="seg" id="sp-quick">
+                <button type="button" data-q="all" aria-pressed="true">전체</button>
+                <button type="button" data-q="odd" aria-pressed="false">홀수</button>
+                <button type="button" data-q="even" aria-pressed="false">짝수</button>
+                <button type="button" data-q="none" aria-pressed="false">해제</button>
+              </div>
+              <p class="field__note">짝수·홀수는 양면 스캔을 나눌 때 씁니다.</p>
+            </div>
+            <div class="field">
+              <span class="field__label">페이지 범위 직접 입력</span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="sp-range" placeholder="예: 1-3,5,8-10" aria-label="페이지 범위">
+              </div>
+              <p class="field__note">입력 후 Enter를 누르면 선택에 반영됩니다.</p>
+            </div>
+          </div>
+          <div class="summary">
+            <div class="stats">
+              <div><span class="stat__k">선택</span><span class="stat__v"><em id="sp-sel">0</em> / <span id="sp-total">0</span>쪽</span></div>
+            </div>
+            <div class="summary__acts">
+              <button type="button" class="btn" id="sp-run">선택 페이지만 새 PDF<span class="btn__arw" aria-hidden="true">↓</span></button>
+              <button type="button" class="btn btn--ghost" id="sp-zip">페이지별로 나눠 ZIP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 images -->
+      <div class="pane" id="pane-img" role="tabpanel" aria-labelledby="tab-img" hidden>
+        <div class="ws__head">
+          <span class="ws__title">Images → PDF</span>
+          <span class="ws__hint">JPG · PNG · 한 장이 한 페이지 · 쪽당 최대 40MB</span>
+        </div>
+        <div class="drop" id="drop-img" role="button" tabindex="0" aria-label="PDF로 만들 사진 선택 또는 끌어다 놓기">
+          <span class="drop__plus" aria-hidden="true">+</span>
+          <span class="drop__main">사진을 끌어다 놓거나, 눌러서 선택</span>
+          <span class="drop__sub">스캔본·계약서 사진을 A4 한 파일로 묶습니다</span>
+          <span class="drop__formats">JPG · JPEG · PNG</span>
+          <input type="file" id="file-img" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple>
+        </div>
+        <div class="queue" id="queue-img"></div>
+        <div class="settings" id="img-settings" hidden>
+          <div class="field">
+            <span class="field__label" id="lbl-paper">용지</span>
+            <div class="seg" role="group" aria-labelledby="lbl-paper" id="seg-paper">
+              <button type="button" data-paper="a4" aria-pressed="true">A4 세로</button>
+              <button type="button" data-paper="a4l" aria-pressed="false">A4 가로</button>
+              <button type="button" data-paper="fit" aria-pressed="false">사진 크기 그대로</button>
+            </div>
+            <p class="field__note">A4는 210×297mm. '사진 크기 그대로'는 페이지를 사진 비율에 맞춥니다.</p>
+          </div>
+          <div class="field">
+            <span class="field__label" id="lbl-margin">여백</span>
+            <div class="seg" role="group" aria-labelledby="lbl-margin" id="seg-margin">
+              <button type="button" data-margin="0" aria-pressed="true">없음</button>
+              <button type="button" data-margin="18" aria-pressed="false">18pt</button>
+              <button type="button" data-margin="36" aria-pressed="false">36pt</button>
+            </div>
+            <p class="field__note">인쇄 여백을 두려면 18~36pt. 스캔본은 '없음'이 낫습니다.</p>
+          </div>
+        </div>
+        <div class="summary" id="sum-img" hidden>
+          <div class="stats">
+            <div><span class="stat__k">사진</span><span class="stat__v" id="i-count">0장</span></div>
+            <div><span class="stat__k">페이지</span><span class="stat__v" id="i-pages">0쪽</span></div>
+          </div>
+          <div class="summary__acts">
+            <button type="button" class="btn" id="i-run">PDF로 만들기<span class="btn__arw" aria-hidden="true">↓</span></button>
+            <button type="button" class="btn btn--ghost" id="i-clear">전체 비우기</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="notice" id="notice" hidden></p>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>안내.</b> PDF 처리는 페이지에 함께 내려받은 <span class="mono">pdf-lib</span>가 브라우저 안에서 수행합니다. 작업 중인 파일은 어디에도 저장되지 않고, 새로고침하면 사라집니다.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">세 가지 작업을 탭으로 나눠 두었습니다. 필요한 것만 쓰면 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>탭 고르기</h3>
+        <p>합치기는 PDF 여러 개, 분할은 한 개, 이미지→PDF는 사진 여러 장을 받습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>순서·페이지 정하기</h3>
+        <p>합치기는 ↑↓로 순서를 바꾸고, 분할은 페이지 번호를 눌러 고릅니다. 사진은 올린 순서대로 한 장씩 페이지가 됩니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>내려받기</h3>
+        <p>결과는 <span class="mono">merged-날짜.pdf</span>, <span class="mono">pages-1-3.pdf</span>, <span class="mono">split-날짜.zip</span> 같은 이름으로 저장됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="guide-h">가이드 — 제출 서류를 한 파일로 만드는 순서</h2>
+      <p class="sec__note">공모전·지원서·거래처 제출에서 자주 막히는 지점만 골랐습니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>합치기 전에 순서를 정하세요</h3>
+        <p>공고문이 정한 순서가 있으면 그 순서가 곧 평가 순서입니다. 보통 <strong>신청서 → 개인정보 동의서 → 증빙 → 포트폴리오</strong> 순으로 묶습니다. 이 도구는 목록의 위에서 아래로 페이지를 이어 붙이므로, 파일을 올린 뒤 ↑↓ 버튼으로 순서를 맞추면 됩니다.</p>
+        <p>합친 PDF는 페이지 크기가 섞여도 됩니다. A4와 스캔본이 섞이면 화면에서 크기가 달라 보이지만, 인쇄할 때 각 페이지가 자기 크기대로 나옵니다. 한 크기로 통일하려면 이미지→PDF로 다시 만드는 편이 빠릅니다.</p>
+      </article>
+      <article>
+        <h3>페이지 추출과 페이지별 나누기</h3>
+        <p><b>페이지 추출</b>은 고른 페이지만 모아 <u>하나의</u> 새 PDF를 만듭니다. 서류에서 서명 페이지와 증빙만 뽑아 보낼 때 씁니다. <b>페이지별로 나누기</b>는 모든 페이지를 각각 한 쪽짜리 PDF로 만들고 ZIP으로 묶습니다. 스캔한 계약서를 페이지 단위로 나눠 각각 첨부해야 할 때 편합니다.</p>
+        <p>범위 입력은 <span class="mono">1-3,5,8-10</span>처럼 씁니다. 1쪽부터 3쪽, 5쪽, 8쪽부터 10쪽이라는 뜻입니다. 입력하고 Enter를 누르면 아래 페이지 격자에 바로 반영됩니다.</p>
+      </article>
+      <article>
+        <h3>사진을 PDF로: 여백과 방향</h3>
+        <p>휴대폰으로 찍은 서류 사진은 대부분 세로로 길고, 종이 가장자리가 휘어 있습니다. A4 세로에 여백 없이 꽉 채우면 잘리는 부분이 생기니, 서류 사진은 <strong>A4 세로 + 여백 18pt</strong> 정도가 무난합니다. 사진 자체 비율을 살리고 싶으면 '사진 크기 그대로'를 고르세요. 페이지 크기가 사진 비율을 따라갑니다.</p>
+        <p>사진은 <strong>한 장이 한 페이지</strong>가 됩니다. 여러 장을 한 페이지에 모아 배치하는 기능은 넣지 않았습니다. 스캔 앱으로 보낸 PDF와 결과가 비슷하게 나오도록, 사진을 페이지 안에 비율을 유지한 채 가운데 정렬합니다.</p>
+      </article>
+      <article>
+        <h3>PDF에 남는 것과 지워지지 않는 것</h3>
+        <p>이 도구는 페이지를 복사해 새 PDF를 만듭니다. 원본의 글꼴·이미지는 그대로 살아 있지만, <strong>책갈피·주석·폼 입력값·디지털 서명</strong>은 복사되지 않을 수 있습니다. 서명이 들어간 계약서를 합칠 때는 서명란이 남았는지 결과를 꼭 열어 확인하세요.</p>
+        <p>또 PDF에는 작성자·프로그램·생성일 같은 정보가 파일 정보(XMP)로 들어 있습니다. 이 도구는 그것을 지우지 않습니다. 개인정보를 지우는 것이 목적이라면 사진은 <a href="../01-image-cleaner/">이미지 세탁기</a>로, PDF는 원본을 만든 프로그램에서 '문서 정보'를 직접 지우는 편이 확실합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 해 주지 못하는 일을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>암호가 걸린 PDF는 열지 않습니다.</b> 비밀번호를 풀어 주는 도구가 아니라서, 열리는 PDF만 처리합니다.</li>
+      <li><b>텍스트 편집은 하지 않습니다.</b> 병합·분할·이미지 변환만 합니다. 문구 수정은 PDF 편집기에서 하세요.</li>
+      <li><b>북마크·주석·폼 값</b>은 결과에서 빠질 수 있습니다. 페이지 내용 자체는 유지됩니다.</li>
+      <li><b>디지털 서명</b>은 병합하면 효력 표시가 사라집니다. 서명본은 그대로 제출하세요.</li>
+      <li><b>스캔 PDF의 글자는 그림입니다.</b> 검색·복사가 안 되는 것은 원본과 같습니다.</li>
+      <li><b>이미지는 JPG·PNG만 됩니다.</b> HEIC·WebP는 지원하지 않습니다.</li>
+      <li><b>아주 큰 파일</b>은 기기 메모리를 많이 씁니다. 100MB가 넘으면 나눠서 작업하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>PDF가 서버로 올라가나요?</summary>
+        <p class="faq__a">아니요. 페이지에 함께 내려받은 pdf-lib가 브라우저 안에서 파일을 읽고 새 PDF를 만듭니다. 업로드 요청이 없고, 인터넷을 끊어도 이미 열어 둔 페이지에서는 병합·분할이 됩니다. 새로고침하면 메모리에 있던 파일도 사라집니다.</p>
+      </details>
+      <details>
+        <summary>합친 PDF의 용량이 원본보다 커지는 이유는?</summary>
+        <p class="faq__a">pdf-lib가 원본의 압축 스트림을 그대로 복사하지 않고 일부를 다시 쓰기 때문입니다. 보통은 비슷하지만, 이미 최적화된 PDF 여러 개를 합치면 조금 커질 수 있습니다. 용량을 줄여야 한다면 합친 뒤 별도의 PDF 압축 도구를 쓰세요.</p>
+      </details>
+      <details>
+        <summary>암호가 걸린 PDF는 왜 안 되나요?</summary>
+        <p class="faq__a">비밀번호를 입력받아 복호화하는 기능을 넣지 않았습니다. 비밀번호를 페이지에서 처리하면 그 값을 다루는 책임이 생기기 때문입니다. 암호를 푼 사본을 만든 뒤 사용해 주세요.</p>
+      </details>
+      <details>
+        <summary>페이지 순서를 거꾸로 넣고 싶어요.</summary>
+        <p class="faq__a">합치기 목록에서 ↑↓로 하나씩 옮길 수 있습니다. 스캔본처럼 한 파일 안의 페이지 순서를 뒤집어야 한다면, 분할 탭에서 페이지별 ZIP으로 나눈 뒤 이름 순서를 바꿔 다시 합치는 방법이 있습니다.</p>
+      </details>
+      <details>
+        <summary>여러 PDF에서 필요한 페이지만 모을 수 있나요?</summary>
+        <p class="faq__a">가장 빠른 방법은 두 단계입니다. 먼저 분할 탭에서 각 PDF의 필요한 페이지만 뽑아 저장하고, 그 파일들을 합치기 탭에 올려 하나로 묶습니다. 한 번에 여러 파일의 페이지를 골라 담는 기능은 아직 넣지 않았습니다.</p>
+      </details>
+      <details>
+        <summary>사진이 회전돼서 들어갑니다.</summary>
+        <p class="faq__a">휴대폰 사진의 회전 정보를 브라우저가 읽어 바로 세운 뒤 페이지에 넣습니다. 그래도 눕는다면 사진 앱에서 방향을 저장한 뒤 다시 올려 주세요. A4 가로를 골라 가로 사진을 꽉 채우는 방법도 있습니다.</p>
+      </details>
+      <details>
+        <summary>결과에 워터마크가 붙나요?</summary>
+        <p class="faq__a">붙지 않습니다. 로고·서명·추적용 문구를 넣지 않고, 페이지만 그대로 복사합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">서류에 붙일 사진을 정리하고, 도장을 얹고, 금액을 한글로 씁니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">제출용 사진의 위치정보를 지우고 용량을 줄이기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../11-stamp-maker/">
+        <span class="row__no">11</span>
+        <span class="row__name">전자도장 · 서명</span>
+        <span class="row__desc">서류에 얹을 투명 도장·서명 PNG 만들기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../10-korean-amount/">
+        <span class="row__no">10</span>
+        <span class="row__name">숫자 → 한글 금액</span>
+        <span class="row__desc">계약서·견적서 금액을 '금 …원정'으로 바꾸기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

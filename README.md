@@ -1,6 +1,6 @@
 # 롱스네이크 DAILY TOOLS
 
-브라우저에서만 동작하는 무료 유틸리티 도구 모음입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
+브라우저에서만 동작하는 무료 유틸리티 12종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
 - 라이브: https://jackdinealkim.github.io/daily-tools/
 - 저장소: https://github.com/JackDinealKIM/daily-tools
@@ -8,24 +8,55 @@
 ## 구성
 
 ```
-index.html                    도구 허브 (분류·소개·기준·FAQ)
-privacy.html                  개인정보 처리방침
-01-image-cleaner/index.html   이미지 세탁기 (EXIF 삭제·리사이즈·압축)
-01-image-cleaner/app.js       변환·메타데이터 파싱·ZIP 생성
-assets/css/tools.css          공용 스타일
-assets/fonts/*.woff2          Pretendard 가변 폰트 (한글 2,350자 서브셋)
-assets/favicon-32.png
+index.html                         도구 허브 (분류·소개·기준·FAQ)
+privacy.html                       개인정보 처리방침
+01-image-cleaner/index.html        이미지 세탁기 (EXIF 삭제·리사이즈·압축)
+01-image-cleaner/app.js
+02-image-blur/index.html           사진 모자이크 · 블러 (영역 지정·덮기)
+02-image-blur/app.js
+03-pdf-tools/index.html            PDF 합치기·분할·이미지→PDF
+03-pdf-tools/app.js
+04-qr-generator/index.html         QR 생성 (링크·텍스트·와이파이)
+04-qr-generator/app.js
+05-salary-calculator/index.html    2026 연봉 실수령액
+05-salary-calculator/app.js
+06-freelance-vat/index.html        3.3% 원천징수 · 부가세
+06-freelance-vat/app.js
+07-severance-unemployment/index.html  퇴직금·실업급여·주휴수당
+07-severance-unemployment/app.js
+08-realestate-calc/index.html      전월세 전환율·중개수수료
+08-realestate-calc/app.js
+09-char-counter/index.html         글자수·바이트·원고지
+09-char-counter/app.js
+10-korean-amount/index.html        숫자 → 한글 금액
+10-korean-amount/app.js
+11-stamp-maker/index.html          전자도장·서명 PNG
+11-stamp-maker/app.js
+12-unit-date-calc/index.html       평수·퍼센트·만 나이·영업일
+12-unit-date-calc/app.js
+assets/css/tools.css               공용 스타일 (화이트 + 딥 블루)
+assets/fonts/*.woff2               Pretendard 가변 폰트 (한글 서브셋)
+assets/vendor/pdf-lib.min.js       PDF 처리 (pdf-lib 1.17.1, MIT)
+assets/vendor/qrcode-generator.js  QR 인코딩 (qrcode-generator 1.4.4, MIT)
 sitemap.xml · robots.txt · llms.txt
 ```
 
-## 1호 도구 — 이미지 세탁기
+## 도구별 핵심
 
-- JPG · PNG · WebP 다중 업로드(끌어다 놓기, 최대 30장)
-- Canvas 재인코딩으로 EXIF·GPS·XMP·PNG tEXt 등 메타데이터 제거
-- 결과 파일의 바이트를 다시 파싱해 메타데이터 0건인지 검사 후 표시
-- 가로 최대 폭(원본 / 1920 / 1200 / 800 / 직접) · 출력 포맷(WebP/JPEG/PNG) · 품질 10~100%
-- 장당·전체 절감률, ZIP 일괄 다운로드(무압축 store 방식, CRC32)
-- 파일은 서버로 전송되지 않습니다.
+| # | 도구 | 처리 방식 |
+| --- | --- | --- |
+| 01 | 이미지 세탁기 | Canvas 재인코딩으로 EXIF·GPS·XMP 제거, 결과 바이트 재검사, ZIP |
+| 02 | 사진 모자이크 | 영역 지정 → 픽셀화·가우시안 블러·단색, 원본 해상도 저장 |
+| 03 | PDF 도구 | pdf-lib로 병합·페이지 추출·페이지별 ZIP·이미지→A4 |
+| 04 | QR 생성기 | qrcode-generator(UTF-8) → Canvas PNG / SVG path |
+| 05 | 연봉 실수령액 | 2026 4대보험 요율 + 근로소득공제·기본공제·세액공제 |
+| 06 | 3.3%·부가세 | 0.967 나눗셈 역산, 공급가액↔합계(1.1) |
+| 07 | 퇴직금·실업급여 | 평균임금·소정급여일수·2026 상하한(68,100/66,048) |
+| 08 | 전월세·복비 | 법정 전환율(기준금리+2%), 2021 중개보수 상한요율표 |
+| 09 | 글자수 | 공백 포함/제외, UTF-8 정확·EUC-KR 추정, 200자 원고지 |
+| 10 | 한글 금액 | 만·억·조 4자리 그룹, '금 … 원정' 표기 |
+| 11 | 도장·서명 | Canvas 도장(원형·사각), 서명 여백 자동 크롭 |
+| 12 | 평수·날짜 | 1평=3.305785㎡, 2026 공휴일 22일 영업일 |
 
 ## 배포
 
@@ -35,10 +66,20 @@ sitemap.xml · robots.txt · llms.txt
 
 Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확인합니다.
 
-- 실제 EXIF/GPS가 든 JPEG·회전 정보가 있는 JPEG·PNG(tEXt)·WebP 업로드
-- 원본 메타데이터 표시 → 변환 → 결과 0건 재검사
-- 리사이즈(800px)·포맷 변경(JPEG) 후 재변환, 장당 다운로드·ZIP 다운로드 파일의 EXIF 부재 확인
-- 콘솔 에러 0건, 가로 스크롤 0px, Pretendard 로드 확인
+- 13개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
+- 페이지별 canonical·OG·WebApplication/FAQPage/BreadcrumbList JSON-LD, H1 1개, FAQ 6문항 이상
+- 01: 실제 EXIF/GPS JPEG·회전 JPEG·PNG·WebP 변환, 결과 0건 재검사, ZIP
+- 02: 영역 지정 → 모자이크·블러·단색 적용, 되돌리기, PNG 저장 해상도 일치
+- 03: 4쪽+3쪽 PDF 병합(7쪽), 짝수 페이지만 추출(2쪽), 페이지별 ZIP(4개), 이미지 2장→A4 2쪽
+- 04: 링크 https 자동 보정, 와이파이 문자열 형식, PNG·SVG 산출
+- 05: 연봉 5,000만·식대 20만·부양가족 2 → 월 3,568,465원 (국민연금 188,416 등 항목 일치)
+- 06: 100만→967,000 / 967,000→100만 역산, 부가세 100만→110만
+- 07: 하한 66,048원, 가입 3년 180일, 50세 이상 210일, 주휴 41,280원
+- 08: 2억 전환 875,000원, 매매 5억 200만·전세 5억 150만·월세 복비 48만
+- 09: 공백 포함 11자·제외 10자·UTF-8 31B, 제한 초과 표시
+- 10: 1,500,000 → 금 일백오십만 원정, 123,456,789 표기
+- 11: 도장 PNG RGBA·투명 배경, 서명 크롭 저장
+- 12: 84㎡ → 25.41평, 할인 19,900×30% → 13,930원, 영업일 계산
 
 ## 브랜드
 

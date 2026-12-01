@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전월세 전환율 · 부동산 중개수수료(복비) 계산기 | 롱스네이크</title>
+<meta name="description" content="한국은행 기준금리 3.25% 기준 법정 전월세전환율 상한 5.25%로 전세↔월세를 환산하고, 2021년 개편 주택 중개보수 상한요율표(매매 0.4~0.7%, 임대차 0.3~0.6%)로 복비 상한을 계산합니다. 월세는 보증금+월세×100으로 환산합니다.">
+<meta name="keywords" content="전월세 전환율, 전세 월세 환산, 월세 전세 환산, 법정 전환율 5.25, 중개수수료 계산기, 복비 계산, 부동산 중개보수 요율표, 월세 복비">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/08-realestate-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="전월세 전환율 · 중개수수료 계산기 — 2026 기준">
+<meta property="og:description" content="전세를 월세로 바꿀 때 법정 상한, 월세를 전세로 되돌릴 때 보증금, 그리고 복비 상한까지.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/08-realestate-calc/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전월세 전환율 · 부동산 중개수수료 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/08-realestate-calc/",
+  "description": "주택임대차보호법 제7조의2의 법정 전월세전환율(연 10%와 한국은행 기준금리+2% 중 낮은 비율)로 보증금↔월세를 환산하고, 공인중개사법 시행규칙 별표1의 주택 중개보수 상한요율로 매매·전월세 복비 상한을 계산하는 브라우저 도구.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "유틸리티",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "법정 전환율 상한 자동 계산 (기준금리 3.25% → 5.25%)",
+    "보증금 → 월세, 월세 → 보증금 양방향 환산",
+    "전환율 직접 입력 (시장 전환율 비교)",
+    "매매·전세·월세 중개보수 상한요율·한도액 적용",
+    "월세 거래금액 환산(보증금+월세×100, 5천만원 미만은 ×70)"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "돈·세금·부동산",
+      "item": "https://jackdinealkim.github.io/daily-tools/#money"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "전월세 전환율 · 부동산 중개수수료 계산기",
+      "item": "https://jackdinealkim.github.io/daily-tools/08-realestate-calc/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "집주인이 부른 월세가 상한을 넘는지 어떻게 알죠?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "줄어드는 보증금 × 전환율 ÷ 12를 넘으면 상한 초과입니다. 보증금을 2억 줄이면서 월세 100만원을 부르면 실제 전환율이 6%로 법정 상한 5.25%를 넘고, 초과분은 효력이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전환율 5.25%는 언제까지 유효한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기준금리가 바뀌면 함께 바뀝니다. 계약서를 쓰는 날의 기준금리를 확인해 상한을 다시 계산하세요. 다음 금통위 결정은 2027년 1월 14일입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수를 양쪽에서 다 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매도인과 매수인(임대인과 임차인)이 각각 중개사에게 보수를 냅니다. 이 계산기의 금액은 한쪽이 내는 상한입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 복비는 왜 보증금보다 많이 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월세를 100으로 환산해 거래금액을 키우기 때문입니다. 보증금 1억·월세 60만원은 거래금액 1억 6,000만원으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중개보수에 부가세가 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반과세자인 중개업소는 부가세를 별도로 받습니다. 상한요율로 계산한 금액에 10%를 더한 것이 실제 지급액이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 계약서에 근거로 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "협의의 근거 자료로는 쓸 수 있지만 법적 효력은 법령과 조례가 기준입니다. 분쟁이 생기면 주택임대차분쟁조정위원회나 지자체 상담 창구에 문의하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#money">돈·세금·부동산</a><span>/</span>
+      <span>08 전월세·복비</span>
+    </nav>
+    <h1 class="h1">전세를 월세로,<br><em>복비는 얼마까지.</em></h1>
+    <p class="lede">집주인이 전세를 월세로 돌리겠다거나, 월세를 보증금으로 바꾸겠다고 할 때 근거가 되는 숫자가 있습니다. 법정 전환율 상한과 중개보수 상한요율입니다. <strong>2026년 11월 26일 기준금리 3.25% → 전환율 상한 5.25%</strong>를 기본값으로 넣었습니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>금액은 기기 안에서만.</b> 보증금·월세는 서버로 전송되지 않고 저장되지도 않습니다.</span></p>
+  </section>
+  <section class="wrap" aria-label="전월세·중개수수료 계산기">
+    <div class="workspace">
+      <div class="tabs" role="tablist" aria-label="계산 종류">
+        <button class="tab" role="tab" id="tab-conv" aria-controls="pane-conv" aria-selected="true"><span class="tab__no">01</span>전월세 전환</button>
+        <button class="tab" role="tab" id="tab-fee" aria-controls="pane-fee" aria-selected="false"><span class="tab__no">02</span>중개수수료(복비)</button>
+      </div>
+
+      <!-- 전환 -->
+      <div class="pane" id="pane-conv" role="tabpanel" aria-labelledby="tab-conv">
+        <div class="calc">
+          <div class="calc__form">
+            <div class="fld">
+              <span class="fld__label" id="lbl-dir">전환 방향</span>
+              <div class="seg" role="group" aria-labelledby="lbl-dir" id="seg-dir">
+                <button type="button" data-dir="to-month" aria-pressed="true">보증금 → 월세</button>
+                <button type="button" data-dir="to-deposit" aria-pressed="false">월세 → 보증금</button>
+              </div>
+            </div>
+
+            <label class="fld">
+              <span class="fld__label">현재 보증금</span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="cv-dep" type="text" inputmode="numeric" value="300,000,000">
+                <span class="suffix">원</span>
+              </div>
+            </label>
+
+            <div id="cv-month-side">
+              <label class="fld">
+                <span class="fld__label">남길 보증금 <span class="q">0이면 전액 전환</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="cv-keep" type="text" inputmode="numeric" value="100,000,000">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+            </div>
+
+            <div id="cv-dep-side" hidden>
+              <label class="fld">
+                <span class="fld__label">현재 월세</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="cv-pay" type="text" inputmode="numeric" value="600,000">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+              <label class="fld">
+                <span class="fld__label">줄일 월세 <span class="q">보증금으로 돌릴 금액</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="cv-cut" type="text" inputmode="numeric" value="200,000">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label">한국은행 기준금리</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="cv-base" type="text" inputmode="decimal" value="3.25">
+                  <span class="suffix">%</span>
+                </div>
+              </label>
+              <label class="fld">
+                <span class="fld__label">적용 전환율</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="cv-rate" type="text" inputmode="decimal" value="5.25">
+                  <span class="suffix">%</span>
+                </div>
+              </label>
+            </div>
+            <p class="fld__hint" id="cv-hint">법정 상한은 연 10%와 기준금리+2%p 중 낮은 값입니다. 상한보다 낮게 협의하는 것은 자유입니다.</p>
+          </div>
+
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k" id="o-cv-k">월세 상한</span>
+              <span class="out-big" id="o-cv">—<small>원</small></span>
+              <p class="out-sub" id="o-cv-sub">—</p>
+            </div>
+            <div class="kv" id="kv-cv"></div>
+            <p class="calc__note" id="cv-note">보증금을 월세로 바꿀 때는 줄어드는 보증금에만 전환율을 적용합니다. 전체 보증금에 곱하면 안 됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 중개보수 -->
+      <div class="pane" id="pane-fee" role="tabpanel" aria-labelledby="tab-fee" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <div class="fld">
+              <span class="fld__label" id="lbl-deal">거래 종류</span>
+              <div class="seg" role="group" aria-labelledby="lbl-deal" id="seg-deal">
+                <button type="button" data-deal="sale" aria-pressed="true">매매</button>
+                <button type="button" data-deal="jeonse" aria-pressed="false">전세</button>
+                <button type="button" data-deal="monthly" aria-pressed="false">월세</button>
+              </div>
+            </div>
+            <label class="fld">
+              <span class="fld__label" id="lbl-price">매매가</span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="fe-price" type="text" inputmode="numeric" value="500,000,000">
+                <span class="suffix">원</span>
+              </div>
+            </label>
+            <div class="fld2" id="fe-monthly" hidden>
+              <label class="fld">
+                <span class="fld__label">보증금</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="fe-dep" type="text" inputmode="numeric" value="100,000,000">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+              <label class="fld">
+                <span class="fld__label">월세</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="fe-rent" type="text" inputmode="numeric" value="600,000">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+            </div>
+            <p class="fld__hint">중개보수는 한쪽 당사자(매도인 또는 매수인)가 각각 내는 금액입니다. 부가세는 별도입니다.</p>
+            <div class="fld">
+              <span class="fld__label">빠른 선택</span>
+              <div class="chips" id="fe-quick">
+                <button type="button" class="chip" data-v="300000000">3억</button>
+                <button type="button" class="chip" data-v="500000000">5억</button>
+                <button type="button" class="chip" data-v="700000000">7억</button>
+                <button type="button" class="chip" data-v="900000000">9억</button>
+                <button type="button" class="chip" data-v="1200000000">12억</button>
+              </div>
+            </div>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">중개보수 상한 (한쪽)</span>
+              <span class="out-big" id="o-fe">—<small>원</small></span>
+              <p class="out-sub" id="o-fe-sub">—</p>
+            </div>
+            <div class="kv" id="kv-fe"></div>
+            <div class="tbl-wrap" style="margin-top:16px">
+              <table class="tbl" id="fe-table">
+                <thead><tr><th>구간</th><th>매매</th><th>임대차</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>기준 시점.</b> 전환율은 2026년 11월 26일 기준금리(3.25%) 기준, 중개보수는 2021년 10월 19일 개편된 공인중개사법 시행규칙 별표1 기준입니다. 기준금리가 바뀌면 전환율 상한도 함께 바뀝니다.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">집주인과 숫자로 이야기할 때 필요한 최소한만.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>방향 고르기</h3>
+        <p>전세를 월세로 돌리는지, 월세를 보증금으로 올리는지 먼저 고릅니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>보증금·월세 넣기</h3>
+        <p>현재 보증금과 남길 보증금을 넣으면 줄어드는 금액이 자동 계산됩니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>상한과 비교</h3>
+        <p>집주인이 제시한 월세가 상한을 넘는지 확인합니다. 넘으면 초과분은 효력이 없습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="guide-h">가이드 — 전환율과 복비, 숫자의 근거</h2>
+      <p class="sec__note">기준금리에 따라 달라지는 숫자와, 구간 경계에서 튀는 복비.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>법정 전월세전환율은 기준금리에 붙어 있습니다</h3>
+        <p>주택임대차보호법 제7조의2는 보증금을 월세로 전환할 때 <strong>연 10%와 한국은행 기준금리+2%p 중 낮은 비율</strong>을 넘지 못하게 합니다. 2026년 11월 26일 기준금리가 3.25%로 오르면서 상한이 4.50% → 4.75% → 5.00% → <strong>5.25%</strong>로 한 해에 네 번 바뀌었습니다. 작년 기준으로 계산한 글을 그대로 믿으면 안 되는 이유입니다.</p>
+        <table class="tbl" style="margin-top:10px">
+          <thead><tr><th>적용 기간(2026)</th><th>기준금리</th><th>전환율 상한</th><th>1억당 월세</th></tr></thead>
+          <tbody>
+            <tr><td>1.1 ~ 7.15</td><td class="num">2.50%</td><td class="num">4.50%</td><td class="num">375,000</td></tr>
+            <tr><td>7.16 ~ 8.26</td><td class="num">2.75%</td><td class="num">4.75%</td><td class="num">395,833</td></tr>
+            <tr><td>8.27 ~ 11.25</td><td class="num">3.00%</td><td class="num">5.00%</td><td class="num">416,666</td></tr>
+            <tr class="is-now"><td>11.26 ~</td><td class="num">3.25%</td><td class="num">5.25%</td><td class="num">437,500</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article>
+        <h3>전환은 '줄어드는 보증금'에만 적용합니다</h3>
+        <p>전세 3억을 보증금 1억 + 월세로 바꾼다면, 전환 대상은 3억이 아니라 <strong>줄어드는 2억</strong>입니다. 5.25%를 적용하면 월 875,000원이 상한입니다. 3억 전체에 적용해 131만원을 부르는 경우가 있는데, 이는 상한을 넘는 계산입니다.</p>
+        <p>반대로 월세를 보증금으로 돌리는 방향에는 이 상한이 걸리지 않습니다. 월세 20만원을 줄이고 보증금을 얼마 올릴지는 협의로 정합니다. 참고로 시장 전환율(4~6%)을 적용하면 20만원당 보증금은 4,000만~6,000만원 수준입니다.</p>
+      </article>
+      <article>
+        <h3>갱신 때의 5% 상한과는 다른 규정입니다</h3>
+        <p>계약갱신요구권을 쓸 때 임대료 증액은 5%를 넘을 수 없습니다(주택임대차보호법 제7조). 이 5%는 <strong>기존 보증금·월세를 올리는 폭</strong>이고, 전월세전환율 5.25%는 <strong>보증금을 월세로 바꾸는 비율</strong>입니다. 숫자가 비슷해 헷갈리기 쉬운데 적용 대상이 다릅니다.</p>
+      </article>
+      <article>
+        <h3>복비는 구간 경계에서 계단처럼 뜁니다</h3>
+        <p>주택 중개보수 상한요율은 2021년 10월 개편된 표를 씁니다. 매매는 2억~9억 0.4%, 9억~12억 0.5%, 12억~15억 0.6%, 15억 이상 0.7%입니다. 8억 9,900만원(0.4% = 359만 6천원)과 9억원(0.5% = 450만원)은 100만원 차이로 보수가 90만원 넘게 벌어집니다.</p>
+        <p>월세는 거래금액을 <span class="mono">보증금 + 월세 × 100</span>으로 환산합니다. 환산액이 5천만원 미만이면 <span class="mono">월세 × 70</span>으로 다시 계산합니다. 보증금 1억·월세 60만원이면 1억 6,000만원 → 0.3% = 48만원이 상한입니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 조건을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>상가·오피스텔은 다릅니다.</b> 상가건물임대차보호법이 따로 적용되고, 오피스텔 중개보수는 0.4~0.5% 등 별도 요율입니다.</li>
+      <li><b>시·도 조례</b>에 따라 세부 요율이 조금 다를 수 있습니다. 서울·경기는 표와 같습니다.</li>
+      <li><b>고급주택·분양권</b>은 별도 기준이 적용됩니다.</li>
+      <li><b>기준금리</b>는 계약 시점 값을 직접 확인해야 합니다. 이 도구는 입력값을 그대로 씁니다.</li>
+      <li><b>부가세</b>는 중개보수에 별도로 붙습니다(일반과세자).</li>
+      <li><b>협의</b>로 요율을 낮출 수 있습니다. 표는 '상한'입니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>집주인이 부른 월세가 상한을 넘는지 어떻게 알죠?</summary>
+        <p class="faq__a">줄어드는 보증금 × 전환율 ÷ 12를 넘으면 상한 초과입니다. 예를 들어 보증금을 2억 줄이면서 월세 100만원을 부르면 실제 전환율은 6%로, 법정 상한 5.25%를 넘습니다. 이 경우 초과분(월 12,500원)은 효력이 없어 감액을 요구할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>전환율 5.25%는 언제까지 유효한가요?</summary>
+        <p class="faq__a">기준금리가 바뀌면 함께 바뀝니다. 한국은행 금융통화위원회는 연 8회 회의를 열고, 다음 결정은 2027년 1월 14일입니다. 계약서를 쓰는 날의 기준금리를 확인해 상한을 다시 계산하세요.</p>
+      </details>
+      <details>
+        <summary>중개보수를 양쪽에서 다 받나요?</summary>
+        <p class="faq__a">매도인과 매수인(임대인과 임차인)이 각각 중개사에게 보수를 냅니다. 이 계산기의 금액은 한쪽이 내는 상한입니다. 같은 집을 사고팔면 중개사는 양쪽에서 각각 받습니다.</p>
+      </details>
+      <details>
+        <summary>월세 복비는 왜 보증금보다 많이 나오나요?</summary>
+        <p class="faq__a">월세를 100으로 환산해 거래금액을 키우기 때문입니다. 보증금 1억·월세 60만원은 거래금액 1억 6,000만원으로 계산합니다. 월세가 높을수록 환산액이 커져 보수도 올라갑니다. 단, 환산액이 5천만원 미만이면 월세에 70을 곱합니다.</p>
+      </details>
+      <details>
+        <summary>중개보수에 부가세가 붙나요?</summary>
+        <p class="faq__a">일반과세자인 중개업소는 부가세를 별도로 받습니다. 상한요율로 계산한 금액에 10%를 더한 것이 실제 지급액이 됩니다. 간이과세자·면세 사업자는 다를 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과를 계약서에 근거로 쓸 수 있나요?</summary>
+        <p class="faq__a">협의의 근거 자료로는 쓸 수 있지만, 법적 효력은 법령과 조례가 기준입니다. 분쟁이 생기면 주택임대차분쟁조정위원회나 지자체 중개보수 상담 창구에 문의하세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">평수와 금액 표기를 함께 확인합니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../12-unit-date-calc/">
+        <span class="row__no">12</span>
+        <span class="row__name">평수 · 날짜 계산</span>
+        <span class="row__desc">평↔제곱미터, 계약일 D-day, 영업일</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../10-korean-amount/">
+        <span class="row__no">10</span>
+        <span class="row__name">숫자 → 한글 금액</span>
+        <span class="row__desc">계약서 금액을 '금 …원정'으로 표기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액</span>
+        <span class="row__desc">월세 낼 수 있는 소득 확인</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

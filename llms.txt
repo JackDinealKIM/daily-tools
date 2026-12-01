@@ -1,23 +1,31 @@
-# LONGSNAKE DAILY TOOLS — 무료 브라우저 도구
+# LONGSNAKE DAILY TOOLS — 무료 브라우저 도구 12종
 
 > 설치·회원가입·파일 업로드 없이 브라우저 안에서만 동작하는 무료 유틸리티 도구 모음입니다.
 > 파일은 서버로 전송되지 않으며, 페이지를 닫으면 처리 흔적이 남지 않습니다.
+> 계산 도구는 2026년 요율·세율과 법령 조문을 근거로 쓰고, 각 페이지에 기준일과 출처를 적어 둡니다.
 > 운영: LONGSNAKE (롱스네이크) · 문의: longsnake.kr@gmail.com · 오픈채팅: https://open.kakao.com/o/sjAtvLKh
+> 전체 목록: https://jackdinealkim.github.io/daily-tools/ · 사이트맵: https://jackdinealkim.github.io/daily-tools/sitemap.xml
 
-## 도구
+## 이미지·PDF
 
 - [이미지 세탁기 · 압축기](https://jackdinealkim.github.io/daily-tools/01-image-cleaner/): JPG·PNG·WebP 사진의 EXIF 메타데이터(GPS 위치·카메라 기종·촬영일시)를 제거하고, 가로 최대 폭(1920/1200/800/직접)과 품질을 조절해 용량을 줄입니다. 결과 파일을 다시 검사해 메타데이터 0건임을 표시하고, 장당 또는 ZIP으로 내려받습니다.
+- [사진 모자이크 · 블러 처리기](https://jackdinealkim.github.io/daily-tools/02-image-blur/): 사진 위를 끌어 영역을 지정하면 모자이크(픽셀화)·가우시안 블러·단색 가림으로 덮습니다. 영역은 여러 개 쌓을 수 있고, 되돌리기와 영역별 삭제가 되며, 원본 해상도 PNG·JPEG로 내려받습니다. 얼굴·번호판·주소·계좌번호 가리기에 씁니다.
+- [PDF 합치기 · 분할 · 이미지→PDF](https://jackdinealkim.github.io/daily-tools/03-pdf-tools/): 여러 PDF를 원하는 순서로 합치고, 페이지를 골라 새 PDF로 뽑거나 페이지별 ZIP으로 나누고, JPG·PNG 사진을 A4 PDF로 묶습니다. PDF 처리는 pdf-lib로 브라우저 안에서만 이뤄집니다.
+- [무료 QR코드 생성기](https://jackdinealkim.github.io/daily-tools/04-qr-generator/): 링크·텍스트·와이파이 접속 정보를 QR로 만들고, 크기·여백·오류정정 수준·색을 조절해 PNG 또는 확대해도 깨지지 않는 SVG로 저장합니다.
 
-## 아직 준비 중 (페이지 없음)
+## 돈·세금·부동산
 
-- PDF 합치기·나누기
-- 파비콘·썸네일 생성기
-- 2026 연봉 실수령액 계산기
-- 퇴직금·실업급여 계산기
-- 평수·㎡·퍼센트 계산기
-- 글자수·바이트 세기
-- JSON·CSV 변환기
-- D-day·만나이 계산기
+- [2026 연봉 실수령액 계산기](https://jackdinealkim.github.io/daily-tools/05-salary-calculator/): 2026년 4대보험(국민연금 9.5%·건강보험 7.19%·장기요양 0.9448%·고용보험 1.8%)과 근로소득세·지방소득세를 반영해 월 실수령액을 계산하고, 비과세 식대와 부양가족 수를 반영한 연봉 구간별 비교표를 보여 줍니다.
+- [프리랜서 3.3% · 부가세 계산기](https://jackdinealkim.github.io/daily-tools/06-freelance-vat/): 사업소득 원천징수 3.3%(소득세 3%+지방소득세 0.3%)의 세전↔세후 역산과, 공급가액↔부가세 포함가(10%) 분리, 원천징수 영수증 요약을 제공합니다.
+- [퇴직금 · 실업급여 · 주휴수당 계산기](https://jackdinealkim.github.io/daily-tools/07-severance-unemployment/): 입사일·퇴사일과 최근 3개월 임금으로 평균임금·퇴직금을, 고용보험 가입기간과 나이로 2026년 구직급여일액(상한 68,100원·하한 66,048원)과 소정급여일수를, 시급과 주 소정근로시간으로 주휴수당을 계산합니다.
+- [전월세 전환율 · 중개수수료 계산기](https://jackdinealkim.github.io/daily-tools/08-realestate-calc/): 한국은행 기준금리 3.25% 기준 법정 전월세전환율 상한 5.25%로 전세↔월세를 환산하고, 2021년 개편 주택 중개보수 상한요율표(매매 0.4~0.7%, 임대차 0.3~0.6%)로 복비 상한을 계산합니다.
+
+## 문서·생활
+
+- [자소서 · 블로그 글자수 · 바이트 세기](https://jackdinealkim.github.io/daily-tools/09-char-counter/): 공백 포함·제외 글자수, 단어·줄 수, UTF-8 바이트, EUC-KR 바이트(추정), 200자 원고지 매수, 자소서 글자 제한 대비 진행률을 입력하는 즉시 보여 줍니다.
+- [숫자 → 한글 금액 변환기](https://jackdinealkim.github.io/daily-tools/10-korean-amount/): 1500000을 '금 일백오십만 원정', '일금 일백오십만원정', '일억 오천만 원' 등 계약서·견적서 표기로 바꾸고 한 번에 복사합니다.
+- [투명 전자도장 · 서명 PNG 생성기](https://jackdinealkim.github.io/daily-tools/11-stamp-maker/): 이름(한글·한자)을 넣어 원형·사각 도장을 만들거나 화면에 직접 서명을 그려, 배경이 투명한 PNG로 내려받습니다. 서명은 획의 바깥 영역을 잘라 저장합니다.
+- [평수↔㎡ · 퍼센트 · 만 나이 계산기](https://jackdinealkim.github.io/daily-tools/12-unit-date-calc/): 평↔제곱미터(1평=3.305785㎡), 할인율·증감률·비율, 2026년 공휴일을 제외한 영업일 수와 만 나이·D-day를 탭으로 계산합니다.
 
 ## 운영 정보
 
@@ -25,6 +33,7 @@
 
 ## 운영 원칙
 
-- 모든 처리는 클라이언트 자바스크립트로만 수행하며, 변환·계산을 위해 파일이나 입력값을 외부로 보내지 않습니다.
-- 목록에는 실제 동작을 검증한 도구만 올립니다. 준비 중 항목은 아직 페이지가 없습니다.
+- 모든 변환·계산은 클라이언트 자바스크립트로만 수행하며, 파일이나 입력값을 외부로 보내지 않습니다. PDF 처리를 위해 pdf-lib, QR 생성을 위해 qrcode-generator를 페이지에 함께 내려받아 씁니다.
+- 목록에는 실제 파일과 숫자로 동작을 검증한 도구만 올립니다.
+- 계산 결과는 2026년 요율·세율 기준의 추정치이며, 실제 고지·정산 금액과는 반올림과 정산 시점 차이로 달라질 수 있습니다.
 - 도구 사용과 결과물에 별도 사용 제한을 두지 않습니다.

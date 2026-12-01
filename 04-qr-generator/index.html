@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 QR코드 생성기 — 링크·텍스트·와이파이, PNG·SVG 저장 | 롱스네이크</title>
+<meta name="description" content="링크·텍스트·와이파이 접속 정보를 QR코드로 즉시 만듭니다. 크기·여백·오류정정 수준·색을 조절하고 PNG 또는 SVG로 내려받습니다. 로그인 없이, 생성한 내용은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="QR코드 생성기, QR코드 만들기, 무료 QR, 와이파이 QR, 링크 QR, QR SVG, QR코드 다운로드, 매장 QR">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/04-qr-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 QR코드 생성기 — 링크·텍스트·와이파이를 바로">
+<meta property="og:description" content="주소를 붙여 넣으면 끝. 크기·여백·색을 조절해 PNG나 SVG로 저장합니다. 서버 전송 없음.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/04-qr-generator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "무료 QR코드 생성기",
+  "url": "https://jackdinealkim.github.io/daily-tools/04-qr-generator/",
+  "description": "URL·텍스트·와이파이 접속 정보를 QR코드로 만들고, 크기·여백·오류정정 수준·전경색을 조절해 PNG 또는 SVG로 내려받는 브라우저 도구. 입력값은 서버로 전송되지 않는다.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "유틸리티",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "링크·텍스트·와이파이(WPA/WEP/개방) QR 생성",
+    "오류정정 수준 L·M·Q·H 선택",
+    "크기 256·512·1024px, 여백 모듈 단위 조절",
+    "전경·배경색 지정, 투명 배경 SVG 지원",
+    "PNG·SVG 내려받기, 서버 전송 없음"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "이미지·PDF",
+      "item": "https://jackdinealkim.github.io/daily-tools/#image-file"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "무료 QR코드 생성기",
+      "item": "https://jackdinealkim.github.io/daily-tools/04-qr-generator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "만든 QR이 카메라에 안 찍힙니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄 크기가 너무 작지 않은지, QR 주변에 여백이 있는지, 전경과 배경의 명암 차이가 충분한지, 잉크가 번지지 않았는지 확인하세요. 화면으로 먼저 찍어 보고 안 되면 오류정정을 Q나 H로 올려 다시 만드세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "QR에 들어간 내용을 나중에 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QR 자체는 수정할 수 없습니다. QR에 짧은 링크를 담고 그 링크의 목적지를 바꾸면 인쇄물은 그대로 두고 연결 대상을 바꿀 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "와이파이 QR은 어떻게 동작하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QR에 WIFI:T:WPA;S:이름;P:비밀번호;; 형식의 문자열을 담습니다. 아이폰·안드로이드 카메라가 이 형식을 읽어 접속을 제안합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SVG와 PNG 중 무엇을 받아야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인쇄물은 SVG, 화면·메신저는 PNG를 권합니다. SVG는 벡터라 아무리 키워도 선이 깨지지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "생성 기록이 남나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "남지 않습니다. 입력한 링크·텍스트·와이파이 비밀번호는 브라우저 메모리에서만 쓰이고 서버로 전송되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상업적으로 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 매장·전단·명함·패키지에 자유롭게 쓰세요. 결과물에 워터마크나 사용료가 없습니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#image-file">이미지·PDF</a><span>/</span>
+      <span>04 QR 코드 생성기</span>
+    </nav>
+    <h1 class="h1">주소를 넣으면,<br><em>찍히는 QR.</em></h1>
+    <p class="lede">가게 메뉴판, 명함, 전단, 오픈채팅 링크에 붙일 QR을 만듭니다. 링크·텍스트·와이파이를 넣고 크기와 여백만 정하면 끝입니다. <strong>확대해도 깨지지 않는 SVG</strong>로도 내려받을 수 있어 인쇄물에 바로 씁니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>입력값은 서버로 가지 않습니다.</b> QR 생성은 페이지 안의 스크립트로만 이뤄지고, 넣은 링크·와이파이 비밀번호는 어디에도 저장되지 않습니다.</span></p>
+  </section>
+  <section class="wrap" aria-label="QR 생성기">
+    <div class="workspace">
+      <div class="calc">
+        <div class="calc__form">
+          <div class="fld">
+            <span class="fld__label" id="lbl-kind">담을 내용</span>
+            <div class="seg" role="group" aria-labelledby="lbl-kind" id="seg-kind">
+              <button type="button" data-kind="url" aria-pressed="true">링크</button>
+              <button type="button" data-kind="text" aria-pressed="false">텍스트</button>
+              <button type="button" data-kind="wifi" aria-pressed="false">와이파이</button>
+            </div>
+          </div>
+
+          <div id="f-url">
+            <label class="fld">
+              <span class="fld__label">주소 <span class="q">https://는 생략 가능</span></span>
+              <input class="ipt" id="q-url" type="url" inputmode="url" placeholder="예: open.kakao.com/o/sjAtvLKh" autocomplete="off">
+            </label>
+          </div>
+
+          <div id="f-text" hidden>
+            <label class="fld">
+              <span class="fld__label">텍스트 <span class="q">줄바꿈 가능</span></span>
+              <textarea class="ipt" id="q-text" rows="4" placeholder="예: 주차는 건물 뒤편, 2시간 무료"></textarea>
+            </label>
+          </div>
+
+          <div id="f-wifi" hidden>
+            <label class="fld">
+              <span class="fld__label">와이파이 이름(SSID)</span>
+              <input class="ipt" id="w-ssid" autocomplete="off" placeholder="예: Cafe_Guest">
+            </label>
+            <label class="fld">
+              <span class="fld__label">비밀번호</span>
+              <input class="ipt" id="w-pass" autocomplete="off" placeholder="비밀번호 없으면 비워 두세요">
+            </label>
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label">보안 방식</span>
+                <select class="sel" id="w-enc">
+                  <option value="WPA">WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">없음(개방)</option>
+                </select>
+              </label>
+              <div class="fld">
+                <span class="fld__label">숨김 SSID</span>
+                <label class="check" style="margin-top:10px"><input type="checkbox" id="w-hidden"> 이름을 숨긴 공유기</label>
+              </div>
+            </div>
+            <p class="fld__hint">와이파이 QR은 카메라 앱으로 찍으면 접속 여부를 물어봅니다. 아이폰·안드로이드 모두 동작합니다.</p>
+          </div>
+
+          <div class="fld">
+            <span class="fld__label" id="lbl-ec">오류정정 수준 <span class="q">높을수록 더러워져도 읽힘</span></span>
+            <div class="seg" role="group" aria-labelledby="lbl-ec" id="seg-ec">
+              <button type="button" data-ec="L" aria-pressed="false">L 7%</button>
+              <button type="button" data-ec="M" aria-pressed="true">M 15%</button>
+              <button type="button" data-ec="Q" aria-pressed="false">Q 25%</button>
+              <button type="button" data-ec="H" aria-pressed="false">H 30%</button>
+            </div>
+          </div>
+
+          <div class="fld2">
+            <label class="fld">
+              <span class="fld__label">이미지 크기</span>
+              <select class="sel" id="q-size">
+                <option value="256">256 px</option>
+                <option value="512" selected>512 px</option>
+                <option value="1024">1024 px</option>
+              </select>
+            </label>
+            <label class="fld">
+              <span class="fld__label">여백</span>
+              <select class="sel" id="q-margin">
+                <option value="0">없음</option>
+                <option value="2">2 모듈</option>
+                <option value="4" selected>4 모듈</option>
+                <option value="8">8 모듈</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="fld">
+            <span class="fld__label">색</span>
+            <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center">
+              <div class="swatches" id="sw-fg" role="group" aria-label="전경색">
+                <button type="button" class="swatch" data-c="#0F172A" aria-pressed="true" style="background:#0F172A" aria-label="먹색"></button>
+                <button type="button" class="swatch" data-c="#1D4ED8" aria-pressed="false" style="background:#1D4ED8" aria-label="파랑"></button>
+                <button type="button" class="swatch" data-c="#15803D" aria-pressed="false" style="background:#15803D" aria-label="초록"></button>
+                <button type="button" class="swatch" data-c="#B42318" aria-pressed="false" style="background:#B42318" aria-label="빨강"></button>
+              </div>
+              <label class="check"><input type="checkbox" id="q-trans"> 배경 투명</label>
+            </div>
+            <p class="fld__hint">인쇄할 때는 전경과 배경의 명암 차이를 크게 두세요. 투명 배경은 SVG에서만 그대로 유지됩니다.</p>
+          </div>
+
+          <div class="rowbtns">
+            <button type="button" class="btn" id="q-png">PNG 내려받기<span class="btn__arw" aria-hidden="true">↓</span></button>
+            <button type="button" class="btn btn--ghost" id="q-svg">SVG</button>
+            <button type="button" class="btn btn--ghost" id="q-copy">내용 복사</button>
+          </div>
+        </div>
+
+        <div class="calc__out">
+          <div class="preview-wrap" style="border:0; background:var(--surface-2); border-radius:6px; margin-bottom:16px">
+            <div class="qr-figure">
+              <canvas id="qr-canvas" width="512" height="512" style="width:min(260px, 100%); height:auto; background:#fff"></canvas>
+              <span class="qr-cap" id="qr-cap">512px · M · 여백 4</span>
+            </div>
+          </div>
+          <div class="kv">
+            <div class="kv__row"><span class="kv__k">QR 버전</span><span class="kv__v" id="qr-ver">—</span></div>
+            <div class="kv__row"><span class="kv__k">모듈 수</span><span class="kv__v" id="qr-mod">—</span></div>
+            <div class="kv__row"><span class="kv__k">담긴 바이트</span><span class="kv__v" id="qr-bytes">—</span></div>
+          </div>
+          <p class="out-sub" id="qr-why">내용을 입력하면 바로 QR이 만들어집니다.</p>
+          <div class="copy-line" style="margin-top:14px"><span class="grow mono" id="qr-content" style="font-size:12px;color:var(--muted)">—</span></div>
+          <p class="calc__note">QR은 입력한 내용을 그대로 담습니다. 내용을 바꾸면 QR도 새로 만들어야 하며, 만든 뒤에는 수정할 수 없습니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>인쇄 팁.</b> 전단·메뉴판에는 SVG를 쓰세요. 1024px PNG도 A4 한 장에 10cm 크기까지는 충분히 선명합니다. QR 주변에 최소 4모듈 여백을 두어야 카메라가 빠르게 인식합니다.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">세 단계, 10초면 끝납니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>담을 내용 고르기</h3>
+        <p>링크·텍스트·와이파이 중 하나를 고르고 입력합니다. 링크는 주소만 넣으면 https://를 붙여 줍니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>크기·여백·색 정하기</h3>
+        <p>화면용은 256px, 인쇄용은 SVG를 권합니다. 여백은 4모듈(기본)이면 충분합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>내려받아 붙이기</h3>
+        <p>PNG 또는 SVG로 저장해 전단·명함·메뉴판에 붙입니다. 스마트폰 카메라로 바로 찍어 확인하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="guide-h">가이드 — 읽히는 QR을 만드는 조건</h2>
+      <p class="sec__note">QR이 안 찍히는 이유는 대부분 크기와 여백, 명암비입니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>최소 크기와 인쇄 해상도</h3>
+        <p>QR은 모듈(가장 작은 사각형) 하나가 일정 크기 이상이어야 카메라가 구분합니다. 인쇄물에서 모듈 한 변이 0.4mm보다 작으면 인식률이 떨어집니다. 명함처럼 작은 인쇄물은 내용을 짧게(짧은 URL) 유지하고 오류정정을 M 이상으로 두세요.</p>
+        <ul class="spec-list">
+          <li><b>명함·스티커</b><span>2cm 이상 · 짧은 URL</span></li>
+          <li><b>전단·메뉴판</b><span>3cm 이상 · SVG 사용</span></li>
+          <li><b>포스터·현수막</b><span>10cm 이상 · SVG 사용</span></li>
+          <li><b>화면·모니터</b><span>256px 이상 · 여백 4모듈</span></li>
+        </ul>
+      </article>
+      <article>
+        <h3>여백(quiet zone)을 비우세요</h3>
+        <p>QR 바깥쪽에는 아무것도 없는 여백이 필요합니다. 표준은 4모듈입니다. 로고나 글자, 테두리를 QR에 바짝 붙이면 인식이 안 됩니다. 이 도구의 여백 값은 모듈 단위라, 여백 4는 QR 폭의 약 5~8%를 비웁니다.</p>
+        <p>QR 가운데에 로고를 넣고 싶다면 오류정정을 H(30%)로 올리고 로고를 전체 면적의 20% 이내로 두세요. 이 도구는 로고 합성을 하지 않으니, 이미지 편집기에서 얹은 뒤 반드시 다시 찍어 확인해야 합니다.</p>
+      </article>
+      <article>
+        <h3>색을 바꿀 때의 함정</h3>
+        <p>QR은 <strong>어두운 부분이 데이터</strong>입니다. 전경을 밝은 노랑, 배경을 어두운 남색으로 두면 카메라가 반대로 읽어 인식하지 못합니다. 전경은 어둡게, 배경은 밝게 유지하세요. 투명 배경은 인쇄할 종이가 밝을 때만 안전합니다.</p>
+        <p>금색·은색 같은 메탈릭 잉크는 반사 때문에 인식률이 크게 떨어집니다. 인쇄소에 맡길 때는 무광 검정을 권합니다.</p>
+      </article>
+      <article>
+        <h3>와이파이 QR은 비밀번호가 그대로 담깁니다</h3>
+        <p>와이파이 QR은 SSID와 비밀번호를 문자열로 담습니다. QR을 사진으로 찍어 두면 비밀번호가 그대로 보관되는 셈이니, 손님이 많은 매장이라면 <strong>게스트용 네트워크를 따로 만들어</strong> 그 비밀번호만 QR로 두세요. 정기적으로 바꾸는 편이 안전합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 해 주지 못하는 일을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>QR은 만든 뒤 수정할 수 없습니다.</b> 링크를 바꾸려면 새로 만들어 다시 붙여야 합니다. 주소가 자주 바뀐다면 짧은 링크 서비스를 거쳐 만드세요.</li>
+      <li><b>로고·프레임 합성은 없습니다.</b> QR 이미지만 만듭니다. 꾸미기는 편집기에서 하세요.</li>
+      <li><b>너무 긴 내용은 담기지 않습니다.</b> QR 버전 한계를 넘으면 오류 메시지가 뜹니다. 긴 문서는 링크로 바꿔 담으세요.</li>
+      <li><b>투명 배경은 SVG에만 적용됩니다.</b> PNG는 배경 투명을 지원하지만 미리보기에서는 흰색으로 보입니다.</li>
+      <li><b>스캔 추적은 하지 않습니다.</b> 몇 명이 찍었는지 세는 기능은 없습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>만든 QR이 카메라에 안 찍힙니다.</summary>
+        <p class="faq__a">① 인쇄 크기가 너무 작지 않은지 ② QR 주변에 여백이 있는지 ③ 전경과 배경의 명암 차이가 충분한지 ④ 잉크가 번지지 않았는지 확인하세요. 화면으로 먼저 찍어 보고, 안 되면 오류정정을 Q나 H로 올려 다시 만드세요.</p>
+      </details>
+      <details>
+        <summary>QR에 들어간 내용을 나중에 바꿀 수 있나요?</summary>
+        <p class="faq__a">QR 자체는 수정할 수 없습니다. 다만 QR에 짧은 링크를 담고 그 링크의 목적지를 바꾸면, 인쇄물은 그대로 두고도 연결 대상을 바꿀 수 있습니다. 이 도구는 링크를 저장하지 않으므로, 그런 용도라면 별도의 링크 관리 서비스를 함께 쓰세요.</p>
+      </details>
+      <details>
+        <summary>와이파이 QR은 어떻게 동작하나요?</summary>
+        <p class="faq__a">QR에 <span class="mono">WIFI:T:WPA;S:이름;P:비밀번호;;</span> 형식의 문자열을 담습니다. 아이폰·안드로이드 카메라가 이 형식을 읽어 접속을 제안합니다. 보안 방식이 WPA2·WPA3여도 T 값은 WPA로 두면 됩니다.</p>
+      </details>
+      <details>
+        <summary>SVG와 PNG 중 무엇을 받아야 하나요?</summary>
+        <p class="faq__a">인쇄물은 SVG, 화면·메신저는 PNG를 권합니다. SVG는 벡터라 아무리 키워도 선이 깨지지 않고, 인쇄소에서 원하는 크기로 바로 쓸 수 있습니다. PNG는 미리보기·앱 삽입에 편합니다.</p>
+      </details>
+      <details>
+        <summary>생성 기록이 남나요?</summary>
+        <p class="faq__a">남지 않습니다. 입력한 링크·텍스트·와이파이 비밀번호는 브라우저 메모리에서만 쓰이고 서버로 전송되지 않습니다. 페이지를 닫으면 사라집니다.</p>
+      </details>
+      <details>
+        <summary>상업적으로 써도 되나요?</summary>
+        <p class="faq__a">네. 매장·전단·명함·패키지에 자유롭게 쓰세요. 결과물에 워터마크나 사용료가 없습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">전단에 붙일 사진을 다듬고, 서류에 도장을 얹습니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../02-image-blur/">
+        <span class="row__no">02</span>
+        <span class="row__name">사진 모자이크 · 블러</span>
+        <span class="row__desc">전단에 쓸 사진에서 얼굴·번호판 가리기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../03-pdf-tools/">
+        <span class="row__no">03</span>
+        <span class="row__name">PDF 합치기 · 분할</span>
+        <span class="row__desc">QR을 붙인 안내문을 PDF로 묶어 배포</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../11-stamp-maker/">
+        <span class="row__no">11</span>
+        <span class="row__name">전자도장 · 서명</span>
+        <span class="row__desc">계약서·견적서에 얹을 투명 도장 만들기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="../assets/vendor/qrcode-generator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

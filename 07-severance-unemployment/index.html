@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금 · 실업급여 · 주휴수당 계산기 (2026 기준) | 롱스네이크</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 임금으로 퇴직금을, 고용보험 가입기간과 나이로 2026년 구직급여일액(상한 68,100원·하한 66,048원)과 소정급여일수를, 시급과 주 소정근로시간으로 주휴수당을 계산합니다.">
+<meta name="keywords" content="퇴직금 계산기, 실업급여 계산기, 구직급여 계산, 주휴수당 계산, 평균임금, 2026 실업급여 상한, 소정급여일수, 퇴직금 1년 미만">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/07-severance-unemployment/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="퇴직금 · 실업급여 · 주휴수당 계산기 — 2026 기준">
+<meta property="og:description" content="그만둘 때 받을 돈 세 가지를 한 화면에서. 평균임금·구직급여일액·주휴수당을 각각 계산합니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/07-severance-unemployment/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "퇴직금 · 실업급여 · 주휴수당 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/07-severance-unemployment/",
+  "description": "입사일·퇴사일과 최근 3개월 임금으로 평균임금과 퇴직금을, 고용보험 가입기간·나이로 2026년 구직급여일액과 소정급여일수를, 시급과 주 소정근로시간으로 주휴수당을 계산하는 브라우저 도구.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "유틸리티",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "재직일수와 3개월 임금으로 평균임금·퇴직금 계산 (1년 미만 안내)",
+    "2026년 구직급여일액: 상한 68,100원, 하한 66,048원(8시간)",
+    "나이·가입기간별 소정급여일수 120~270일",
+    "주 15시간 기준 주휴수당과 월 환산액",
+    "최저임금 10,320원 미달 경고"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "돈·세금·부동산",
+      "item": "https://jackdinealkim.github.io/daily-tools/#money"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "퇴직금 · 실업급여 · 주휴수당 계산기",
+      "item": "https://jackdinealkim.github.io/daily-tools/07-severance-unemployment/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "퇴직금 계산에 상여금을 넣어야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "넣어야 합니다. 3개월 임금총액에는 기본급·수당·상여(3개월분 나눈 값)·연차수당이 포함됩니다. 상여가 있다면 3개월 총액 직접 입력으로 바꿔 총액을 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여를 받으려면 얼마나 일해야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이직 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이어야 합니다. 주 5일 근무면 약 7~8개월, 주 2일 근무면 1년 반 이상 걸릴 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자발적으로 그만두면 실업급여를 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "원칙적으로는 받을 수 없습니다. 다만 임금 체불, 직장 내 괴롭힘, 통근 곤란, 육아·간병 같은 정당한 사유가 있으면 인정될 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주휴수당은 알바도 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1주 소정근로시간이 15시간 이상이고 개근하면 받습니다. 5인 이상 사업장이면 근로기준법이 직접 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실업급여 상한이 왜 2025년과 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 최저임금이 10,320원으로 오르면서 하한액(66,048원)이 종전 상한액(66,000원)을 넘어섰습니다. 그래서 기초일액 상한을 113,500원으로 올려 상한을 68,100원으로 맞췄습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과와 실제 지급액이 다릅니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "퇴직금은 평균임금 산정에 포함되는 임금 항목, 실업급여는 고용센터의 기초일액 판정과 이직 사유 심사에 따라 달라집니다. 확정 금액은 사업장 정산서나 고용24 모의계산으로 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#money">돈·세금·부동산</a><span>/</span>
+      <span>07 퇴직금·실업급여</span>
+    </nav>
+    <h1 class="h1">그만둘 때 받을 돈,<br><em>세 가지를 각각.</em></h1>
+    <p class="lede">퇴직금은 평균임금에서, 실업급여는 고용보험 가입기간과 나이에서, 주휴수당은 주 소정근로시간에서 나옵니다. 세 계산의 기준이 달라서 한 화면에 모았습니다. <strong>2026년 상한·하한(68,100원 / 66,048원)</strong>과 최저임금 10,320원을 반영했습니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>입력값은 서버로 가지 않습니다.</b> 급여와 근무기간은 브라우저 메모리에서만 계산하고, 페이지를 닫으면 남지 않습니다.</span></p>
+  </section>
+  <section class="wrap" aria-label="퇴직금·실업급여 계산기">
+    <div class="workspace">
+      <div class="tabs" role="tablist" aria-label="계산 종류">
+        <button class="tab" role="tab" id="tab-sev" aria-controls="pane-sev" aria-selected="true"><span class="tab__no">01</span>퇴직금</button>
+        <button class="tab" role="tab" id="tab-unemp" aria-controls="pane-unemp" aria-selected="false"><span class="tab__no">02</span>실업급여</button>
+        <button class="tab" role="tab" id="tab-week" aria-controls="pane-week" aria-selected="false"><span class="tab__no">03</span>주휴수당</button>
+      </div>
+
+      <!-- 퇴직금 -->
+      <div class="pane" id="pane-sev" role="tabpanel" aria-labelledby="tab-sev">
+        <div class="calc">
+          <div class="calc__form">
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label">입사일</span>
+                <input class="ipt ipt--date" type="date" id="se-in" value="2021-03-02">
+              </label>
+              <label class="fld">
+                <span class="fld__label">퇴사일</span>
+                <input class="ipt ipt--date" type="date" id="se-out" value="2026-11-30">
+              </label>
+            </div>
+
+            <div class="fld">
+              <span class="fld__label" id="lbl-sev-mode">임금 입력 방식</span>
+              <div class="seg" role="group" aria-labelledby="lbl-sev-mode" id="seg-sev">
+                <button type="button" data-mode="month" aria-pressed="true">월급으로</button>
+                <button type="button" data-mode="total" aria-pressed="false">3개월 총액 직접</button>
+              </div>
+            </div>
+
+            <div id="sev-month">
+              <label class="fld">
+                <span class="fld__label">세전 월급 <span class="q">최근 3개월 평균</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="se-pay" type="text" inputmode="numeric" value="3,500,000">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+            </div>
+
+            <div id="sev-total" hidden>
+              <div class="fld2">
+                <label class="fld">
+                  <span class="fld__label">3개월 임금총액</span>
+                  <div class="unit-row">
+                    <input class="ipt ipt--num" id="se-total" type="text" inputmode="numeric" value="10,500,000">
+                    <span class="suffix">원</span>
+                  </div>
+                </label>
+                <label class="fld">
+                  <span class="fld__label">그 기간 일수</span>
+                  <div class="unit-row">
+                    <input class="ipt ipt--num" id="se-days" type="text" inputmode="numeric" value="92">
+                    <span class="suffix">일</span>
+                  </div>
+                </label>
+              </div>
+              <p class="fld__hint">상여금·연차수당은 3개월분을 3으로 나눠 더합니다. 퇴직 전 3개월의 총 일수는 보통 89~92일입니다.</p>
+            </div>
+
+            <p class="calc__note">평균임금 = 3개월 임금총액 ÷ 그 기간 총일수. 퇴직금 = 평균임금 × 30 × 재직일수 ÷ 365.</p>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">예상 퇴직금</span>
+              <span class="out-big" id="o-sev">—<small>원</small></span>
+              <p class="out-sub" id="o-sev-sub">—</p>
+            </div>
+            <div class="kv" id="kv-sev"></div>
+            <p class="calc__note">계속근로 1년 미만이면 퇴직금이 발생하지 않습니다. 1주 소정근로시간이 15시간 미만인 근로자도 대상이 아닙니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 실업급여 -->
+      <div class="pane" id="pane-unemp" role="tabpanel" aria-labelledby="tab-unemp" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <label class="fld">
+              <span class="fld__label">이직 전 3개월 월평균 임금 <span class="q">세전</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="un-pay" type="text" inputmode="numeric" value="3,000,000">
+                <span class="suffix">원</span>
+              </div>
+            </label>
+            <div class="fld3">
+              <label class="fld">
+                <span class="fld__label">가입기간 (년)</span>
+                <select class="sel" id="un-years"></select>
+              </label>
+              <label class="fld">
+                <span class="fld__label">가입기간 (개월)</span>
+                <select class="sel" id="un-months"></select>
+              </label>
+              <label class="fld">
+                <span class="fld__label">이직 당시 나이</span>
+                <select class="sel" id="un-age">
+                  <option value="under">50세 미만</option>
+                  <option value="over">50세 이상·장애인</option>
+                </select>
+              </label>
+            </div>
+            <label class="fld">
+              <span class="fld__label">1일 소정근로시간</span>
+              <select class="sel" id="un-hours">
+                <option value="8" selected>8시간 (풀타임)</option>
+                <option value="7">7시간</option>
+                <option value="6">6시간</option>
+                <option value="5">5시간</option>
+                <option value="4">4시간</option>
+              </select>
+            </label>
+            <p class="calc__note">2026년 1월 1일 이후 이직자 기준입니다. 상한 68,100원 = 기초일액 상한 113,500원 × 60%. 하한은 최저임금 10,320원 × 시간 × 80%.</p>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">1일 구직급여</span>
+              <span class="out-big" id="o-un">—<small>원</small></span>
+              <p class="out-sub" id="o-un-sub">—</p>
+            </div>
+            <div class="kv" id="kv-un"></div>
+            <p class="calc__note">실제 수급은 고용센터의 수급자격 인정과 실업인정(재취업 활동)을 거쳐 지급됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 주휴수당 -->
+      <div class="pane" id="pane-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <label class="fld">
+              <span class="fld__label">시급</span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="wk-pay" type="text" inputmode="numeric" value="10,320">
+                <span class="suffix">원</span>
+              </div>
+              <span class="fld__hint" id="wk-warn">2026년 최저임금은 10,320원입니다.</span>
+            </label>
+            <div class="fld2">
+              <label class="fld">
+                <span class="fld__label">1주 소정근로시간</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="wk-hours" type="text" inputmode="numeric" value="20">
+                  <span class="suffix">시간</span>
+                </div>
+              </label>
+              <label class="fld">
+                <span class="fld__label">1주 근무일수</span>
+                <select class="sel" id="wk-days">
+                  <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
+                </select>
+              </label>
+            </div>
+            <p class="calc__note">주휴수당 = (1주 소정근로시간 ÷ 40) × 8 × 시급. 1주 소정근로시간이 15시간 미만이면 발생하지 않습니다. 주 40시간 이상은 8시간분이 상한입니다.</p>
+          </div>
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">주휴수당 (1주)</span>
+              <span class="out-big" id="o-wk">—<small>원</small></span>
+              <p class="out-sub" id="o-wk-sub">—</p>
+            </div>
+            <div class="kv" id="kv-wk"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>기준.</b> 퇴직금은 근로자퇴직급여 보장법, 실업급여는 고용보험법 제45·46·50조와 시행령 제68조, 주휴수당은 근로기준법 제55조를 따릅니다. 계산은 참고용이며, 실제 금액은 사업장 정산·고용센터 판정에 따릅니다.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">세 가지 계산을 탭으로 나눴습니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>퇴직금</h3>
+        <p>입사일·퇴사일과 최근 3개월 월급을 넣습니다. 상여가 있으면 총액을 직접 넣는 쪽이 정확합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>실업급여</h3>
+        <p>이직 전 3개월 월평균 임금과 고용보험 가입기간, 나이를 넣습니다. 하루 급여와 받는 날짜가 함께 나옵니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>주휴수당</h3>
+        <p>시급과 주 소정근로시간을 넣습니다. 15시간 미만이면 '해당 없음'으로 표시됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="guide-h">가이드 — 계산이 어긋나는 지점</h2>
+      <p class="sec__note">같은 월급인데 금액이 다르게 나오는 이유를 정리했습니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>퇴직금의 '평균임금'은 월급이 아닙니다</h3>
+        <p>퇴직금은 <strong>퇴직일 이전 3개월 동안 받은 임금 총액을 그 기간의 총일수로 나눈 평균임금</strong>으로 계산합니다. 월급여만 넣으면 정기상여·연차수당·식대(과세분) 같은 항목이 빠져 실제보다 적게 나옵니다. 상여가 분기마다 나왔다면 3개월치를 3으로 나눠 더하면 됩니다.</p>
+        <p>계산식은 <span class="mono">평균임금 × 30 × 재직일수 ÷ 365</span>입니다. 재직일수는 입사일부터 퇴사일까지(퇴사일 포함)로 세는 것이 실무 관행입니다. 이 계산기도 그렇게 세었습니다.</p>
+      </article>
+      <article>
+        <h3>1년 미만이면 퇴직금이 없습니다</h3>
+        <p>계속근로기간이 1년 미만이면 퇴직급여가 발생하지 않습니다. 수습기간도 원칙적으로 계속근로기간에 포함되므로, 수습 3개월을 뺀다고 1년 미만이 되는 것은 아닙니다. 다만 1주 소정근로시간 15시간 미만인 초단시간 근로자는 1년을 넘겨도 대상이 아닙니다.</p>
+        <p>퇴직금은 퇴직일로부터 14일 안에 지급해야 합니다(근로자퇴직급여 보장법 제9조). 늦어지면 지연이자가 붙습니다.</p>
+      </article>
+      <article>
+        <h3>실업급여는 '하루 얼마'로 계산합니다</h3>
+        <p>구직급여일액은 이직 전 평균임금의 60%를 기본으로 하되, 2026년에는 <strong>상한 68,100원, 하한 66,048원</strong>(하루 8시간 기준) 사이로 맞춰집니다. 2026년 최저임금(10,320원)이 오르면서 하한이 종전 상한(66,000원)을 넘어서, 상한이 113,500원 기준으로 올랐습니다. 2025년 12월 31일 이전에 이직한 사람은 종전 상한 66,000원이 적용됩니다.</p>
+        <p>소정급여일수는 나이와 고용보험 가입기간으로 정해집니다. 50세 미만·10년 이상이면 240일, 50세 이상·10년 이상이면 270일입니다. 이 계산기는 가입기간을 년·개월로 받아 합산해 판정합니다.</p>
+      </article>
+      <article>
+        <h3>주휴수당의 15시간 기준</h3>
+        <p>1주 소정근로시간이 15시간 이상이면 주휴수당이 발생합니다. 금액은 <span class="mono">(주 소정근로시간 ÷ 40) × 8 × 시급</span>이고, 주 40시간 이상이면 8시간분이 상한입니다. 주 20시간 근무하면 4시간분, 시급 10,320원이면 41,280원입니다.</p>
+        <p>주휴수당은 '개근'해야 발생합니다. 지각·조퇴는 결근이 아니지만, 사전에 정한 근무일을 무단으로 빠지면 그 주 주휴수당은 없습니다. 월 환산은 1주분 × 4.345주로 계산합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 조건을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>실업급여는 조건이 더 있습니다.</b> 이직 전 18개월 중 피보험단위기간 180일 이상, 비자발적 이직(권고사직·계약만료 등)이어야 합니다. 자발적 퇴사는 원칙적으로 해당 없음입니다.</li>
+      <li><b>퇴직금 중간정산</b>이 있었다면 그 이후 기간만 계산합니다.</li>
+      <li><b>평균임금 최저·최고 한도</b>는 반영하지 않았습니다. 통상임금이 평균임금보다 높으면 통상임금으로 계산합니다.</li>
+      <li><b>상여·연차수당</b>은 직접 입력하지 않으면 빠집니다.</li>
+      <li><b>주휴수당</b>은 5인 이상 사업장의 근로기준법 적용을 전제로 합니다. 5인 미만은 관행에 따릅니다.</li>
+      <li><b>세금</b>은 반영하지 않았습니다. 퇴직소득세는 별도로 계산됩니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>퇴직금 계산에 상여금을 넣어야 하나요?</summary>
+        <p class="faq__a">넣어야 합니다. 3개월 임금총액에는 기본급·수당·상여(3개월분 나눈 값)·연차수당이 포함됩니다. '월급으로' 모드에서 상여가 빠지면 실제보다 적게 나오니, 상여가 있다면 '3개월 총액 직접'으로 바꿔 총액을 넣으세요.</p>
+      </details>
+      <details>
+        <summary>실업급여를 받으려면 얼마나 일해야 하나요?</summary>
+        <p class="faq__a">이직 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이어야 합니다. 주 5일 근무면 약 7~8개월, 주 2일 근무면 1년 반 이상 걸릴 수 있습니다. 피보험단위기간은 유급휴일을 포함해 세는 점이 근무일수와 다릅니다.</p>
+      </details>
+      <details>
+        <summary>자발적으로 그만두면 실업급여를 못 받나요?</summary>
+        <p class="faq__a">원칙적으로는 받을 수 없습니다. 다만 임금 체불, 직장 내 괴롭힘, 통근 곤란, 육아·간병 같은 정당한 사유가 있으면 인정될 수 있습니다. 이 계산기는 금액만 계산하므로, 해당 여부는 고용센터에 문의하세요.</p>
+      </details>
+      <details>
+        <summary>주휴수당은 알바도 받나요?</summary>
+        <p class="faq__a">1주 소정근로시간이 15시간 이상이고 개근하면 받습니다. 5인 이상 사업장이면 근로기준법이 직접 적용되고, 5인 미만은 근로기준법 일부 조항이 적용되지 않아 다툼이 생길 수 있습니다. 근로계약서에 주 소정근로시간이 적혀 있는지가 기준입니다.</p>
+      </details>
+      <details>
+        <summary>실업급여 상한이 왜 2025년과 다른가요?</summary>
+        <p class="faq__a">2026년 최저임금이 10,320원으로 오르면서 하한액(66,048원)이 종전 상한액(66,000원)을 넘어섰습니다. 그래서 2025년 12월 시행령 개정으로 기초일액 상한을 113,500원으로 올려 상한을 68,100원으로 맞췄습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과와 실제 지급액이 다릅니다.</summary>
+        <p class="faq__a">퇴직금은 평균임금 산정에 포함되는 임금 항목, 실업급여는 고용센터의 기초일액 판정과 이직 사유 심사에 따라 달라집니다. 계산 결과는 협상·준비용으로 쓰고, 확정 금액은 사업장 정산서나 고용24 모의계산으로 확인하세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">재직 중 급여와 이직 후 정산을 함께 확인합니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액</span>
+        <span class="row__desc">월급에서 4대보험·소득세를 뺀 실수령액</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../06-freelance-vat/">
+        <span class="row__no">06</span>
+        <span class="row__name">3.3% · 부가세</span>
+        <span class="row__desc">프리랜서 정산과 원천징수 영수증 요약</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../12-unit-date-calc/">
+        <span class="row__no">12</span>
+        <span class="row__name">평수 · 날짜 계산</span>
+        <span class="row__desc">퇴사일부터 D-day, 공휴일 제외 영업일</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
