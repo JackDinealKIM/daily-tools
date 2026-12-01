@@ -213,6 +213,17 @@
           </div>
 
           <p class="calc__note">식대는 월 20만원까지만 비과세입니다(소득세법 제12조). 넘는 금액은 과세 대상으로 더해 계산합니다.</p>
+
+          <div class="rates">
+            <span class="fld__label">적용 요율 · 2026년 근로자 부담</span>
+            <ul class="rates__list">
+              <li><span>국민연금</span><b>4.75%</b></li>
+              <li><span>건강보험</span><b>3.595%</b></li>
+              <li><span>장기요양</span><b>0.4724%</b></li>
+              <li><span>고용보험</span><b>0.9%</b></li>
+            </ul>
+            <p class="fld__hint">소득세는 근로소득공제·기본공제·근로소득세액공제·자녀세액공제를 반영한 연말정산 기준 추정치입니다.</p>
+          </div>
         </div>
 
         <div class="calc__out">
@@ -222,13 +233,19 @@
             <p class="out-sub" id="o-sub">—</p>
           </div>
           <div class="kv" id="o-kv"></div>
-          <div class="tbl-wrap" style="margin-top:18px">
-            <table class="tbl" id="o-table">
-              <thead><tr><th>연봉</th><th>월 공제</th><th>월 실수령</th><th>실효 공제율</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="calc__note" style="margin-top:10px">비교표는 같은 식대·부양가족 조건으로 계산했습니다. 현재 연봉 행이 강조됩니다.</p>
+        </div>
+      </div>
+
+      <div class="cmp">
+        <div class="cmp__head">
+          <span class="ws__title">연봉 구간별 비교</span>
+          <span class="ws__hint">같은 식대·부양가족 조건 · 현재 연봉 행이 강조됩니다</span>
+        </div>
+        <div class="tbl-wrap" style="margin:0; border-left:0; border-right:0; border-bottom:0">
+          <table class="tbl" id="o-table">
+            <thead><tr><th>연봉</th><th>월 공제</th><th>월 실수령</th><th>실효 공제율</th></tr></thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
     </div>

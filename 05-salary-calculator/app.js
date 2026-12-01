@@ -147,8 +147,7 @@
       row("고용보험", "− " + fmt(r.ei) + " 원", "0.9%") +
       row("소득세", "− " + fmt(r.monthTax) + " 원", "연말정산 기준 추정") +
       row("지방소득세", "− " + fmt(r.monthLocal) + " 원", "소득세의 10%") +
-      row("공제 합계", "− " + fmt(r.monthGross - r.net) + " 원", "월 기준", "kv__row--sum") +
-      row("월 실수령액", fmt(r.net) + " 원", "", "kv__row--sum kv__row--total");
+      row("공제 합계", "− " + fmt(r.monthGross - r.net) + " 원", "월 기준", "kv__row--sum kv__row--total");
 
     /* 연봉 구간별 비교 */
     var picks = [30000000, 40000000, 50000000, 60000000, 80000000, 100000000];
