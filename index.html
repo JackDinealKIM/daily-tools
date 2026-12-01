@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 유틸리티 도구 — 이미지 세탁기·압축, 계산기, 문서 도구 | 롱스네이크 DAILY TOOLS</title>
+<meta name="description" content="설치·회원가입 없이 브라우저에서 바로 쓰는 무료 도구 모음. 사진 EXIF(위치·기기) 삭제와 용량 압축·리사이즈를 시작으로 연봉 실수령액·퇴직금 계산기, 글자수 세기, PDF 도구를 매일 하나씩 추가합니다. 파일은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="이미지 용량 줄이기, 사진 위치정보 삭제, EXIF 제거, 이미지 압축, 사진 리사이즈, 무료 온라인 도구, 연봉 실수령액 계산기">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#F2EFE9">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="브라우저에서 바로 쓰는 작은 도구들 — DAILY TOOLS">
+<meta property="og:description" content="사진 위치 정보 지우기부터 연봉 계산까지. 설치도 회원가입도 없고, 파일은 서버로 가지 않습니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "롱스네이크 DAILY TOOLS — 무료 브라우저 도구",
+  "url": "https://jackdinealkim.github.io/daily-tools/",
+  "inLanguage": "ko",
+  "description": "설치와 회원가입 없이 브라우저에서 동작하는 무료 유틸리티 도구 모음. 이미지 EXIF 세탁·압축을 시작으로 계산기와 문서 도구를 추가합니다.",
+  "isPartOf": {"@type": "WebSite", "name": "LONGSNAKE", "url": "https://jackdinealkim.github.io/jd-portfolio/"},
+  "publisher": {"@type": "Organization", "name": "LONGSNAKE", "email": "longsnake.kr@gmail.com", "url": "https://jackdinealkim.github.io/jd-portfolio/"},
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "이미지 세탁기 — EXIF 삭제·용량 압축",
+      "url": "https://jackdinealkim.github.io/daily-tools/01-image-cleaner/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "파일이 서버로 전송되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 도구는 브라우저 안에서만 동작합니다. 사진이나 문서를 서버에 올리지 않고, 페이지를 연 상태에서 기기 안에서 처리합니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "회원가입이나 설치가 필요한가요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "필요 없습니다. 페이지를 열면 바로 쓸 수 있고, 결과 파일은 바로 내려받습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "새 도구는 얼마나 자주 추가되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "하루 한 개를 목표로 만들고 있습니다. 다만 목록에는 실제로 동작을 검증한 도구만 올립니다. '준비 중'으로 표시된 항목은 아직 페이지가 없습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "결과물을 상업적으로 사용해도 되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. 도구 사용과 결과물에 별도 제한을 두지 않습니다. 변환된 이미지·계산 결과를 개인 용도로도 업무 용도로도 쓰실 수 있습니다."}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="./"><b>롱스네이크</b><span>LONGSNAKE</span></a>
+  <nav class="bar__nav" aria-label="도구 분류">
+    <a href="#image-file">이미지·파일</a>
+    <a href="#money">금융·계산</a>
+    <a href="#doc">문서·텍스트</a>
+    <a href="#about">소개</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="kick">Daily Tools · 매일 하나씩 늘어나는 무료 도구</p>
+    <h1 class="h1">설치 없이,<br>브라우저에서 <em>바로</em>.</h1>
+    <p class="lede">사진에서 위치 정보를 지우고 용량을 줄이는 일부터, 연봉 실수령액을 계산하는 일까지. 회원가입도 설치도 없습니다. <strong>파일은 서버로 전송되지 않고, 지금 쓰는 브라우저 안에서만 처리됩니다.</strong></p>
+    <ul class="hero__meta">
+      <li><span class="k">운영</span><span class="v">LONGSNAKE · 롱스네이크</span></li>
+      <li><span class="k">비용</span><span class="v">전부 무료, 로그인 없음</span></li>
+      <li><span class="k">데이터</span><span class="v">서버 전송 없음 · 기기에서 처리</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="today" aria-labelledby="today-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="today-h">지금 쓸 수 있는 도구</h2>
+      <p class="sec__note">1호 도구입니다. 아래 목록의 '준비 중' 항목은 아직 페이지가 없습니다.</p>
+    </div>
+
+    <article class="featured">
+      <div class="featured__main">
+        <span class="featured__tag">Tool 01 · 이미지</span>
+        <h3 class="featured__title">이미지 세탁기<br>— 위치 정보 삭제 + 용량 압축</h3>
+        <p class="featured__desc">사진을 끌어다 놓으면 촬영 위치(GPS), 카메라 기종, 촬영 일시 같은 EXIF 정보를 지우고, 가로 폭과 품질을 다시 잡아 용량을 줄입니다. 결과 파일에 메타데이터가 정말 사라졌는지 페이지에서 다시 읽어 보여 줍니다.</p>
+        <div class="featured__acts">
+          <a class="btn" href="01-image-cleaner/">도구 열기<span class="btn__arw" aria-hidden="true">→</span></a>
+          <a class="link" href="#image-file">목록에서 보기</a>
+        </div>
+      </div>
+      <div class="featured__side">
+        <h3>What it does</h3>
+        <ul class="featured__list">
+          <li>JPG · PNG · WebP 여러 장 동시 업로드 (끌어다 놓기)</li>
+          <li>GPS 좌표 · 카메라 기종 · 촬영일시 삭제, 결과 파일 재검사</li>
+          <li>1920 / 1200 / 800 / 직접 입력 리사이즈, WebP · JPEG · PNG 출력</li>
+          <li>장당·전체 절감률 표시, ZIP 일괄 다운로드</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap sec" id="image-file" aria-labelledby="image-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="image-h">이미지·파일</h2>
+      <p class="sec__note">사진·문서를 올리지 않고 기기 안에서 변환합니다. 개인정보가 섞이기 쉬운 파일을 다루는 도구부터 만듭니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">EXIF(GPS·기기·촬영일시) 삭제, 리사이즈, WebP·JPEG 변환</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <div class="row row--soon">
+        <span class="row__no">02</span>
+        <span class="row__name">PDF 합치기 · 나누기</span>
+        <span class="row__desc">여러 PDF를 한 파일로 묶거나 페이지 단위로 분리</span>
+        <span class="row__state">준비 중</span>
+      </div>
+      <div class="row row--soon">
+        <span class="row__no">03</span>
+        <span class="row__name">파비콘 · 썸네일 생성기</span>
+        <span class="row__desc">한 장의 이미지로 favicon 세트와 정사각 썸네일 만들기</span>
+        <span class="row__state">준비 중</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="money" aria-labelledby="money-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="money-h">금융·계산</h2>
+      <p class="sec__note">2026년 기준 세율·요율을 코드에 넣고, 계산 과정과 근거를 함께 보여 주는 방식으로 만듭니다.</p>
+    </div>
+    <div class="rows">
+      <div class="row row--soon">
+        <span class="row__no">04</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">4대 보험·소득세·지방소득세를 반영한 월 실수령액</span>
+        <span class="row__state">준비 중</span>
+      </div>
+      <div class="row row--soon">
+        <span class="row__no">05</span>
+        <span class="row__name">퇴직금 · 실업급여 계산기</span>
+        <span class="row__desc">평균임금 기준 퇴직금과 구직급여 예상액</span>
+        <span class="row__state">준비 중</span>
+      </div>
+      <div class="row row--soon">
+        <span class="row__no">06</span>
+        <span class="row__name">평수 · ㎡ · 퍼센트 계산기</span>
+        <span class="row__desc">평↔제곱미터 변환과 부동산·마진 계산</span>
+        <span class="row__state">준비 중</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="doc" aria-labelledby="doc-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="doc-h">문서·텍스트</h2>
+      <p class="sec__note">자기소개서·블로그·상세페이지를 쓰다가 자주 막히는 지점을 도구로 뺍니다.</p>
+    </div>
+    <div class="rows">
+      <div class="row row--soon">
+        <span class="row__no">07</span>
+        <span class="row__name">글자수 · 바이트 세기</span>
+        <span class="row__desc">공백 포함·제외, UTF-8 바이트, 자소서 글자 제한 확인</span>
+        <span class="row__state">준비 중</span>
+      </div>
+      <div class="row row--soon">
+        <span class="row__no">08</span>
+        <span class="row__name">JSON · CSV 변환기</span>
+        <span class="row__desc">정렬·압축 포맷팅과 표 형식 상호 변환</span>
+        <span class="row__state">준비 중</span>
+      </div>
+      <div class="row row--soon">
+        <span class="row__no">09</span>
+        <span class="row__name">D-day · 만나이 계산기</span>
+        <span class="row__desc">기념일·마감일까지 남은 날과 만 나이</span>
+        <span class="row__state">준비 중</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="why-h">
+    <div class="privacy-band">
+      <div>
+        <p class="privacy-band__k">Why local</p>
+        <h2 class="h2" id="why-h">서버가 없으면,<br>새어 나갈 것도 없습니다.</h2>
+      </div>
+      <div class="privacy-band__body">
+        <p class="body-p">휴대폰으로 찍은 사진에는 찍은 시각, 기기 이름, 그리고 허용해 둔 경우 <strong>찍은 장소의 좌표</strong>가 함께 저장됩니다. 그 파일을 무료 변환 사이트에 올리면, 지우려던 정보가 그 사이트 서버에 그대로 복사됩니다.</p>
+        <p class="body-p">여기 있는 도구는 파일을 전송하지 않습니다. 브라우저가 이미지 데이터를 직접 읽어 다시 그려 저장하고, 계산은 페이지 안의 자바스크립트로 끝냅니다. 그래서 인터넷을 끊어도 이미 열어 둔 도구는 그대로 동작합니다.</p>
+        <p class="body-p">대신 처리 속도는 쓰는 기기의 성능을 따릅니다. 아주 큰 사진을 수십 장 한 번에 넣으면 느려질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="about" aria-labelledby="about-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="about-h">이 도구들을 만드는 사람</h2>
+      <p class="sec__note">누가, 무엇을 위해 만드는지 먼저 적어 둡니다.</p>
+    </div>
+    <div class="privacy-band">
+      <div>
+        <p class="privacy-band__k">About</p>
+        <h2 class="h2">혼자 만들고,<br>직접 써 보고 올립니다.</h2>
+      </div>
+      <div class="privacy-band__body">
+        <p class="body-p"><strong>롱스네이크(LONGSNAKE)</strong>는 소상공인 홈페이지와 업무 자동화를 만드는 1인 제작자입니다. 가게 사이트와 블로그를 만들다 보면 같은 질문을 반복해서 받습니다. “올린 사진에 찍은 위치가 남아 있나요?”, “이 사진 용량을 줄이려면 어디에 올려야 하나요?”</p>
+        <p class="body-p">그 질문에 답하려고 만든 것이 이 도구들입니다. 무료 변환 사이트 가운데는 사진을 서버로 올리게 하는 곳이 많아, 위치를 지우려다 위치를 한 번 더 넘기는 일이 생깁니다. 그래서 파일이 기기를 떠나지 않는 방식으로 직접 만들었습니다.</p>
+        <p class="body-p">도구는 설치비 없이 무료로 제공합니다. 운영 비용은 이 페이지의 광고와 홈페이지 제작 의뢰로 충당합니다. 광고가 도구 화면이나 결과를 가리지 않게 배치하고, 결과 파일에는 아무것도 덧붙이지 않습니다.</p>
+        <p class="body-p">문의는 메일이나 오픈채팅으로 주세요. <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a> · <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="principle" aria-labelledby="principle-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="principle-h">도구를 만드는 기준</h2>
+      <p class="sec__note">기능을 늘리는 것보다, 믿고 쓸 수 있는지를 먼저 봅니다.</p>
+    </div>
+    <div class="principles">
+      <div class="step3">
+        <span class="step3__no">01</span>
+        <h3>파일을 보내지 않는다</h3>
+        <p>서버가 필요한 기능은 도구로 만들지 않습니다. 사진·문서·입력값은 브라우저 메모리 안에서만 처리합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">02</span>
+        <h3>검증한 것만 올린다</h3>
+        <p>실제 파일로 동작을 확인한 도구만 목록에 올립니다. '준비 중'은 아직 페이지가 없다는 뜻입니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">03</span>
+        <h3>한 화면에서 끝낸다</h3>
+        <p>회원가입·대기열·워터마크 없이, 필요한 설정과 결과를 한 화면에 둡니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">04</span>
+        <h3>한계를 먼저 적는다</h3>
+        <p>PNG에 품질 값이 적용되지 않는 것, HEIC를 읽지 못하는 것처럼 도구가 못 하는 일을 각 도구 페이지에 먼저 적어 둡니다. 되는 일만 적고 안 되는 일을 숨기면, 결과를 믿을 수 없게 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>파일이 서버로 전송되나요?</summary>
+        <p class="faq__a">아니요. 모든 도구는 브라우저 안에서만 동작합니다. 사진이나 문서를 서버에 올리지 않고, 페이지를 연 상태에서 기기 안에서 처리합니다.</p>
+      </details>
+      <details>
+        <summary>회원가입이나 설치가 필요한가요?</summary>
+        <p class="faq__a">필요 없습니다. 페이지를 열면 바로 쓸 수 있고, 결과 파일은 바로 내려받습니다.</p>
+      </details>
+      <details>
+        <summary>새 도구는 얼마나 자주 추가되나요?</summary>
+        <p class="faq__a">하루 한 개를 목표로 만들고 있습니다. 다만 목록에는 실제로 동작을 검증한 도구만 올립니다. '준비 중'으로 표시된 항목은 아직 페이지가 없습니다.</p>
+      </details>
+      <details>
+        <summary>결과물을 상업적으로 사용해도 되나요?</summary>
+        <p class="faq__a">네. 도구 사용과 결과물에 별도 제한을 두지 않습니다. 변환된 이미지·계산 결과를 개인 용도로도 업무 용도로도 쓰실 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>광고가 붙나요? 도구 화면을 가리지 않나요?</summary>
+        <p class="faq__a">운영 비용을 위해 페이지에 광고를 게재합니다. 광고는 본문 아래쪽 여백에만 두고, 파일을 끌어다 놓는 영역·설정·결과·내려받기 버튼 위에는 두지 않습니다. 결과 파일에는 광고나 워터마크를 넣지 않습니다.</p>
+      </details>
+      <details>
+        <summary>도구가 잘못 동작하면 어디에 알리나요?</summary>
+        <p class="faq__a">메일(<a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>)이나 <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">오픈채팅</a>으로 쓰신 브라우저와 증상을 보내 주세요. 확인해서 고치고, 고친 내용은 해당 도구 페이지에 적습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+</body>
+</html>

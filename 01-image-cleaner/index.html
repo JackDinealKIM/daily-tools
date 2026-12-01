@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 세탁기 — 사진 위치정보(GPS)·촬영정보 삭제 &amp; 용량 압축 | 롱스네이크</title>
+<meta name="description" content="사진을 올리면 EXIF의 GPS 위치·카메라 기종·촬영일시를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄입니다. 결과 파일의 메타데이터를 다시 검사해 0건임을 보여 주고, ZIP으로 한 번에 내려받습니다. JPG·PNG·WebP 지원, 파일은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="사진 위치정보 삭제, EXIF 제거, 메타데이터 삭제, 이미지 용량 줄이기, 사진 압축, 이미지 리사이즈, WebP 변환">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#F2EFE9">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/01-image-cleaner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이미지 세탁기 — 사진 위치 추적 정보 지우고 용량 줄이기">
+<meta property="og:description" content="GPS 좌표·기기 기종·촬영일시까지 지우고, 가로 폭과 품질로 용량을 다시 잡습니다. 결과에서 메타데이터 0건을 다시 검사해 보여 줍니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/01-image-cleaner/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 세탁기 · 압축기",
+  "url": "https://jackdinealkim.github.io/daily-tools/01-image-cleaner/",
+  "description": "JPG·PNG·WebP 사진의 EXIF 메타데이터(GPS 위치·카메라 기종·촬영일시)를 제거하고, 가로 최대 폭과 품질을 다시 잡아 용량을 줄이는 브라우저 도구. 결과 파일의 메타데이터를 다시 검사해 보여 준다.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "featureList": [
+    "EXIF·GPS·촬영정보 메타데이터 완전 제거",
+    "가로 최대 폭 리사이즈 (1920 / 1200 / 800 / 직접 입력)",
+    "WebP·JPEG·PNG 출력과 품질 조절",
+    "장당·전체 용량 절감률 표시",
+    "여러 장 동시 처리와 ZIP 일괄 다운로드"
+  ],
+  "publisher": {"@type": "Organization", "name": "LONGSNAKE", "email": "longsnake.kr@gmail.com", "url": "https://jackdinealkim.github.io/jd-portfolio/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "사진의 위치 정보가 정말 지워지나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "네. 사진을 브라우저에서 다시 그려 새 파일로 저장하기 때문에 원본에 붙어 있던 EXIF·GPS·XMP 블록이 결과 파일에 남지 않습니다. 이 페이지는 결과 파일의 바이트를 다시 읽어 메타데이터가 0건인지 확인한 뒤 표시합니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "파일이 서버로 올라가나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "아니요. 업로드 없이 브라우저 안에서만 변환합니다. 사진은 기기를 떠나지 않고, 인터넷을 끊어도 이미 열어 둔 페이지에서는 변환이 됩니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "원본 사진이 바뀌거나 지워지나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "아니요. 원본 파일은 그대로 두고, 변환 결과를 새 파일(이름 뒤에 -clean)로 내려받습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "용량이 오히려 커질 수 있나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "있습니다. 이미 많이 압축된 사진을 PNG로 저장하거나 품질을 100%로 두면 원본보다 커질 수 있습니다. 표시되는 절감률이 마이너스면 원본을 그대로 쓰시는 편이 낫습니다."}
+    },
+    {
+      "@type": "Question",
+      "name": "HEIC 사진도 되나요?",
+      "acceptedAnswer": {"@type": "Answer", "text": "지원하지 않습니다. JPG·PNG·WebP만 처리합니다. 아이폰 HEIC는 설정에서 '높은 호환성'으로 바꿔 저장하거나 JPG로 변환한 뒤 사용해 주세요."}
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../">도구</a><span>/</span>
+      <span>01 이미지 세탁기</span>
+    </nav>
+    <h1 class="h1">사진에서 위치 정보를 지우고,<br><em>용량도 줄입니다.</em></h1>
+    <p class="lede">사진을 끌어다 놓으면 브라우저가 그림을 다시 그려 새 파일로 저장합니다. 그 과정에서 촬영 위치(GPS), 카메라 기종, 촬영 일시 같은 EXIF 정보가 사라지고, 가로 폭과 품질을 조절해 용량도 줄어듭니다. <strong>결과 파일에서 메타데이터가 정말 0건인지 다시 읽어 확인해 표시합니다.</strong></p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>100% 브라우저 로컬 처리.</b> 사진은 서버로 전송되지 않습니다. 변환은 지금 쓰는 기기 안에서 끝나고, 페이지를 닫으면 남는 사본이 없습니다.</span></p>
+  </section>
+
+  <section class="wrap" aria-label="이미지 변환 작업대">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">Workspace</span>
+        <span class="ws__hint">JPG · PNG · WebP · 여러 장 동시 선택 가능 (최대 30장)</span>
+      </div>
+
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 파일 선택 또는 끌어다 놓기">
+        <span class="drop__plus" aria-hidden="true">+</span>
+        <span class="drop__main">사진을 끌어다 놓거나, 눌러서 선택</span>
+        <span class="drop__sub">여러 장을 한 번에 올려도 장당 결과를 따로 보여 드립니다</span>
+        <span class="drop__formats">JPG · JPEG · PNG · WEBP</span>
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
+      </div>
+
+      <div class="settings">
+        <div class="field">
+          <span class="field__label" id="lbl-width">가로 최대 폭</span>
+          <div class="seg" role="group" aria-labelledby="lbl-width" id="seg-width">
+            <button type="button" data-w="0" aria-pressed="true">원본 유지</button>
+            <button type="button" data-w="1920" aria-pressed="false">1920</button>
+            <button type="button" data-w="1200" aria-pressed="false">1200</button>
+            <button type="button" data-w="800" aria-pressed="false">800</button>
+            <button type="button" data-w="custom" aria-pressed="false">직접</button>
+          </div>
+          <div class="custom-w" id="custom-wrap" hidden>
+            <input type="number" id="custom-width" min="120" max="8000" step="10" value="1600" inputmode="numeric" aria-label="가로 최대 폭 직접 입력(px)">
+            <span>px</span>
+          </div>
+          <p class="field__note">지정한 폭보다 작은 사진은 늘리지 않고 그대로 둡니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="lbl-format">출력 포맷</span>
+          <div class="seg" role="group" aria-labelledby="lbl-format" id="seg-format">
+            <button type="button" data-fmt="webp" aria-pressed="true">WebP</button>
+            <button type="button" data-fmt="jpeg" aria-pressed="false">JPEG</button>
+            <button type="button" data-fmt="png" aria-pressed="false">PNG</button>
+          </div>
+          <p class="field__note" id="format-note">WebP: 같은 화질에서 가장 작습니다. 투명 배경 유지.</p>
+        </div>
+
+        <div class="field field--range">
+          <span class="field__label" id="lbl-quality">품질</span>
+          <div class="range-row">
+            <input type="range" class="range" id="quality" min="10" max="100" step="1" value="82" aria-labelledby="lbl-quality">
+            <output class="range-val" id="quality-val" for="quality">82%</output>
+          </div>
+          <p class="field__note" id="quality-note">낮출수록 가벼워집니다. 75~85%가 눈으로 구분하기 어려운 구간입니다.</p>
+        </div>
+      </div>
+
+      <div class="summary" id="summary" hidden aria-live="polite">
+        <div class="stats">
+          <div><span class="stat__k">사진</span><span class="stat__v" id="st-count">0장</span></div>
+          <div><span class="stat__k">원본</span><span class="stat__v" id="st-before">0KB</span></div>
+          <div><span class="stat__k">결과</span><span class="stat__v" id="st-after">0KB</span></div>
+          <div><span class="stat__k">절감</span><span class="stat__v"><em id="st-saving">0%</em></span></div>
+        </div>
+        <div class="summary__acts">
+          <button type="button" class="btn" id="zip-btn">ZIP으로 모두 받기<span class="btn__arw" aria-hidden="true">↓</span></button>
+          <button type="button" class="btn btn--ghost" id="clear-btn">전체 비우기</button>
+        </div>
+      </div>
+
+      <div class="filelist" id="filelist"></div>
+
+      <p class="notice" id="notice" hidden></p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">회원가입도, 설치도, 업로드 버튼도 없습니다. 세 단계면 끝납니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>사진을 끌어다 놓기</h3>
+        <p>여러 장을 한 번에 넣어도 됩니다. 넣는 즉시 원본의 크기·EXIF 항목을 읽어 표시합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>폭과 품질 정하기</h3>
+        <p>블로그·상세페이지는 1200px, 첨부·메신저는 800px이면 충분합니다. 값이 바뀌면 바로 다시 변환합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>내려받기</h3>
+        <p>장당으로 받거나 ZIP으로 한 번에 받습니다. 원본 파일은 그대로 남아 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="removed-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="removed-h">무엇이 지워지나</h2>
+      <p class="sec__note">원본 파일에서 실제로 읽어 낸 항목과, 결과 파일을 다시 읽어 확인한 상태를 나란히 보여 드립니다.</p>
+    </div>
+    <div class="rows">
+      <div class="row row--spec">
+        <span class="row__no">01</span>
+        <span class="row__name">촬영 위치 (GPS 위도·경도)</span>
+        <span class="row__desc">원본에 남아 있음</span>
+        <span class="row__state row__state--live">결과 삭제</span>
+      </div>
+      <div class="row row--spec">
+        <span class="row__no">02</span>
+        <span class="row__name">기기 제조사 · 모델명</span>
+        <span class="row__desc">원본에 남아 있음</span>
+        <span class="row__state row__state--live">결과 삭제</span>
+      </div>
+      <div class="row row--spec">
+        <span class="row__no">03</span>
+        <span class="row__name">촬영 일시 · 수정 일시</span>
+        <span class="row__desc">원본에 남아 있음</span>
+        <span class="row__state row__state--live">결과 삭제</span>
+      </div>
+      <div class="row row--spec">
+        <span class="row__no">04</span>
+        <span class="row__name">조리개 · 셔터속도 · ISO · 렌즈</span>
+        <span class="row__desc">원본에 남아 있음</span>
+        <span class="row__state row__state--live">결과 삭제</span>
+      </div>
+      <div class="row row--spec">
+        <span class="row__no">05</span>
+        <span class="row__name">소프트웨어 · 펌웨어 · 메이커노트</span>
+        <span class="row__desc">원본에 남아 있음</span>
+        <span class="row__state row__state--live">결과 삭제</span>
+      </div>
+      <div class="row row--spec">
+        <span class="row__no">06</span>
+        <span class="row__name">XMP · IPTC 설명문</span>
+        <span class="row__desc">원본에 남아 있음</span>
+        <span class="row__state row__state--live">결과 삭제</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="guide" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="guide-h">가이드 — 사진 한 장에 담긴 것</h2>
+      <p class="sec__note">어떤 정보가 남는지, 언제 지워야 하는지, 어디에 어떤 크기로 올리면 되는지 정리했습니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>사진에는 무엇이 함께 저장되나</h3>
+        <p>휴대폰 카메라는 사진을 저장할 때 촬영 정보를 EXIF라는 블록에 함께 적습니다. 촬영 일시, 기기 이름, 조리개·셔터속도·ISO, 세로·가로 회전 값이 들어가고, 위치 기록을 켜 두었다면 위도·경도 좌표까지 남습니다. 사진을 보는 화면에서는 보이지 않지만, 파일을 열어 보면 그대로 있습니다.</p>
+        <p>문제는 이 파일을 그대로 올리는 일이 많다는 점입니다. 중고거래 글, 블로그 후기, 견적서에 붙이는 현장 사진, 공모전에 내는 포트폴리오 이미지까지. 집에서 찍은 사진이라면 그 좌표가 집 주소를 가리킵니다.</p>
+      </article>
+      <article>
+        <h3>언제 지워야 하나</h3>
+        <ul class="plain">
+          <li>중고거래·당근처럼 낯선 사람에게 사진을 보낼 때</li>
+          <li>블로그·인스타그램에 집 안이나 동네 사진을 올릴 때</li>
+          <li>회사 문서·견적서에 현장 사진을 첨부할 때 (촬영지가 곧 고객 주소입니다)</li>
+          <li>공모전·지원서에 포트폴리오 이미지를 낼 때</li>
+          <li>사진을 다시 웹에 올리기 전, 원본을 보관용으로만 남길 때</li>
+        </ul>
+      </article>
+      <article>
+        <h3>어디에 어떤 크기로 올리나</h3>
+        <p>널리 쓰이는 기준입니다. 원본을 그대로 올리면 로딩이 느려지고, 너무 줄이면 글자가 뭉개집니다. 아래 값에서 시작해 필요하면 조정하세요.</p>
+        <ul class="spec-list">
+          <li><b>블로그 본문</b><span>가로 1200px · WebP 또는 JPEG 80~85%</span></li>
+          <li><b>쇼핑 상세페이지</b><span>가로 1000px · JPEG 85%</span></li>
+          <li><b>인스타그램</b><span>1080px(정사각·세로) · JPEG 90%</span></li>
+          <li><b>메일·메신저 첨부</b><span>가로 800px · JPEG 80%</span></li>
+          <li><b>썸네일·아이콘</b><span>가로 800px 이하 · PNG(무손실)</span></li>
+        </ul>
+      </article>
+      <article>
+        <h3>화질과 용량, 어디서 멈추나</h3>
+        <p>품질 100%는 원본에 가깝지만 용량이 거의 줄지 않습니다. 75~85% 구간은 화면에서 차이를 알아보기 어려우면서 용량이 가장 많이 줄어드는 구간입니다. 글자·도표가 많은 이미지는 흐려짐이 눈에 띄므로 PNG나 90% 이상을 권합니다.</p>
+        <p>이미 압축된 사진(메신저로 받은 사진, 쇼핑몰에서 내려받은 상품 이미지)은 다시 압축해도 줄지 않고 오히려 커질 수 있습니다. 결과의 절감률이 마이너스라면 원본을 쓰세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 해 주지 못하는 일을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>PNG에는 품질 값이 적용되지 않습니다.</b> PNG는 무손실 형식이라, 용량을 줄이려면 WebP나 JPEG를 고르세요.</li>
+      <li><b>JPEG는 투명 배경을 지원하지 않습니다.</b> 투명한 PNG를 JPEG로 저장하면 배경이 흰색으로 채워집니다.</li>
+      <li><b>이미 압축된 사진은 커질 수 있습니다.</b> 절감률이 마이너스로 나오면 원본을 쓰는 편이 낫습니다.</li>
+      <li><b>HEIC·RAW·GIF는 지원하지 않습니다.</b> JPG·PNG·WebP만 처리합니다.</li>
+      <li><b>회전 정보는 픽셀에 반영됩니다.</b> 세로로 찍은 사진이 결과에서 눕지 않습니다.</li>
+      <li><b>파일 이름은 바뀝니다.</b> 결과 파일에는 원본 이름 뒤에 <span class="mono">-clean</span>이 붙습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>사진의 위치 정보가 정말 지워지나요?</summary>
+        <p class="faq__a">네. 사진을 브라우저에서 다시 그려 새 파일로 저장하기 때문에 원본에 붙어 있던 EXIF·GPS·XMP 블록이 결과 파일에 남지 않습니다. 이 페이지는 결과 파일의 바이트를 다시 읽어 메타데이터가 0건인지 확인한 뒤 표시합니다.</p>
+      </details>
+      <details>
+        <summary>파일이 서버로 올라가나요?</summary>
+        <p class="faq__a">아니요. 업로드 없이 브라우저 안에서만 변환합니다. 사진은 기기를 떠나지 않고, 인터넷을 끊어도 이미 열어 둔 페이지에서는 변환이 됩니다.</p>
+      </details>
+      <details>
+        <summary>원본 사진이 바뀌거나 지워지나요?</summary>
+        <p class="faq__a">아니요. 원본 파일은 그대로 두고, 변환 결과를 새 파일(이름 뒤에 -clean)로 내려받습니다.</p>
+      </details>
+      <details>
+        <summary>용량이 오히려 커질 수 있나요?</summary>
+        <p class="faq__a">있습니다. 이미 많이 압축된 사진을 PNG로 저장하거나 품질을 100%로 두면 원본보다 커질 수 있습니다. 표시되는 절감률이 마이너스면 원본을 그대로 쓰시는 편이 낫습니다.</p>
+      </details>
+      <details>
+        <summary>HEIC 사진도 되나요?</summary>
+        <p class="faq__a">지원하지 않습니다. JPG·PNG·WebP만 처리합니다. 아이폰 HEIC는 설정에서 '높은 호환성'으로 바꿔 저장하거나 JPG로 변환한 뒤 사용해 주세요.</p>
+      </details>
+      <details>
+        <summary>여러 장을 한 번에 처리할 수 있나요?</summary>
+        <p class="faq__a">한 번에 30장까지 넣을 수 있습니다. 장당 결과와 절감률을 따로 보여 주고, 전체를 ZIP 한 파일로 묶어 내려받을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>화질은 얼마나 떨어지나요?</summary>
+        <p class="faq__a">기본값 82%에서 육안으로 구분하기 어려운 수준입니다. 품질을 낮출수록 가벼워지지만 글자와 세밀한 무늬에서 흐려짐이 보입니다. 도표·스크린샷은 PNG를 권합니다.</p>
+      </details>
+      <details>
+        <summary>결과 파일에 워터마크나 광고가 들어가나요?</summary>
+        <p class="faq__a">없습니다. 결과 파일은 다시 그린 이미지 자체이며, 서명·워터마크·추적용 데이터를 넣지 않습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
