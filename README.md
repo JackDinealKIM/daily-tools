@@ -1,6 +1,6 @@
 # 롱스네이크 DAILY TOOLS
 
-브라우저에서만 동작하는 무료 유틸리티 12종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
+브라우저에서만 동작하는 무료 유틸리티 15종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
 - 라이브: https://jackdinealkim.github.io/daily-tools/
 - 저장소: https://github.com/JackDinealKIM/daily-tools
@@ -34,6 +34,12 @@ privacy.html                       개인정보 처리방침
 11-stamp-maker/app.js
 12-unit-date-calc/index.html       평수·퍼센트·만 나이·영업일
 12-unit-date-calc/app.js
+13-loan-interest-calc/index.html   대출 이자·상환 비교 (원리금균등·원금균등·만기일시)
+13-loan-interest-calc/app.js
+14-image-crop-convert/index.html   이미지 포맷 변환·비율 크롭
+14-image-crop-convert/app.js
+15-text-diff-cleaner/index.html    텍스트 비교(Diff)·줄 정리
+15-text-diff-cleaner/app.js
 assets/css/tools.css               공용 스타일 (화이트 + 딥 블루)
 assets/fonts/*.woff2               Pretendard 가변 폰트 (한글 서브셋)
 assets/vendor/pdf-lib.min.js       PDF 처리 (pdf-lib 1.17.1, MIT)
@@ -57,6 +63,9 @@ sitemap.xml · robots.txt · llms.txt
 | 10 | 한글 금액 | 만·억·조 4자리 그룹, '금 … 원정' 표기 |
 | 11 | 도장·서명 | Canvas 도장(원형·사각), 서명 여백 자동 크롭 |
 | 12 | 평수·날짜 | 1평=3.305785㎡, 2026 공휴일 22일 영업일 |
+| 13 | 대출 상환 | 원리금균등·원금균등·만기일시 3종 비교, 거치기간, 회차별 스케줄, 중도상환수수료 |
+| 14 | 이미지 변환·크롭 | Canvas 재인코딩으로 WebP·PNG·JPG, 비율 프리셋 + 드래그 크롭 |
+| 15 | 텍스트 Diff | LCS 줄 비교 + 삭제·추가 짝지어 변경 표시, 중복·빈 줄 정리·정렬 |
 
 ## 배포
 
@@ -66,7 +75,7 @@ sitemap.xml · robots.txt · llms.txt
 
 Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확인합니다.
 
-- 13개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
+- 16개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
 - 페이지별 canonical·OG·WebApplication/FAQPage/BreadcrumbList JSON-LD, H1 1개, FAQ 6문항 이상
 - 01: 실제 EXIF/GPS JPEG·회전 JPEG·PNG·WebP 변환, 결과 0건 재검사, ZIP
 - 02: 영역 지정 → 모자이크·블러·단색 적용, 되돌리기, PNG 저장 해상도 일치
@@ -80,6 +89,9 @@ Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확�
 - 10: 1,500,000 → 금 일백오십만 원정, 123,456,789 표기
 - 11: 도장 PNG RGBA·투명 배경, 서명 크롭 저장
 - 12: 84㎡ → 25.41평, 할인 19,900×30% → 13,930원, 영업일 계산
+- 13: 1억·5%·30년 → 원리금균등 536,822원·총이자 93,255,588 / 원금균등 694,445원·75,208,275 / 만기일시 150,000,120, 거치 12개월 544,860원
+- 14: 1200×900 PNG → WebP·PNG·JPG 저장, 1:1·4:5·16:9·3.5:4.5 크롭 좌표, 저장 파일 포맷·해상도 일치
+- 15: 예시 약관 비교(추가 2·변경 4·동일 4), 중복·빈 줄·공백 정리, 가나다 정렬, 클립보드 복사
 
 ## 브랜드
 

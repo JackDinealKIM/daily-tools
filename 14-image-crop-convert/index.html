@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이미지 포맷 변환 · 비율 크롭 — WebP·PNG·JPG, 증명사진 자르기 | 롱스네이크</title>
+<meta name="description" content="사진을 WebP·PNG·JPG로 바꾸고 품질을 조절하며, 1:1·4:5·16:9·3:4·35×45mm 비율로 끌어서 잘라 바로 내려받습니다. 원본 해상도와 크롭 픽셀, 저장 파일 크기를 표시하고 이미지는 서버로 올라가지 않습니다.">
+<meta name="keywords" content="이미지 변환, WebP 변환, PNG JPG 변환, 이미지 자르기, 사진 크롭, 인스타 4:5, 유튜브 썸네일 16:9, 증명사진 자르기, 35x45, 이미지 용량 줄이기">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/14-image-crop-convert/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이미지 포맷 변환 · 비율 크롭기">
+<meta property="og:description" content="WebP·PNG·JPG 변환과 비율 크롭을 한 화면에서. 파일은 브라우저 안에서만 처리됩니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/14-image-crop-convert/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<style>
+  .crop-stage { padding: 0; }
+  .crop-stage[hidden] { display: none; }
+  .crop-stage .stage__inner { padding: clamp(10px, 1.6vw, 18px); }
+  .crop-wrap { position: relative; line-height: 0; max-width: 100%; margin: 0 auto; }
+  .crop-wrap canvas { width: 100%; height: auto; display: block; }
+  .crop-wrap canvas + canvas { position: absolute; left: 0; top: 0; height: 100%; cursor: crosshair; touch-action: none; }
+  .crop-hint { padding: 10px 14px 14px; font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; }
+  .fmt-note { margin-top: 6px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+  .crop-read { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line-soft); border: 1px solid var(--line-soft); margin-top: 14px; }
+  .crop-read > div { background: var(--white); padding: 10px 12px; }
+  .crop-read dt { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+  .crop-read dd { margin: 3px 0 0; font-family: var(--mono); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이미지 포맷 변환 · 비율 크롭기",
+  "url": "https://jackdinealkim.github.io/daily-tools/14-image-crop-convert/",
+  "description": "JPG·PNG·WebP 이미지를 다른 포맷으로 바꾸고 품질을 조절하며, 1:1·4:5·16:9·3:4·35×45mm 비율로 화면에서 끌어 잘라 내려받는 브라우저 도구.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "이미지 편집",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "WebP ↔ PNG ↔ JPG 포맷 변환",
+    "품질 1~100% 조절 (WebP·JPG)",
+    "1:1·4:5·16:9·3:4·35×45mm 비율 프리셋",
+    "마우스·터치로 크롭 영역 지정",
+    "원본·크롭·출력 해상도 표시",
+    "파일 서버 전송 없음"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "이미지·PDF",
+      "item": "https://jackdinealkim.github.io/daily-tools/#image-file"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "이미지 포맷 변환 · 비율 크롭기",
+      "item": "https://jackdinealkim.github.io/daily-tools/14-image-crop-convert/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "어떤 이미지 형식을 지원하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저가 읽을 수 있는 형식이면 됩니다. JPG·PNG·WebP·GIF·BMP·SVG를 열 수 있고, 저장은 WebP·PNG·JPG 세 가지로 합니다. 아이폰 HEIC는 브라우저에 따라 열리지 않을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "증명사진 35×45mm로 자르면 인쇄 크기도 맞나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 도구는 3.5:4.5 비율로 잘라 줄 뿐, 인쇄 해상도까지 정해 주지는 않습니다. 300dpi 인쇄 기준으로 35×45mm는 413×531픽셀이 필요합니다. 크롭 결과가 그보다 작으면 인쇄소에서 흐리게 나올 수 있으니, 원본이 충분히 큰 사진을 쓰세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PNG로 저장했는데 품질 조절이 안 됩니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG는 손실 없이 저장하는 형식이라 품질 값이 없습니다. 그래서 품질 슬라이더가 잠깁니다. 용량을 줄이려면 WebP나 JPG를 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "투명 배경이 사라졌습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPG는 투명을 지원하지 않아 빈 부분이 흰색으로 채워집니다. 투명 배경을 유지하려면 PNG나 WebP로 저장하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 올라가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 고른 파일은 브라우저 메모리에서만 열리고, 자르기와 변환도 기기 안에서 끝납니다. 저장한 파일에는 촬영 위치나 기기 정보 같은 EXIF도 남지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "크롭 영역이 정확히 어디까지인지 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "영역을 끌면 아래에 시작 좌표와 크기가 픽셀로 표시됩니다. 결과 칸의 출력 해상도와 함께 보면 원본의 어느 부분이 몇 픽셀로 잘리는지 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "WebP는 어디서나 열리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최신 Chrome·Edge·Safari·Firefox는 모두 열 수 있습니다. 다만 오래된 문서 편집기나 일부 카페·게시판 업로더는 WebP를 거부하는 경우가 있어, 그런 곳에는 JPG나 PNG로 저장하는 편이 안전합니다."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#image-file">이미지·PDF</a><span>/</span>
+      <span>14 이미지 변환 · 크롭</span>
+    </nav>
+    <h1 class="h1">형식을 바꾸고,<br><em>필요한 부분만</em> 남깁니다.</h1>
+    <p class="lede">인스타에 올릴 4:5 사진, 유튜브 썸네일 16:9, 증명사진 3.5×4.5. 비율을 고르고 원하는 부분을 끌어 지정하면 그 부분만 잘라 WebP·PNG·JPG로 저장합니다. <strong>사진은 서버로 올라가지 않고</strong> 브라우저 안에서 처리됩니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>파일은 기기 안에서만.</b> 변환한 파일에는 촬영 위치·기기 정보 같은 EXIF가 남지 않습니다.</span></p>
+  </section>
+
+  <section class="wrap" aria-label="이미지 변환·크롭 도구">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">이미지 변환 · 크롭</span>
+        <span class="ws__hint" id="im-file-meta">JPG · PNG · WebP · GIF · BMP · SVG</span>
+      </div>
+      <div class="drop" id="im-drop" role="button" tabindex="0" aria-label="이미지 선택 또는 끌어다 놓기">
+        <span class="drop__plus" aria-hidden="true">＋</span>
+        <span class="drop__main">이미지를 끌어다 놓거나 눌러서 고르기</span>
+        <span class="drop__sub">고른 파일은 이 브라우저 밖으로 나가지 않습니다</span>
+        <span class="drop__formats">JPG · PNG · WEBP → WEBP · PNG · JPG</span>
+        <input type="file" id="im-file" accept="image/*">
+      </div>
+
+      <div class="stage crop-stage" id="im-stage" hidden>
+        <div class="stage__inner">
+          <div class="crop-wrap" id="im-wrap">
+            <canvas id="im-canvas" aria-label="원본 이미지"></canvas>
+            <canvas id="im-overlay" aria-label="크롭 영역"></canvas>
+          </div>
+        </div>
+        <p class="crop-hint">모서리를 끌어 크기를 바꾸고, 안쪽을 끌면 영역이 이동합니다. 바깥을 끌면 새 영역이 잡힙니다.</p>
+      </div>
+
+      <div class="calc" style="border-top:1px solid var(--line)">
+        <div class="calc__form">
+          <span class="fld__label">저장 설정</span>
+          <div class="fld">
+            <span class="fld__label">포맷</span>
+            <div class="seg" role="group" aria-label="저장 포맷" id="im-fmt">
+              <button type="button" data-f="image/webp" aria-pressed="true">WebP</button>
+              <button type="button" data-f="image/png" aria-pressed="false">PNG</button>
+              <button type="button" data-f="image/jpeg" aria-pressed="false">JPG</button>
+            </div>
+            <p class="fmt-note" id="im-fmt-note">WebP는 같은 화질에서 JPG보다 20~30% 작습니다. 웹 게시용으로 가장 무난합니다.</p>
+          </div>
+          <div class="fld">
+            <span class="fld__label">품질 <span class="q" id="im-q-label">90%</span></span>
+            <div class="range-row">
+              <input class="range" type="range" id="im-q" min="30" max="100" step="1" value="90" aria-label="품질">
+            </div>
+            <p class="fld__hint" id="im-q-hint">사진은 80~90, 글자가 많은 이미지는 90 이상이 낫습니다.</p>
+          </div>
+          <div class="fld">
+            <span class="fld__label">비율</span>
+            <div class="chips" id="im-ratio">
+              <button type="button" class="chip" data-r="free" aria-pressed="true">자유</button>
+              <button type="button" class="chip" data-r="1">1:1 인스타</button>
+              <button type="button" class="chip" data-r="0.8">4:5 세로</button>
+              <button type="button" class="chip" data-r="1.7777778">16:9 유튜브</button>
+              <button type="button" class="chip" data-r="0.75">3:4</button>
+              <button type="button" class="chip" data-r="0.7777778">35×45 증명사진</button>
+            </div>
+          </div>
+          <div class="fld">
+            <span class="fld__label">빠른 선택</span>
+            <div class="chips">
+              <button type="button" class="chip" id="im-full">전체</button>
+              <button type="button" class="chip" id="im-center">비율에 맞춰 가운데</button>
+            </div>
+          </div>
+          <div class="rowbtns">
+            <button type="button" class="btn" id="im-save" disabled>변환하고 내려받기 <span class="btn__arw">↓</span></button>
+          </div>
+        </div>
+        <div class="calc__out">
+          <div class="out-lead">
+            <span class="out-k">출력 해상도</span>
+            <span class="out-big" id="im-out">—<small>px</small></span>
+            <p class="out-sub" id="im-sub">이미지를 고르면 크롭 영역과 출력 크기가 표시됩니다.</p>
+          </div>
+          <div class="crop-read">
+            <div><dt>원본</dt><dd id="im-src">—</dd></div>
+            <div><dt>크롭 영역</dt><dd id="im-crop">—</dd></div>
+            <div><dt>저장 포맷</dt><dd id="im-type">WebP</dd></div>
+            <div><dt>저장 파일</dt><dd id="im-size">—</dd></div>
+          </div>
+          <div class="kv" id="im-kv" style="margin-top:6px"></div>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>원본은 그대로 둡니다.</b> 고른 파일을 고치지 않고 새 파일을 만들어 내려받기만 합니다. 저장 위치는 브라우저의 내려받기 기본 폴더입니다.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">고르고, 자르고, 저장하면 끝입니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>이미지 고르기</h3>
+        <p>점선 영역에 사진을 끌어다 놓거나 눌러서 파일을 고릅니다. 고르면 원본 해상도가 바로 표시됩니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>비율과 영역</h3>
+        <p>비율을 고르면 그 비율의 가장 큰 영역이 가운데 잡힙니다. 그 상태에서 모서리를 끌어 미세 조정합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>포맷과 품질</h3>
+        <p>WebP·PNG·JPG 중 고르고 품질을 정한 뒤 내려받습니다. 저장한 파일의 해상도와 용량이 결과 칸에 나옵니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="guide-h">가이드 — 어디에 무슨 포맷을 쓰나</h2>
+      <p class="sec__note">같은 사진도 쓰는 곳에 따라 답이 다릅니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>세 포맷의 차이</h3>
+        <table class="tbl" style="margin-top:10px">
+          <thead><tr><th>포맷</th><th>투명</th><th>사진 품질</th><th>용량</th><th>쓰는 곳</th></tr></thead>
+          <tbody>
+            <tr><td>JPG</td><td>불가</td><td>손실 압축</td><td>보통</td><td>인쇄·문서·게시판 첨부</td></tr>
+            <tr><td>PNG</td><td>가능</td><td>손실 없음</td><td>큼</td><td>로고·도장·화면 캡처</td></tr>
+            <tr><td>WebP</td><td>가능</td><td>손실·무손실</td><td>작음</td><td>웹·블로그 본문</td></tr>
+          </tbody>
+        </table>
+        <p>사진을 웹에 올리는 것이 목적이라면 WebP가 가장 작습니다. 다만 오래된 게시판이나 문서 편집기는 WebP를 받지 않는 곳이 있어, 상대가 정해져 있으면 JPG가 무난합니다.</p>
+      </article>
+      <article>
+        <h3>비율 프리셋, 실제로 쓰이는 숫자</h3>
+        <ul class="plain">
+          <li><b>1:1</b> — 인스타그램 피드. 1080×1080이 기준입니다.</li>
+          <li><b>4:5</b> — 인스타 세로. 1080×1350. 피드에서 차지하는 면적이 가장 넓습니다.</li>
+          <li><b>16:9</b> — 유튜브 썸네일 1280×720, 블로그 대표 이미지.</li>
+          <li><b>3:4</b> — 상품 사진, 인쇄물.</li>
+          <li><b>3.5:4.5</b> — 증명사진. 300dpi 인쇄면 413×531픽셀.</li>
+        </ul>
+        <p>비율을 고르면 원본에서 그 비율을 유지하는 가장 큰 사각형이 가운데 잡힙니다. 얼굴이 한쪽에 있으면 영역을 끌어 옮기면 됩니다.</p>
+      </article>
+      <article>
+        <h3>자르면 해상도가 줄어듭니다</h3>
+        <p>4000×3000 사진에서 1:1로 자르면 3000×3000이 됩니다. 다시 4:5로 자르면 2400×3000입니다. 남는 픽셀 수가 줄기 때문에, 인쇄용으로 쓸 사진은 원본이 클수록 유리합니다.</p>
+        <p>이 도구는 원본 픽셀보다 크게 늘리지 않습니다. 늘리면 흐려지기만 하고 정보가 생기지 않기 때문입니다.</p>
+      </article>
+      <article>
+        <h3>품질 값은 어떻게 정하나</h3>
+        <p>사진은 80~90이면 눈으로 구분하기 어렵고 용량은 크게 줄어듭니다. 글자나 도표가 많은 이미지는 90 이상으로 두세요. 70 아래로 내리면 글자 주변에 지저분한 얼룩이 생깁니다.</p>
+        <p>PNG는 품질 값이 없어 슬라이더가 잠깁니다. 손실 없이 저장하는 형식이라 그렇습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 못 하는 일을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>HEIC·RAW</b>는 브라우저가 읽지 못하면 열리지 않습니다. 그때는 기기에서 JPG로 한 번 내보낸 뒤 쓰세요.</li>
+      <li><b>GIF 애니메이션</b>은 첫 장면만 변환됩니다.</li>
+      <li><b>해상도를 늘리지 않습니다.</b> 원본보다 큰 값은 나오지 않습니다.</li>
+      <li><b>색 프로파일</b>은 sRGB 기준으로 단순화됩니다. 인쇄용 CMYK 변환은 하지 않습니다.</li>
+      <li><b>EXIF·GPS는 저장 파일에서 사라집니다.</b> 원본 파일은 건드리지 않습니다.</li>
+      <li><b>아주 큰 이미지</b>(수천만 화소)는 기기 성능에 따라 느려질 수 있습니다. 긴 쪽이 4096px을 넘으면 그 기준으로 줄여 처리합니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>어떤 이미지 형식을 지원하나요?</summary>
+        <p class="faq__a">브라우저가 읽을 수 있는 형식이면 됩니다. JPG·PNG·WebP·GIF·BMP·SVG를 열 수 있고, 저장은 WebP·PNG·JPG 세 가지로 합니다. 아이폰 HEIC는 브라우저에 따라 열리지 않을 수 있으니, 그때는 사진 앱에서 JPG로 내보낸 뒤 쓰세요.</p>
+      </details>
+      <details>
+        <summary>증명사진 35×45mm로 자르면 인쇄 크기도 맞나요?</summary>
+        <p class="faq__a">이 도구는 3.5:4.5 비율로 잘라 줄 뿐, 인쇄 해상도까지 정해 주지는 않습니다. 300dpi 인쇄 기준으로 35×45mm는 413×531픽셀이 필요합니다. 크롭 결과가 그보다 작으면 인쇄소에서 흐리게 나올 수 있으니 원본이 충분히 큰 사진을 쓰세요.</p>
+      </details>
+      <details>
+        <summary>PNG로 저장했는데 품질 조절이 안 됩니다.</summary>
+        <p class="faq__a">PNG는 손실 없이 저장하는 형식이라 품질 값이 없습니다. 그래서 품질 슬라이더가 잠깁니다. 용량을 줄이려면 WebP나 JPG를 고르세요.</p>
+      </details>
+      <details>
+        <summary>투명 배경이 사라졌습니다.</summary>
+        <p class="faq__a">JPG는 투명을 지원하지 않아 빈 부분이 흰색으로 채워집니다. 투명 배경을 유지하려면 PNG나 WebP로 저장하세요.</p>
+      </details>
+      <details>
+        <summary>사진이 서버로 올라가나요?</summary>
+        <p class="faq__a">아니요. 고른 파일은 브라우저 메모리에서만 열리고, 자르기와 변환도 기기 안에서 끝납니다. 저장한 파일에는 촬영 위치나 기기 정보 같은 EXIF도 남지 않습니다.</p>
+      </details>
+      <details>
+        <summary>크롭 영역이 정확히 어디까지인지 어떻게 확인하나요?</summary>
+        <p class="faq__a">영역을 끌면 결과 칸에 시작 좌표와 크기가 픽셀로 표시됩니다. 출력 해상도와 함께 보면 원본의 어느 부분이 몇 픽셀로 잘리는지 알 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>WebP는 어디서나 열리나요?</summary>
+        <p class="faq__a">최신 Chrome·Edge·Safari·Firefox는 모두 열 수 있습니다. 다만 오래된 문서 편집기나 일부 게시판 업로더는 WebP를 거부하는 경우가 있어, 그런 곳에는 JPG나 PNG로 저장하는 편이 안전합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">자르기 전후로 자주 쓰는 것들.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">EXIF 삭제와 용량 줄이기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../02-image-blur/">
+        <span class="row__no">02</span>
+        <span class="row__name">사진 모자이크 · 블러</span>
+        <span class="row__desc">얼굴·번호판·주소 가리기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../03-pdf-tools/">
+        <span class="row__no">03</span>
+        <span class="row__name">PDF 합치기 · 분할</span>
+        <span class="row__desc">사진을 A4 PDF로 묶기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
