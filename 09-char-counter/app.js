@@ -58,7 +58,7 @@
       $("#meter").classList.toggle("is-over", rest < 0);
     } else {
       /* 직접 입력한 제한을 비우면 제한 없음으로 표시 (이전 제한 숫자가 남지 않게) */
-      $("#o-pct").innerHTML = "—<small>%</small>";
+      $("#o-pct").innerHTML = "<small>—</small>";
       $("#o-limit").textContent = "제한 없음 · " + fmt(all) + "자";
       $("#meter-fill").style.width = "0%";
       $("#meter").classList.remove("is-over");
