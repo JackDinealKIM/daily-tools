@@ -707,7 +707,7 @@ textarea.ipt { line-height: 1.8; resize: vertical; min-height: 150px; }
 .qstate.is-err { color: var(--warn); }
 
 /* ---------- Tool cards (hub) ---------- */
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .card {
   display: flex; flex-direction: column; gap: 0; padding: 20px 18px 16px;
   background: var(--white); text-decoration: none; min-height: 168px;
@@ -754,10 +754,12 @@ a.card:hover .card__go { color: var(--accent); border-color: var(--accent); }
   .tab { padding: 12px 10px; font-size: 12.5px; }
   .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards .card:last-child { grid-column: span 2; }
 }
 @media (max-width: 560px) {
   .fld2, .fld3 { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }
+  .cards .card:last-child { grid-column: auto; }
   .card { min-height: 0; }
   .region { grid-template-columns: 22px minmax(0, 1fr) auto; }
   .region__dim { display: none; }
@@ -926,8 +928,8 @@ a.row:hover { background: var(--surface); }
 .qitem__acts button { background: var(--white); }
 .stage__canvas { border-radius: 2px; }
 
-/* hub cards — 4열 고정, 빈 칸 없이 */
-@media (min-width: 901px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* hub cards — 분류당 5종, 한 줄에 5칸 (좁은 화면은 2칸 + 마지막 칸 확장) */
+@media (min-width: 901px) { .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .card { border-radius: 0; padding: 20px 18px 18px; }
 .card__name { font-size: 15.5px; }
 .card__desc { font-size: 12.5px; color: var(--muted); }
