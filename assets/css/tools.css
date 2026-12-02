@@ -125,7 +125,7 @@ table { border-collapse: collapse; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
 /* ---------- Hero ---------- */
-.hero { padding: clamp(44px, 7vw, 84px) 0 clamp(32px, 5vw, 52px); }
+.hero { padding-top: clamp(44px, 7vw, 84px); padding-bottom: clamp(32px, 5vw, 52px); }
 .hero__meta {
   display: flex; flex-wrap: wrap; gap: 0; margin-top: 34px;
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-soft);
@@ -141,7 +141,8 @@ table { border-collapse: collapse; }
 .hero__meta .v { display: block; margin-top: 4px; font-size: 13.5px; font-weight: 550; color: var(--ink); }
 
 /* ---------- Section ---------- */
-.sec { padding: clamp(36px, 5vw, 60px) 0; border-top: 1px solid var(--line-soft); }
+/* 가로 패딩은 .wrap이 맡는다 — 예전처럼 `... 0` 단축을 쓰면 721~1180px에서 본문이 화면 끝에 붙음 */
+.sec { padding-top: clamp(36px, 5vw, 60px); padding-bottom: clamp(36px, 5vw, 60px); border-top: 1px solid var(--line-soft); }
 .sec__head {
   display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 20px; align-items: baseline; margin-bottom: 26px;
@@ -258,7 +259,7 @@ a.row:hover { background: var(--surface); }
 /* ==========================================================================
    Tool workspace
    ========================================================================== */
-.tool-head { padding: clamp(36px, 5.5vw, 64px) 0 clamp(24px, 3vw, 34px); }
+.tool-head { padding-top: clamp(36px, 5.5vw, 64px); padding-bottom: clamp(24px, 3vw, 34px); }
 .breadcrumb {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--muted);
@@ -939,6 +940,10 @@ a.row:hover { background: var(--surface); }
 @media (max-width: 560px) {
   .tbl--fit { font-size: 11.5px; }
   .tbl--fit th, .tbl--fit td { padding: 8px 6px; }
+}
+@media (max-width: 360px) {
+  .tbl--fit { font-size: 11px; }
+  .tbl--fit th, .tbl--fit td { padding: 8px 4px; }
 }
 
 /* 계산식 목록 — 라벨과 식을 가까이 (16호) */
