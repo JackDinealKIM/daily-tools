@@ -935,6 +935,37 @@ a.row:hover { background: var(--surface); }
 .card__desc { font-size: 12.5px; color: var(--muted); }
 .sec { padding-top: clamp(32px, 4.2vw, 52px); padding-bottom: clamp(32px, 4.2vw, 52px); }
 
+/* 숫자표가 좁은 화면 안에 들어오도록 (16호 예금·적금) */
+@media (max-width: 560px) {
+  .tbl--fit { font-size: 11.5px; }
+  .tbl--fit th, .tbl--fit td { padding: 8px 6px; }
+}
+
+/* 계산식 목록 — 라벨과 식을 가까이 (16호) */
+.formulas { border-top: 1px solid var(--line); }
+.formulas__row {
+  display: grid; grid-template-columns: minmax(112px, 168px) minmax(0, 1fr); gap: 4px 28px;
+  align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--line);
+}
+.formulas__k { font-size: 13px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); }
+.formulas__f { font-size: 13px; line-height: 1.75; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.formulas__f sup { font-size: 9.5px; }
+@media (max-width: 560px) {
+  .formulas__row { grid-template-columns: 1fr; padding: 11px 2px; }
+  .formulas__f { color: var(--muted); }
+}
+
+/* 세율 요약 4칸 (16호) */
+.counts.counts--tax { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .counts.counts--tax { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 허브 — 돈·세금·부동산은 6종이라 3열 두 줄로 */
+@media (min-width: 901px) {
+  #money .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 /* 입력+단위 결합, 기본 버튼 색 정리 */
 .unit-row .ipt { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .unit-row .sel, .unit-row .suffix { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; }
