@@ -222,15 +222,15 @@
         (I.shipIn > 0 ? "<small>+ 고객 부담 배송비 " + won(I.shipIn) + "원</small>" : "") +
         '</span><span class="kv__v">' + won(S + I.shipIn) + " 원</span></div>";
       rows += '<div class="kv__row"><span class="kv__k">수수료<small>' + chs[0].tag + " · 판매가의 " +
-        pct(ssR.feePct, 2) + '%</small></span><span class="kv__v is-minus">− ' + won(ssR.feeR) + " 원</span></div>";
-      rows += '<div class="kv__row"><span class="kv__k">매입 원가</span><span class="kv__v is-minus">− ' + won(I.cost) + " 원</span></div>";
-      rows += '<div class="kv__row"><span class="kv__k">택배 · 포장비</span><span class="kv__v is-minus">− ' + won(I.shipOut) + " 원</span></div>";
-      if (I.ad > 0) rows += '<div class="kv__row"><span class="kv__k">광고비</span><span class="kv__v is-minus">− ' + won(I.ad) + " 원</span></div>";
+        pct(ssR.feePct, 2) + '%</small></span><span class="kv__v">− ' + won(ssR.feeR) + " 원</span></div>";
+      rows += '<div class="kv__row"><span class="kv__k">매입 원가</span><span class="kv__v">− ' + won(I.cost) + " 원</span></div>";
+      rows += '<div class="kv__row"><span class="kv__k">택배 · 포장비</span><span class="kv__v">− ' + won(I.shipOut) + " 원</span></div>";
+      if (I.ad > 0) rows += '<div class="kv__row"><span class="kv__k">광고비</span><span class="kv__v">− ' + won(I.ad) + " 원</span></div>";
       if (I.general) {
         rows += '<div class="kv__row"><span class="kv__k">부가세 납부 예상<small>매출세액 − 매입세액</small></span><span class="kv__v is-minus">− ' +
           won(ssR.vatR) + " 원</span></div>";
       }
-      rows += '<div class="kv__row"><span class="kv__k">기타 · 반품 충당비</span><span class="kv__v is-minus">− ' + won(I.etc) + " 원</span></div>";
+      rows += '<div class="kv__row"><span class="kv__k">기타 · 반품 충당비</span><span class="kv__v">− ' + won(I.etc) + " 원</span></div>";
       rows += '<div class="kv__row kv__row--sum kv__row--total"><span class="kv__k">한 건 순이익</span><span class="kv__v">' +
         won(ssR.netR) + " 원</span></div>";
       kv.innerHTML = rows;
@@ -318,7 +318,7 @@
           ? "지금 판매가보다 <b>" + won(diff) + "원</b> 낮습니다. 이 아래로 내리면 한 건마다 손해입니다."
           : "지금 판매가가 손익분기보다 <b>" + won(-diff) + "원</b> 낮습니다. 이미 적자입니다.";
         bepKv.innerHTML =
-          '<div class="kv__row"><span class="kv__k">수수료<small>판매가의 ' + pct(bc.feePct, 2) + "%</small></span><span class='kv__v is-minus'>− " + won(bc.feeR) + " 원</span></div>"
+          '<div class="kv__row"><span class="kv__k">수수료<small>판매가의 ' + pct(bc.feePct, 2) + "%</small></span><span class='kv__v'>− " + won(bc.feeR) + " 원</span></div>"
           + (I.general ? '<div class="kv__row"><span class="kv__k">부가세 납부 예상</span><span class="kv__v">' + won(bc.vatR) + " 원</span></div>" : "")
           + '<div class="kv__row"><span class="kv__k">원가 + 비용<small>택배·포장·광고·기타</small></span><span class="kv__v">' + won(I.cost + I.shipOut + I.ad + I.etc + bch.svc) + " 원</span></div>"
           + '<div class="kv__row kv__row--sum"><span class="kv__k">이 가격의 순이익</span><span class="kv__v">' + won(bc.netR) + " 원</span></div>";
@@ -345,7 +345,7 @@
         tgtSub.innerHTML = "순이익 <b>" + won(tc.netR) + "원</b> · 실질 마진율 <b>" + pct(tc.margin, 1) + "%</b>";
         var d2 = tpi - S;
         tgtKv.innerHTML =
-          '<div class="kv__row"><span class="kv__k">수수료<small>판매가의 ' + pct(tc.feePct, 2) + "%</small></span><span class='kv__v is-minus'>− " + won(tc.feeR) + " 원</span></div>"
+          '<div class="kv__row"><span class="kv__k">수수료<small>판매가의 ' + pct(tc.feePct, 2) + "%</small></span><span class='kv__v'>− " + won(tc.feeR) + " 원</span></div>"
           + (I.general ? '<div class="kv__row"><span class="kv__k">부가세 납부 예상</span><span class="kv__v">' + won(tc.vatR) + " 원</span></div>" : "")
           + '<div class="kv__row"><span class="kv__k">지금 판매가와 차이</span><span class="kv__v">' + (d2 >= 0 ? "+ " : "− ") + won(Math.abs(d2)) + " 원</span></div>"
           + '<div class="kv__row kv__row--sum"><span class="kv__k">한 건 순이익</span><span class="kv__v">' + won(tc.netR) + " 원</span></div>";
