@@ -1006,3 +1006,18 @@ a.row:hover { background: var(--surface); }
 .canvas-wrap { max-height: 62vh; display: flex; justify-content: center; }
 .canvas-wrap > canvas { width: auto; max-width: 100%; max-height: 62vh; height: auto; }
 @media (max-width: 720px) { .canvas-wrap, .canvas-wrap > canvas { max-height: 52vh; } }
+
+/* 17호 — 채널 수수료 3열 배치 */
+@media (min-width: 901px) {
+  .calc--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .calc--3 .calc__form:last-child { border-right: 0; }
+}
+/* 요율 목록은 좁은 화면에서 한 줄로 */
+@media (max-width: 560px) {
+  .rates__list { grid-template-columns: 1fr; }
+}
+/* 허브 — 돈·세금·부동산 7종: 4열 한 줄 + 남은 칸은 마지막 카드가 채움 */
+@media (min-width: 901px) {
+  #money .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #money .cards .card:last-child { grid-column: span 2; }
+}
