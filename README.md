@@ -1,6 +1,6 @@
 # 롱스네이크 DAILY TOOLS
 
-브라우저에서만 동작하는 무료 유틸리티 15종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
+브라우저에서만 동작하는 무료 유틸리티 18종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
 - 라이브: https://jackdinealkim.github.io/daily-tools/
 - 저장소: https://github.com/JackDinealKIM/daily-tools
@@ -40,6 +40,12 @@ privacy.html                       개인정보 처리방침
 14-image-crop-convert/app.js
 15-text-diff-cleaner/index.html    텍스트 비교(Diff)·줄 정리
 15-text-diff-cleaner/app.js
+16-savings-interest-calc/index.html 예금·적금 이자·복리
+16-savings-interest-calc/app.js
+17-margin-calculator/index.html    스마트스토어·쿠팡 마진율·손익분기
+17-margin-calculator/app.js
+18-overseas-stock-tax/index.html   해외주식 양도소득세·손익통산·연말 절세
+18-overseas-stock-tax/app.js
 assets/css/tools.css               공용 스타일 (화이트 + 딥 블루)
 assets/fonts/*.woff2               Pretendard 가변 폰트 (한글 서브셋)
 assets/vendor/pdf-lib.min.js       PDF 처리 (pdf-lib 1.17.1, MIT)
@@ -66,6 +72,9 @@ sitemap.xml · robots.txt · llms.txt
 | 13 | 대출 상환 | 원리금균등·원금균등·만기일시 3종 비교, 거치기간, 회차별 스케줄, 중도상환수수료 |
 | 14 | 이미지 변환·크롭 | Canvas 재인코딩으로 WebP·PNG·JPG, 비율 프리셋 + 드래그 크롭 |
 | 15 | 텍스트 Diff | LCS 줄 비교 + 삭제·추가 짝지어 변경 표시, 중복·빈 줄 정리·정렬 |
+| 16 | 예금·적금 이자 | 단리·월복리 비교, 15.4% 원천징수, 세후 만기액, 목표 역산 |
+| 17 | 마진율·손익분기 | Npay 등급·판매수수료 + 쿠팡 카테고리 요율(+부가세), 채널 3종 비교, 손익분기·목표 마진 역산 |
+| 18 | 해외주식 양도세 | 손익통산 → 250만 원 공제 → 22%(소득 20%+지방 2%), 연말 손실 확정·공제 한도 채우기 시뮬 |
 
 ## 배포
 
@@ -75,7 +84,7 @@ sitemap.xml · robots.txt · llms.txt
 
 Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확인합니다.
 
-- 16개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
+- 20개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
 - 페이지별 canonical·OG·WebApplication/FAQPage/BreadcrumbList JSON-LD, H1 1개, FAQ 6문항 이상
 - 01: 실제 EXIF/GPS JPEG·회전 JPEG·PNG·WebP 변환, 결과 0건 재검사, ZIP
 - 02: 영역 지정 → 모자이크·블러·단색 적용, 되돌리기, PNG 저장 해상도 일치
