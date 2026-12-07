@@ -522,17 +522,6 @@
   });
 
   bindSeg("mode", "mode", function () {
-    /* 퇴사 모드로 바꾸면 사용일수 기본값을 그럴듯하게 */
-    var usedEl = $("#used");
-    if (!usedEl.getAttribute("data-touched")) {
-      var I = readInputs();
-      if (I.ok) {
-        var J = leaveByJoinDate(I.join, I.base);
-        var F = leaveByFiscal(I.join, I.base);
-        var tot = Math.max(J.total, F.total);
-        usedEl.value = state.mode === "quit" ? String(Math.max(0, Math.round(tot - 3))) : "8";
-      }
-    }
     state.payTouched = false;
   });
   bindSeg("size", "size");
