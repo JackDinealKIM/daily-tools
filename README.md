@@ -1,6 +1,6 @@
 # 롱스네이크 DAILY TOOLS
 
-브라우저에서만 동작하는 무료 유틸리티 18종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
+브라우저에서만 동작하는 무료 유틸리티 19종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
 - 라이브: https://jackdinealkim.github.io/daily-tools/
 - 저장소: https://github.com/JackDinealKIM/daily-tools
@@ -46,6 +46,8 @@ privacy.html                       개인정보 처리방침
 17-margin-calculator/app.js
 18-overseas-stock-tax/index.html   해외주식 양도소득세·손익통산·연말 절세
 18-overseas-stock-tax/app.js
+19-annual-leave-calc/index.html    연차 발생일수(입사일·회계연도)·미사용 연차수당
+19-annual-leave-calc/app.js
 assets/css/tools.css               공용 스타일 (화이트 + 딥 블루)
 assets/fonts/*.woff2               Pretendard 가변 폰트 (한글 서브셋)
 assets/vendor/pdf-lib.min.js       PDF 처리 (pdf-lib 1.17.1, MIT)
@@ -75,6 +77,7 @@ sitemap.xml · robots.txt · llms.txt
 | 16 | 예금·적금 이자 | 단리·월복리 비교, 15.4% 원천징수, 세후 만기액, 목표 역산 |
 | 17 | 마진율·손익분기 | Npay 등급·판매수수료 + 쿠팡 카테고리 요율(+부가세), 채널 3종 비교, 손익분기·목표 마진 역산 |
 | 18 | 해외주식 양도세 | 손익통산 → 250만 원 공제 → 22%(소득 20%+지방 2%), 연말 손실 확정·공제 한도 채우기 시뮬 |
+| 19 | 연차·연차수당 | 1년 미만 월차 11일 + 1년 15일 + 2년마다 가산(25일 상한), 회계연도 첫해 15×재직일/365, 퇴사 정산 유리 기준, 통상임금 209시간 |
 
 ## 배포
 
@@ -84,7 +87,7 @@ sitemap.xml · robots.txt · llms.txt
 
 Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확인합니다.
 
-- 20개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
+- 21개 URL HTTP 200, 콘솔 에러 0건, 4xx 자산 0건, 가로 스크롤 0px, Pretendard 로드
 - 페이지별 canonical·OG·WebApplication/FAQPage/BreadcrumbList JSON-LD, H1 1개, FAQ 6문항 이상
 - 01: 실제 EXIF/GPS JPEG·회전 JPEG·PNG·WebP 변환, 결과 0건 재검사, ZIP
 - 02: 영역 지정 → 모자이크·블러·단색 적용, 되돌리기, PNG 저장 해상도 일치
@@ -101,6 +104,7 @@ Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확�
 - 13: 1억·5%·30년 → 원리금균등 536,822원·총이자 93,255,588 / 원금균등 694,445원·75,208,275 / 만기일시 150,000,120, 거치 12개월 544,860원
 - 14: 1200×900 PNG → WebP·PNG·JPG 저장, 1:1·4:5·16:9·3.5:4.5 크롭 좌표, 저장 파일 포맷·해상도 일치
 - 15: 예시 약관 비교(추가 2·변경 4·동일 4), 중복·빈 줄·공백 정리, 가나다 정렬, 클립보드 복사
+- 19: 2024-03-01 입사·2026-12-07 기준 → 입사일 41일 vs 회계연도 38.6일(2.4일 차), 월 350만·잔여 7일 → 937,797원, 1년 미만 10개월 10일, 21년 근속 426일·25일 상한, 퇴사 모드·5인 미만 경고·복사 확인
 
 ## 브랜드
 

@@ -1016,9 +1016,9 @@ a.row:hover { background: var(--surface); }
 @media (max-width: 560px) {
   .rates__list { grid-template-columns: 1fr; }
 }
-/* 허브 — 돈·세금·부동산 8종: 4열 두 줄 (18호 추가로 마지막 칸 확장 규칙 제거) */
+/* 허브 — 돈·세금·부동산 9종: 3열 세 줄 (19호 추가) */
 @media (min-width: 901px) {
-  #money .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #money .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* 18호 — 해외주식 양도소득세: 종목 입력 행 */
@@ -1044,3 +1044,73 @@ a.row:hover { background: var(--surface); }
 
 /* 내 조건 행의 금액 보조 표기 */
 .tbl--band .band-amt { display: block; margin-top: 2px; font-family: var(--sans); font-size: 10.5px; letter-spacing: 0; color: var(--muted); }
+
+/* ==========================================================================
+   19호 — 연차 계산기: 두 기준 비교표와 발생 스케줄
+   ========================================================================== */
+.td-sub { display: block; margin-top: 3px; font-size: 10.5px; line-height: 1.45; color: var(--faint); letter-spacing: 0; }
+#cmp { min-width: 0; }
+#cmp th, #cmp td { vertical-align: top; }
+#cmp td:first-child { white-space: normal; word-break: keep-all; min-width: 108px; }
+#cmp tbody tr.row-sum td { border-top: 1px solid var(--line-strong); font-weight: 650; background: var(--surface); }
+.tbl td.is-win { color: var(--accent); font-weight: 700; }
+#cmp td.is-win::after { content: " ▲"; font-size: 9px; vertical-align: 2px; }
+
+.seg button b { font-weight: 700; }
+.seg button[aria-pressed="true"] b { color: #fff; }
+
+.sched-note {
+  padding: 12px 20px 13px; font-size: 12.5px; line-height: 1.65; color: var(--muted);
+  border-bottom: 1px solid var(--line-soft); background: var(--white);
+}
+.sched-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
+  padding: 12px 20px; font-size: 12px; line-height: 1.6; color: var(--muted);
+}
+.sched-foot b { color: var(--ink); font-weight: 650; }
+#sched { min-width: 0; }
+#sched td { vertical-align: top; }
+#sched td:nth-child(2) { white-space: normal; word-break: keep-all; min-width: 128px; }
+#sched td.col-state { font-family: var(--sans); font-size: 11px; letter-spacing: 0; color: var(--muted); }
+#sched tr.is-now td.col-state { color: var(--accent); font-weight: 700; }
+#sched tr.is-dead td { color: var(--faint); }
+#sched tr.is-dead td.col-state { color: var(--faint); }
+#sched .sched-exp { display: none; }
+.td-empty { text-align: center !important; color: var(--muted); padding: 28px 12px !important; white-space: normal !important; font-size: 12.5px; }
+#sched th:nth-child(3), #sched td:nth-child(3) { width: 46px; }
+#sched th:nth-child(5), #sched td:nth-child(5) { width: 62px; }
+
+@media (max-width: 640px) {
+  #cmp th, #cmp td { padding: 9px 8px; font-size: 11.5px; }
+  #cmp td:first-child { min-width: 90px; }
+  #sched th:nth-child(4), #sched td:nth-child(4) { display: none; }
+  #sched .sched-exp { display: block; margin-top: 3px; font-size: 10px; color: var(--faint); }
+  #sched td:nth-child(2) { min-width: 92px; }
+  #sched th, #sched td { padding: 9px 8px; font-size: 11.5px; }
+  #sched th:nth-child(3), #sched td:nth-child(3) { width: 34px; }
+  #sched th:nth-child(5), #sched td:nth-child(5) { width: 54px; }
+  .sched-note, .sched-foot { padding-left: 16px; padding-right: 16px; }
+}
+
+/* 19호 — 판정 바, 날짜 보조값, 숨김 필드 */
+.fld[hidden] { display: none; }
+#cmp .cmp-day { margin-left: 6px; font-size: 11px; color: var(--muted); }
+#sched th:nth-child(2), #sched td:nth-child(2) { text-align: left; }
+.cmp-verdict {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 3px 16px;
+  padding: 14px 20px 16px; background: var(--accent-soft); border-top: 1px solid var(--line);
+}
+.cmp-verdict__k {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); padding-top: 3px;
+}
+.cmp-verdict__v { font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink); letter-spacing: -.015em; }
+.cmp-verdict__v b { font-weight: 750; }
+.cmp-verdict__n { grid-column: 2; font-size: 12px; line-height: 1.65; color: var(--ink-2); }
+@media (max-width: 640px) {
+  .cmp-verdict { grid-template-columns: 1fr; gap: 4px; padding: 13px 16px 15px; }
+  .cmp-verdict__k { padding-top: 0; }
+  .cmp-verdict__v { font-size: 13.5px; }
+  .cmp-verdict__n { grid-column: 1; }
+  #cmp .cmp-day { display: block; margin-left: 0; }
+}
