@@ -966,11 +966,6 @@ a.row:hover { background: var(--surface); }
   .counts.counts--tax { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* 허브 — 돈·세금·부동산은 6종이라 3열 두 줄로 */
-@media (min-width: 901px) {
-  #money .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
 /* 입력+단위 결합, 기본 버튼 색 정리 */
 .unit-row .ipt { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .unit-row .sel, .unit-row .suffix { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: 0; }
@@ -1016,9 +1011,9 @@ a.row:hover { background: var(--surface); }
 @media (max-width: 560px) {
   .rates__list { grid-template-columns: 1fr; }
 }
-/* 허브 — 돈·세금·부동산 9종: 3열 세 줄 (19호 추가) */
+/* 허브 — 돈·세금·부동산 10종: 5열 두 줄 (20호 추가) */
 @media (min-width: 901px) {
-  #money .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #money .cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 /* 18호 — 해외주식 양도소득세: 종목 입력 행 */
