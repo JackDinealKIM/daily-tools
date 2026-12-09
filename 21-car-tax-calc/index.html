@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 자동차세 연납 할인 · 자동차 취득세 계산기 — 1월 4.58%, 경차 4% | 롱스네이크</title>
+<meta name="description" content="2026년 기준. 배기량·차령·등록 시기로 자동차세 본세와 지방교육세를 계산하고 1월·3월·6월·9월 연납 신청 시기별 공제액과 최종 납부액을 비교합니다. 취득세는 비영업용 승용 7%·경차 4%·승합·화물 5%·영업용 4%에 경차 75만 원·전기차 140만 원·다자녀 감면을 반영해 실제 납부액과 실효 세율까지 보여 줍니다.">
+<meta name="keywords" content="자동차세 계산기, 2026 자동차세, 자동차세 연납, 연납 할인, 1월 연납 4.58%, 자동차세 차령 경감, 지방교육세 30%, 경차 자동차세, 전기차 자동차세 10만원, 영업용 자동차세, 자동차 취득세 계산기, 취득세 7%, 경차 취득세 4%, 경차 취득세 75만원, 전기차 취득세 140만원, 다자녀 취득세 감면, 승합 화물 취득세 5%, 지방세법 127조, 128조, 지방세특례제한법 67조">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/21-car-tax-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 자동차세 연납 할인 · 취득세 계산기 — 1월에 내면 4.58%">
+<meta property="og:description" content="2,000cc 승용차 연세액 51만 원대에서 1월 연납 2만 3,777원 절감. 차령 3년째부터 5%씩 최대 50% 경감, 경차·전기차 정액, 취득세 7%·4%·5%와 감면 한도까지 한 화면에서.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/21-car-tax-calc/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 자동차세 연납 할인 · 자동차 취득세 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/21-car-tax-calc/",
+  "description": "배기량·차령·최초 등록 시기로 2026년 자동차세 본세와 지방교육세를 계산하고, 1월·3월·6월·9월 연납 신청 시기별 공제액과 최종 납부액을 비교하는 브라우저 도구. 취득가액과 차종·감면 조건으로 자동차 취득세와 실효 세율도 계산합니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "지방세·자동차세 계산",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "비영업용 승용차 배기량별 세율(1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원) 적용",
+    "경차·전기·수소차·영업용 승용차 구분별 세율 계산",
+    "지방교육세 30%(비영업용 승용차) 자동 반영",
+    "차령 3년째 5%부터 12년 이상 50%까지 경감과 등록 시기별 1·2기분 차령 차이 반영",
+    "전기·수소차 정액 연 10만 원 계산",
+    "6월(1기분)·12월(2기분) 정기분 금액 분리 표시",
+    "1월·3월·6월·9월 연납 신청 시기별 공제액·최종 납부액·절감률 비교",
+    "연세액 10만 원 이하 차량의 6월 일괄 고지 안내",
+    "자동차 취득세율 7%·4%·5%·4% 적용과 경차 75만·전기차 140만·다자녀 감면 계산",
+    "실효 세율과 차종별 취득세 비교",
+    "결과 요약 원클릭 복사"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "돈·세금·부동산",
+      "item": "https://jackdinealkim.github.io/daily-tools/#money"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "자동차세·취득세 계산기",
+      "item": "https://jackdinealkim.github.io/daily-tools/21-car-tax-calc/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "자동차세를 1월에 내면 얼마나 아끼나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연세액의 약 4.58%입니다. 연납 공제는 연세액 전체에 5%를 곱하는 것이 아니라, 납부기한 다음 날부터 12월 31일까지 남은 기간(1월이면 334일)에 해당하는 세액에 5%를 곱합니다. 334 ÷ 365 × 5% = 4.58%입니다. 2,000cc 신차 연세액 519,740원이면 1월 연납 납부액이 495,963원이고, 6월·12월에 나눠 내는 것보다 23,777원 적습니다. 지방교육세도 줄어든 본세의 30%로 다시 계산되기 때문에 실제 차이는 본세 공제액보다 조금 큽니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동차세 연납은 언제, 어떻게 신청하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1월 16일~31일, 3월 16일~31일, 6월 16일~30일, 9월 16일~30일 네 번입니다. 위택스(wetax.go.kr)에서 '연세액 납부'를 신청하거나 시·군·구 세무과에 신고하고, 그 달 말일까지 납부해야 효력이 생깁니다. 신청만 하고 말일까지 내지 않으면 신고가 효력을 잃고 6월·12월 정기분으로 다시 과세됩니다. 연납은 정기분이 아니라 신고분이라 자동이체가 되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연납한 다음 해에도 자동으로 연납되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자동으로 빠져나가지는 않습니다. 다만 지방세법 시행령 제125조 제2항에 따라, 그해 연납한 사람에게는 다음 연도 1월에 연세액 납부서가 송달될 수 있습니다. 고지서를 받아도 납부하지 않으면 연납이 되지 않으니, 1월 31일 전에 직접 납부해야 그해 공제를 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "차령 경감은 어떻게 세나요? 중고차를 사면 차령이 다시 시작되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비영업용 승용차는 차령 3년째부터 해마다 5%씩, 12년 이상은 50%까지 본세가 줄어듭니다(지방세법 제127조 제1항 제2호). 차령은 최초 신규등록일 기준이고 소유자가 바뀌어도 그대로 이어집니다(시행령 제122조 제2항). 등록 시기에 따라 계산이 갈립니다. 최초 등록이 1~6월이면 1기분과 2기분 차령이 같고, 7~12월이면 1기분 차령이 1년 적어 6월 고지서와 12월 고지서 금액이 다를 수 있습니다. 전기·수소차와 영업용 차량에는 차령 경감이 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "경차와 전기차도 연납 할인을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 있습니다. 연세액이 10만 원 이하인 차는 지방세법 제128조 제4항에 따라 6월에 1·2기분을 한꺼번에 고지할 수 있는데, 이때도 제2기분 세액의 5%가 자동으로 공제됩니다. 998cc 경차(본세 79,840원, 차령 25% 경감)라면 6월 일괄 고지액이 75,907원이고, 1월 연납을 하면 74,295원까지 내려갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기차 자동차세는 왜 10만 원인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자동차세는 배기량에 cc당 세액을 곱해 매기는데 전기차는 배기량이 없습니다. 그래서 지방세법 제127조 제1항 제3호의 '그 밖의 승용자동차'로 보아 비영업용은 연 10만 원, 영업용은 연 2만 원을 정액으로 냅니다. 여기에 지방교육세 30%(3만 원)가 붙어 비영업용 전기차는 연 130,000원입니다. 차령을 오래 타도 줄지 않고, 연납 공제는 똑같이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동차 취득세 7%는 어디에 붙나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비영업용 승용차 취득가액의 7%입니다. 여기서 취득가액은 부가세를 뺀 공급가액입니다. 가격표에 찍힌 3,500만 원짜리 승용차라면 공급가액이 약 3,181만 원이고, 취득세는 그 7%인 2,227,000원 정도입니다. 경차는 4%, 승합(11인승 이상)과 화물차는 5%, 영업용 차량은 4%입니다. 이 계산기의 금액 칸에는 부가세 제외 금액을 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "경차 취득세 75만 원 감면은 어떻게 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "경차(1,000cc 미만, 길이 3.6m·너비 1.6m·높이 2.0m 이하)를 비영업용으로 취득하면 취득세액이 75만 원 이하면 전액 면제되고, 75만 원을 넘으면 75만 원을 뺀 금액만 냅니다(지방세특례제한법 제67조, 2027년 12월 31일까지). 경차 세율이 4%이므로 공급가액 1,875만 원까지는 취득세가 0원입니다. 2,000만 원짜리 경차라면 80만 원에서 75만 원을 빼 5만 원만 냅니다. 취득 후 1년 안에 영업용으로 돌리면 감면액을 추징합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전기·수소차 취득세 감면은 언제까지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 12월 31일까지 취득분에 140만 원 한도로 감면됩니다. 4,500만 원짜리 전기차라면 취득세 315만 원에서 140만 원을 빼 175만 원을 냅니다. 전기 경차처럼 경차 감면(75만 원)과 겹치는 경우에는 큰 쪽 하나만 적용되므로 전기차 감면 140만 원을 받는 것이 유리합니다. 기한이 지나면 국회 개정 여부에 따라 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다자녀 취득세 감면은 얼마나 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "18세 미만 자녀를 2명 이상 양육하면 가구당 먼저 신청하는 차 1대에 감면이 적용됩니다(지방세특례제한법 제22조의2, 2027년 12월 31일까지). 3자녀 이상은 6인승 이하 승용차에서 취득세 100%, 140만 원 한도이고, 2자녀는 50%, 70만 원 한도입니다. 3,500만 원짜리 승용차(취득세 245만 원)라면 3자녀는 140만 원을 빼 105만 원, 2자녀는 70만 원을 빼 175만 원입니다. 등록일부터 1년 안에 다른 사람에게 넘기면 감면액을 추징합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하이브리드차 취득세 감면은 아직 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. 하이브리드차 취득세 감면은 2024년 12월 31일 취득분까지로 종료됐습니다. 2026년에 하이브리드차를 사면 일반 비영업용 승용차와 같은 7%가 적용되고, 다자녀·경차 같은 별도 감면 요건을 갖출 때만 줄어듭니다. 자동차세는 배기량 기준 그대로라 하이브리드도 1,598cc면 140원/cc입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "취득세 말고 차를 등록할 때 또 어떤 돈이 드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지역개발채권(공채) 매입, 번호판 대금, 등록대행 수수료가 별도로 듭니다. 공채는 지자체마다 매입률과 즉시 매도 할인율이 달라 실부담이 수만 원에서 수십만 원까지 차이 납니다. 신차는 판매사가 등록을 대행하면서 취득세와 함께 청구하는 경우가 많고, 이 계산기의 취득세에는 공채·번호판·대행료가 들어 있지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 차량 정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 배기량·등록연도·취득가액은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 차량번호를 넣는 칸도 없습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 21호 — 자동차세·취득세: 차량 입력, 연납 표, 취득세 비교 */
+.fld2 > .fld { margin-top: 0; }
+.formnote { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.formnote .plain li { font-size: 12.5px; }
+.seg--kind button { padding: 7px 10px; }
+.fld.is-off .ipt { background: var(--surface-2); color: var(--muted); }
+.fld.is-off .suffix { color: var(--faint); }
+.tbl tr.is-best td { background: var(--accent-soft); }
+.tbl tr.is-best td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+.tbl td.is-best { color: var(--accent); font-weight: 700; }
+#prepay td, #acq-cmp td { vertical-align: top; }
+#prepay th, #prepay td, #acq-cmp th, #acq-cmp td { white-space: nowrap; }
+#howto, #faq, #main { scroll-margin-top: 72px; }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f { word-break: keep-all; }
+@media (max-width: 560px) {
+  #kind { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  #kind button { border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+  #kind button:nth-child(2n) { border-right: 0; }
+  #kind button:nth-child(n+3) { border-bottom: 0; }
+  #prepay th, #prepay td, #acq-cmp th, #acq-cmp td { padding-left: 5px; padding-right: 10px; font-size: 11.5px; }
+  #prepay th:last-child, #prepay td:last-child, #acq-cmp th:last-child, #acq-cmp td:last-child { padding-right: 12px; }
+  #prepay .td-sub, #acq-cmp .td-sub { font-size: 9.5px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#money">돈·세금·부동산</a><span>/</span>
+      <span>21 자동차세·취득세</span>
+    </nav>
+    <h1 class="h1">자동차세는 <em>언제</em> 내느냐로,<br>취득세는 <em>어떤 차</em>로 사느냐로 달라집니다.</h1>
+    <p class="lede">2026년 자동차세를 1월에 한 번에 내면 연세액의 <strong>4.58%</strong>, 6월까지 미루면 2.5%가 줄어듭니다. 같은 1,999cc 승용차라도 3년째부터 해마다 5%씩, 12년이면 <strong>50%까지</strong> 본세가 깎이고 지방교육세 30%도 함께 줄어듭니다. 취득세는 비영업용 승용 <strong>7%</strong>, 경차 <strong>4%</strong>, 승합·화물 <strong>5%</strong>에 경차 75만 원·전기차 140만 원·다자녀 감면이 붙습니다. 배기량과 최초 등록연도, 취득가액만 넣으면 두 세금이 한 화면에서 나옵니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>배기량·등록연도·취득가액은 브라우저 안에서만.</b> 서버로 전송되지 않고 저장되지도 않습니다. 차량번호를 넣는 칸도 없습니다.</span></p>
+  </section>
+
+  <section class="wrap" aria-label="2026 자동차세·자동차 취득세 계산기">
+    <div class="workspace">
+      <div class="tabs" role="tablist" aria-label="계산 종류">
+        <button type="button" class="tab" role="tab" id="tab-car" aria-controls="pane-car" aria-selected="true"><span class="tab__no">01</span>자동차세 · 연납 할인</button>
+        <button type="button" class="tab" role="tab" id="tab-acq" aria-controls="pane-acq" aria-selected="false" tabindex="-1"><span class="tab__no">02</span>자동차 취득세</button>
+      </div>
+
+      <!-- ================= 탭 1 ================= -->
+      <div class="pane" id="pane-car" role="tabpanel" aria-labelledby="tab-car">
+        <div class="calc">
+          <div class="calc__form">
+            <div class="fld">
+              <span class="fld__label">차량 구분</span>
+              <div class="seg seg--kind" role="group" aria-label="차량 구분" id="kind">
+                <button type="button" data-v="private" aria-pressed="true">비영업용 승용</button>
+                <button type="button" data-v="compact" aria-pressed="false">경차</button>
+                <button type="button" data-v="ev" aria-pressed="false">전기·수소</button>
+                <button type="button" data-v="business" aria-pressed="false">영업용 승용</button>
+              </div>
+              <p class="fld__hint">비영업용 승용차는 cc당 80·140·200원에 지방교육세 30%가 붙습니다. 영업용은 18·19·24원이고 지방교육세가 없습니다.</p>
+            </div>
+
+            <label class="fld" for="cc">
+              <span class="fld__label">배기량 <span class="q">cc</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="cc" type="text" inputmode="numeric" value="1,999" aria-label="배기량(cc)">
+                <span class="suffix">cc</span>
+              </div>
+              <div class="chips" style="margin-top:8px">
+                <button type="button" class="chip" data-cc="998">모닝·캐스퍼 998</button>
+                <button type="button" class="chip" data-cc="1598">아반떼·쏘나타 HEV 1,598</button>
+                <button type="button" class="chip" data-cc="1999">쏘나타·투싼 2.0 · 1,999</button>
+                <button type="button" class="chip" data-cc="2497">그랜저 2.5 · 2,497</button>
+                <button type="button" class="chip" data-cc="0">전기차 0</button>
+              </div>
+              <p class="fld__hint">전기·수소차는 배기량이 없어 정액 10만 원입니다. 전기차를 고르면 배기량 칸은 쓰지 않습니다.</p>
+            </label>
+
+            <div class="fld2">
+              <label class="fld" for="year">
+                <span class="fld__label">최초 등록연도</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="year" type="text" inputmode="numeric" maxlength="4" value="2022" aria-label="최초 등록연도">
+                  <span class="suffix">년</span>
+                </div>
+              </label>
+              <div class="fld">
+                <span class="fld__label">등록 시기 <span class="q">차령 계산</span></span>
+                <div class="seg" role="group" aria-label="등록 시기" id="half">
+                  <button type="button" data-v="H1" aria-pressed="true">1~6월</button>
+                  <button type="button" data-v="H2" aria-pressed="false">7~12월</button>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint" style="margin-top:8px">차령은 최초 등록일부터 셉니다. 중고로 사도 처음 등록한 날이 기준입니다. 7~12월 등록 차는 6월분과 12월분의 차령이 1년 달라 금액이 다를 수 있습니다.</p>
+
+            <div class="rowbtns">
+              <button type="button" class="btn btn--ghost btn--sm" id="car-sample">예시값으로</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="car-reset">초기화</button>
+            </div>
+
+            <div class="formnote">
+              <p class="fld__label">연납 신청은 이렇게</p>
+              <ul class="plain">
+                <li>위택스(wetax.go.kr) → 연세액 납부 → 자동차세, 또는 시·군·구 세무과에 신고합니다.</li>
+                <li>1월 16~31일 · 3월 16~31일 · 6월 16~30일 · 9월 16~30일, 그 달 말일까지 납부해야 합니다.</li>
+                <li>말일까지 내지 않으면 신고 효력이 없어 6월·12월 정기분으로 다시 과세되고, 자동이체는 되지 않습니다.</li>
+              </ul>
+            </div>
+
+            <div class="formnote">
+              <p class="fld__label">정기분 납부 일정</p>
+              <ul class="plain">
+                <li>1기분 6월 16~30일 — 1~6월분</li>
+                <li>2기분 12월 16~31일 — 7~12월분</li>
+                <li>본세가 10만 원 이하인 차는 6월에 한꺼번에 고지될 수 있고, 이때 2기분의 5%가 자동 공제됩니다.</li>
+                <li>3월·9월 16~31일 분할납부는 공제가 없는 제도입니다. 연납과 다릅니다.</li>
+              </ul>
+            </div>
+
+            <div class="static-note static-note--warn" id="car-warn" style="display:none;margin-top:18px"></div>
+          </div>
+
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">2026년 연간 자동차세 · 본세 + 지방교육세</span>
+              <span class="out-big" id="car-big">—<small>원</small></span>
+              <p class="out-sub" id="car-sub">—</p>
+            </div>
+            <div class="kv" id="car-kv"></div>
+            <div class="acts">
+              <button type="button" class="btn btn--sm" id="copy-car">결과 요약 복사</button>
+              <span id="copy-car-note" style="font-size:12px;color:var(--muted)"></span>
+            </div>
+            <p class="calc__note">지자체 조례로 표준세율의 50%까지 올릴 수 있고 고지서는 10원 미만을 절사합니다. 실제 고지액은 이 값과 몇 원에서 수백 원 차이가 날 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="ws__head">
+          <span class="ws__title">2026년 연납 신청 시기별 비교</span>
+          <span class="ws__hint">일찍 낼수록 공제가 큽니다. 공제액은 10원 미만 절사.</span>
+        </div>
+        <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+          <table class="tbl tbl--fit" id="prepay">
+            <thead>
+              <tr><th>신청 시기</th><th>공제액</th><th>최종 납부액</th><th>연세액 대비</th></tr>
+            </thead>
+            <tbody id="prepay-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note" id="prepay-note">—</p>
+      </div>
+
+      <!-- ================= 탭 2 ================= -->
+      <div class="pane" id="pane-acq" role="tabpanel" aria-labelledby="tab-acq" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <div class="fld">
+              <span class="fld__label">차량 취득가액 <span class="q">부가세 제외 공급가액</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="price" type="text" inputmode="numeric" value="35,000,000" aria-label="차량 취득가액">
+                <select class="sel" id="price-unit" aria-label="금액 단위" style="width:104px">
+                  <option value="1">원</option>
+                  <option value="10000">만 원</option>
+                </select>
+              </div>
+              <div class="chips" style="margin-top:8px">
+                <button type="button" class="chip" data-price="16000000">1,600만</button>
+                <button type="button" class="chip" data-price="25000000">2,500만</button>
+                <button type="button" class="chip" data-price="35000000">3,500만</button>
+                <button type="button" class="chip" data-price="45000000">4,500만</button>
+                <button type="button" class="chip" data-price="60000000">6,000만</button>
+              </div>
+              <p class="fld__hint">가격표에 찍힌 금액은 부가세 포함입니다. 취득세는 부가세를 뺀 공급가액(가격표 ÷ 1.1)에 매깁니다.</p>
+            </div>
+
+            <label class="fld" for="acq-type">
+              <span class="fld__label">차량 종류</span>
+              <select class="sel" id="acq-type">
+                <option value="private" selected>비영업용 승용차 — 7%</option>
+                <option value="compact">경차(1,000cc 이하) — 4%</option>
+                <option value="van">승합(11인승 이상)·화물차 — 5%</option>
+                <option value="business">영업용 차량 — 4%</option>
+              </select>
+            </label>
+
+            <label class="fld" for="acq-relief">
+              <span class="fld__label">감면 조건</span>
+              <select class="sel" id="acq-relief">
+                <option value="none" selected>해당 없음</option>
+                <option value="compact">경차 감면 — 최대 75만 원</option>
+                <option value="ev">전기·수소차 감면 — 최대 140만 원 (2026.12.31까지)</option>
+                <option value="multi3">다자녀 3자녀 이상 — 100%, 140만 원 한도</option>
+                <option value="multi2">다자녀 2자녀 — 50%, 70만 원 한도</option>
+              </select>
+              <p class="fld__hint">감면은 한 가지씩만. 전기 경차는 경차 감면(75만 원)과 전기차 감면(140만 원) 중 큰 쪽 하나만 적용됩니다.</p>
+            </label>
+
+            <div class="rowbtns">
+              <button type="button" class="btn btn--ghost btn--sm" id="acq-sample">예시값으로</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="acq-reset">초기화</button>
+            </div>
+
+            <div class="formnote">
+              <p class="fld__label">취득세 말고 더 드는 돈</p>
+              <ul class="plain">
+                <li>지역개발채권(공채) 매입 — 지자체마다 매입률과 즉시 매도 할인율이 달라 실부담이 갈립니다.</li>
+                <li>번호판 대금과 등록대행 수수료 — 신차는 판매사가 취득세와 함께 청구하는 경우가 많습니다.</li>
+                <li>이전등록(중고차)은 매매업체 대행료와 취득세 신고가 따로 붙습니다.</li>
+              </ul>
+            </div>
+
+            <div class="static-note static-note--warn" id="acq-warn" style="display:none;margin-top:18px"></div>
+          </div>
+
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k">납부 예상 취득세 · 감면 반영</span>
+              <span class="out-big" id="acq-big">—<small>원</small></span>
+              <p class="out-sub" id="acq-sub">—</p>
+            </div>
+            <div class="kv" id="acq-kv"></div>
+            <div class="acts">
+              <button type="button" class="btn btn--sm" id="copy-acq">결과 요약 복사</button>
+              <span id="copy-acq-note" style="font-size:12px;color:var(--muted)"></span>
+            </div>
+            <p class="calc__note">공채 매입·번호판·등록대행비는 지자체와 등록 방식에 따라 별도로 듭니다. 이 금액은 취득세만 계산한 값입니다.</p>
+          </div>
+        </div>
+
+        <div class="ws__head">
+          <span class="ws__title">같은 취득가액, 차종별 취득세</span>
+          <span class="ws__hint">감면을 빼기 전 산출세액입니다. 세율 차이만 보여 줍니다.</span>
+        </div>
+        <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+          <table class="tbl tbl--fit" id="acq-cmp">
+            <thead>
+              <tr><th>차량 종류</th><th>산출 취득세</th><th>감면 반영 납부액</th></tr>
+            </thead>
+            <tbody id="acq-cmp-body"></tbody>
+          </table>
+        </div>
+        <p class="sched-note">경차 4%는 지방세법 제12조 제1항 제2호 가목 단서, 승합(11인승 이상)·화물 5%와 영업용 4%는 같은 호 나목·라목입니다. 취득세에는 지방교육세가 붙지 않습니다.</p>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>계산 기준.</b> 2026년 과세분 · 지방세법(2025. 12. 31. 개정, 2026. 1. 1. 시행) 제127조·제128조·제151조, 같은 법 시행령 제122조·제125조, 지방세특례제한법 제22조의2·제67조. 연납 공제 이자율은 시행령이 정한 연 5%입니다.</span></p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">자동차 등록증과 차 가격표만 있으면 3분입니다. 모르는 칸은 비워 두어도 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>차량 구분을 고른다</h3>
+        <p>비영업용 승용·경차·전기·수소·영업용 중 하나입니다. 같은 배기량이라도 세율이 cc당 200원과 19원으로 갈리고, 지방교육세 30%가 붙는 쪽도 다릅니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>배기량을 넣는다</h3>
+        <p>자동차 등록증의 배기량입니다. 자주 타는 차는 프리셋 다섯 개로 바로 넣을 수 있습니다. 전기차는 배기량이 없어 정액 10만 원으로 계산합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>최초 등록연도와 시기를 넣는다</h3>
+        <p>차령 경감은 최초 등록일부터 셉니다. 3년째 5%로 시작해 12년째 50%에서 멈춥니다. 상반기 등록과 하반기 등록은 6월분·12월분 차령이 1년 달라집니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>1기분·2기분을 확인한다</h3>
+        <p>자동차세는 6월 16~30일(1~6월분)과 12월 16~31일(7~12월분)에 나뉘어 고지됩니다. 두 금액과 지금까지의 경감률이 요약에 같이 나옵니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>연납 표에서 시기를 정한다</h3>
+        <p>1월·3월·6월·9월 네 창구의 공제액과 최종 납부액이 나란히 나옵니다. 1월 4.58%에서 9월 1.25%까지, 같은 차인데 시기에 따라 차이가 납니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>취득세 탭을 연다</h3>
+        <p>사려는 차의 부가세 제외 가격, 차종, 감면 조건을 고르면 산출 취득세·감면액·납부액·실효 세율이 나옵니다. 경차·전기차·다자녀는 감면 한도가 따로 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">계산식과 기준</h2>
+      <p class="sec__note">도구가 쓰는 식과 근거를 그대로 적어 둡니다. 숫자가 이상하면 여기서 확인하세요.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">연세액(경감 전)</span><span class="formulas__f">배기량 × cc당 세액 <span style="color:var(--muted)">(구간에 해당하는 단일 세율)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">각 기분세액</span><span class="formulas__f">A/2 − (A/2 × 5%) × (차령 − 2) <span style="color:var(--muted)">A는 연세액, 차령이 12년을 넘으면 12로 계산</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">지방교육세</span><span class="formulas__f">자동차세액 × 30% <span style="color:var(--muted)">(비영업용 승용차만. 영업용은 없음)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">연납 공제액</span><span class="formulas__f">1·3월: 연세액 × 남은 일수 ÷ 365 × 5% · 6월: 2기분 × 5% · 9월: 2기분 × 92/184 × 5%</span></li>
+      <li class="formulas__row"><span class="formulas__k">연납 납부액</span><span class="formulas__f">(연세액 − 공제액) + (연세액 − 공제액) × 30% <span style="color:var(--muted)">(줄어든 본세에 교육세를 다시 계산)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">취득세</span><span class="formulas__f">취득가액 × 세율 − 감면액 <span style="color:var(--muted)">(부가세 제외 공급가액 기준)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">실효 세율</span><span class="formulas__f">납부 취득세 ÷ 취득가액 × 100</span></li>
+    </ul>
+    <p class="fld__hint" style="margin-top:12px">차령은 지방세법 시행령 제122조 제2항에 따라 최초 신규등록일이 1~6월이면 '과세연도 − 등록연도 + 1', 7~12월이면 1기분 '과세연도 − 등록연도', 2기분은 여기에 1을 더해 셉니다. 그래서 하반기 등록 차는 6월 고지서와 12월 고지서 금액이 다를 수 있습니다. 공제액은 10원 미만을 버립니다.</p>
+
+    <div class="rates">
+      <p class="fld__label">계산에 넣은 기준 (2026년 과세분)</p>
+      <ul class="rates__list">
+        <li><span>비영업용 승용 1,000cc 이하</span><b>cc당 80원</b></li>
+        <li><span>비영업용 승용 1,600cc 이하</span><b>cc당 140원</b></li>
+        <li><span>비영업용 승용 1,600cc 초과</span><b>cc당 200원</b></li>
+        <li><span>그 밖의 승용(전기·수소) 비영업용</span><b>연 100,000원</b></li>
+        <li><span>영업용 1,600cc 이하</span><b>cc당 18원</b></li>
+        <li><span>영업용 2,500cc 이하</span><b>cc당 19원</b></li>
+        <li><span>영업용 2,500cc 초과</span><b>cc당 24원</b></li>
+        <li><span>지방교육세 (비영업용 승용)</span><b>자동차세의 30%</b></li>
+        <li><span>차령 경감</span><b>3년째 5% ~ 12년 이상 50%</b></li>
+        <li><span>연납 공제 이자율</span><b>연 5%</b></li>
+        <li><span>취득세 비영업용 승용</span><b>7%</b></li>
+        <li><span>취득세 경차</span><b>4%</b></li>
+        <li><span>취득세 승합(11인승 이상)·화물</span><b>5%</b></li>
+        <li><span>취득세 영업용</span><b>4%</b></li>
+      </ul>
+      <p class="fld__hint">근거: 지방세법 제127조(세율)·제128조(납기와 징수방법)·제151조(지방교육세), 같은 법 시행령 제122조 제2항(차령)·제125조 제6항(연납 이자율 5%), 지방세특례제한법 제22조의2(다자녀)·제67조(경차)와 전기·수소차 감면 규정.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="table-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="table-h">2026년 기준표</h2>
+      <p class="sec__note">배기량·차령·연납 시기·취득세율을 한 장에 모았습니다. 계산기 없이 눈으로 대조할 때 쓰세요.</p>
+    </div>
+
+    <p class="fld__label">배기량별 연세액 (차령 경감 전)</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>차량</th><th>cc당 세액</th><th>본세</th><th>지방교육세</th><th>연간 합계</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>998cc 경차</td><td class="num">80원</td><td class="num">79,840 원</td><td class="num">23,952 원</td><td class="num">103,792 원</td></tr>
+          <tr><td>1,000cc</td><td class="num">80원</td><td class="num">80,000 원</td><td class="num">24,000 원</td><td class="num">104,000 원</td></tr>
+          <tr><td>1,598cc</td><td class="num">140원</td><td class="num">223,720 원</td><td class="num">67,116 원</td><td class="num">290,836 원</td></tr>
+          <tr><td>1,999cc</td><td class="num">200원</td><td class="num">399,800 원</td><td class="num">119,940 원</td><td class="num">519,740 원</td></tr>
+          <tr><td>2,497cc</td><td class="num">200원</td><td class="num">499,400 원</td><td class="num">149,820 원</td><td class="num">649,220 원</td></tr>
+          <tr><td>전기·수소 (비영업용)</td><td class="num">정액</td><td class="num">100,000 원</td><td class="num">30,000 원</td><td class="num">130,000 원</td></tr>
+          <tr><td>영업용 1,598cc</td><td class="num">18원</td><td class="num">28,764 원</td><td class="num">—</td><td class="num">28,764 원</td></tr>
+          <tr><td>영업용 2,000cc</td><td class="num">19원</td><td class="num">38,000 원</td><td class="num">—</td><td class="num">38,000 원</td></tr>
+          <tr><td>영업용 3,000cc</td><td class="num">24원</td><td class="num">72,000 원</td><td class="num">—</td><td class="num">72,000 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:26px">차령별 경감률과 1,999cc 연세액</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>차령</th><th>경감률</th><th>본세</th><th>지방교육세</th><th>연간 합계</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2년 이하</td><td class="num">0%</td><td class="num">399,800 원</td><td class="num">119,940 원</td><td class="num">519,740 원</td></tr>
+          <tr><td>3년째</td><td class="num">5%</td><td class="num">379,810 원</td><td class="num">113,943 원</td><td class="num">493,753 원</td></tr>
+          <tr><td>4년째</td><td class="num">10%</td><td class="num">359,820 원</td><td class="num">107,946 원</td><td class="num">467,766 원</td></tr>
+          <tr><td>5년째</td><td class="num">15%</td><td class="num">339,830 원</td><td class="num">101,950 원</td><td class="num">441,780 원</td></tr>
+          <tr><td>6년째</td><td class="num">20%</td><td class="num">319,840 원</td><td class="num">95,952 원</td><td class="num">415,792 원</td></tr>
+          <tr><td>8년째</td><td class="num">30%</td><td class="num">279,860 원</td><td class="num">83,958 원</td><td class="num">363,818 원</td></tr>
+          <tr><td>10년째</td><td class="num">40%</td><td class="num">239,880 원</td><td class="num">71,964 원</td><td class="num">311,844 원</td></tr>
+          <tr><td>12년 이상</td><td class="num">50%</td><td class="num">199,900 원</td><td class="num">59,970 원</td><td class="num">259,870 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">차령 7·9·11년째는 25%·35%·45%입니다. 전기·수소차와 영업용 차량에는 차령 경감이 없습니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">연납 신청 시기별 공제</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>신청 기간</th><th>공제 대상</th><th>계산식</th><th>연세액 대비</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1월 16~31일</td><td>2~12월분 (334일)</td><td>연세액 × 334/365 × 5%</td><td class="num">4.58%</td></tr>
+          <tr><td>3월 16~31일</td><td>4~12월분 (275일)</td><td>연세액 × 275/365 × 5%</td><td class="num">3.77%</td></tr>
+          <tr><td>6월 16~30일</td><td>2기분 (7~12월분)</td><td>2기분 세액 × 5%</td><td class="num">2.50%</td></tr>
+          <tr><td>9월 16~30일</td><td>2기분 중 92일</td><td>2기분 세액 × 92/184 × 5%</td><td class="num">1.25%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">6월·9월은 이미 낸 1기분을 빼고 2기분만 앞당겨 냅니다. 마지막 달 말일까지 납부하지 않으면 신고 효력이 없어 6월·12월 정기분으로 다시 과세됩니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">자동차 취득세율</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>차량 종류</th><th>세율</th><th>감면 (2026년 기준)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>비영업용 승용차</td><td class="num">7%</td><td>하이브리드 감면은 2024년 말 종료</td></tr>
+          <tr><td>경차 (1,000cc 이하)</td><td class="num">4%</td><td>75만 원까지 (2027.12.31까지)</td></tr>
+          <tr><td>승합(11인승 이상)·화물차</td><td class="num">5%</td><td>다자녀·경형화물 별도</td></tr>
+          <tr><td>영업용 차량</td><td class="num">4%</td><td>다자녀 감면은 비영업용만</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:14px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>감면</th><th>대상</th><th>한도</th><th>기한</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>경차</td><td>1,000cc 미만 비영업용 승용</td><td class="num">75만 원</td><td class="num">2027.12.31</td></tr>
+          <tr><td>전기·수소차</td><td>비영업용 승용</td><td class="num">140만 원</td><td class="num">2026.12.31</td></tr>
+          <tr><td>다자녀 3자녀 이상</td><td>6인승 이하 승용</td><td class="num">140만 원 (100%)</td><td class="num">2027.12.31</td></tr>
+          <tr><td>다자녀 2자녀</td><td>6인승 이하 승용</td><td class="num">70만 원 (50%)</td><td class="num">2027.12.31</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">감면은 가구·차량당 1건이고, 취득 후 1년 안에 영업용으로 돌리거나 다른 사람에게 넘기면 감면액을 추징합니다. 7~10인승 승용·15인승 이하 승합·1톤 이하 화물은 다자녀 3자녀 이상에서 전액 면제되고, 세액이 200만 원을 넘으면 15%를 내는 최소납부제가 적용됩니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">숫자로 보는 예시</h2>
+      <p class="sec__note">모두 이 도구에 그대로 넣으면 같은 값이 나옵니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>1,999cc, 2022년 3월 등록 — 연 441,780원, 1월 연납이면 421,577원</h3>
+        <p>본세는 1,999 × 200원 = 399,800원입니다. 2026년 차령은 5년째라 15%가 경감돼 339,830원이 되고, 여기에 지방교육세 30% 101,950원이 붙어 연 441,780원입니다. 6월과 12월에 220,890원씩 나눠 냅니다.</p>
+        <p>1월 16~31일에 연납하면 339,830원 × 334/365 × 5% = 15,540원이 공제되고, 줄어든 본세에 교육세를 다시 계산해 <b>421,577원</b>을 냅니다. 나눠 낼 때보다 20,203원 적습니다. 같은 차로 6월에 내면 430,743원, 9월이면 436,268원이라 시기에 따라 1만 5천 원 가까이 차이가 납니다.</p>
+      </article>
+      <article>
+        <h3>998cc 경차, 2020년 등록 — 연 77,844원, 6월에 한 번에 고지된다</h3>
+        <p>998 × 80원 = 79,840원이 본세이고, 2026년 차령 7년째로 25%가 경감돼 59,880원이 됩니다. 지방교육세 17,964원을 더하면 77,844원입니다. 본세가 10만 원 이하라 6월에 1·2기분이 한꺼번에 고지되고, 이때 2기분의 5%(1,490원)가 자동으로 빠져 75,907원이 됩니다.</p>
+        <p>1월 연납을 하면 공제가 2,730원으로 커져 74,295원까지 내려갑니다. 금액은 작지만 경차는 원래 세금이 작아서 비율로 보면 같은 4.58%입니다.</p>
+      </article>
+      <article>
+        <h3>전기차 — 연 130,000원, 차령을 오래 타도 그대로</h3>
+        <p>배기량이 없어 '그 밖의 승용자동차' 정액 100,000원에 지방교육세 30,000원이 붙습니다. 차령 경감 조항이 배기량 기준 차에만 적용되기 때문에 10년을 타도 130,000원입니다. 본세가 10만 원 이하라 6월 일괄 고지 대상이고, 1월 연납 시 124,059원입니다.</p>
+        <p>중고 전기차를 살 때 취득세를 140만 원까지 감면받은 차라도, 자동차세는 이 정액 기준으로 매년 고지됩니다.</p>
+      </article>
+      <article>
+        <h3>영업용 승용 2,000cc — 연 38,000원, 지방교육세 없음</h3>
+        <p>영업용은 1,600cc 초과~2,500cc 이하 구간이 cc당 19원이라 2,000 × 19원 = 38,000원입니다. 지방교육세는 비영업용 승용차에만 붙으므로 38,000원이 전부이고, 차령 경감도 적용되지 않습니다. 렌터카·택시처럼 여객자동차 운수사업 등록을 한 차가 여기에 들어갑니다.</p>
+        <p>개인사업자가 업무용으로 쓰는 차는 운수사업 등록이 없으면 비영업용입니다. 리스 차도 비영업용으로 봅니다.</p>
+      </article>
+      <article>
+        <h3>3,500만 원 승용차 — 취득세 2,450,000원, 경차라면 0원</h3>
+        <p>부가세 제외 3,500만 원에 7%를 곱해 2,450,000원입니다. 같은 값의 경차라면 세율 4%로 1,400,000원이 나오고, 경차 감면 75만 원을 빼 650,000원입니다. 공급가액 1,875만 원 이하 경차는 취득세가 0원이 됩니다.</p>
+        <p>전기차는 3,150,000원에서 140만 원을 빼 1,750,000원, 다자녀 3자녀는 140만 원 한도로 1,050,000원, 2자녀는 70만 원 한도로 1,750,000원입니다. 실효 세율은 7.00%에서 3.00%까지 내려갑니다.</p>
+      </article>
+      <article>
+        <h3>2,497cc, 2015년 등록 — 12년차, 본세가 절반이 된다</h3>
+        <p>2,497 × 200원 = 499,400원이 본세입니다. 2026년 차령 12년째로 50%가 경감돼 249,700원, 지방교육세 74,910원을 더해 324,610원입니다. 경감이 시작되기 전인 519,740원과 비교하면 1년에 19만 원 가까이 차이가 납니다.</p>
+        <p>차령은 12년에서 멈추기 때문에 13년, 20년을 타도 경감률은 50% 그대로입니다. 1월 연납 시 309,764원입니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 부분을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>지자체 조례</b>로 표준세율의 50%까지 올릴 수 있습니다(지방세법 제127조 제3항). 실제 고지서의 연세액이 이 계산보다 클 수 있고, 감면 조례가 있으면 작을 수도 있습니다.</li>
+      <li><b>10원 미만 절사</b>와 고지서 발급 시점의 일할 계산 때문에 실제 금액과 몇 원에서 수백 원 차이가 날 수 있습니다. 연납 공제액은 10원 미만을 버립니다.</li>
+      <li><b>연납은 신고납부</b>입니다. 신청만 하고 그 달 말일까지 내지 않으면 효력이 없어 6월·12월 정기분으로 다시 과세되고, 자동이체도 되지 않습니다.</li>
+      <li><b>3월·9월 분할납부</b>는 연납과 다릅니다. 연세액의 4분의 1을 3월과 9월에 미리 내는 제도로, 공제가 없습니다. 같은 기간이라 헷갈리기 쉬운 부분입니다.</li>
+      <li><b>차령은 최초 신규등록일</b> 기준입니다. 중고차를 사도 차령이 다시 시작되지 않고, 제작연도에 등록하지 않은 재고차는 제작연도 말일부터 셉니다.</li>
+      <li><b>하반기 등록 차</b>는 1기분과 2기분 차령이 1년 달라 금액이 다릅니다. 두 금액이 다른 것이 오류가 아닙니다.</li>
+      <li><b>전기·수소차와 영업용</b>은 차령 경감이 없습니다. 전기차는 배기량이 없어 정액 10만 원(영업용 2만 원)이고, 영업용 승용차에는 지방교육세가 붙지 않습니다.</li>
+      <li><b>취득세는 부가세 제외 공급가액</b>에 매깁니다. 가격표 금액에 그대로 7%를 곱하면 실제보다 10% 크게 나옵니다.</li>
+      <li><b>공채·번호판·대행료</b>는 취득세에 들어 있지 않습니다. 지역개발채권 매입과 즉시 매도 할인율은 지자체마다 달라 실부담이 수만 원에서 수십만 원까지 벌어집니다.</li>
+      <li><b>감면은 1대 1건</b>입니다. 같은 차에 경차 감면과 전기차 감면을 겹쳐 받을 수 없고, 다자녀 감면도 가구당 먼저 신청한 차 1대만 해당합니다.</li>
+      <li><b>추징</b>을 주의하세요. 경차·전기차·다자녀 감면을 받은 뒤 1년 안에 영업용으로 돌리거나 소유권을 넘기면 감면세액에 가산세를 더해 추징됩니다.</li>
+      <li><b>기한이 있습니다.</b> 전기·수소차 감면은 2026년 12월 31일, 경차·다자녀 감면은 2027년 12월 31일까지 취득분입니다. 이후에는 개정 여부를 확인해야 합니다.</li>
+      <li><b>이 도구는 2026년 과세분</b> 기준입니다. 2027년 이후 세율·공제율이 바뀌면 결과가 달라집니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>자동차세를 1월에 내면 얼마나 아끼나요?</summary>
+        <p class="faq__a">연세액의 약 4.58%입니다. 연납 공제는 연세액 전체에 5%를 곱하는 것이 아니라, 납부기한 다음 날부터 12월 31일까지 남은 기간(1월이면 334일)에 해당하는 세액에 5%를 곱합니다. 334 ÷ 365 × 5% = 4.58%입니다. 2,000cc 신차 연세액 519,740원이면 1월 연납 납부액이 495,963원이고, 6월·12월에 나눠 내는 것보다 23,777원 적습니다. 지방교육세도 줄어든 본세의 30%로 다시 계산되기 때문에 실제 차이는 본세 공제액보다 조금 큽니다.</p>
+      </details>
+      <details>
+        <summary>자동차세 연납은 언제, 어떻게 신청하나요?</summary>
+        <p class="faq__a">1월 16일~31일, 3월 16일~31일, 6월 16일~30일, 9월 16일~30일 네 번입니다. 위택스(wetax.go.kr)에서 '연세액 납부'를 신청하거나 시·군·구 세무과에 신고하고, 그 달 말일까지 납부해야 효력이 생깁니다. 신청만 하고 말일까지 내지 않으면 신고가 효력을 잃고 6월·12월 정기분으로 다시 과세됩니다. 연납은 정기분이 아니라 신고분이라 자동이체가 되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>연납한 다음 해에도 자동으로 연납되나요?</summary>
+        <p class="faq__a">자동으로 빠져나가지는 않습니다. 다만 지방세법 시행령 제125조 제2항에 따라, 그해 연납한 사람에게는 다음 연도 1월에 연세액 납부서가 송달될 수 있습니다. 고지서를 받아도 납부하지 않으면 연납이 되지 않으니, 1월 31일 전에 직접 납부해야 그해 공제를 받습니다.</p>
+      </details>
+      <details>
+        <summary>차령 경감은 어떻게 세나요? 중고차를 사면 차령이 다시 시작되나요?</summary>
+        <p class="faq__a">비영업용 승용차는 차령 3년째부터 해마다 5%씩, 12년 이상은 50%까지 본세가 줄어듭니다(지방세법 제127조 제1항 제2호). 차령은 최초 신규등록일 기준이고 소유자가 바뀌어도 그대로 이어집니다(시행령 제122조 제2항). 등록 시기에 따라 계산이 갈립니다. 최초 등록이 1~6월이면 1기분과 2기분 차령이 같고, 7~12월이면 1기분 차령이 1년 적어 6월 고지서와 12월 고지서 금액이 다를 수 있습니다. 전기·수소차와 영업용 차량에는 차령 경감이 없습니다.</p>
+      </details>
+      <details>
+        <summary>경차와 전기차도 연납 할인을 받을 수 있나요?</summary>
+        <p class="faq__a">받을 수 있습니다. 연세액이 10만 원 이하인 차는 지방세법 제128조 제4항에 따라 6월에 1·2기분을 한꺼번에 고지할 수 있는데, 이때도 제2기분 세액의 5%가 자동으로 공제됩니다. 998cc 경차(본세 79,840원, 차령 25% 경감)라면 6월 일괄 고지액이 75,907원이고, 1월 연납을 하면 74,295원까지 내려갑니다.</p>
+      </details>
+      <details>
+        <summary>전기차 자동차세는 왜 10만 원인가요?</summary>
+        <p class="faq__a">자동차세는 배기량에 cc당 세액을 곱해 매기는데 전기차는 배기량이 없습니다. 그래서 지방세법 제127조 제1항 제3호의 '그 밖의 승용자동차'로 보아 비영업용은 연 10만 원, 영업용은 연 2만 원을 정액으로 냅니다. 여기에 지방교육세 30%(3만 원)가 붙어 비영업용 전기차는 연 130,000원입니다. 차령을 오래 타도 줄지 않고, 연납 공제는 똑같이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>자동차 취득세 7%는 어디에 붙나요?</summary>
+        <p class="faq__a">비영업용 승용차 취득가액의 7%입니다. 여기서 취득가액은 부가세를 뺀 공급가액입니다. 가격표에 찍힌 3,500만 원짜리 승용차라면 공급가액이 약 3,181만 원이고, 취득세는 그 7%인 2,227,000원 정도입니다. 경차는 4%, 승합(11인승 이상)과 화물차는 5%, 영업용 차량은 4%입니다. 이 계산기의 금액 칸에는 부가세 제외 금액을 넣으세요.</p>
+      </details>
+      <details>
+        <summary>경차 취득세 75만 원 감면은 어떻게 적용되나요?</summary>
+        <p class="faq__a">경차(1,000cc 미만, 길이 3.6m·너비 1.6m·높이 2.0m 이하)를 비영업용으로 취득하면 취득세액이 75만 원 이하면 전액 면제되고, 75만 원을 넘으면 75만 원을 뺀 금액만 냅니다(지방세특례제한법 제67조, 2027년 12월 31일까지). 경차 세율이 4%이므로 공급가액 1,875만 원까지는 취득세가 0원입니다. 2,000만 원짜리 경차라면 80만 원에서 75만 원을 빼 5만 원만 냅니다. 취득 후 1년 안에 영업용으로 돌리면 감면액을 추징합니다.</p>
+      </details>
+      <details>
+        <summary>전기·수소차 취득세 감면은 언제까지인가요?</summary>
+        <p class="faq__a">2026년 12월 31일까지 취득분에 140만 원 한도로 감면됩니다. 4,500만 원짜리 전기차라면 취득세 315만 원에서 140만 원을 빼 175만 원을 냅니다. 전기 경차처럼 경차 감면(75만 원)과 겹치는 경우에는 큰 쪽 하나만 적용되므로 전기차 감면 140만 원을 받는 것이 유리합니다. 기한이 지나면 국회 개정 여부에 따라 달라집니다.</p>
+      </details>
+      <details>
+        <summary>다자녀 취득세 감면은 얼마나 되나요?</summary>
+        <p class="faq__a">18세 미만 자녀를 2명 이상 양육하면 가구당 먼저 신청하는 차 1대에 감면이 적용됩니다(지방세특례제한법 제22조의2, 2027년 12월 31일까지). 3자녀 이상은 6인승 이하 승용차에서 취득세 100%, 140만 원 한도이고, 2자녀는 50%, 70만 원 한도입니다. 3,500만 원짜리 승용차(취득세 245만 원)라면 3자녀는 140만 원을 빼 105만 원, 2자녀는 70만 원을 빼 175만 원입니다. 등록일부터 1년 안에 다른 사람에게 넘기면 감면액을 추징합니다.</p>
+      </details>
+      <details>
+        <summary>하이브리드차 취득세 감면은 아직 있나요?</summary>
+        <p class="faq__a">없습니다. 하이브리드차 취득세 감면은 2024년 12월 31일 취득분까지로 종료됐습니다. 2026년에 하이브리드차를 사면 일반 비영업용 승용차와 같은 7%가 적용되고, 다자녀·경차 같은 별도 감면 요건을 갖출 때만 줄어듭니다. 자동차세는 배기량 기준 그대로라 하이브리드도 1,598cc면 140원/cc입니다.</p>
+      </details>
+      <details>
+        <summary>취득세 말고 차를 등록할 때 또 어떤 돈이 드나요?</summary>
+        <p class="faq__a">지역개발채권(공채) 매입, 번호판 대금, 등록대행 수수료가 별도로 듭니다. 공채는 지자체마다 매입률과 즉시 매도 할인율이 달라 실부담이 수만 원에서 수십만 원까지 차이 납니다. 신차는 판매사가 등록을 대행하면서 취득세와 함께 청구하는 경우가 많고, 이 계산기의 취득세에는 공채·번호판·대행료가 들어 있지 않습니다.</p>
+      </details>
+      <details>
+        <summary>입력한 차량 정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 배기량·등록연도·취득가액은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 차량번호를 넣는 칸도 없습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">차를 사고 유지할 때 함께 열어 보는 계산기입니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">4대보험·소득세 빼고 통장에 들어오는 돈</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../13-loan-interest-calc/">
+        <span class="row__no">13</span>
+        <span class="row__name">대출 이자 · 상환 계산기</span>
+        <span class="row__desc">할부·오토론의 월 납입금과 총 이자</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../16-savings-interest-calc/">
+        <span class="row__no">16</span>
+        <span class="row__name">예금 · 적금 이자 계산기</span>
+        <span class="row__desc">연납으로 아낀 돈의 세후 이자</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
