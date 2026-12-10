@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 월세 세액공제 계산기 — 17%·15%, 연 1,000만 원 한도 | 롱스네이크</title>
+<meta name="description" content="2026년 귀속 기준. 총급여 8,000만 원 이하 무주택 세대라면 1년 월세 중 1,000만 원까지 17%(총급여 5,500만 원 초과는 15%)를 세금에서 직접 뺍니다. 최대 170만 원, 지방소득세를 포함하면 187만 원입니다. 무주택·세대주·전입신고·면적 85㎡·기준시가 4억 원 요건을 체크리스트로 진단하고, 2026년부터 생긴 주말부부 배우자 별도 공제(부부 합산 1,000만 원 한도)와 다자녀 3명 이상 100㎡ 완화를 반영합니다. 월세 현금영수증 30% 소득공제와 어느 쪽이 유리한지도 함께 비교합니다.">
+<meta name="keywords" content="월세 세액공제, 2026 월세 세액공제, 월세 세액공제 계산기, 연말정산 월세, 월세 17%, 월세 15%, 월세 1000만원 한도, 월세 세액공제 170만원, 무주택 세대주 월세, 월세 세액공제 요건, 전입신고 월세공제, 국민주택규모 85제곱미터, 기준시가 4억원, 주말부부 월세공제, 2026 세법개정 월세, 다자녀 100제곱미터, 월세 현금영수증 소득공제 30%, 세액공제 소득공제 차이, 조세특례제한법 95조의2">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/22-rent-tax-credit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 월세 세액공제 계산기 — 월세 100만 원이면 170만 원">
+<meta property="og:description" content="1년 월세 1,000만 원까지 17%(5,500만 원 초과 15%)를 세금에서 뺍니다. 무주택·세대주·전입신고·85㎡·4억 원 요건을 진단하고, 2026년부터 달라진 주말부부 배우자 공제와 다자녀 100㎡를 반영합니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/22-rent-tax-credit/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 월세 세액공제 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/22-rent-tax-credit/",
+  "description": "2026년 귀속 연말정산 기준. 총급여와 월세, 무주택·세대주·전입신고·주택 면적 요건을 넣으면 월세액 세액공제액(17% 또는 15%, 연 1,000만 원 한도)과 지방소득세를 포함한 실질 절감액을 계산합니다. 2026년 개정된 주말부부 배우자 별도 공제(부부 합산 1,000만 원 한도)와 다자녀 3명 이상 100㎡ 면적 완화를 반영하고, 월세 현금영수증 30% 소득공제와 유불리를 비교합니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "연말정산·세액공제 계산",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "총급여 5,500만 원 이하·종합소득 4,500만 원 이하 17%, 그 외 대상자 15% 적용",
+    "연간 월세 1,000만 원 한도 자동 적용과 초과분 안내",
+    "세액공제액·지방소득세 포함 절감액(×1.1)·월 평균 절감액 계산",
+    "무주택·세대주/세대원·전입신고·계약 명의·주택 면적 요건 인터랙티브 진단",
+    "국민주택규모 85㎡(읍·면 100㎡) 또는 기준시가 4억 원 이하 판정",
+    "기본공제대상 자녀 3명 이상 가구의 100㎡ 면적 완화 반영",
+    "2026년 개정 주말부부 배우자 별도 공제와 부부 합산 1,000만 원 한도 계산",
+    "총급여 4,500·5,500·6,500·8,000만 원과 월세 50·70·90·100만 원 비교표",
+    "월세 현금영수증 30% 소득공제와의 유불리 비교",
+    "결과 요약 원클릭 복사"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "돈·세금·부동산",
+      "item": "https://jackdinealkim.github.io/daily-tools/#money"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "월세 세액공제 계산기",
+      "item": "https://jackdinealkim.github.io/daily-tools/22-rent-tax-credit/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "월세 세액공제로 얼마를 돌려받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "1년에 낸 월세 중 1,000만 원까지의 17%(총급여 5,500만 원 초과 구간은 15%)입니다. 최대 170만 원, 15% 구간은 150만 원이고, 소득세가 줄면 그 10%인 지방소득세도 함께 줄어 실제 절감은 각각 187만 원·165만 원이 됩니다. 월세 100만 원을 12개월 내면 연 1,200만 원이지만 공제 대상은 1,000만 원까지라 170만 원이 상한입니다. 월세 70만 원(연 840만 원)이고 총급여 5,000만 원이면 840만 × 17% = 1,428,000원, 지방소득세를 포함하면 1,570,800원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "총급여가 8,000만 원을 넘으면 정말 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 없습니다. 월세액 세액공제는 총급여 8,000만 원 이하(근로소득과 합산하는 종합소득금액 7,000만 원 이하)인 근로소득자만 대상입니다. 판단은 부부 합산이 아니라 공제받는 사람 본인의 총급여로 하고, 8,000만 원을 1원이라도 넘으면 전액 해당 없음입니다. 경계에 있다면 원천징수영수증의 총급여를 먼저 확인하세요. 2024년 귀속부터 7,000만 원에서 8,000만 원으로 올라간 기준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년에 무엇이 달라졌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "두 가지입니다. 첫째, 세대주가 공제를 받아도 요건을 갖춘 배우자가 따로 공제받을 수 있게 됐습니다. 배우자도 총급여 8,000만 원 이하이고, 세대주와 다른 시·군·구에 살며, 배우자와 동거하는 직계존·비속 등이 무주택이어야 합니다. 이때 부부가 공제받는 월세액을 합쳐 연 1,000만 원이 한도이고, 넘는 금액은 배우자 몫에서 뺍니다. 둘째, 기본공제대상 자녀가 3명 이상인 가구는 주택 면적 요건이 85㎡에서 100㎡로 넓어졌습니다. 두 개정 모두 2026년 1월 1일 이후 지급하는 월세액부터 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세대원도 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 있습니다. 세대주가 월세액 세액공제, 주택임차차입금 원리금상환액 소득공제, 장기주택저당차입금 이자상환액 소득공제, 주택마련저축 소득공제를 하나도 받지 않는 경우에는 그 세대의 세대원이 대신 공제받을 수 있습니다. 반대로 세대주가 이 중 하나를 이미 받고 있으면 세대원은 공제 대상이 아닙니다. 세대주가 부모님이고 부모님이 주택 관련 공제를 받지 않는다면, 자녀가 세대원으로서 월세 공제를 받을 수 있다는 뜻입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부모님 집에 세대원으로 살면서 따로 월세를 내면요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "부모님이 주택을 가지고 있다면 무주택 세대 요건이 깨져 공제받을 수 없습니다. 무주택 여부는 본인만 보는 것이 아니라 배우자, 같은 주소나 거소에서 생계를 같이하는 직계존비속(그 배우자 포함)과 형제자매의 주택을 모두 합쳐서 판단합니다. 세대를 분리했더라도 배우자가 주택을 가지고 있으면 같은 세대로 보아 공제 대상이 아닙니다. 반대로 부모님이 전세나 월세로 살아 무주택이라면, 세대주가 주택 관련 공제를 받지 않는 조건에서 세대원 공제가 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전입신고를 안 하면 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "못 받습니다. 주민등록표등본상 주소와 임대차계약증서의 주소가 같아야 하고, 공제받는 근로자가 그 집에 실제로 거주해야 합니다. 월세를 냈더라도 전입신고를 하지 않았거나 다른 곳에 주소를 두고 있으면 공제 대상이 아닙니다. 부모가 타지에 사는 자녀의 오피스텔 월세를 대신 내주는 경우에도, 부모가 그 집에 전입해 살지 않으면 공제받을 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "오피스텔·고시원·기숙사도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주거용 오피스텔과 고시원은 포함됩니다. 2017년 1월 1일 이후 임차분부터 고시원도 공제 대상이 됐습니다. 다만 학교 기숙사는 주택으로 보지 않아 공제 대상이 아닙니다. 오피스텔은 주거용이어야 하고, 사무실로 쓰는 오피스텔은 해당되지 않습니다. 어느 쪽이든 국민주택규모(85㎡, 읍·면 100㎡) 이하이거나 기준시가 4억 원 이하 요건은 똑같이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월세 현금영수증 소득공제와 같이 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같이 받을 수 없습니다. 월세액 세액공제를 받은 월세는 신용카드 등 소득공제(현금영수증 30%)에서 빼야 합니다. 같은 지출로 두 번 혜택을 받을 수 없기 때문입니다. 하나를 고르면 다른 하나는 포기하는 구조이고, 한 해에 두 방식을 섞는 것은 세액공제를 받지 않은 월세분에 한해 가능합니다. 신고할 때 어느 쪽으로 처리했는지 회사에 정확히 알려야 나중에 가산세 문제가 생기지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세액공제와 현금영수증 소득공제 중 어느 쪽이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "요건을 채운다면 세액공제가 거의 항상 유리합니다. 세액공제는 월세의 15~17%를 산출세액에서 직접 빼지만, 현금영수증 소득공제는 월세의 30%를 소득공제한 뒤 한계세율(6.6~26.4%)을 곱한 만큼만 세금이 줄기 때문입니다. 총급여 5,000만 원대(한계세율 16.5%)라면 30% × 16.5% = 4.95%로, 세액공제 17%의 3분의 1 수준입니다. 다만 유주택·전입 미신고·면적 초과로 세액공제 요건을 못 채웠다면 현금영수증 소득공제가 남은 방법입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금이나 관리비도 공제 대상인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 월세액 세액공제 대상은 임차료 중 실제로 지급한 월세입니다. 보증금, 관리비, 수도·가스·전기요금, 인터넷 요금은 빠집니다. 월세를 12개월 내지 않고 10개월만 냈다면 낸 10개월분만 셉니다. 임대인에게 지급한 사실을 증명할 수 있어야 하므로 계좌이체 내역이나 현금영수증을 남겨 두세요. 현금으로 내고 영수증이 없으면 공제를 받기 어렵습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이사해서 월세가 바뀌면 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 해에 낸 월세를 모두 합쳐 계산합니다. 1~6월에 A주택에서 월 60만 원, 7~12월에 B주택에서 월 80만 원을 냈다면 360만 + 480만 = 840만 원이 대상입니다. 다만 두 집 모두 각각 무주택 요건, 전입신고, 면적·기준시가 요건을 충족해야 하고, 두 집 모두에 전입신고를 했어야 합니다. 합계가 1,000만 원을 넘으면 1,000만 원까지만 공제됩니다. 이사한 해에는 주민등록초본으로 전입 이력을 함께 준비하면 확인이 빠릅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주말부부는 어떻게 공제받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 귀속부터 세대주와 배우자가 각자 공제받을 수 있습니다. 배우자 쪽 요건은 배우자도 총급여 8,000만 원 이하 근로소득자이고, 세대주와 다른 시·군·구에 거주하며, 배우자와 동거하는 직계존·비속 등이 무주택인 경우입니다. 부부가 공제받는 월세액 합계는 연 1,000만 원이 한도이고, 넘는 금액은 배우자 몫에서 먼저 뺍니다. 예를 들어 본인 월세 840만 원, 배우자 월세 720만 원이면 본인 840만 원 전액과 배우자 160만 원(합계 1,000만 원)이 대상입니다. 개정 전에는 한 세대에서 한 명만 공제받을 수 있어 배우자 몫이 0원이었습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "언제, 어떤 서류로 신청하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "다음 연도 2월분 급여를 받기 전까지 회사에 소득·세액공제신고서와 함께 제출합니다. 서류는 ①주민등록표등본, ②임대차계약증서 사본, ③계좌이체 영수증이나 무통장입금증 등 월세 지급 증빙 세 가지입니다. 회사에 내지 못했거나 깜빡했다면 5월 종합소득세 확정신고에서 신청하거나, 이미 지난 해라면 5년 안에 경정청구로 돌려받을 수 있습니다. 근로자가 퇴사했다면 퇴직한 달 급여를 받기 전에 제출합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리랜서나 자영업자도 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 없습니다. 월세액 세액공제는 근로소득이 있는 근로자를 위한 제도입니다. 사업소득만 있는 프리랜서·자영업자는 대상이 아니고, 근로소득이 있으면서 사업소득이 함께 있는 경우에는 근로소득분으로만 신청할 수 있습니다. 다만 총급여 8,000만 원 이하 근로자라도 근로소득과 합산하는 종합소득금액이 7,000만 원을 넘으면 대상에서 빠지므로, 사업소득이 큰 부업이 있다면 함께 확인해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 급여·월세 정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 총급여, 월세, 면적 같은 입력값은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 이름·주민등록번호·주소를 넣는 칸도 없습니다. 그래서 회사에 내기 전에 내 조건으로 얼마가 나오는지 부담 없이 확인할 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 22호 — 월세 세액공제: 요건 체크리스트, 진단표, 대안 비교 */
+.rq { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rq__item { display: flex; align-items: flex-start; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; line-height: 1.55; color: var(--ink-2); cursor: pointer; }
+.rq__item input { flex: none; margin-top: 2px; width: 15px; height: 15px; accent-color: var(--accent); }
+.rq__t { display: block; font-weight: 600; color: var(--ink); }
+.rq__s { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+#sppanel { margin-top: 10px; padding: 14px 14px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm); }
+#sppanel[hidden] { display: none; }
+#sppanel .check { margin-top: 8px; }
+#f-year[hidden], #f-month[hidden] { display: none; }
+.diag { border-top: 1px solid var(--line); }
+.diag__row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 58px; gap: 4px 14px; align-items: baseline; padding: 11px 20px; border-bottom: 1px solid var(--line-soft); }
+.diag__row:last-child { border-bottom: 0; }
+.diag__no { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--faint); }
+.diag__k { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.diag__d { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
+.diag__v { justify-self: end; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.diag__row.is-pass .diag__v { color: var(--ok); }
+.diag__row.is-fail .diag__v { color: var(--warn); }
+.diag__row.is-fail .diag__k { color: var(--warn); }
+#diag-sum { border-bottom: 0; border-top: 1px solid var(--line); }
+.alt { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 14px 26px; padding: 16px 20px 4px; align-items: start; }
+.alt__verdict { font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+.alt__verdict b { color: var(--ink); font-weight: 650; }
+#alt-body td:first-child { white-space: normal; min-width: 148px; }
+#alt-body td:nth-child(2) { white-space: normal; text-align: left; font-size: 11.5px; color: var(--ink-2); }
+#diag, #matrix-body td, #alt-body td { word-break: keep-all; }
+.out-extra { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.out-extra .plain li { font-size: 12.5px; }
+#matrix th, #matrix td { text-align: right; }
+#matrix th:first-child, #matrix td:first-child { text-align: left; }
+#matrix td.num { font-size: 12px; }
+#howto, #faq, #main, #explain { scroll-margin-top: 72px; }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .alt__verdict { word-break: keep-all; }
+@media (max-width: 720px) {
+  .alt { grid-template-columns: 1fr; padding: 14px 16px 4px; }
+  .sec .tbl th, .sec .tbl td { white-space: normal; word-break: keep-all; line-height: 1.45; }
+  .sec .tbl td.num { white-space: nowrap; }
+  .sec .tbl th { font-size: 10.5px; }
+  .diag__row { grid-template-columns: 22px minmax(0, 1fr) 52px; gap: 4px 10px; padding: 10px 16px; }
+  .diag__k { font-size: 12.5px; }
+  #matrix td.num { font-size: 11px; }
+  #matrix th, #matrix td { padding: 8px 5px; }
+}
+@media (max-width: 420px) {
+  #matrix { font-size: 10.5px; }
+  #matrix th, #matrix td { padding: 7px 3px; }
+  #matrix td.num { font-size: 10px; }
+  #matrix .td-sub { font-size: 8.5px; }
+  .sec .tbl { font-size: 10.5px; }
+  .sec .tbl th, .sec .tbl td { padding: 7px 3px; }
+  #alt-body td:first-child { min-width: 96px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#money">돈·세금·부동산</a><span>/</span>
+      <span>22 월세 세액공제</span>
+    </nav>
+    <h1 class="h1">월세 100만 원이면,<br>세금 <em>170만 원</em>이 줄어듭니다.</h1>
+    <p class="lede">2026년 귀속 연말정산에서 총급여 <strong>8,000만 원 이하</strong> 무주택 세대라면, 1년에 낸 월세 중 <strong>1,000만 원까지</strong>의 <strong>17%</strong>(총급여 5,500만 원 초과는 15%)를 산출세액에서 직접 뺍니다. 최대 170만 원, 소득세가 줄면 지방소득세 10%도 함께 줄어 실질 <strong>187만 원</strong>입니다. 2026년부터는 주말부부 <strong>배우자도 각자 공제</strong>받을 수 있게 됐고(부부 합산 1,000만 원 한도), 자녀 3명 이상 가구는 주택 면적 요건이 <strong>100㎡</strong>로 넓어졌습니다. 총급여와 월세, 요건 몇 가지만 넣으면 내 몫이 바로 나옵니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>급여·월세·면적은 브라우저 안에서만.</b> 서버로 전송되지 않고 저장되지도 않습니다. 이름과 주민등록번호를 넣는 칸도 없습니다.</span></p>
+  </section>
+
+  <section class="wrap" aria-label="2026 월세 세액공제 계산기">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">2026년 귀속 월세액 세액공제</span>
+        <span class="ws__hint">총급여와 월세, 요건을 넣으면 공제액이 바로 나옵니다.</span>
+      </div>
+      <div class="calc">
+        <div class="calc__form">
+          <label class="fld" for="salary">
+            <span class="fld__label">연간 총급여 <span class="q">만 원</span></span>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="salary" type="text" inputmode="numeric" value="5,000" aria-label="연간 총급여 (만 원)">
+              <span class="suffix">만 원</span>
+            </div>
+            <div class="chips" style="margin-top:7px">
+              <button type="button" class="chip" data-salary="3000">3,000만</button>
+              <button type="button" class="chip" data-salary="4500">4,500만</button>
+              <button type="button" class="chip" data-salary="5500">5,500만</button>
+              <button type="button" class="chip" data-salary="6500">6,500만</button>
+              <button type="button" class="chip" data-salary="8000">8,000만</button>
+            </div>
+            <p class="fld__hint">원천징수영수증의 총급여입니다. 급여·상여·수당을 더하고 비과세 소득은 뺀 금액. 8,000만 원을 넘으면 공제 대상이 아닙니다.</p>
+          </label>
+
+          <label class="fld" for="comp">
+            <span class="fld__label">종합소득금액 <span class="q">선택 · 만 원</span></span>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="comp" type="text" inputmode="numeric" value="" placeholder="0" aria-label="종합소득금액 (만 원)">
+              <span class="suffix">만 원</span>
+            </div>
+            <p class="fld__hint">근로소득과 합산하는 사업·이자·배당·연금소득이 있으면 그 금액입니다. 4,500만 원을 넘으면 공제율이 15%로 내려가고, 7,000만 원을 넘으면 대상에서 빠집니다. 모르면 비워 두세요.</p>
+          </label>
+
+          <div class="fld">
+            <span class="fld__label">월세 입력 <span class="q">보증금·관리비 제외</span></span>
+            <div class="seg" role="group" aria-label="월세 입력 방식" id="rentmode">
+              <button type="button" data-v="month" aria-pressed="true">월세 × 개월</button>
+              <button type="button" data-v="year" aria-pressed="false">연간 총액</button>
+            </div>
+            <div class="fld2" style="margin-top:12px" id="f-month">
+              <label class="fld" for="rent" style="margin-top:0">
+                <span class="fld__label">월세 <span class="q">한 달</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="rent" type="text" inputmode="numeric" value="700,000" aria-label="월세 (한 달, 원)">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+              <label class="fld" for="months" style="margin-top:0">
+                <span class="fld__label">거주 개월 <span class="q">1~12</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="months" type="text" inputmode="numeric" maxlength="2" value="12" aria-label="거주 개월 수">
+                  <span class="suffix">개월</span>
+                </div>
+              </label>
+            </div>
+            <label class="fld" for="renty" id="f-year" hidden style="margin-top:12px">
+              <span class="fld__label">연간 월세 총액</span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="renty" type="text" inputmode="numeric" value="8,400,000" aria-label="연간 월세 총액 (원)">
+                <span class="suffix">원</span>
+              </div>
+            </label>
+            <div class="chips" style="margin-top:8px">
+              <button type="button" class="chip" data-rent="500000">월 50만</button>
+              <button type="button" class="chip" data-rent="700000">월 70만</button>
+              <button type="button" class="chip" data-rent="900000">월 90만</button>
+              <button type="button" class="chip" data-rent="1000000">월 100만</button>
+            </div>
+            <p class="fld__hint">월세로 실제 보낸 돈만 셉니다. 보증금, 관리비, 수도·가스·전기요금은 빠집니다. 중간에 이사했다면 낸 월세를 모두 더한 금액을 넣으세요.</p>
+          </div>
+
+          <div class="rq">
+            <p class="fld__label">공제 요건 <span class="q">12월 31일 기준</span></p>
+            <label class="rq__item" for="nohouse">
+              <input type="checkbox" id="nohouse" checked>
+              <span><span class="rq__t">무주택 세대입니다</span>
+              <span class="rq__s">본인·배우자·같이 사는 직계존비속과 형제자매 중 주택을 가진 사람이 없어야 합니다. 배우자와 따로 살아도 같은 세대로 봅니다.</span></span>
+            </label>
+            <label class="rq__item" for="moved">
+              <input type="checkbox" id="moved" checked>
+              <span><span class="rq__t">전입신고를 했고, 등본 주소가 계약서 주소와 같습니다</span>
+              <span class="rq__s">전입신고를 하지 않았거나 주소가 다르면 공제받을 수 없습니다. 실제로 살아야 합니다.</span></span>
+            </label>
+            <label class="rq__item" for="cname">
+              <input type="checkbox" id="cname" checked>
+              <span><span class="rq__t">계약은 본인 또는 기본공제대상자 명의입니다</span>
+              <span class="rq__s">배우자·자녀 등 기본공제대상자 명의로 계약하고 본인이 월세를 냈다면 공제받을 수 있습니다.</span></span>
+            </label>
+
+            <div class="fld">
+              <span class="fld__label">세대주 여부</span>
+              <select class="sel" id="head">
+                <option value="main" selected>무주택 세대의 세대주</option>
+                <option value="member">세대원 — 세대주는 주택 관련 공제를 받지 않음</option>
+                <option value="memberno">세대원 — 세대주가 주택 공제를 받고 있음</option>
+              </select>
+              <p class="fld__hint">세대원이어도 세대주가 월세·주택임차차입금·장기주택저당·청약저축 공제를 하나도 받지 않으면 공제받을 수 있습니다.</p>
+            </div>
+
+            <div class="fld">
+              <span class="fld__label">임차 주택 <span class="q">면적 또는 기준시가</span></span>
+              <div class="fld2">
+                <label class="fld" for="area" style="margin-top:0">
+                  <span class="fld__label">전용면적</span>
+                  <div class="unit-row">
+                    <input class="ipt ipt--num" id="area" type="text" inputmode="decimal" value="59" aria-label="전용면적 (제곱미터)">
+                    <span class="suffix">㎡</span>
+                  </div>
+                </label>
+                <label class="fld" for="region" style="margin-top:0">
+                  <span class="fld__label">지역</span>
+                  <select class="sel" id="region">
+                    <option value="metro" selected>수도권·도시지역</option>
+                    <option value="rural">읍·면 비도시지역</option>
+                  </select>
+                </label>
+              </div>
+              <label class="fld" for="price" style="margin-top:10px">
+                <span class="fld__label">기준시가 <span class="q">선택 · 만 원</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="price" type="text" inputmode="numeric" value="" placeholder="예: 32,000 (3억 2천만)" aria-label="주택 기준시가 (만 원)">
+                  <span class="suffix">만 원</span>
+                </div>
+              </label>
+              <label class="check" style="margin-top:10px"><input type="checkbox" id="multi3"><span>기본공제대상 자녀·손자녀가 3명 이상 — 면적 요건 100㎡</span></label>
+              <p class="fld__hint">국민주택규모(수도권·도시지역 85㎡, 읍·면 100㎡) 이하이거나 기준시가 4억 원 이하면 됩니다. 둘 중 하나만 넘으면 안 됩니다. 주거용 오피스텔·고시원은 포함되고 기숙사는 빠집니다.</p>
+            </div>
+
+            <label class="rq__item" for="spouse" style="margin-top:14px;border-bottom:0;padding-bottom:0">
+              <input type="checkbox" id="spouse">
+              <span><span class="rq__t">주말부부 — 배우자도 다른 지역에서 월세를 냅니다</span>
+              <span class="rq__s">2026년부터 세대주가 공제를 받아도 요건을 갖춘 배우자가 따로 공제받을 수 있습니다. 부부 합산 1,000만 원 한도.</span></span>
+            </label>
+            <div id="sppanel" hidden>
+              <div class="fld2">
+                <label class="fld" for="spsalary" style="margin-top:0">
+                  <span class="fld__label">배우자 총급여</span>
+                  <div class="unit-row">
+                    <input class="ipt ipt--num" id="spsalary" type="text" inputmode="numeric" value="5,000" aria-label="배우자 총급여 (만 원)">
+                    <span class="suffix">만 원</span>
+                  </div>
+                </label>
+                <label class="fld" for="sprent" style="margin-top:0">
+                  <span class="fld__label">배우자 월세</span>
+                  <div class="unit-row">
+                    <input class="ipt ipt--num" id="sprent" type="text" inputmode="numeric" value="600,000" aria-label="배우자 월세 (한 달, 원)">
+                    <span class="suffix">원</span>
+                  </div>
+                </label>
+                <label class="fld" for="spmonths" style="margin-top:0">
+                  <span class="fld__label">배우자 거주 개월</span>
+                  <div class="unit-row">
+                    <input class="ipt ipt--num" id="spmonths" type="text" inputmode="numeric" maxlength="2" value="12" aria-label="배우자 거주 개월 수">
+                    <span class="suffix">개월</span>
+                  </div>
+                </label>
+              </div>
+              <label class="check"><input type="checkbox" id="spdist" checked><span>배우자는 세대주와 다른 시·군·구에 살고 있습니다</span></label>
+              <label class="check"><input type="checkbox" id="spnohouse" checked><span>배우자와 같이 사는 직계존·비속 등이 모두 무주택입니다</span></label>
+            </div>
+
+            <div class="rowbtns">
+              <button type="button" class="btn btn--ghost btn--sm" id="sample">예시값으로</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="reset">초기화</button>
+            </div>
+
+            <div class="static-note static-note--warn" id="rwarn" style="display:none;margin-top:18px"></div>
+          </div>
+        </div>
+
+        <div class="calc__out">
+          <div class="out-lead">
+            <span class="out-k">2026년 귀속 예상 세액공제 · 본인 + 배우자</span>
+            <span class="out-big" id="rbig">—<small>원</small></span>
+            <p class="out-sub" id="rsub">—</p>
+          </div>
+          <div class="kv" id="rkv"></div>
+          <div class="acts">
+            <button type="button" class="btn btn--sm" id="copy-btn">결과 요약 복사</button>
+            <span id="copy-note" style="font-size:12px;color:var(--muted)"></span>
+          </div>
+          <p class="calc__note">세액공제는 산출세액에서 직접 빼는 금액입니다. 낼 세금이 공제액보다 적으면 실제 환급은 그만큼 줄어들고, 남은 금액은 다음 해로 넘어가지 않습니다.</p>
+          <div class="out-extra">
+            <p class="fld__label">연말정산 때 회사에 내는 서류</p>
+            <ul class="plain">
+              <li>주민등록표등본 — 전입신고 주소와 세대 구성</li>
+              <li>임대차계약증서 사본 — 계약 명의와 임차 기간</li>
+              <li>계좌이체 영수증 — 월세를 보낸 금액과 날짜</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>계산 기준.</b> 2026년 귀속(2026. 1. 1.~12. 31. 지급분, 2027년 1~2월 연말정산) · 조세특례제한법 제95조의2(2025. 12. 23. 개정, 2026. 1. 1. 이후 지급분부터)와 같은 법 시행령 제95조. 지방소득세는 소득세액의 10%로 함께 줄어드는 것을 반영했습니다.</span></p>
+  </section>
+
+  <section class="wrap sec" aria-label="요건 진단과 대안 비교" style="border-top:0;padding-top:8px">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">요건 진단</span>
+        <span class="ws__hint">한 줄이라도 미충족이면 세액공제는 0원입니다.</span>
+      </div>
+      <ul class="diag" id="diag"></ul>
+      <p class="sched-note" id="diag-sum">—</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">세액공제 vs 현금영수증 소득공제</span>
+        <span class="ws__hint">같은 월세, 두 방식입니다. 중복은 안 됩니다.</span>
+      </div>
+      <div class="alt">
+        <label class="fld" for="mrate" style="margin-top:0">
+          <span class="fld__label">내 한계세율 <span class="q">지방소득세 포함</span></span>
+          <select class="sel" id="mrate">
+            <option value="6.6">6.6% — 과세표준 1,400만 원 이하</option>
+            <option value="16.5" selected>16.5% — 1,400만 ~ 5,000만 원</option>
+            <option value="26.4">26.4% — 5,000만 ~ 8,800만 원</option>
+          </select>
+          <p class="fld__hint">현금영수증 소득공제는 소득공제라서 이 세율만큼만 세금이 줄어듭니다. 총급여 5,000만 원 안팎이면 16.5%입니다.</p>
+        </label>
+        <p class="alt__verdict" id="alt-verdict">—</p>
+      </div>
+      <div class="tbl-wrap" style="margin-top:12px;border:0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="alt-body-wrap">
+          <thead>
+            <tr><th>방식</th><th>계산</th><th>예상 절세</th></tr>
+          </thead>
+          <tbody id="alt-body"></tbody>
+        </table>
+      </div>
+      <p class="sched-note" id="alt-note">—</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">총급여·월세별 세액공제</span>
+        <span class="ws__hint">12개월 기준, 지방소득세를 빼기 전 세액공제입니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl tbl--fit" id="matrix">
+          <thead>
+            <tr><th>총급여</th><th>월 50만</th><th>월 70만</th><th>월 90만</th><th>월 100만</th></tr>
+          </thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <p class="sched-note">월 90만·100만 원은 12개월이면 1,080만·1,200만 원이라 1,000만 원 한도가 적용된 값입니다. 지방소득세를 포함한 실질 절감은 이 금액의 1.1배입니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">원천징수영수증과 임대차계약서만 있으면 3분입니다. 모르는 칸은 비워 두어도 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>총급여를 확인한다</h3>
+        <p>원천징수영수증의 총급여입니다. 8,000만 원 이하인지가 첫 번째 관문입니다. 근로소득 외에 사업·이자·배당소득이 있다면 종합소득금액도 함께 넣으세요. 7,000만 원을 넘으면 대상에서 빠집니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>1년에 낸 월세를 넣는다</h3>
+        <p>월세 × 거주 개월로 넣거나, 연간 총액을 바로 넣을 수 있습니다. 보증금·관리비·공과금은 빼고 월세만 셉니다. 1,000만 원을 넘는 부분은 공제되지 않으니 결과에서 초과분을 확인하세요.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>요건 세 가지를 체크한다</h3>
+        <p>무주택 세대인지, 전입신고 주소가 계약서와 같은지, 계약이 본인이나 기본공제대상자 명의인지입니다. 이 셋 중 하나만 어긋나도 공제는 0원이 됩니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>세대주인지 고른다</h3>
+        <p>세대원이라도 세대주가 월세·주택임차차입금·장기주택저당·청약저축 공제를 받지 않으면 공제받을 수 있습니다. 세대주가 이미 받고 있으면 대상이 아닙니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>주택 면적과 기준시가를 넣는다</h3>
+        <p>전용 85㎡(읍·면 100㎡) 이하이거나 기준시가 4억 원 이하면 됩니다. 자녀가 3명 이상이면 100㎡까지 인정됩니다. 둘 중 하나만 만족해도 되니, 면적이 넘는다면 기준시가를 넣어 보세요.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>주말부부라면 배우자 칸을 켠다</h3>
+        <p>2026년부터는 세대주와 배우자가 각자 공제받을 수 있습니다. 배우자 총급여와 월세, 다른 시·군·구 거주 여부를 넣으면 부부 합산 1,000만 원 한도 안에서 배우자 몫이 계산됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">계산식과 기준</h2>
+      <p class="sec__note">도구가 쓰는 식과 근거를 그대로 적어 둡니다. 숫자가 이상하면 여기서 확인하세요.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">공제 대상 월세액</span><span class="formulas__f">min(연간 지급 월세, 1,000만 원) <span style="color:var(--muted)">부부가 모두 받으면 합계 기준</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">공제율</span><span class="formulas__f">총급여 5,500만 원 이하 <b>이면서</b> 종합소득 4,500만 원 이하 → 17% · 그 외 대상자 → 15%</span></li>
+      <li class="formulas__row"><span class="formulas__k">세액공제액</span><span class="formulas__f">공제 대상 월세 × 공제율 <span style="color:var(--muted)">(원 미만 버림)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">지방소득세 포함 절감</span><span class="formulas__f">세액공제액 + 세액공제액 × 10%</span></li>
+      <li class="formulas__row"><span class="formulas__k">배우자 공제 대상</span><span class="formulas__f">min(배우자 월세, 1,000만 원 − 본인 공제 대상 월세)</span></li>
+      <li class="formulas__row"><span class="formulas__k">현금영수증 소득공제</span><span class="formulas__f">연간 월세 × 30% → 예상 절세 = 소득공제 × 한계세율</span></li>
+    </ul>
+    <p class="fld__hint" style="margin-top:12px">공제율은 공제받는 사람의 총급여로 판단하고, 부부 합산이 아닙니다. 배우자가 따로 공제받을 때는 배우자 본인의 총급여로 배우자 몫의 공제율을 정합니다. 세액공제는 산출세액에서 빼는 방식이라 소득공제와 계산이 다르고, 산출세액이 공제액보다 적으면 실제 환급은 산출세액만큼입니다.</p>
+
+    <div class="rates">
+      <p class="fld__label">계산에 넣은 기준 (2026년 귀속)</p>
+      <ul class="rates__list">
+        <li><span>총급여 요건</span><b>8,000만 원 이하</b></li>
+        <li><span>종합소득금액 요건</span><b>7,000만 원 이하</b></li>
+        <li><span>17% 구간 — 총급여</span><b>5,500만 원 이하</b></li>
+        <li><span>17% 구간 — 종합소득</span><b>4,500만 원 이하</b></li>
+        <li><span>15% 구간</span><b>위 요건을 넘는 대상자</b></li>
+        <li><span>월세 공제 한도</span><b>연 1,000만 원</b></li>
+        <li><span>최대 세액공제</span><b>170만 / 150만 원</b></li>
+        <li><span>지방소득세 포함 최대</span><b>187만 / 165만 원</b></li>
+        <li><span>주택 면적</span><b>85㎡ (읍·면 100㎡)</b></li>
+        <li><span>다자녀 3명 이상</span><b>100㎡</b></li>
+        <li><span>주택 기준시가</span><b>4억 원 이하</b></li>
+        <li><span>현금영수증 소득공제율</span><b>30%</b></li>
+      </ul>
+      <p class="fld__hint">근거: 조세특례제한법 제95조의2(월세액에 대한 세액공제), 같은 법 시행령 제95조(공제 요건·주택 범위). 2026년 개정 사항은 조세특례제한법 부칙(법률 제21223호, 2025. 12. 23.)에 따라 2026년 1월 1일 이후 지급하는 월세액부터 적용됩니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="table-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="table-h">2026년 기준표</h2>
+      <p class="sec__note">공제율·한도·주택 요건·서류를 한 장에 모았습니다. 계산기 없이 대조할 때 쓰세요.</p>
+    </div>
+
+    <p class="fld__label">총급여별 공제율과 최대 공제액</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>총급여</th><th>종합소득금액</th><th>공제율</th><th>월세 1,000만 원 기준</th><th>지방소득세 포함</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>5,500만 원 이하</td><td class="num">4,500만 원 이하</td><td class="num">17%</td><td class="num">1,700,000 원</td><td class="num">1,870,000 원</td></tr>
+          <tr><td>5,500만 원 초과 ~ 8,000만 원</td><td class="num">7,000만 원 이하</td><td class="num">15%</td><td class="num">1,500,000 원</td><td class="num">1,650,000 원</td></tr>
+          <tr><td>8,000만 원 초과</td><td class="num">—</td><td class="num">대상 아님</td><td class="num">0 원</td><td class="num">0 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">총급여가 5,500만 원 이하여도 근로소득과 합산하는 종합소득금액이 4,500만 원을 넘으면 15%입니다. 두 조건을 모두 만족해야 17%입니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">공제 대상 주택</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>구분</th><th>면적 요건</th><th>기준시가</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>일반 가구</td><td class="num">전용 85㎡ 이하 (읍·면 100㎡)</td><td class="num">또는 4억 원 이하</td></tr>
+          <tr><td>기본공제대상 자녀 3명 이상</td><td class="num">전용 100㎡ 이하</td><td class="num">또는 4억 원 이하</td></tr>
+          <tr><td>주거용 오피스텔·고시원</td><td class="num">같은 요건 적용</td><td class="num">같은 요건 적용</td></tr>
+          <tr><td>기숙사</td><td class="num">해당 없음</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">면적과 기준시가 중 하나만 충족하면 됩니다. 기준시가는 계약일을 기준으로 판단합니다. 면적 요건은 전용면적이고, 계약면적이나 공급면적이 아닙니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">2026년에 달라진 두 가지</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>항목</th><th>2025년 귀속까지</th><th>2026년 귀속</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>주말부부<br>배우자 공제</td><td>한 세대에서 한 명만 공제<br>(세대주가 받으면 배우자 0원)</td><td>요건을 갖춘 배우자도 각자 공제<br>부부 합산 1,000만 원 한도</td></tr>
+          <tr><td>다자녀<br>면적 요건</td><td>전용 85㎡ 이하<br>(읍·면 100㎡)</td><td>자녀 3명 이상이면 100㎡ 이하</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">두 개정 모두 2026년 1월 1일 이후 지급하는 월세액부터 적용됩니다. 배우자 별도 공제는 배우자도 총급여 8,000만 원 이하이고, 세대주와 다른 시·군·구에 살며, 배우자와 동거하는 직계존·비속 등이 무주택이어야 합니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">연말정산 제출 서류</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead>
+          <tr><th>서류</th><th>확인하는 것</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>주민등록표등본</td><td>전입신고 주소, 세대 구성, 세대주 여부</td></tr>
+          <tr><td>임대차계약증서 사본</td><td>계약 주소, 계약 명의, 임차 기간</td></tr>
+          <tr><td>계좌이체 영수증·무통장입금증</td><td>월세를 실제로 지급한 금액과 시기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">현금영수증을 발급받았다면 그것으로 갈음할 수 있습니다. 다만 현금영수증으로 소득공제를 받은 월세는 세액공제와 중복되지 않으므로, 어느 쪽으로 신고했는지 회사에 알려야 합니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">숫자로 보는 예시</h2>
+      <p class="sec__note">모두 이 도구에 그대로 넣으면 같은 값이 나옵니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>총급여 5,000만 원 · 월세 70만 원 — 1,428,000원</h3>
+        <p>1년에 낸 월세는 840만 원입니다. 총급여가 5,500만 원 이하라 공제율 17%가 적용되고, 840만 × 17% = 1,428,000원이 세액공제됩니다. 지방소득세 142,800원이 함께 줄어 실제 절감은 1,570,800원, 월로 나누면 130,900원입니다.</p>
+        <p>1,000만 원 한도까지 160만 원이 남아 있습니다. 월세가 올라 연 1,000만 원을 넘기면 그 초과분에는 공제가 붙지 않으니, 남은 한도를 넘는 월세는 현금영수증 소득공제 쪽으로 돌릴 수 있는지도 함께 보세요(중복은 안 되지만 구간을 나눌 수는 있습니다).</p>
+      </article>
+      <article>
+        <h3>총급여 6,000만 원 · 월세 90만 원 — 한도에 걸려 1,500,000원</h3>
+        <p>12개월이면 1,080만 원이지만 공제 대상은 1,000만 원까지입니다. 총급여가 5,500만 원을 넘어 공제율은 15%, 1,000만 × 15% = 1,500,000원입니다. 지방소득세를 포함하면 1,650,000원이 절감됩니다.</p>
+        <p>한도를 넘은 80만 원은 공제되지 않아 15% 기준 12만 원을 놓친 셈입니다. 월세가 90만 원을 넘어간다면 1,000만 원 한도가 이미 꽉 찼다는 뜻이니, 남은 금액은 카드 소득공제 쪽에서 확인하는 편이 낫습니다.</p>
+      </article>
+      <article>
+        <h3>총급여 8,000만 원과 8,001만 원 — 1원 차이로 1,080,000원</h3>
+        <p>총급여 8,000만 원, 월세 60만 원(연 720만 원)이면 15%가 적용돼 1,080,000원(지방 포함 1,188,000원)입니다. 그런데 총급여가 8,001만 원이면 대상에서 빠져 0원이 됩니다. 기준은 '이하'라서 8,000만 원까지는 되고, 1원이라도 넘으면 안 됩니다.</p>
+        <p>이때 남는 방법이 월세 현금영수증 소득공제입니다. 720만 원의 30%인 216만 원이 소득공제되고, 한계세율 26.4%를 곱하면 약 570,240원이 줄어듭니다. 세액공제만 못하지만 0원보다는 낫습니다.</p>
+      </article>
+      <article>
+        <h3>주말부부 — 본인 1,428,000원 + 배우자 240,000원</h3>
+        <p>본인 총급여 5,000만 원에 월세 70만 원(840만 원), 배우자 총급여 6,000만 원에 월세 60만 원(720만 원)이고, 배우자가 다른 시·군·구에 살며 배우자 쪽 세대도 무주택이라면 두 사람이 각자 공제받습니다.</p>
+        <p>본인은 840만 × 17% = 1,428,000원입니다. 배우자는 부부 합산 1,000만 원 한도에서 본인 몫 840만 원을 뺀 160만 원까지만 대상이라 160만 × 15% = 240,000원입니다. 합계 1,668,000원, 지방소득세를 포함하면 1,834,800원입니다. 개정 전이라면 배우자 몫은 0원이었습니다.</p>
+      </article>
+      <article>
+        <h3>자녀 3명 · 전용 95㎡ — 1,440,000원, 일반 가구라면 0원</h3>
+        <p>총급여 6,500만 원, 월세 80만 원(연 960만 원)에 전용 95㎡ 아파트, 기준시가 5억 원이라고 해보겠습니다. 일반 가구라면 85㎡도 넘고 4억 원도 넘어 공제 대상이 아닙니다. 그런데 기본공제대상 자녀가 3명 이상이면 2026년부터 면적 요건이 100㎡로 넓어져 대상이 됩니다.</p>
+        <p>960만 × 15% = 1,440,000원, 지방소득세를 포함하면 1,584,000원입니다. 자녀 수는 20세 이하이면서 소득금액 100만 원 이하이고 다른 사람의 기본공제를 받지 않는 자녀·손자녀를 셉니다.</p>
+      </article>
+      <article>
+        <h3>유주택이거나 전입신고를 안 했다면 — 0원</h3>
+        <p>월세를 냈더라도 12월 31일 기준으로 본인이나 배우자, 같이 사는 직계존비속이 주택을 가지고 있으면 공제받을 수 없습니다. 연중에 주택을 샀다가 팔았더라도 연말 기준으로 유주택이면 그 해 전체가 대상이 아닙니다.</p>
+        <p>전입신고를 하지 않았거나 등본 주소와 계약서 주소가 다를 때도 마찬가지입니다. 이 경우에는 월세 현금영수증 소득공제(30%)를 확인하세요. 다만 총급여의 25% 문턱을 넘는 사용액에만 적용되므로, 카드 사용액이 적다면 효과가 없을 수도 있습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 부분을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>12월 31일 기준</b>입니다. 연중에 주택을 취득해 연말에 유주택이면 그 해 월세 전부가 대상이 아닙니다. 반대로 연중에 주택을 팔아 연말에 무주택이면 그 해 전체가 대상입니다.</li>
+      <li><b>배우자 주택도 포함</b>됩니다. 세대를 분리해 살아도 배우자는 같은 세대로 보므로, 배우자가 주택을 가지고 있으면 공제받을 수 없습니다.</li>
+      <li><b>세대원 공제</b>는 세대주가 월세·주택임차차입금·장기주택저당·청약저축 공제를 하나도 받지 않을 때만 됩니다. 세대주가 하나라도 받으면 세대원은 대상이 아닙니다.</li>
+      <li><b>산출세액 한도</b>가 있습니다. 세액공제는 산출세액에서 빼는 방식이라, 낼 세금이 공제액보다 적으면 실제 환급은 산출세액까지만입니다. 남은 공제액은 사라집니다.</li>
+      <li><b>중복 공제 불가</b>입니다. 월세 세액공제를 받은 금액은 신용카드 등 소득공제(현금영수증 30%)에서 빠지고, 주택임차차입금 원리금상환액·장기주택저당차입금 이자상환액 공제와도 함께 받을 수 없습니다.</li>
+      <li><b>월세만</b> 셉니다. 보증금, 관리비, 공과금, 인터넷 요금은 빠집니다. 임대인의 사업자등록 여부는 공제와 무관하지만, 지급 사실을 증명할 이체 내역은 있어야 합니다.</li>
+      <li><b>실거주가 필요</b>합니다. 전입신고만 옮기고 실제로 살지 않으면 공제받을 수 없습니다. 자녀 유학용 오피스텔을 부모가 임차한 경우처럼 본인이 거주하지 않는 경우도 대상이 아닙니다.</li>
+      <li><b>부부 합산 1,000만 원</b>입니다. 본인과 배우자가 각자 공제받아도 두 사람의 공제 대상 월세를 합쳐 1,000만 원을 넘을 수 없고, 넘는 금액은 배우자 몫에서 먼저 뺍니다.</li>
+      <li><b>근로소득자만</b> 대상입니다. 사업소득만 있는 프리랜서·자영업자는 받을 수 없습니다. 근로소득과 사업소득이 함께 있으면 근로소득분으로만 신청합니다.</li>
+      <li><b>놓쳤다면 5년</b>입니다. 회사에 제출하지 못했으면 5월 종합소득세 확정신고에서 신청하거나, 지난 해라면 5년 안에 경정청구로 돌려받을 수 있습니다.</li>
+      <li><b>2026년 귀속 기준</b>입니다. 2027년 이후 공제율·한도·요건이 바뀌면 결과가 달라집니다. 해마다 국세청 연말정산 안내로 확인하세요.</li>
+      <li><b>이 도구는 추정치</b>입니다. 회사의 원천징수 방식, 다른 소득공제·세액공제와의 관계, 결정세액에 따라 실제 환급액은 달라집니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>월세 세액공제로 얼마를 돌려받나요?</summary>
+        <p class="faq__a">1년에 낸 월세 중 1,000만 원까지의 17%(총급여 5,500만 원 초과 구간은 15%)입니다. 최대 170만 원, 15% 구간은 150만 원이고, 소득세가 줄면 그 10%인 지방소득세도 함께 줄어 실제 절감은 각각 187만 원·165만 원이 됩니다. 월세 100만 원을 12개월 내면 연 1,200만 원이지만 공제 대상은 1,000만 원까지라 170만 원이 상한입니다. 월세 70만 원(연 840만 원)이고 총급여 5,000만 원이면 840만 × 17% = 1,428,000원, 지방소득세를 포함하면 1,570,800원입니다.</p>
+      </details>
+      <details>
+        <summary>총급여가 8,000만 원을 넘으면 정말 못 받나요?</summary>
+        <p class="faq__a">받을 수 없습니다. 월세액 세액공제는 총급여 8,000만 원 이하(근로소득과 합산하는 종합소득금액 7,000만 원 이하)인 근로소득자만 대상입니다. 판단은 부부 합산이 아니라 공제받는 사람 본인의 총급여로 하고, 8,000만 원을 1원이라도 넘으면 전액 해당 없음입니다. 경계에 있다면 원천징수영수증의 총급여를 먼저 확인하세요. 2024년 귀속부터 7,000만 원에서 8,000만 원으로 올라간 기준입니다.</p>
+      </details>
+      <details>
+        <summary>2026년에 무엇이 달라졌나요?</summary>
+        <p class="faq__a">두 가지입니다. 첫째, 세대주가 공제를 받아도 요건을 갖춘 배우자가 따로 공제받을 수 있게 됐습니다. 배우자도 총급여 8,000만 원 이하이고, 세대주와 다른 시·군·구에 살며, 배우자와 동거하는 직계존·비속 등이 무주택이어야 합니다. 이때 부부가 공제받는 월세액을 합쳐 연 1,000만 원이 한도이고, 넘는 금액은 배우자 몫에서 뺍니다. 둘째, 기본공제대상 자녀가 3명 이상인 가구는 주택 면적 요건이 85㎡에서 100㎡로 넓어졌습니다. 두 개정 모두 2026년 1월 1일 이후 지급하는 월세액부터 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>세대원도 받을 수 있나요?</summary>
+        <p class="faq__a">받을 수 있습니다. 세대주가 월세액 세액공제, 주택임차차입금 원리금상환액 소득공제, 장기주택저당차입금 이자상환액 소득공제, 주택마련저축 소득공제를 하나도 받지 않는 경우에는 그 세대의 세대원이 대신 공제받을 수 있습니다. 반대로 세대주가 이 중 하나를 이미 받고 있으면 세대원은 공제 대상이 아닙니다. 세대주가 부모님이고 부모님이 주택 관련 공제를 받지 않는다면, 자녀가 세대원으로서 월세 공제를 받을 수 있다는 뜻입니다.</p>
+      </details>
+      <details>
+        <summary>부모님 집에 세대원으로 살면서 따로 월세를 내면요?</summary>
+        <p class="faq__a">부모님이 주택을 가지고 있다면 무주택 세대 요건이 깨져 공제받을 수 없습니다. 무주택 여부는 본인만 보는 것이 아니라 배우자, 같은 주소나 거소에서 생계를 같이하는 직계존비속(그 배우자 포함)과 형제자매의 주택을 모두 합쳐서 판단합니다. 세대를 분리했더라도 배우자가 주택을 가지고 있으면 같은 세대로 보아 공제 대상이 아닙니다. 반대로 부모님이 전세나 월세로 살아 무주택이라면, 세대주가 주택 관련 공제를 받지 않는 조건에서 세대원 공제가 가능합니다.</p>
+      </details>
+      <details>
+        <summary>전입신고를 안 하면 못 받나요?</summary>
+        <p class="faq__a">못 받습니다. 주민등록표등본상 주소와 임대차계약증서의 주소가 같아야 하고, 공제받는 근로자가 그 집에 실제로 거주해야 합니다. 월세를 냈더라도 전입신고를 하지 않았거나 다른 곳에 주소를 두고 있으면 공제 대상이 아닙니다. 부모가 타지에 사는 자녀의 오피스텔 월세를 대신 내주는 경우에도, 부모가 그 집에 전입해 살지 않으면 공제받을 수 없습니다.</p>
+      </details>
+      <details>
+        <summary>오피스텔·고시원·기숙사도 되나요?</summary>
+        <p class="faq__a">주거용 오피스텔과 고시원은 포함됩니다. 2017년 1월 1일 이후 임차분부터 고시원도 공제 대상이 됐습니다. 다만 학교 기숙사는 주택으로 보지 않아 공제 대상이 아닙니다. 오피스텔은 주거용이어야 하고, 사무실로 쓰는 오피스텔은 해당되지 않습니다. 어느 쪽이든 국민주택규모(85㎡, 읍·면 100㎡) 이하이거나 기준시가 4억 원 이하 요건은 똑같이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>월세 현금영수증 소득공제와 같이 받을 수 있나요?</summary>
+        <p class="faq__a">같이 받을 수 없습니다. 월세액 세액공제를 받은 월세는 신용카드 등 소득공제(현금영수증 30%)에서 빼야 합니다. 같은 지출로 두 번 혜택을 받을 수 없기 때문입니다. 하나를 고르면 다른 하나는 포기하는 구조이고, 한 해에 두 방식을 섞는 것은 세액공제를 받지 않은 월세분에 한해 가능합니다. 신고할 때 어느 쪽으로 처리했는지 회사에 정확히 알려야 나중에 가산세 문제가 생기지 않습니다.</p>
+      </details>
+      <details>
+        <summary>세액공제와 현금영수증 소득공제 중 어느 쪽이 유리한가요?</summary>
+        <p class="faq__a">요건을 채운다면 세액공제가 거의 항상 유리합니다. 세액공제는 월세의 15~17%를 산출세액에서 직접 빼지만, 현금영수증 소득공제는 월세의 30%를 소득공제한 뒤 한계세율(6.6~26.4%)을 곱한 만큼만 세금이 줄기 때문입니다. 총급여 5,000만 원대(한계세율 16.5%)라면 30% × 16.5% = 4.95%로, 세액공제 17%의 3분의 1 수준입니다. 다만 유주택·전입 미신고·면적 초과로 세액공제 요건을 못 채웠다면 현금영수증 소득공제가 남은 방법입니다.</p>
+      </details>
+      <details>
+        <summary>보증금이나 관리비도 공제 대상인가요?</summary>
+        <p class="faq__a">아닙니다. 월세액 세액공제 대상은 임차료 중 실제로 지급한 월세입니다. 보증금, 관리비, 수도·가스·전기요금, 인터넷 요금은 빠집니다. 월세를 12개월 내지 않고 10개월만 냈다면 낸 10개월분만 셉니다. 임대인에게 지급한 사실을 증명할 수 있어야 하므로 계좌이체 내역이나 현금영수증을 남겨 두세요. 현금으로 내고 영수증이 없으면 공제를 받기 어렵습니다.</p>
+      </details>
+      <details>
+        <summary>이사해서 월세가 바뀌면 어떻게 계산하나요?</summary>
+        <p class="faq__a">한 해에 낸 월세를 모두 합쳐 계산합니다. 1~6월에 A주택에서 월 60만 원, 7~12월에 B주택에서 월 80만 원을 냈다면 360만 + 480만 = 840만 원이 대상입니다. 다만 두 집 모두 각각 무주택 요건, 전입신고, 면적·기준시가 요건을 충족해야 하고, 두 집 모두에 전입신고를 했어야 합니다. 합계가 1,000만 원을 넘으면 1,000만 원까지만 공제됩니다. 이사한 해에는 주민등록초본으로 전입 이력을 함께 준비하면 확인이 빠릅니다.</p>
+      </details>
+      <details>
+        <summary>주말부부는 어떻게 공제받나요?</summary>
+        <p class="faq__a">2026년 귀속부터 세대주와 배우자가 각자 공제받을 수 있습니다. 배우자 쪽 요건은 배우자도 총급여 8,000만 원 이하 근로소득자이고, 세대주와 다른 시·군·구에 거주하며, 배우자와 동거하는 직계존·비속 등이 무주택인 경우입니다. 부부가 공제받는 월세액 합계는 연 1,000만 원이 한도이고, 넘는 금액은 배우자 몫에서 먼저 뺍니다. 예를 들어 본인 월세 840만 원, 배우자 월세 720만 원이면 본인 840만 원 전액과 배우자 160만 원(합계 1,000만 원)이 대상입니다. 개정 전에는 한 세대에서 한 명만 공제받을 수 있어 배우자 몫이 0원이었습니다.</p>
+      </details>
+      <details>
+        <summary>언제, 어떤 서류로 신청하나요?</summary>
+        <p class="faq__a">다음 연도 2월분 급여를 받기 전까지 회사에 소득·세액공제신고서와 함께 제출합니다. 서류는 ①주민등록표등본, ②임대차계약증서 사본, ③계좌이체 영수증이나 무통장입금증 등 월세 지급 증빙 세 가지입니다. 회사에 내지 못했거나 깜빡했다면 5월 종합소득세 확정신고에서 신청하거나, 이미 지난 해라면 5년 안에 경정청구로 돌려받을 수 있습니다. 근로자가 퇴사했다면 퇴직한 달 급여를 받기 전에 제출합니다.</p>
+      </details>
+      <details>
+        <summary>프리랜서나 자영업자도 받을 수 있나요?</summary>
+        <p class="faq__a">받을 수 없습니다. 월세액 세액공제는 근로소득이 있는 근로자를 위한 제도입니다. 사업소득만 있는 프리랜서·자영업자는 대상이 아니고, 근로소득이 있으면서 사업소득이 함께 있는 경우에는 근로소득분으로만 신청할 수 있습니다. 다만 총급여 8,000만 원 이하 근로자라도 근로소득과 합산하는 종합소득금액이 7,000만 원을 넘으면 대상에서 빠지므로, 사업소득이 큰 부업이 있다면 함께 확인해야 합니다.</p>
+      </details>
+      <details>
+        <summary>입력한 급여·월세 정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 총급여, 월세, 면적 같은 입력값은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 이름·주민등록번호·주소를 넣는 칸도 없습니다. 그래서 회사에 내기 전에 내 조건으로 얼마가 나오는지 부담 없이 확인할 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">연말정산과 집 구하기에서 함께 열어 보는 계산기입니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../20-card-deduction-calc/">
+        <span class="row__no">20</span>
+        <span class="row__name">2026 연말정산 카드 소득공제 계산기</span>
+        <span class="row__desc">신용카드 15%·체크 30%·전통시장 40%, 남은 12월 전략</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">4대보험·소득세 빼고 통장에 들어오는 돈</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../08-realestate-calc/">
+        <span class="row__no">08</span>
+        <span class="row__name">전월세 전환율 · 중개수수료 계산기</span>
+        <span class="row__desc">전세↔월세 환산과 중개보수 상한</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 롱스네이크 DAILY TOOLS
 
-브라우저에서만 동작하는 무료 유틸리티 21종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
+브라우저에서만 동작하는 무료 유틸리티 22종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
 - 라이브: https://jackdinealkim.github.io/daily-tools/
 - 저장소: https://github.com/JackDinealKIM/daily-tools
@@ -52,6 +52,8 @@ privacy.html                       개인정보 처리방침
 20-card-deduction-calc/app.js
 21-car-tax-calc/index.html         2026 자동차세(차령 경감·연납 할인)·자동차 취득세
 21-car-tax-calc/app.js
+22-rent-tax-credit/index.html     2026 월세액 세액공제(17%·15%·1,000만 원 한도·요건 진단)
+22-rent-tax-credit/app.js
 assets/css/tools.css               공용 스타일 (화이트 + 딥 블루)
 assets/fonts/*.woff2               Pretendard 가변 폰트 (한글 서브셋)
 assets/vendor/pdf-lib.min.js       PDF 처리 (pdf-lib 1.17.1, MIT)
