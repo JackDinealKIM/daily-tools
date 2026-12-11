@@ -371,7 +371,10 @@
     /* 판정 */
     var d1 = s1.total - best.total, d2 = s2.total - best.total;
     var vEl = $("#verdict"), vn = $("#verdict-n");
-    if (d1 === 0 && d2 === 0) {
+    if (!inp.hGross && !inp.wGross) {
+      vEl.innerHTML = "총급여를 넣으면 세 가지 배분을 <b>비교</b>합니다.";
+      vn.textContent = "두 사람 총급여가 모두 0원이라 비교할 세금이 없습니다.";
+    } else if (d1 === 0 && d2 === 0) {
       vEl.innerHTML = "세 가지 배분의 부부 합산 결정세액이 모두 <b>" + won(total) + "원</b>으로 같습니다.";
       vn.textContent = "두 사람의 한계세율과 남은 세금이 비슷해, 부양가족을 어디에 올려도 결과가 같습니다. 이럴 때는 신고서를 쓰기 쉬운 쪽으로 정하면 됩니다.";
     } else {
@@ -445,6 +448,10 @@
   }
 
   function renderReasons(inp, res) {
+    if (!inp.hGross && !inp.wGross) {
+      $("#reasons").innerHTML = "<li>두 사람 총급여를 넣으면 어느 쪽에 무엇을 올리는 게 유리한지, 계산에서 나온 이유가 여기에 나옵니다.</li>";
+      return;
+    }
     var best = res.best, s1 = res.scenarios.s1, s2 = res.scenarios.s2;
     var hd = best.hd, wd = best.wd, out = [];
 
@@ -579,6 +586,10 @@
   }
 
   function renderPlan(inp, res) {
+    if (!inp.hGross && !inp.wGross) {
+      $("#plan").innerHTML = "<li><span class=\"no\">01</span><div><b>총급여를 넣어 주세요</b><p>부부 총급여와 부양가족, 의료비, 카드 사용액을 넣으면 12월에 카드를 누구 이름으로 써야 하는지, 병원비를 누구 카드로 결제해야 하는지 계산해서 알려 드립니다.</p></div></li>";
+      return;
+    }
     var best = res.best;
     var plan = [];
     var hKids = best.alloc.c8 + best.alloc.cY;
