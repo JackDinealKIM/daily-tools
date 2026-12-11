@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 맞벌이 부부 연말정산 절세 계산기 | 부양가족·의료비 몰아주기 시뮬레이터 | 롱스네이크</title>
+<meta name="description" content="2026년 귀속 연말정산 기준. 맞벌이 부부가 자녀·부모님 기본공제와 의료비를 어느 쪽 이름으로 올리느냐에 따라 부부 합산 결정세액이 얼마나 달라지는지 세 가지 배분으로 비교합니다. 소득이 높은 배우자에게 몰아주기, 낮은 배우자에게 몰아주기, 자녀세액공제·카드 한도·의료비 3% 문턱까지 따진 최적 분할을 나란히 계산하고, 남은 12월에 카드를 누구 이름으로 써야 하는지까지 정리합니다. 총급여·부양가족·의료비·카드 사용액은 브라우저 안에서만 계산됩니다.">
+<meta name="keywords" content="맞벌이 연말정산, 맞벌이 부부 절세, 부양가족 몰아주기, 인적공제 몰아주기, 2026 연말정산, 자녀세액공제 2026, 자녀세액공제 25만, 자녀세액공제 55만, 자녀세액공제 95만, 의료비 세액공제, 의료비 3% 문턱, 신용카드 소득공제 25%, 카드 소득공제 한도 2026, 맞벌이 카드 공제, 배우자 의료비 공제, 부모님 인적공제, 경로우대 70세, 장애인 공제 200만, 근로소득세액공제 한도, 결정세액 0원, 세액공제 소멸, 부부 합산 세금, 연말정산 시뮬레이터, 맞벌이 절세 계산기">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/23-dual-income-tax/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 맞벌이 부부 연말정산 절세 계산기 — 부양가족, 어디에 몰아줄까">
+<meta property="og:description" content="같은 가족, 같은 소득인데 배분만 바꿔도 부부 합산 결정세액이 달라집니다. 몰아주기 두 가지와 최적 분할을 나란히 계산하고, 세액공제가 버려지는 순간까지 짚어 줍니다.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/23-dual-income-tax/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 맞벌이 부부 연말정산 절세 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/23-dual-income-tax/",
+  "description": "2026년 귀속 연말정산 기준. 부부 각자의 총급여와 부양가족(8세 이상 자녀·8세 미만 자녀·60대 부모님·70세 이상 부모님·장애인), 가족 의료비, 카드 사용액을 넣으면 인적공제·자녀세액공제·의료비 세액공제·신용카드 소득공제를 반영해 세 가지 배분(고소득자 몰아주기, 저소득자 몰아주기, 최적 분할)의 부부 합산 결정세액을 계산합니다. 자녀세액공제 묶음, 카드 소득공제 한도, 의료비 3% 문턱, 결정세액 0원으로 버려지는 세액공제까지 반영하고, 12월 카드 결제·병원비 결제·연금계좌 납입 액션을 제안합니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "연말정산·절세 시뮬레이션",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "부부 각자 총급여와 부양가족 5종(8세 이상 자녀·8세 미만 자녀·60대 부모·70세 이상 부모·장애인) 입력",
+    "시나리오 1 — 소득 높은 배우자에게 부양가족 전원 몰아주기",
+    "시나리오 2 — 소득 낮은 배우자에게 부양가족 전원 몰아주기",
+    "시나리오 3 — 자녀·부모·의료비 배분 조합 전수 비교로 부부 합산 결정세액 최소화",
+    "2026년 확대 자녀세액공제(1명 25만·2명 55만·3명 이상 55만+1명당 40만)를 배분에 따라 정확히 계산",
+    "의료비 세액공제 총급여 3% 문턱과 배우자·부모님 의료비 배분 비교",
+    "신용카드 15%·체크카드 30% 소득공제와 총급여 25% 문턱, 자녀 수별 기본한도 반영",
+    "결정세액 0원으로 버려지는 세액공제 금액 표시",
+    "남편·아내 세금 계산서(근로소득공제→소득공제→산출세액→세액공제→결정세액)",
+    "12월 카드 결제·병원비 결제·연금계좌 납입 액션 플랜",
+    "총급여 격차(동일·1.5배·2배)별 절세 비교표",
+    "결과 요약 원클릭 복사"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "돈·세금·부동산",
+      "item": "https://jackdinealkim.github.io/daily-tools/#money"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "맞벌이 부부 절세 계산기",
+      "item": "https://jackdinealkim.github.io/daily-tools/23-dual-income-tax/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "맞벌이 부부 부양가족 몰아주기 계산 방법",
+  "description": "2026년 귀속 연말정산에서 부부 합산 결정세액이 가장 적어지는 배분을 찾는 순서입니다.",
+  "totalTime": "PT3M",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "부부 총급여를 넣는다",
+      "text": "원천징수영수증의 총급여를 남편과 아내 각각 넣습니다. 두 사람 모두 500만 원을 넘으면 서로를 부양가족으로 올릴 수 없어 각자 신고합니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "부양가족을 센다",
+      "text": "8세 이상 자녀, 8세 미만 자녀, 60~69세 부모님, 70세 이상 부모님, 장애인 부양가족 수를 넣습니다. 자녀는 20세 이하·소득 100만 원 이하, 부모님은 60세 이상·소득 100만 원 이하일 때 기본공제 대상입니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "의료비와 카드 사용액을 넣는다",
+      "text": "한 해 가족 의료비 총액과 부부 각자의 신용카드·체크카드 사용 예상액을 넣습니다. 의료비는 총급여의 3%를 넘는 부분의 15%, 카드는 총급여의 25%를 넘는 부분부터 공제됩니다."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "세 가지 배분을 비교한다",
+      "text": "고소득자 몰아주기, 저소득자 몰아주기, 최적 분할의 부부 합산 결정세액을 비교하고, 남은 12월 액션 플랜에서 카드를 누구 이름으로 써야 하는지 확인합니다."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "맞벌이 부부도 부양가족을 한쪽에 몰아줄 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자녀와 부모님은 한 사람만 기본공제를 받을 수 있습니다. 부부가 각자 자기 부모님을 공제하는 것은 되지만, 같은 부모님을 두 사람이 함께 공제할 수는 없습니다. 배우자는 서로 공제하지 못합니다. 기본공제 대상이 되려면 소득금액이 100만 원 이하여야 하는데, 맞벌이 부부는 총급여가 500만 원을 넘어 서로의 부양가족이 될 수 없기 때문입니다. 그래서 맞벌이의 몰아주기 대상은 자녀와 부모님, 장애인 부양가족입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소득이 높은 사람에게 몰아주면 항상 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대체로 유리하지만 항상 그렇지는 않습니다. 인적공제는 소득공제라서 한계세율이 높은 사람이 받을수록 이득이 커지지만, 네 가지 경우에는 계산이 달라집니다. 첫째, 한쪽 결정세액이 이미 0원이면 더 몰아줘도 돌려받을 세금이 없어 공제가 그냥 버려집니다. 둘째, 자녀세액공제는 2명 55만 원, 3명 95만 원처럼 묶을수록 커져서 나누면 손해입니다. 셋째, 카드 소득공제 기본한도는 자녀 수에 따라 올라가므로 나눠야 한도가 커지는 경우가 있습니다. 넷째, 의료비는 총급여가 낮은 쪽이 3% 문턱을 넘기 쉽습니다. 이 계산기는 네 가지를 모두 반영해 조합을 전수 비교합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자녀 기본공제를 부부가 나눠 받으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자녀 기본공제 150만 원은 부부가 나눠 받을 수 있지만, 자녀를 공제받은 사람이 자녀세액공제와 교육비 세액공제를 함께 받습니다. 8세 이상 자녀 2명을 한 사람이 받으면 자녀세액공제가 55만 원이지만, 한 명씩 나누면 25만 원 두 번으로 50만 원이 되어 5만 원 줄어듭니다. 3명을 2명과 1명으로 나누면 55만+25만=80만 원으로, 한 사람이 받을 때의 95만 원보다 15만 원 적습니다. 반대로 8세 미만 자녀는 자녀세액공제가 없어서 나눠도 세액공제 손실이 없고, 카드 기본한도만 각자 올라갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 자녀세액공제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 귀속부터 8세 이상 자녀 1명은 25만 원, 2명은 55만 원, 3명 이상은 55만 원에 2명을 넘는 1명당 40만 원을 더합니다. 3명이면 95만 원, 4명이면 135만 원입니다. 2025년 귀속까지는 1명 15만 원, 2명 30만 원, 3명 이상 30만 원에 1명당 30만 원이었으니 1명당 10만 원씩 오른 셈입니다. 자녀세액공제는 자녀를 기본공제받는 사람이 받고, 8세 미만 자녀는 대상이 아닙니다. 나이는 과세기간 종료일(12월 31일) 기준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "8세 미만 자녀는 자녀세액공제를 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자녀세액공제는 만 8세 이상 자녀부터입니다. 8세 미만 자녀는 기본공제 150만 원만 받습니다. 대신 6세 이하 자녀가 있으면 1명당 100만 원의 추가공제가 따로 있고, 아이를 낳거나 입양한 해에는 출산·입양 세액공제가 적용됩니다. 이 계산기는 6세 이하 추가공제와 출산·입양 세액공제를 반영하지 않으므로, 해당된다면 실제 결정세액은 계산 결과보다 낮아집니다. 두 공제 모두 자녀를 기본공제받는 사람에게 붙기 때문에 어느 쪽에 올릴지는 이 계산기의 배분 결과와 같습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부모님을 양가에서 각각 공제할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. 남편이 자기 부모님을, 아내가 자기 부모님을 각자 기본공제받는 것은 문제가 없습니다. 다만 같은 부모님을 형제자매 여러 명이 함께 공제할 수는 없고, 부모님이 60세 이상이면서 소득금액이 100만 원 이하여야 합니다. 70세 이상이면 1명당 100만 원의 경로우대 추가공제가 붙고, 장애인 부양가족은 나이와 상관없이 200만 원이 더해집니다. 부모님이 다른 형제의 부양가족으로 이미 올라가 있으면 이중공제가 되므로, 연말정산 전에 형제끼리 한 명만 신고하기로 정해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "의료비는 누가 공제받는 게 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세액공제율이 15%로 같기 때문에 총급여가 낮은 배우자가 받는 쪽이 유리합니다. 의료비는 총급여의 3%를 넘는 부분만 공제되므로, 총급여가 낮을수록 문턱이 낮아 같은 의료비에서 더 많이 공제됩니다. 예를 들어 가족 의료비가 500만 원이고 남편 총급여 7,000만 원, 아내 4,000만 원이라면 남편 문턱은 210만 원으로 공제액이 43만 5,000원, 아내 문턱은 120만 원으로 57만 원입니다. 13만 5,000원 차이가 납니다. 의료비가 두 사람 문턱을 모두 넘지 못한다면 어느 쪽에 올려도 0원이니 신경 쓰지 않아도 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배우자 의료비도 공제받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 있습니다. 의료비 세액공제는 배우자에 대해 나이와 소득 제한을 두지 않습니다. 맞벌이 부부라서 배우자를 기본공제받지 못하더라도, 배우자가 병원에서 쓴 돈을 본인이 결제했다면 본인이 의료비 세액공제를 받을 수 있습니다. 자녀·부모님 의료비도 기본공제대상자라면 같은 방식입니다. 다만 실제로 지출한 사람 기준이므로, 아내가 공제받으려면 아내 명의 카드나 계좌로 결제해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부모님 의료비는 같이 살지 않아도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "동거하지 않아도 됩니다. 부모님이 기본공제대상자(60세 이상, 소득금액 100만 원 이하)이고 형제자매 중 한 명만 부양가족으로 신고했다면, 그 사람이 부모님 의료비를 공제받을 수 있습니다. 부모님이 기본공제대상자라면 나이와 상관없이 요양병원·치매 치료비도 의료비 공제 대상입니다. 다만 부모님이 기본공제대상자가 아니면 의료비 공제도 받을 수 없고, 형제가 부모님을 부양가족으로 올린 상태에서 내가 의료비를 냈다면 공제받기 어렵습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "신용카드 소득공제를 부부 합산으로 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "안 됩니다. 신용카드 등 소득공제는 카드 명의자별로 계산하고, 각자 자기 총급여의 25%를 넘는 사용액에만 적용됩니다. 남편 카드로 2,000만 원, 아내 카드로 500만 원을 썼더라도 합쳐서 계산하지 않습니다. 그래서 한쪽이 문턱을 못 넘고 다른 쪽이 넘겼다면, 12월 결제분부터 문턱을 넘긴 사람의 카드로 모아 쓰는 편이 낫습니다. 다만 12월에 이미 지나간 결제를 소급해 옮길 수는 없으니, 남은 결제만 옮길 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카드 소득공제 한도는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 귀속 기준 총급여 7,000만 원 이하이면 기본한도가 자녀 0명 300만 원, 1명 350만 원, 2명 이상 400만 원이고, 여기에 추가한도 300만 원이 붙어 최대 700만 원입니다. 총급여가 7,000만 원을 넘으면 기본한도가 250만·275만·300만 원, 추가한도가 200만 원으로 최대 500만 원입니다. 여기서 자녀 수는 기본공제받는 자녀 수입니다. 그래서 자녀를 배우자에게 나눠 주면 양쪽 기본한도가 각각 올라가 한도 총액이 커질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부양가족을 중복으로 공제하면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "나중에 국세청이 서면 확인을 거쳐 추징합니다. 부모님이나 자녀를 배우자·형제자매가 각각 신고하면 중복공제가 되고, 과다하게 공제받은 세금에 과소신고가산세 10%와 납부지연가산세(1일 0.022%)가 붙습니다. 고의로 꾸민 부정행위로 보이면 40%까지 오릅니다. 회사에 소득·세액공제신고서를 낼 때 부양가족이 누구에게 올라가 있는지 정확히 적고, 형제자매·배우자와 한 번 확인하는 것이 안전합니다. 이 계산기는 배분만 비교할 뿐 신고를 대신하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "육아휴직 중인 배우자는 어떻게 처리하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "육아휴직수당도 근로소득으로 잡히기 때문에, 그해 총급여가 500만 원 이하면 남편이 배우자를 기본공제 150만 원으로 올릴 수 있습니다. 소득금액 100만 원 이하 요건도 함께 봅니다. 이때 자녀 기본공제와 자녀세액공제는 배우자가 아니라 남편 쪽에서 받습니다. 총급여가 500만 원을 넘으면 배우자도 따로 신고해야 하고, 서로 부양가족이 될 수 없습니다. 복직하면 다음 해부터는 다시 맞벌이 기준으로 계산해야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이혼하거나 별거 중이면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이혼 전 별거 상태라면 배우자를 기본공제할 수 없습니다. 배우자 공제는 소득금액 100만 원 이하일 때만 되는데, 별거 중에도 배우자에게 소득이 있으면 해당되지 않습니다. 이혼한 해에는 이혼 전까지 부양 관계가 성립했던 기간을 따져 공제하지만, 그해 이후로는 자녀를 실제로 키우는 사람이 기본공제·자녀세액공제·교육비 공제를 받습니다. 양육비를 보내는 쪽은 자녀를 자기 부양가족으로 올릴 수 없습니다. 합의서에 공제를 누가 받는지 정해 두면 분쟁이 줄어듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 급여·부양가족 정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 총급여, 부양가족 수, 의료비, 카드 사용액은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 이름·주민등록번호·주소를 넣는 칸도 없습니다. 회사에 소득·세액공제신고서를 내기 전에 우리 집 조건으로 미리 맞춰 보는 용도로 부담 없이 쓸 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 23호 — 맞벌이 부부 절세 시뮬레이터 */
+.steps { margin-top: 8px; border: 1px solid var(--line-soft); background: var(--line-soft); display: grid; gap: 1px; }
+.step-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; background: var(--white); }
+.step-row__k { font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.step-row__k b { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 400; color: var(--muted); }
+.step { display: flex; align-items: stretch; flex: none; border: 1px solid var(--line-strong); background: var(--white); }
+.step__btn { width: 30px; border: 0; background: var(--white); color: var(--muted); font-family: var(--mono); font-size: 13px; line-height: 1; cursor: pointer; }
+.step__btn:hover { background: var(--surface-2); color: var(--ink); }
+.step__btn:disabled { opacity: .3; cursor: not-allowed; }
+.step__val { width: 32px; padding: 6px 0; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: transparent; text-align: center; font-family: var(--mono); font-size: 13.5px; color: var(--ink); }
+.step__val:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line-soft); border-top: 1px solid var(--line-soft); }
+.duo > div { background: var(--white); padding: 16px 20px 18px; min-width: 0; }
+.duo h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; }
+.duo h3 small { font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--muted); letter-spacing: .04em; }
+.ledger { width: 100%; font-size: 12.5px; }
+.ledger td { padding: 6px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); vertical-align: baseline; }
+.ledger td:last-child { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.ledger tr.sum td { border-top: 1px solid var(--line-strong); border-bottom: 0; padding-top: 9px; font-weight: 650; color: var(--ink); }
+.ledger tr.sub td { color: var(--muted); font-size: 11.5px; }
+.ledger tr.sub td:last-child { color: var(--ink-2); }
+.ledger tr.dim td { color: var(--muted); }
+.sec .tbl em, #cmp em, #alloc em { font-style: normal; color: var(--muted); }
+#plan, #reasons { padding: 0 20px 6px; }
+.plan-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.plan-list li:last-child { border-bottom: 0; }
+.plan-list .no { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--faint); padding-top: 3px; }
+.plan-list b { display: block; margin-bottom: 4px; font-size: 13.5px; font-weight: 650; color: var(--ink); letter-spacing: -.01em; }
+.plan-list p { font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+.plan-list em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
+#reasons li { padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+#reasons li:last-child { border-bottom: 0; }
+#reasons b { font-weight: 650; color: var(--ink); }
+#cmp th, #cmp td { text-align: right; }
+#cmp th:first-child, #cmp td:first-child { width: 36%; }
+#cmp th:first-child, #cmp td:first-child { text-align: left; white-space: normal; min-width: 132px; }
+#cmp td:first-child b { font-weight: 650; color: var(--ink); }
+#gap th, #gap td { text-align: right; white-space: nowrap; }
+#gap th:first-child, #gap td:first-child { width: 32%; }
+#gap th:first-child, #gap td:first-child { text-align: left; white-space: normal; }
+#alloc td, #alloc th { text-align: right; }
+#alloc td:first-child, #alloc th:first-child { text-align: left; white-space: normal; }
+#alloc td:last-child { color: var(--muted); }
+.is-best td { background: var(--accent-soft); }
+.is-best td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+#cmp td.is-zero { color: var(--warn); }
+.lost-note { padding: 12px 20px 14px; border-top: 1px solid var(--line-soft); font-size: 12.5px; line-height: 1.7; color: var(--ink-2); background: #FFFDF7; }
+.lost-note b { color: var(--warn); }
+.lost-note[hidden] { display: none; }
+#howto, #faq, #main, #calc, #explain { scroll-margin-top: 72px; }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, #reasons li, .plan-list p, .cmp-verdict__v, .cmp-verdict__n { word-break: keep-all; }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .duo { grid-template-columns: 1fr; }
+  .sec .tbl th, .sec .tbl td { white-space: normal; word-break: keep-all; line-height: 1.45; }
+  .sec .tbl td.num { font-size: 11px; }
+  #cmp th, #cmp td { padding: 9px 7px; font-size: 11.5px; }
+  #cmp td:first-child { min-width: 104px; }
+  #alloc th, #alloc td { padding: 9px 7px; font-size: 11.5px; }
+  .step-row { padding: 9px 10px; }
+  .step-row__k { font-size: 12.5px; }
+  #plan, #reasons { padding-left: 16px; padding-right: 16px; }
+  .duo > div { padding: 14px 16px 16px; }
+}
+@media (max-width: 420px) {
+  #cmp { font-size: 10.5px; }
+  #cmp th, #cmp td { padding: 8px 4px; }
+  #cmp th:first-child, #cmp td:first-child { min-width: 82px; }
+  #gap { font-size: 10.5px; }
+  #gap th, #gap td { padding: 8px 4px; }
+  #alloc { font-size: 10.5px; }
+  #alloc th, #alloc td { padding: 8px 4px; }
+  .ledger { font-size: 11.5px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#money">돈·세금·부동산</a><span>/</span>
+      <span>23 맞벌이 절세</span>
+    </nav>
+    <h1 class="h1">부양가족 5명,<br>아내에게 몰아주면 <em>110만 원</em> 더 냅니다.</h1>
+    <p class="lede">2026년 귀속 연말정산입니다. 남편 7,000만 원·아내 4,000만 원, 자녀 3명, 부모님 2명인 가구에서 부양가족을 모두 아내에게 몰아주면 부부 합산 결정세액이 501만 원, 남편에게 몰아주면 404만 원, <strong>최적 배분은 391만 원</strong>입니다. 아내 쪽에 몰면 아내는 낼 세금이 0원이 되고 <strong>93만 원의 세액공제가 그냥 사라집니다</strong>. 반대로 소득이 비슷한 부부라면 아무리 몰아줘도 결과가 같습니다. 세금은 어디에 몰아주느냐보다 <strong>누구의 세금이 남아 있느냐</strong>로 갈립니다. 부부 총급여와 부양가족, 의료비, 카드 사용액만 넣으면 우리 집 최적 배분이 바로 나옵니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>급여·부양가족·의료비는 브라우저 안에서만.</b> 서버로 전송되지 않고 저장되지도 않습니다. 이름과 주민등록번호를 넣는 칸도 없습니다.</span></p>
+  </section>
+
+  <section class="wrap" id="calc" aria-label="2026 맞벌이 부부 절세 계산기">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">2026년 귀속 · 부부 합산 세금</span>
+        <span class="ws__hint">총급여와 부양가족, 지출을 넣으면 최적 배분이 바로 나옵니다.</span>
+      </div>
+      <div class="calc">
+        <div class="calc__form">
+          <div class="fld">
+            <span class="fld__label">부부 총급여 <span class="q">2026년 연간</span></span>
+            <div class="fld2">
+              <label class="fld" for="hgross" style="margin-top:0">
+                <span class="fld__label">남편 <span class="q">만 원</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="hgross" type="text" inputmode="numeric" value="7,000" aria-label="남편 총급여 (만 원)">
+                  <span class="suffix">만 원</span>
+                </div>
+              </label>
+              <label class="fld" for="wgross" style="margin-top:0">
+                <span class="fld__label">아내 <span class="q">만 원</span></span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="wgross" type="text" inputmode="numeric" value="4,000" aria-label="아내 총급여 (만 원)">
+                  <span class="suffix">만 원</span>
+                </div>
+              </label>
+            </div>
+            <div class="chips" style="margin-top:8px">
+              <button type="button" class="chip" data-h="6500" data-w="4500">6,500 · 4,500</button>
+              <button type="button" class="chip" data-h="7000" data-w="4000">7,000 · 4,000</button>
+              <button type="button" class="chip" data-h="6000" data-w="4000">6,000 · 4,000</button>
+              <button type="button" class="chip" data-h="8000" data-w="4000">8,000 · 4,000</button>
+              <button type="button" class="chip" data-h="5000" data-w="5000">5,000 · 5,000</button>
+            </div>
+            <p class="fld__hint">원천징수영수증의 총급여입니다. 부부 모두 500만 원을 넘으면 서로를 부양가족으로 올릴 수 없어 각자 신고합니다.</p>
+          </div>
+
+          <div class="fld">
+            <span class="fld__label">부양가족 <span class="q">기본공제 대상</span></span>
+            <div class="steps">
+              <div class="step-row">
+                <span class="step-row__k">8세 이상 자녀<b>자녀세액공제 · 교육비 대상</b></span>
+                <div class="step">
+                  <button type="button" class="step__btn" data-step="c8" data-d="-1" aria-label="8세 이상 자녀 줄이기">−</button>
+                  <input class="step__val" id="c8" type="text" inputmode="numeric" value="2" data-max="4" aria-label="8세 이상 자녀 수">
+                  <button type="button" class="step__btn" data-step="c8" data-d="1" aria-label="8세 이상 자녀 늘리기">+</button>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-row__k">8세 미만 자녀<b>기본공제 150만 원만</b></span>
+                <div class="step">
+                  <button type="button" class="step__btn" data-step="cy" data-d="-1" aria-label="8세 미만 자녀 줄이기">−</button>
+                  <input class="step__val" id="cy" type="text" inputmode="numeric" value="1" data-max="3" aria-label="8세 미만 자녀 수">
+                  <button type="button" class="step__btn" data-step="cy" data-d="1" aria-label="8세 미만 자녀 늘리기">+</button>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-row__k">60~69세 부모님<b>1명당 150만 원</b></span>
+                <div class="step">
+                  <button type="button" class="step__btn" data-step="p60" data-d="-1" aria-label="60대 부모님 줄이기">−</button>
+                  <input class="step__val" id="p60" type="text" inputmode="numeric" value="0" data-max="2" aria-label="60~69세 부모님 수">
+                  <button type="button" class="step__btn" data-step="p60" data-d="1" aria-label="60대 부모님 늘리기">+</button>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-row__k">70세 이상 부모님<b>1명당 250만 원 (경로우대 100만 포함)</b></span>
+                <div class="step">
+                  <button type="button" class="step__btn" data-step="p70" data-d="-1" aria-label="70세 이상 부모님 줄이기">−</button>
+                  <input class="step__val" id="p70" type="text" inputmode="numeric" value="2" data-max="2" aria-label="70세 이상 부모님 수">
+                  <button type="button" class="step__btn" data-step="p70" data-d="1" aria-label="70세 이상 부모님 늘리기">+</button>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-row__k">장애인 부양가족<b>1명당 350만 원 (추가공제 200만 포함)</b></span>
+                <div class="step">
+                  <button type="button" class="step__btn" data-step="dis" data-d="-1" aria-label="장애인 부양가족 줄이기">−</button>
+                  <input class="step__val" id="dis" type="text" inputmode="numeric" value="0" data-max="2" aria-label="장애인 부양가족 수">
+                  <button type="button" class="step__btn" data-step="dis" data-d="1" aria-label="장애인 부양가족 늘리기">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint">자녀는 20세 이하·소득 100만 원 이하, 부모님은 60세 이상·소득 100만 원 이하일 때 기본공제 대상입니다. 같은 사람을 부부가 함께 올릴 수는 없습니다.</p>
+          </div>
+
+          <div class="fld">
+            <span class="fld__label">가족 의료비 <span class="q">2026년 지출 · 원</span></span>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="medical" type="text" inputmode="numeric" value="5,000,000" aria-label="가족 의료비 합계 (원)">
+              <span class="suffix">원</span>
+            </div>
+            <div class="chips" style="margin-top:7px">
+              <button type="button" class="chip" data-med="0">0원</button>
+              <button type="button" class="chip" data-med="2000000">200만</button>
+              <button type="button" class="chip" data-med="5000000">500만</button>
+              <button type="button" class="chip" data-med="8000000">800만</button>
+            </div>
+            <p class="fld__hint">본인·배우자·자녀·부모님 병원비를 모두 더한 금액입니다. 보약·건강검진(일반)·미용 목적은 빠지고, 총급여 3%를 넘는 부분의 15%가 세액공제됩니다.</p>
+          </div>
+
+          <div class="fld">
+            <span class="fld__label">카드 사용액 <span class="q">2026년 연간 예상 · 원</span></span>
+            <div class="fld2">
+              <label class="fld" for="hcredit" style="margin-top:0">
+                <span class="fld__label">남편 신용카드</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="hcredit" type="text" inputmode="numeric" value="25,000,000" aria-label="남편 신용카드 사용액 (원)">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+              <label class="fld" for="hdebit" style="margin-top:0">
+                <span class="fld__label">남편 체크·현금</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="hdebit" type="text" inputmode="numeric" value="6,000,000" aria-label="남편 체크카드·현금영수증 사용액 (원)">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+              <label class="fld" for="wcredit" style="margin-top:0">
+                <span class="fld__label">아내 신용카드</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="wcredit" type="text" inputmode="numeric" value="9,000,000" aria-label="아내 신용카드 사용액 (원)">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+              <label class="fld" for="wdebit" style="margin-top:0">
+                <span class="fld__label">아내 체크·현금</span>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="wdebit" type="text" inputmode="numeric" value="5,000,000" aria-label="아내 체크카드·현금영수증 사용액 (원)">
+                  <span class="suffix">원</span>
+                </div>
+              </label>
+            </div>
+            <p class="fld__hint">카드 공제는 명의자별입니다. 각자 총급여의 25%를 넘는 사용액에만 붙고, 부부 합산은 되지 않습니다. 현금영수증·체크카드는 30%, 신용카드는 15%입니다.</p>
+          </div>
+
+          <div class="rowbtns">
+            <button type="button" class="btn btn--ghost btn--sm" id="sample">예시값으로</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="reset">초기화</button>
+          </div>
+
+          <div class="static-note static-note--warn" id="rwarn" style="display:none;margin-top:18px"></div>
+        </div>
+
+        <div class="calc__out">
+          <div class="out-lead">
+            <span class="out-k">부부 합산 결정세액 · 최적 배분</span>
+            <span class="out-big" id="rbig">—<small>원</small></span>
+            <p class="out-sub" id="rsub">—</p>
+          </div>
+          <div class="kv" id="rkv"></div>
+          <div class="acts">
+            <button type="button" class="btn btn--sm" id="copy-btn">결과 요약 복사</button>
+            <span id="copy-note" style="font-size:12px;color:var(--muted)"></span>
+          </div>
+          <p class="calc__note">결정세액은 산출세액에서 세액공제를 뺀 금액입니다. 원천징수된 세금이 같다면 결정세액이 줄어든 만큼 2월에 더 돌려받습니다. 산출세액보다 세액공제가 크면 0원이 되고 남은 공제는 사라집니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>계산 기준.</b> 2026년 귀속(2026. 1. 1.~12. 31. 소득, 2027년 1~2월 연말정산) · 소득세법 제47조(근로소득공제)·제50조·제51조(인적공제)·제55조(세율)·제59조(근로소득세액공제)·제59조의2(자녀세액공제)·제59조의4(의료비)·제126조의2(신용카드 등 소득공제). 4대보험료는 국민연금 4.75%, 건강보험·장기요양·고용보험 합계 4.9674%에 보험료 세액공제 12%를 적용해 단순화했습니다.</span></p>
+  </section>
+
+  <section class="wrap sec" aria-label="배분 비교" style="border-top:0;padding-top:8px">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">세 가지 배분</span>
+        <span class="ws__hint">같은 가족, 같은 소득입니다. 누구 이름으로 올리느냐만 다릅니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="cmp">
+          <thead>
+            <tr><th>배분</th><th>남편</th><th>아내</th><th>부부 합산</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="cmp-verdict">
+        <span class="cmp-verdict__k">판정</span>
+        <p class="cmp-verdict__v" id="verdict">—</p>
+        <p class="cmp-verdict__n" id="verdict-n">—</p>
+      </div>
+      <p class="lost-note" id="lost-note" hidden>—</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">최적 배분 상세</span>
+        <span class="ws__hint">누구에게 무엇을 올렸는지, 공제액은 얼마인지.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl tbl--fit" id="alloc">
+          <thead>
+            <tr><th>항목</th><th>남편</th><th>아내</th><th>1명당 공제</th></tr>
+          </thead>
+          <tbody id="alloc-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">왜 이 배분이 최적인가</span>
+        <span class="ws__hint">계산에서 나온 이유만 적었습니다.</span>
+      </div>
+      <ul class="plain" id="reasons"></ul>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">남편·아내 세금 계산서</span>
+        <span class="ws__hint">최적 배분 기준입니다.</span>
+      </div>
+      <div class="duo">
+        <div>
+          <h3>남편 <small id="hd-rate">—</small></h3>
+          <table class="ledger" id="detail-h"></table>
+        </div>
+        <div>
+          <h3>아내 <small id="wd-rate">—</small></h3>
+          <table class="ledger" id="detail-w"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">남은 12월 액션 플랜</span>
+        <span class="ws__hint">올해 안에 움직일 수 있는 것만 골랐습니다.</span>
+      </div>
+      <ul class="plan-list" id="plan"></ul>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">총급여 격차별 맞벌이 절세 비교</span>
+        <span class="ws__hint">부양가족·의료비·카드 사용액은 위 입력값 그대로, 총급여만 바꾼 값입니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl tbl--fit" id="gap">
+          <thead>
+            <tr><th>부부 총급여</th><th>시나리오 1</th><th>시나리오 2</th><th>최적</th><th>최적 대비 절세</th></tr>
+          </thead>
+          <tbody id="gap-body"></tbody>
+        </table>
+      </div>
+      <p class="sched-note" id="gap-note">단위는 원입니다. 남편 총급여를 기준으로 아내 총급여만 바꿨습니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">원천징수영수증과 카드 명세서만 있으면 3분입니다. 모르는 칸은 그대로 두어도 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>부부 총급여를 넣는다</h3>
+        <p>원천징수영수증의 총급여입니다. 급여·상여·수당을 더하고 비과세 식대 등은 뺀 금액입니다. 두 사람 모두 500만 원을 넘으면 서로 부양가족이 될 수 없어 각자 신고합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>부양가족을 센다</h3>
+        <p>8세 이상 자녀, 8세 미만 자녀, 60대 부모님, 70세 이상 부모님, 장애인 부양가족을 나눠 넣습니다. 70세 이상은 경로우대 100만 원, 장애인은 200만 원이 자동으로 더해집니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>의료비와 카드를 넣는다</h3>
+        <p>한 해 가족 의료비 총액과 부부 각자의 신용카드·체크카드 사용액입니다. 의료비는 총급여 3%, 카드는 총급여 25%를 넘는 부분부터 공제되므로 문턱을 넘었는지가 결과를 가릅니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>세 가지 배분을 비교한다</h3>
+        <p>고소득자 몰아주기, 저소득자 몰아주기, 최적 분할의 부부 합산 결정세액을 나란히 봅니다. 차이가 0원이면 어디에 올려도 상관없다는 뜻입니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>계산서로 근거를 확인한다</h3>
+        <p>남편·아내 각자의 과세표준, 산출세액, 세액공제, 결정세액을 항목별로 보여 줍니다. 세액공제가 산출세액을 넘어 버려지는 금액도 표시합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>12월 액션을 정한다</h3>
+        <p>카드를 누구 이름으로 더 써야 하는지, 12월 병원비를 누구 카드로 결제해야 하는지, 연금계좌에 얼마까지 넣을 수 있는지 계산해서 알려 줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">계산식과 기준</h2>
+      <p class="sec__note">도구가 쓰는 식을 그대로 적어 둡니다. 숫자가 이상하면 여기서 확인하세요.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">근로소득금액</span><span class="formulas__f">총급여 − 근로소득공제 <span style="color:var(--muted)">(500만 이하 70% · 1,500만 이하 350만+40% · 4,500만 이하 750만+15% · 1억 이하 1,200만+5% · 1억 초과 1,475만+2%, 최대 2,000만 원)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">소득공제</span><span class="formulas__f">국민연금 보험료(4.75%, 기준소득월액 상한 637만 원) + 인적공제 + 신용카드 등 소득공제</span></li>
+      <li class="formulas__row"><span class="formulas__k">인적공제</span><span class="formulas__f">150만 × (본인 + 자녀 + 부모님 + 장애인) + 100만 × (70세 이상 부모님) + 200만 × (장애인)</span></li>
+      <li class="formulas__row"><span class="formulas__k">과세표준</span><span class="formulas__f">근로소득금액 − 소득공제 <span style="color:var(--muted)">(0 미만은 0)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">산출세액</span><span class="formulas__f">과세표준 × 세율 − 누진공제 <span style="color:var(--muted)">(6·15·24·35·38·40·42·45%)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">자녀세액공제</span><span class="formulas__f">8세 이상 1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만 <span style="color:var(--muted)">(자녀를 기본공제받은 사람)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">의료비 세액공제</span><span class="formulas__f">(의료비 − 총급여 × 3%) × 15% <span style="color:var(--muted)">(0 미만은 0)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">카드 소득공제</span><span class="formulas__f">신용 15% · 체크·현금 30%, 총급여 25% 초과분부터, 한도 = 기본한도(자녀 수) + 추가한도</span></li>
+      <li class="formulas__row"><span class="formulas__k">결정세액</span><span class="formulas__f">산출세액 − (근로소득세액공제 + 보험료 세액공제 + 자녀세액공제 + 의료비 세액공제) <span style="color:var(--muted)">(0 미만은 0, 초과분은 소멸)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">최적 배분</span><span class="formulas__f">자녀·부모님·장애인 배분 조합과 의료비 귀속을 전수 계산해 부부 합산 결정세액이 가장 적은 조합</span></li>
+    </ul>
+    <p class="fld__hint" style="margin-top:12px">인적공제는 소득공제라서 한계세율(6·15·24·35%)만큼 세금이 줄고, 자녀세액공제·의료비 세액공제는 산출세액에서 직접 빠집니다. 그래서 같은 150만 원이라도 어느 쪽에 올리느냐에 따라 효과가 다르고, 한 사람의 세금이 0원이 되면 그 위에 붙은 공제는 아무 효과도 없습니다.</p>
+
+    <div class="rates">
+      <p class="fld__label">계산에 넣은 기준 (2026년 귀속)</p>
+      <ul class="rates__list">
+        <li><span>기본공제</span><b>1명당 150만 원</b></li>
+        <li><span>경로우대(70세 이상)</span><b>100만 원</b></li>
+        <li><span>장애인 추가공제</span><b>200만 원</b></li>
+        <li><span>자녀세액공제 1명</span><b>25만 원</b></li>
+        <li><span>자녀세액공제 2명</span><b>55만 원</b></li>
+        <li><span>자녀세액공제 3명</span><b>95만 원</b></li>
+        <li><span>의료비 문턱</span><b>총급여 3%</b></li>
+        <li><span>의료비 세액공제율</span><b>15%</b></li>
+        <li><span>카드 문턱</span><b>총급여 25%</b></li>
+        <li><span>카드 공제율</span><b>신용 15% · 체크 30%</b></li>
+        <li><span>카드 기본한도</span><b>300·350·400만 원</b></li>
+        <li><span>카드 추가한도</span><b>300만 원 (7,000만 초과 200만)</b></li>
+        <li><span>근로소득세액공제 한도</span><b>74만~20만 원</b></li>
+        <li><span>보험료 세액공제율</span><b>12%</b></li>
+        <li><span>소득세율</span><b>6~45% 8구간</b></li>
+        <li><span>지방소득세</span><b>소득세의 10%</b></li>
+      </ul>
+      <p class="fld__hint">자녀세액공제 확대는 2026년 귀속부터 적용됩니다. 2025년 귀속까지는 1명 15만 원, 2명 30만 원, 3명 이상 30만 원+1명당 30만 원이었습니다. 결정세액에 붙는 지방소득세 10%는 별도로 계산하지 않았으니, 실제 절세 효과는 표시 금액의 1.1배로 보면 됩니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="table-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="table-h">2026년 기준표</h2>
+      <p class="sec__note">계산기 없이 대조할 때 쓰는 표입니다.</p>
+    </div>
+
+    <p class="fld__label">소득세율과 누진공제</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>과세표준</th><th>세율</th><th>누진공제</th><th>산출세액 예</th></tr></thead>
+        <tbody>
+          <tr><td>1,400만&nbsp;원 이하</td><td class="num">6%</td><td class="num">0원</td><td class="num">1,000만 → 600,000</td></tr>
+          <tr><td>1,400만 ~ 5,000만</td><td class="num">15%</td><td class="num">126만&nbsp;원</td><td class="num">3,000만 → 3,240,000</td></tr>
+          <tr><td>5,000만 ~ 8,800만</td><td class="num">24%</td><td class="num">576만&nbsp;원</td><td class="num">6,000만 → 8,640,000</td></tr>
+          <tr><td>8,800만 ~ 1.5억</td><td class="num">35%</td><td class="num">1,544만&nbsp;원</td><td class="num">1억 → 19,560,000</td></tr>
+          <tr><td>1.5억 ~ 3억</td><td class="num">38%</td><td class="num">1,994만&nbsp;원</td><td class="num">2억 → 56,060,000</td></tr>
+          <tr><td>3억 ~ 5억</td><td class="num">40%</td><td class="num">2,594만&nbsp;원</td><td class="num">4억 → 134,060,000</td></tr>
+          <tr><td>5억 ~ 10억</td><td class="num">42%</td><td class="num">3,594만&nbsp;원</td><td class="num">6억 → 216,060,000</td></tr>
+          <tr><td>10억 초과</td><td class="num">45%</td><td class="num">6,594만&nbsp;원</td><td class="num">12억 → 474,060,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">부양가족 1명(150만&nbsp;원)을 15% 구간에서 받으면 22만 5,000원, 24% 구간에서 받으면 36만&nbsp;원이 줄어듭니다. 두 사람의 구간이 다르면 이 차이만큼 몰아주기가 유리해집니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">인적공제 항목</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>항목</th><th>공제액</th><th>요건</th></tr></thead>
+        <tbody>
+          <tr><td>본인 기본공제</td><td class="num">150만&nbsp;원</td><td>항상</td></tr>
+          <tr><td>배우자 기본공제</td><td class="num">150만&nbsp;원</td><td>소득금액 100만&nbsp;원 이하</td></tr>
+          <tr><td>부양가족 기본공제</td><td class="num">150만&nbsp;원</td><td>20세 이하 자녀·60세 이상 부모 등, 소득 100만&nbsp;원 이하</td></tr>
+          <tr><td>경로우대 추가공제</td><td class="num">100만&nbsp;원</td><td>70세 이상</td></tr>
+          <tr><td>장애인 추가공제</td><td class="num">200만&nbsp;원</td><td>장애인 등록</td></tr>
+          <tr><td>6세 이하 추가공제</td><td class="num">100만&nbsp;원</td><td>6세 이하 자녀 · <em>이 도구는 반영하지 않음</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">맞벌이 부부는 서로 배우자 공제를 받을 수 없습니다. 두 사람 모두 소득금액 100만&nbsp;원을 넘기 때문입니다. 부모님·자녀는 한 사람만 공제할 수 있고, 형제자매끼리 중복으로 올리면 나중에 추징됩니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">자녀세액공제 (2026년 귀속 확대)</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>8세 이상 자녀</th><th>2026년 귀속</th><th>2025년 귀속까지</th><th>나눠 받으면</th></tr></thead>
+        <tbody>
+          <tr><td>1명</td><td class="num">25만&nbsp;원</td><td class="num">15만&nbsp;원</td><td class="num">—</td></tr>
+          <tr><td>2명</td><td class="num">55만&nbsp;원</td><td class="num">30만&nbsp;원</td><td class="num">25만 × 2</td></tr>
+          <tr><td>3명</td><td class="num">95만&nbsp;원</td><td class="num">60만&nbsp;원</td><td class="num">55만 + 25만</td></tr>
+          <tr><td>4명</td><td class="num">135만&nbsp;원</td><td class="num">90만&nbsp;원</td><td class="num">95만 + 25만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">자녀를 나누면 2명일 때 5만&nbsp;원, 3명일 때 15만&nbsp;원이 줄어듭니다. 반대로 8세 미만 자녀는 세액공제가 없어 나눠도 손해가 없습니다. 나이는 12월 31일 기준입니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">신용카드 등 소득공제 한도 (2026년 귀속)</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>총급여</th><th>자녀 0명</th><th>자녀 1명</th><th>자녀 2명 이상</th></tr></thead>
+        <tbody>
+          <tr><td>7,000만&nbsp;원 이하</td><td class="num">600만&nbsp;원</td><td class="num">650만&nbsp;원</td><td class="num">700만&nbsp;원</td></tr>
+          <tr><td>7,000만&nbsp;원 초과</td><td class="num">450만&nbsp;원</td><td class="num">475만&nbsp;원</td><td class="num">500만&nbsp;원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">기본한도에 추가한도(7,000만&nbsp;원 이하 300만, 초과 200만)를 더한 금액입니다. 자녀 수는 기본공제받는 자녀 수라서, 자녀를 배우자에게 나누면 양쪽 한도가 각각 올라갑니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">근로소득세액공제 한도</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>총급여</th><th>공제율</th><th>한도</th></tr></thead>
+        <tbody>
+          <tr><td>3,300만&nbsp;원 이하</td><td class="num">산출세액의 74%</td><td class="num">740,000 원</td></tr>
+          <tr><td>3,300만 ~ 7,000만</td><td class="num">산출세액의 55%</td><td class="num">740,000 − (초과분 × 0.8%)</td></tr>
+          <tr><td>7,000만 ~ 1.2억</td><td class="num">산출세액의 55%</td><td class="num">660,000 − (초과분 × 0.5%)</td></tr>
+          <tr><td>1.2억 초과</td><td class="num">산출세액의 55%</td><td class="num">500,000 − (초과분 × 0.5%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">한도는 66만·50만·20만&nbsp;원 아래로 내려가지 않습니다. 산출세액의 55%가 한도보다 작으면 산출세액 쪽이 적용됩니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">숫자로 보는 예시</h2>
+      <p class="sec__note">모두 이 도구에 그대로 넣으면 같은 값이 나옵니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>남편 7,000만 · 아내 4,000만, 자녀 3·부모님 2 — 391만 원</h3>
+        <p>자녀는 8세 이상 2명, 8세 미만 1명이고 부모님은 모두 70세 이상, 의료비 500만 원, 카드 사용액은 남편 3,100만 원·아내 1,400만 원입니다. 부양가족을 남편에게 몰아주면 부부 합산 결정세액이 4,042,804원, 아내에게 몰아주면 5,012,739원, 최적 배분은 3,907,804원입니다.</p>
+        <p>최적 배분은 부양가족 5명을 모두 남편에게 올리고 의료비만 아내에게 붙입니다. 남편은 과세표준 3,950만 원(15% 구간)으로 산출세액 4,665,000원에서 세액공제 1,627,261원을 빼 3,037,739원, 아내는 산출세액 2,362,500원에서 1,492,435원을 빼 870,065원을 냅니다. 아내에게 몰아주면 아내 산출세액이 937,500원인데 세액공제가 1,874,060원이라 936,560원이 버려지고, 그만큼 남편이 더 냅니다.</p>
+      </article>
+      <article>
+        <h3>소득 2배 차이 — 8,000만 · 4,000만, 580만 원</h3>
+        <p>같은 부양가족(자녀 2·부모님 2)에 의료비 500만 원, 남편 카드 3,400만 원·아내 1,400만 원입니다. 남편에게 몰아주면 5,981,779원, 아내에게 몰아주면 7,101,714원, 최적은 5,801,779원입니다. 아내 쪽에 몰면 아내는 0원이 되고 535,310원의 세액공제가 사라집니다.</p>
+        <p>이 가구는 남편 과세표준이 5,012만 원으로 24% 구간에 걸칩니다. 부양가족 1명(150만 원)을 남편이 받으면 36만 원, 아내(15% 구간)가 받으면 22만 5,000원이라 13만 5,000원 차이가 납니다. 여기에 의료비 문턱 차이(남편 240만·아내 120만)까지 더해 최적 배분이 18만 원 더 유리합니다.</p>
+      </article>
+      <article>
+        <h3>한쪽 결정세액이 0원이 되는 가구 — 6,500만 · 3,500만</h3>
+        <p>자녀 3명(8세 이상 2·미만 1), 부모님 2명(70세 이상), 의료비 600만 원, 남편 카드 3,000만 원·아내 1,000만 원입니다. 남편에게 몰아주면 2,729,288원, 아내에게 몰아주면 4,360,043원, 최적은 2,594,288원입니다. 아내에게 몰면 아내 산출세액 687,750원에 세액공제가 1,879,392원 붙어 1,191,642원이 그냥 사라집니다.</p>
+        <p>이때 최적은 자녀·부모님을 남편에게, 의료비를 아내에게 두는 조합입니다. 아내는 산출세액 1,884,375원에서 세액공제 1,675,130원을 빼 209,245원만 내고, 의료비 문턱이 낮은 아내 쪽에서 742,500원을 공제받습니다.</p>
+      </article>
+      <article>
+        <h3>카드 문턱을 못 넘으면 공제는 0원</h3>
+        <p>남편 5,000만 원에 카드 1,000만 원(신용 800만·체크 200만), 아내 3,000만 원에 카드 700만 원(신용 500만·체크 200만)이면 문턱은 각각 1,250만 원과 750만 원입니다. 둘 다 넘지 못해 카드 소득공제가 0원입니다.</p>
+        <p>12월에 남편 카드로 250만 원, 아내 카드로 50만 원을 더 쓰면 문턱을 딱 채울 뿐이라 공제는 여전히 0원입니다. 문턱을 넘긴 금액부터 15%(체크·현금 30%)가 붙으므로, 차액이 작은 아내 쪽부터 넘기고 남은 결제를 그 카드로 모으는 편이 효율적입니다. 체크카드는 30%로 신용카드(15%)의 두 배이니, 문턱을 넘긴 뒤에는 체크카드로 쓰는 쪽이 낫습니다.</p>
+      </article>
+      <article>
+        <h3>의료비가 문턱을 못 넘으면 어디에 올려도 0원</h3>
+        <p>남편 5,000만 원·아내 3,500만 원에 가족 의료비 100만 원(카드는 남편 2,000만·아내 1,200만 원)이면 문턱은 150만 원과 105만 원입니다. 둘 다 넘지 못해 의료비 세액공제는 0원이고, 어느 쪽에 붙여도 결과가 같습니다. 이 가구는 부양가족을 어디에 올려도 부부 합산 결정세액이 3,154,326원으로 같습니다. 두 사람 모두 15% 구간이라 기본공제 이득이 동일하기 때문입니다.</p>
+        <p>의료비가 문턱을 겨우 넘는 구간이라면, 12월에 남은 병원비를 문턱이 낮은 쪽(대개 총급여가 낮은 배우자) 카드로 결제해 문턱을 넘기는 것이 좋습니다. 문턱을 넘긴 순간부터 그 금액의 15%가 세금에서 빠집니다.</p>
+      </article>
+      <article>
+        <h3>자녀 3명을 나누면 15만 원을 놓칩니다</h3>
+        <p>남편 6,000만 원·아내 4,000만 원에 8세 이상 자녀 3명(카드는 남편 2,400만·아내 1,200만 원)이면, 한 사람이 모두 공제받을 때 자녀세액공제는 950,000원입니다. 2명과 1명으로 나누면 550,000원과 250,000원으로 합계 800,000원이 되어 150,000원 줄어듭니다.</p>
+        <p>이 가구에서 부양가족을 남편에게 몰아주면 3,769,913원, 아내에게 몰아주면 3,864,848원입니다. 아내에게 몰면 아내 결정세액이 0원이 되면서 94,935원의 세액공제가 버려집니다. 자녀세액공제가 큰 만큼, 자녀는 한 사람에게 모으는 쪽이 유리합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 부분을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>4대보험료를 단순화</b>했습니다. 국민연금 4.75%, 건강보험·장기요양·고용보험 합계 4.9674%로 계산하고, 보험료 세액공제 12%를 적용했습니다. 실제 보수월액 상한과 회사별 정산 방식에 따라 결정세액은 조금 달라집니다.</li>
+      <li><b>표준세액공제(13만 원)</b>는 반영하지 않았습니다. 보험료 세액공제를 받는 근로자는 표준세액공제를 받을 수 없어, 실제로는 두 제도 중 하나만 적용됩니다.</li>
+      <li><b>6세 이하 추가공제 100만 원</b>과 <b>출산·입양 세액공제</b>는 넣지 않았습니다. 해당되면 실제 결정세액은 계산 결과보다 낮아집니다. 둘 다 자녀를 공제받는 사람에게 붙으므로 배분 결론은 같습니다.</li>
+      <li><b>교육비 세액공제</b>(초·중·고 1명당 300만 원 한도 15%)도 넣지 않았습니다. 자녀를 공제받는 사람이 함께 받으므로, 교육비가 큰 해에는 자녀를 나누지 않는 쪽이 더 유리해집니다.</li>
+      <li><b>연금계좌·기부금·월세·보험료</b> 등 다른 소득공제·세액공제는 반영하지 않았습니다. 12월 액션 플랜에서 연금계좌만 따로 짚어 드립니다.</li>
+      <li><b>지방소득세 10%</b>는 결정세액에 포함하지 않았습니다. 실제로 돌려받는 금액은 소득세가 줄어든 만큼 지방소득세도 함께 줄어 표시 금액의 1.1배가 됩니다.</li>
+      <li><b>배우자는 서로 공제 불가</b>입니다. 두 사람 모두 총급여 500만 원을 넘으면 소득금액 100만 원 요건을 못 채워 서로의 부양가족이 될 수 없습니다.</li>
+      <li><b>부모님 요건</b>은 60세 이상, 소득금액 100만 원 이하입니다. 부모님이 사업소득·근로소득 등으로 소득금액 100만 원을 넘기면 기본공제 대상이 아니고, 의료비 공제도 받을 수 없습니다.</li>
+      <li><b>중복공제</b>는 나중에 추징됩니다. 같은 부모님·자녀를 배우자나 형제자매가 함께 올리면 과다공제가 되고, 가산세와 납부지연이자가 붙습니다. 신고 전에 한 사람만 올리기로 정하세요.</li>
+      <li><b>의료비와 카드 공제는 별개</b>입니다. 병원비를 카드로 결제한 금액은 신용카드 소득공제 사용액에도 들어가고, 의료비 세액공제도 따로 받습니다. 같은 지출을 두 번 소득공제하는 것과는 다릅니다.</li>
+      <li><b>판단 시점</b>은 과세기간 종료일(12월 31일)입니다. 자녀 나이, 부모님 나이와 소득, 부양 상태를 그날 기준으로 봅니다. 연중에 바뀌었다면 12월 31일 상태로 판단하세요.</li>
+      <li><b>이 도구는 추정치</b>입니다. 회사의 원천징수 방식, 다른 공제와의 관계, 결정세액에 따라 실제 환급액은 달라집니다. 최종 신고 전에 회사 인사팀이나 국세청 연말정산 간소화 서비스로 확인하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>맞벌이 부부도 부양가족을 한쪽에 몰아줄 수 있나요?</summary>
+        <p class="faq__a">자녀와 부모님은 한 사람만 기본공제를 받을 수 있습니다. 부부가 각자 자기 부모님을 공제하는 것은 되지만, 같은 부모님을 두 사람이 함께 공제할 수는 없습니다. 배우자는 서로 공제하지 못합니다. 기본공제 대상이 되려면 소득금액이 100만 원 이하여야 하는데, 맞벌이 부부는 총급여가 500만 원을 넘어 서로의 부양가족이 될 수 없기 때문입니다. 그래서 맞벌이의 몰아주기 대상은 자녀와 부모님, 장애인 부양가족입니다.</p>
+      </details>
+      <details>
+        <summary>소득이 높은 사람에게 몰아주면 항상 유리한가요?</summary>
+        <p class="faq__a">대체로 유리하지만 항상 그렇지는 않습니다. 인적공제는 소득공제라서 한계세율이 높은 사람이 받을수록 이득이 커지지만, 네 가지 경우에는 계산이 달라집니다. 첫째, 한쪽 결정세액이 이미 0원이면 더 몰아줘도 돌려받을 세금이 없어 공제가 그냥 버려집니다. 둘째, 자녀세액공제는 2명 55만 원, 3명 95만 원처럼 묶을수록 커져서 나누면 손해입니다. 셋째, 카드 소득공제 기본한도는 자녀 수에 따라 올라가므로 나눠야 한도가 커지는 경우가 있습니다. 넷째, 의료비는 총급여가 낮은 쪽이 3% 문턱을 넘기 쉽습니다. 이 계산기는 네 가지를 모두 반영해 조합을 전수 비교합니다.</p>
+      </details>
+      <details>
+        <summary>자녀 기본공제를 부부가 나눠 받으면 어떻게 되나요?</summary>
+        <p class="faq__a">자녀 기본공제 150만 원은 부부가 나눠 받을 수 있지만, 자녀를 공제받은 사람이 자녀세액공제와 교육비 세액공제를 함께 받습니다. 8세 이상 자녀 2명을 한 사람이 받으면 자녀세액공제가 55만 원이지만, 한 명씩 나누면 25만 원 두 번으로 50만 원이 되어 5만 원 줄어듭니다. 3명을 2명과 1명으로 나누면 55만+25만=80만 원으로, 한 사람이 받을 때의 95만 원보다 15만 원 적습니다. 반대로 8세 미만 자녀는 자녀세액공제가 없어서 나눠도 세액공제 손실이 없고, 카드 기본한도만 각자 올라갑니다.</p>
+      </details>
+      <details>
+        <summary>2026년 자녀세액공제는 얼마인가요?</summary>
+        <p class="faq__a">2026년 귀속부터 8세 이상 자녀 1명은 25만 원, 2명은 55만 원, 3명 이상은 55만 원에 2명을 넘는 1명당 40만 원을 더합니다. 3명이면 95만 원, 4명이면 135만 원입니다. 2025년 귀속까지는 1명 15만 원, 2명 30만 원, 3명 이상 30만 원에 1명당 30만 원이었으니 1명당 10만 원씩 오른 셈입니다. 자녀세액공제는 자녀를 기본공제받는 사람이 받고, 8세 미만 자녀는 대상이 아닙니다. 나이는 과세기간 종료일(12월 31일) 기준입니다.</p>
+      </details>
+      <details>
+        <summary>8세 미만 자녀는 자녀세액공제를 못 받나요?</summary>
+        <p class="faq__a">자녀세액공제는 만 8세 이상 자녀부터입니다. 8세 미만 자녀는 기본공제 150만 원만 받습니다. 대신 6세 이하 자녀가 있으면 1명당 100만 원의 추가공제가 따로 있고, 아이를 낳거나 입양한 해에는 출산·입양 세액공제가 적용됩니다. 이 계산기는 6세 이하 추가공제와 출산·입양 세액공제를 반영하지 않으므로, 해당된다면 실제 결정세액은 계산 결과보다 낮아집니다. 두 공제 모두 자녀를 기본공제받는 사람에게 붙기 때문에 어느 쪽에 올릴지는 이 계산기의 배분 결과와 같습니다.</p>
+      </details>
+      <details>
+        <summary>부모님을 양가에서 각각 공제할 수 있나요?</summary>
+        <p class="faq__a">됩니다. 남편이 자기 부모님을, 아내가 자기 부모님을 각자 기본공제받는 것은 문제가 없습니다. 다만 같은 부모님을 형제자매 여러 명이 함께 공제할 수는 없고, 부모님이 60세 이상이면서 소득금액이 100만 원 이하여야 합니다. 70세 이상이면 1명당 100만 원의 경로우대 추가공제가 붙고, 장애인 부양가족은 나이와 상관없이 200만 원이 더해집니다. 부모님이 다른 형제의 부양가족으로 이미 올라가 있으면 이중공제가 되므로, 연말정산 전에 형제끼리 한 명만 신고하기로 정해야 합니다.</p>
+      </details>
+      <details>
+        <summary>의료비는 누가 공제받는 게 유리한가요?</summary>
+        <p class="faq__a">세액공제율이 15%로 같기 때문에 총급여가 낮은 배우자가 받는 쪽이 유리합니다. 의료비는 총급여의 3%를 넘는 부분만 공제되므로, 총급여가 낮을수록 문턱이 낮아 같은 의료비에서 더 많이 공제됩니다. 예를 들어 가족 의료비가 500만 원이고 남편 총급여 7,000만 원, 아내 4,000만 원이라면 남편 문턱은 210만 원으로 공제액이 43만 5,000원, 아내 문턱은 120만 원으로 57만 원입니다. 13만 5,000원 차이가 납니다. 의료비가 두 사람 문턱을 모두 넘지 못한다면 어느 쪽에 올려도 0원이니 신경 쓰지 않아도 됩니다.</p>
+      </details>
+      <details>
+        <summary>배우자 의료비도 공제받을 수 있나요?</summary>
+        <p class="faq__a">받을 수 있습니다. 의료비 세액공제는 배우자에 대해 나이와 소득 제한을 두지 않습니다. 맞벌이 부부라서 배우자를 기본공제받지 못하더라도, 배우자가 병원에서 쓴 돈을 본인이 결제했다면 본인이 의료비 세액공제를 받을 수 있습니다. 자녀·부모님 의료비도 기본공제대상자라면 같은 방식입니다. 다만 실제로 지출한 사람 기준이므로, 아내가 공제받으려면 아내 명의 카드나 계좌로 결제해야 합니다.</p>
+      </details>
+      <details>
+        <summary>부모님 의료비는 같이 살지 않아도 되나요?</summary>
+        <p class="faq__a">동거하지 않아도 됩니다. 부모님이 기본공제대상자(60세 이상, 소득금액 100만 원 이하)이고 형제자매 중 한 명만 부양가족으로 신고했다면, 그 사람이 부모님 의료비를 공제받을 수 있습니다. 부모님이 기본공제대상자라면 나이와 상관없이 요양병원·치매 치료비도 의료비 공제 대상입니다. 다만 부모님이 기본공제대상자가 아니면 의료비 공제도 받을 수 없고, 형제가 부모님을 부양가족으로 올린 상태에서 내가 의료비를 냈다면 공제받기 어렵습니다.</p>
+      </details>
+      <details>
+        <summary>신용카드 소득공제를 부부 합산으로 받을 수 있나요?</summary>
+        <p class="faq__a">안 됩니다. 신용카드 등 소득공제는 카드 명의자별로 계산하고, 각자 자기 총급여의 25%를 넘는 사용액에만 적용됩니다. 남편 카드로 2,000만 원, 아내 카드로 500만 원을 썼더라도 합쳐서 계산하지 않습니다. 그래서 한쪽이 문턱을 못 넘고 다른 쪽이 넘겼다면, 12월 결제분부터 문턱을 넘긴 사람의 카드로 모아 쓰는 편이 낫습니다. 다만 12월에 이미 지나간 결제를 소급해 옮길 수는 없으니, 남은 결제만 옮길 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>카드 소득공제 한도는 얼마인가요?</summary>
+        <p class="faq__a">2026년 귀속 기준 총급여 7,000만 원 이하이면 기본한도가 자녀 0명 300만 원, 1명 350만 원, 2명 이상 400만 원이고, 여기에 추가한도 300만 원이 붙어 최대 700만 원입니다. 총급여가 7,000만 원을 넘으면 기본한도가 250만·275만·300만 원, 추가한도가 200만 원으로 최대 500만 원입니다. 여기서 자녀 수는 기본공제받는 자녀 수입니다. 그래서 자녀를 배우자에게 나눠 주면 양쪽 기본한도가 각각 올라가 한도 총액이 커질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>부양가족을 중복으로 공제하면 어떻게 되나요?</summary>
+        <p class="faq__a">나중에 국세청이 서면 확인을 거쳐 추징합니다. 부모님이나 자녀를 배우자·형제자매가 각각 신고하면 중복공제가 되고, 과다하게 공제받은 세금에 과소신고가산세 10%와 납부지연가산세(1일 0.022%)가 붙습니다. 고의로 꾸민 부정행위로 보이면 40%까지 오릅니다. 회사에 소득·세액공제신고서를 낼 때 부양가족이 누구에게 올라가 있는지 정확히 적고, 형제자매·배우자와 한 번 확인하는 것이 안전합니다. 이 계산기는 배분만 비교할 뿐 신고를 대신하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>육아휴직 중인 배우자는 어떻게 처리하나요?</summary>
+        <p class="faq__a">육아휴직수당도 근로소득으로 잡히기 때문에, 그해 총급여가 500만 원 이하면 남편이 배우자를 기본공제 150만 원으로 올릴 수 있습니다. 소득금액 100만 원 이하 요건도 함께 봅니다. 이때 자녀 기본공제와 자녀세액공제는 배우자가 아니라 남편 쪽에서 받습니다. 총급여가 500만 원을 넘으면 배우자도 따로 신고해야 하고, 서로 부양가족이 될 수 없습니다. 복직하면 다음 해부터는 다시 맞벌이 기준으로 계산해야 합니다.</p>
+      </details>
+      <details>
+        <summary>이혼하거나 별거 중이면 어떻게 되나요?</summary>
+        <p class="faq__a">이혼 전 별거 상태라면 배우자를 기본공제할 수 없습니다. 배우자 공제는 소득금액 100만 원 이하일 때만 되는데, 별거 중에도 배우자에게 소득이 있으면 해당되지 않습니다. 이혼한 해에는 이혼 전까지 부양 관계가 성립했던 기간을 따져 공제하지만, 그해 이후로는 자녀를 실제로 키우는 사람이 기본공제·자녀세액공제·교육비 공제를 받습니다. 양육비를 보내는 쪽은 자녀를 자기 부양가족으로 올릴 수 없습니다. 합의서에 공제를 누가 받는지 정해 두면 분쟁이 줄어듭니다.</p>
+      </details>
+      <details>
+        <summary>입력한 급여·부양가족 정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 총급여, 부양가족 수, 의료비, 카드 사용액은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며, 페이지를 닫으면 남지 않습니다. 이름·주민등록번호·주소를 넣는 칸도 없습니다. 회사에 소득·세액공제신고서를 내기 전에 우리 집 조건으로 미리 맞춰 보는 용도로 부담 없이 쓸 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">연말정산에서 이어서 열어 보는 계산기입니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../20-card-deduction-calc/">
+        <span class="row__no">20</span>
+        <span class="row__name">2026 연말정산 카드 소득공제 계산기</span>
+        <span class="row__desc">문턱·차감 순서·자녀 수별 한도와 남은 12월 결제 전략</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">4대보험·소득세 빼고 통장에 들어오는 돈</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../22-rent-tax-credit/">
+        <span class="row__no">22</span>
+        <span class="row__name">2026 월세 세액공제 계산기</span>
+        <span class="row__desc">월세 17%·15%, 1,000만 원 한도와 요건 진단</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
