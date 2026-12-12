@@ -194,6 +194,9 @@
     /* 경고 */
     var msgs = [];
     if (!inp.income) msgs.push("소득 금액을 넣어야 공제율이 정해집니다.");
+    if (inp.isa > r.declared) {
+      msgs.push("ISA 전환액이 연금저축·IRP 납입액보다 큽니다. 전환액은 이미 납입액에 포함된 금액이니 두 값을 다시 확인하세요.");
+    }
     if (r.overPayCap > 0) {
       msgs.push("연금계좌 납입한도 " + wonKo(r.payCap) + "를 넘은 " + wonKo(r.overPayCap) +
         "은 계좌에 들어가지 못할 수 있습니다. 금융사 납입 내역을 확인하세요.");
