@@ -209,8 +209,10 @@
       msgs.push("결정세액 " + wonKo(r.taxAvail) + "을 넘는 세액공제 " + wonKo(r.lost) +
         "은 쓰지 못하고 사라집니다. 지금은 " + wonKo(r.usable) + "만 실제로 줄어듭니다.");
     }
-    if (state.type === "work" && inp.income > 0 && inp.income > 53000000 && inp.income <= 57000000) {
-      msgs.push("총급여 5,500만 원 경계입니다. 12월 성과급이나 상여로 총급여가 1원이라도 넘으면 공제율이 16.5%에서 13.2%로 내려갑니다.");
+    var thresh = state.type === "biz" ? 45000000 : 55000000;
+    if (inp.income > thresh - 2000000 && inp.income <= thresh) {
+      msgs.push((state.type === "biz" ? "종합소득금액 4,500만 원" : "총급여 5,500만 원") +
+        " 경계입니다. 12월 소득이 더 잡혀 1원이라도 넘으면 공제율이 16.5%에서 13.2%로 내려갑니다.");
     }
     var w = $("#rwarn");
     if (msgs.length) {
@@ -242,7 +244,7 @@
       sub.innerHTML = "세액공제 <b>+" + won(r.addUsable) + "원</b> · 지금까지 " + won(r.usable) +
         "원 → 합계 <b>" + won(r.projectedUsable) + "원</b>";
     } else if (r.remainingCap === 0) {
-      sub.innerHTML = "공제 한도 " + wonKo(r.cap) + "를 이미 다 채웠습니다. 더 넣어도 올해 세액공제는 늘지 않습니다.";
+      sub.innerHTML = "공제 한도 " + wonKo(r.cap) + "을 이미 다 채웠습니다. 더 넣어도 올해 세액공제는 늘지 않습니다.";
     } else if (r.remainingTax !== null && r.remainingTax === 0) {
       sub.innerHTML = "결정세액이 이미 0원이라 더 넣어도 돌려받을 세금이 없습니다.";
     } else {
@@ -273,9 +275,11 @@
 
     /* 판정 */
     var vEl = $("#verdict"), vn = $("#verdict-n");
-    var nowTxt = r.credited === r.declared
-      ? "지금 납입한 " + wonKo(r.declared) + "이 모두 공제 대상입니다(" + pct(r.rate) + " → " + wonKo(r.credit) + ")."
-      : "지금 납입 " + wonKo(r.declared) + " 중 " + wonKo(r.credited) + "이 공제 대상입니다(" + pct(r.rate) + " → " + wonKo(r.credit) + ").";
+    var nowTxt = r.declared === 0
+      ? "아직 연금계좌에 넣은 금액이 없습니다."
+      : (r.credited === r.declared
+        ? "지금 납입한 " + wonKo(r.declared) + "이 모두 공제 대상입니다(" + pct(r.rate) + " → " + wonKo(r.credit) + ")."
+        : "지금 납입 " + wonKo(r.declared) + " 중 " + wonKo(r.credited) + "이 공제 대상입니다(" + pct(r.rate) + " → " + wonKo(r.credit) + ").");
     if (r.addAmount > 0) {
       var parts = ["남은 한도 " + wonKo(r.remainingCap) + "을 12월 31일까지 채우면 세액공제가 " + wonKo(r.addUsable) + " 늘어납니다."];
       var order = [];
