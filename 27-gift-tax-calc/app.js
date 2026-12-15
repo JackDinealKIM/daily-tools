@@ -214,7 +214,7 @@
   function wonKo(n) {
     n = Math.round(n);
     var abs = Math.abs(n), sign = n < 0 ? "−" : "";
-    if (abs < 10000) return sign + abs.toLocaleString("ko-KR") + " 원";
+    if (abs < 10000) return sign + abs.toLocaleString("ko-KR") + "원";
     var jo = Math.floor(abs / 1000000000000);
     var eok = Math.floor((abs % 1000000000000) / 100000000);
     var man = Math.floor((abs % 100000000) / 10000);
@@ -223,8 +223,8 @@
     if (jo > 0) s += jo.toLocaleString("ko-KR") + "조 ";
     if (eok > 0) s += eok.toLocaleString("ko-KR") + "억";
     if (man) s += (s && s !== sign ? " " : "") + man.toLocaleString("ko-KR") + "만";
-    if (rest) s += " " + rest.toLocaleString("ko-KR");
-    return s + " 원";
+    if (rest) s += " " + rest.toLocaleString("ko-KR") + "원";
+    return s + (rest ? "" : " 원");
   }
   function pct(v, digits) {
     var d = digits == null ? 0 : digits;
