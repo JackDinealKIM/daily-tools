@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 국민연금 예상 수령액 계산기 · 조기·연기연금 손익분기 | 롱스네이크</title>
+<meta name="description" content="2026년 국민연금 개혁(보험료율 9.5%·소득대체율 43%)과 A값 3,193,511원 기준. 출생연도·월 소득·가입기간으로 예상 노령연금 월액을 계산하고, 조기 수령(최대 5년·30% 감액)과 정상 수령, 연기 연금(최대 5년·36% 증액·부분연기)의 손익분기 나이(5년 조기 76세 8개월, 5년 연기 83세 10개월)와 연령대별 누적 수령액을 비교합니다.">
+<meta name="keywords" content="국민연금 계산기, 2026 국민연금 예상 수령액, 국민연금 수령액 계산, 조기노령연금, 조기노령연금 감액 30%, 연기연금, 연기연금 증액 36%, 국민연금 손익분기, 국민연금 76세 8개월, 83세 10개월, A값 3193511, 2026 A값, 소득대체율 43%, 보험료율 9.5%, 국민연금 개혁 2026, 기본연금액, 부양가족연금 25550, 출산크레딧, 군복무크레딧, 기준소득월액 상한 659만, 하한 41만, 국민연금 지급개시연령, 부분연기 50%, 국민연금 소득활동 감액 5193511, 건강보험 피부양자 2000만원">
+<meta name="author" content="LONGSNAKE">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jackdinealkim.github.io/daily-tools/30-national-pension-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LONGSNAKE DAILY TOOLS">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 국민연금 예상 수령액 계산기 — 조기·연기연금 손익분기">
+<meta property="og:description" content="월 350만 원·30년 가입이면 만 65세부터 월 107만 1,798원. 5년 조기 수령은 75만 258원(−30%), 5년 연기하면 145만 7,645원(+36%). 정상 수령에 추월당하는 나이는 76세 8개월과 83세 10개월입니다. 2026년 A값 3,193,511원·소득대체율 43%·보험료율 9.5% 기준.">
+<meta property="og:url" content="https://jackdinealkim.github.io/daily-tools/30-national-pension-calc/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 국민연금 예상 수령액 & 조기·연기연금 손익분기 계산기",
+  "url": "https://jackdinealkim.github.io/daily-tools/30-national-pension-calc/",
+  "description": "2026년 국민연금법과 2026.1.1. 시행 개혁(보험료율 9.5%, 소득대체율 43%, 출산크레딧 첫째부터 12개월·상한 폐지, 군복무크레딧 최대 12개월) 기준. 출생연도·월 소득·가입기간(2025년까지/2026년 이후)·출산·군복무 크레딧·부양가족으로 기본연금액을 계산합니다. 기본연금액 = Σ[가입연도별 계수 × (A + B) × 가입월수] ÷ 총 가입월수 × (1 + 0.05 × 20년 초과 개월 ÷ 12). 2026년 A값 3,193,511원, 2026년 이후 가입분 계수 1.29(소득대체율 43%), 2025년 계수 1.245, 기준소득월액 하한 410,000원·상한 6,590,000원(2026.7.1.~2027.6.30.), 지급률 10년 50%→20년 100%, 부양가족연금 배우자 월 25,550원·자녀·부모 월 17,030원을 반영합니다. 출생연도별 정상 지급개시연령(61~65세)과 조기노령연금(1개월 0.5% 감액, 최대 5년 30% 감액), 연기연금(1개월 0.6% 가산, 최대 5년 36% 증액, 50~100% 부분연기)의 월 수령액, 손익분기 나이(정상 65세 기준 5년 조기 76세 8개월·5년 연기 83세 10개월), 할인율을 반영한 누적 수익 역전 나이, 만 60~95세 연령대별 누적 수령액 비교표를 보여 줍니다. 공단 '내 연금 알아보기' 예상 월액을 직접 넣어 비교할 수도 있으며, 모든 계산은 브라우저 안에서만 이뤄집니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "국민연금 수령액 계산",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "출생연도별 노령연금 정상 지급개시연령 자동 판정 — 1953~56년 61세, 1957~60년 62세, 1961~64년 63세, 1965~68년 64세, 1969년 이후 65세",
+    "기본연금액 산식 — 2026년 A값 3,193,511원, 가입자 개인 평균소득 B값(기준소득월액, 하한 41만·상한 659만 원), 2025년까지 계수 1.245, 2026년 이후 계수 1.29(소득대체율 43%)",
+    "20년 초과 가입기간 1년마다 5% 가산, 10~19년 지급률 50% + 5%×(가입연수−10), 20년 이상 100%",
+    "출산크레딧 — 2026년 개정 첫째 12·둘째 12·셋째부터 1명당 18개월, 상한 폐지, 기준소득 A+A",
+    "군복무크레딧 — 2026년 개정 최대 12개월(실제 복무기간), 기준소득 A+½A",
+    "부양가족연금 — 2026년 배우자 월 25,550원, 19세 미만 자녀·63세 이상 부모 1인당 월 17,030원",
+    "2026년 연금보험료 참고 — 기준소득월액 × 9.5%(근로자 4.75% + 사용자 4.75%)",
+    "조기노령연금 — 1개월 0.5%(연 6%) 감액, 최대 5년 30% 감액, 부양가족연금은 감액 제외",
+    "연기연금 — 1개월 0.6%(연 7.2%) 가산, 최대 5년 36% 증액, 50~100% 부분연기, 부양가족연금은 가산 제외",
+    "3자 비교 — 조기 수령·정상 수령·연기 수령의 월 수령액과 정상 대비 비율",
+    "손익분기 나이 — 조기 vs 정상, 연기 vs 정상, 조기 vs 연기 각각 누적 수령액이 뒤집히는 나이",
+    "물가상승률·할인율 가정(연 0~5%)에 따른 손익분기 나이 이동",
+    "만 60·65·70·75·80·85·90·95세 연령대별 누적 수령액 비교표",
+    "공단 '내 연금 알아보기' 예상 월액 직접 입력 모드",
+    "2026년 제도 변경 비교표(2025년 대비 보험료율·소득대체율·상한 하한·크레딧·감액 기준)",
+    "소득활동 감액(2026.6.17. 시행, A값+200만 원 = 5,193,511원), 조기노령연금 지급정지(소득 A값 초과), 건강보험 피부양자 소득요건(연 2,000만 원) 안내",
+    "실전 체크리스트, FAQ 20문항, 결과 요약 원클릭 복사, 프리셋 5종",
+    "100% 브라우저 처리 — 소득·가입기간 정보를 서버로 전송·저장하지 않음"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LONGSNAKE",
+    "email": "longsnake.kr@gmail.com",
+    "url": "https://jackdinealkim.github.io/jd-portfolio/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "롱스네이크 DAILY TOOLS",
+      "item": "https://jackdinealkim.github.io/daily-tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "돈·세금·부동산",
+      "item": "https://jackdinealkim.github.io/daily-tools/#money"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "국민연금 예상 수령액 · 조기·연기 손익분기",
+      "item": "https://jackdinealkim.github.io/daily-tools/30-national-pension-calc/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "2026년 국민연금 예상 수령액과 조기·연기 손익분기를 계산하는 방법",
+  "description": "출생연도·소득·가입기간으로 예상 월 연금액을 구하고, 조기 수령·정상 수령·연기 수령의 손익분기 나이를 비교하는 순서입니다.",
+  "totalTime": "PT5M",
+  "step": [
+    {
+      "@type": "Step",
+      "position": 1,
+      "name": "출생연도와 월 소득을 넣는다",
+      "text": "① 탭에서 출생연도(정상 지급개시연령 61~65세 판정)와 세전 월 소득을 넣습니다. 소득은 천원 미만을 버린 기준소득월액으로 바꾸고 2026.7.1.~2027.6.30. 고시 하한 41만 원·상한 659만 원을 적용합니다."
+    },
+    {
+      "@type": "Step",
+      "position": 2,
+      "name": "가입기간과 크레딧, 부양가족을 넣는다",
+      "text": "2025년까지 가입기간과 2026년 이후 가입기간을 나눠 넣습니다. 출산 자녀 수와 군복무 기간으로 크레딧을 더하고, 배우자·자녀·부모 수로 부양가족연금을 더합니다. 가입기간이 10년 미만이면 노령연금 대신 반환일시금 대상입니다."
+    },
+    {
+      "@type": "Step",
+      "position": 3,
+      "name": "예상 월 연금액과 산식 분해를 확인한다",
+      "text": "A값 3,193,511원, B값, 가입기간별 지급률, 20년 초과 5% 가산, 기본연금액과 부양가족연금을 항목별로 보여 줍니다. 결과는 정상 지급개시연령부터 평생 받는 월 금액입니다."
+    },
+    {
+      "@type": "Step",
+      "position": 4,
+      "name": "조기·연기 기간을 골라 손익분기를 본다",
+      "text": "② 탭에서 조기 수령(최대 5년, 1개월 0.5% 감액)과 연기 수령(최대 5년, 1개월 0.6% 가산, 50~100% 부분연기)을 고릅니다. 공단 '내 연금 알아보기'의 예상 월액을 직접 넣어도 됩니다. 세 금액의 월 수령액과 손익분기 나이, 만 60~95세 누적 수령액 비교표가 바로 바뀝니다."
+    },
+    {
+      "@type": "Step",
+      "position": 5,
+      "name": "감액·건강보험 조건을 함께 확인한다",
+      "text": "지급개시연령부터 5년 동안 월평균 소득금액이 A값+200만 원(2026년 5,193,511원) 이상이면 노령연금이 감액되고, 조기노령연금은 소득이 A값(3,193,511원)을 넘으면 지급이 정지됩니다. 연금이 연 2,000만 원을 넘으면 건강보험 피부양자 소득요건에도 걸릴 수 있습니다."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026년 국민연금 A값과 기본연금액은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 A값은 3,193,511원입니다. 기본연금액은 가입기간의 해마다 다른 계수로 (A값 + B값)을 가중평균한 뒤, 20년을 넘는 가입기간 1년마다 5%를 더하고, 가입기간 지급률(10년 50%, 1년마다 5%p 가산, 20년 100%)을 곱해 정합니다. 2026년 이후 가입기간의 계수는 1.29(소득대체율 43%), 2025년까지 가입기간은 1.245입니다. B값은 내 가입기간 중 기준소득월액의 평균액입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조기노령연금은 얼마나 감액되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정상 지급개시연령보다 1개월 일찍 받을 때마다 0.5%(1년 6%)씩 평생 감액됩니다. 최대 5년 일찍 받으면 30%가 줄어 정상 수령의 70%가 됩니다. 감액은 기본연금액에만 적용되고 부양가족연금은 그대로 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연기연금은 얼마나 증액되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정상 지급개시연령부터 연기를 1개월 할 때마다 0.6%(1년 7.2%)씩 가산됩니다. 최대 5년을 연기하면 36%가 늘어 정상의 136%가 됩니다. 가산은 부양가족연금을 뺀 기본연금액에만 붙고, 연기 기간 동안은 연기한 몫이 지급되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5년 조기 수령과 5년 연기는 몇 살에 손익분기가 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정상 지급개시연령이 만 65세(1969년생 이후)이고 할인율 0%라면, 5년 조기 수령의 누적액은 만 76세 8개월에 정상 수령에 추월당하고, 5년 연기 수령은 만 83세 10개월에 정상 수령을 따라잡습니다. 정상 나이가 61~64세면 이 나이들도 같은 폭으로 앞당겨집니다. 할인율을 3%로 두면 5년 조기는 만 80세 8개월, 5년 연기는 만 89세 9개월이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "조기노령연금을 받으려면 어떤 조건이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가입기간이 10년 이상이고, 출생연도별 조기노령연금 지급개시연령(정상 나이 5년 전) 이상이며, 소득이 있는 업무에 종사하지 않아야 합니다. 여기서 소득이 있는 업무란 월평균 소득금액이 A값(2026년 3,193,511원)을 넘는 경우이고, 종사하면 그 기간 연금 지급이 정지됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연기연금은 누가 신청할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "노령연금 수급권을 취득한 사람으로서 출생연도별 정상 지급개시연령 전까지 연금 전부 또는 일부(50~90%, 10% 단위)의 지급 연기를 신청할 수 있습니다. 연기 기간은 정상 지급개시연령부터 최대 5년까지이고, 출생연도별 정상 지급개시연령이 61~65세인 만큼 연기 종료도 66~70세가 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 국민연금 보험료율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 국민연금 보험료율은 9.5%입니다. 2025년 9%에서 2026년부터 매년 0.5%p씩 올라 2033년 13%에 도달합니다. 사업장가입자는 근로자 4.75%와 사용자 4.75%로 나눠 내고, 지역가입자·임의가입자는 본인이 9.5%를 전부 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년 소득대체율 43%는 어느 가입기간에 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 1월 1일 이후의 가입기간부터 적용됩니다. 2025년 12월 31일까지의 가입기간에는 종전 규정(2025년 계수 1.245)이 그대로 적용되고, 이미 연금을 받고 있는 수급자의 연금액에도 새 소득대체율은 적용되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기준소득월액 상한과 하한은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 7월 1일부터 2027년 6월 30일까지 하한은 41만 원, 상한은 659만 원입니다. 그 전(2025.7~2026.6)에는 40만 원·637만 원이었습니다. 상한을 적용받는 월 소득 659만 원 가입자의 2026년 연금보험료는 월 62만 6,050원(9.5%)이고, 사업장가입자는 본인 4.75%인 31만 3,025원을 냅니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "출산크레딧은 2026년부터 어떻게 달라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 1월 1일 이후 출생·입양한 자녀부터 첫째 12개월, 둘째 12개월, 셋째부터는 자녀 1명당 18개월의 가입기간을 추가로 인정합니다. 기존의 최대 50개월 상한도 폐지됐습니다. 크레딧 가입기간의 기준소득월액은 A값+A값으로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "군복무크레딧은 얼마나 인정되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 1월 1일 이후 「병역법」에 따라 6개월 이상 군복무를 마친 경우 실제 복무기간을 가입기간으로 추가 인정하며, 최대 12개월입니다. 2026년 1월 1일 전에 군복무를 마친 사람은 종전처럼 6개월만 인정됩니다. 크레딧 가입기간의 기준소득월액은 A값+½A값입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부양가족연금은 2026년에 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배우자는 연 306,630원(월 25,550원), 자녀·부모는 1인당 연 204,360원(월 17,030원)입니다. 자녀는 19세 미만이거나 장애가 있어야 하고, 부모는 63세(급여지급연령 상향에 따라 조정) 이상이어야 합니다. 다른 공적연금을 받는 사람은 부양가족연금 대상이 되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "노령연금을 받으면서 일하면 감액되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정상 지급개시연령부터 5년 동안 월평균 소득금액(근로소득금액+사업소득금액÷종사 개월 수)이 A값+200만 원(2026년 5,193,511원) 이상이면 구간별로 감액됩니다. 200만~300만 원 초과 구간은 15만 원+(200만 원 초과분×15%), 300만~400만 원 구간은 30만 원+(300만 원 초과분×20%), 400만 원 이상 구간은 50만 원+(400만 원 초과분×25%)이고, 한도는 노령연금의 1/2입니다. 감액 기간에는 부양가족연금이 지급되지 않습니다. 2026년 6월 17일부터 시행돼 2025년 소득분부터 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연금을 받으면 건강보험 피부양자 자격을 잃나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연금액에 따라 달라집니다. 피부양자 소득요건은 이자·배당·사업·근로·연금·기타소득을 모두 더한 연간 합산소득 2,000만 원 이하이고, 국민연금은 전액 합산합니다. 월 연금액이 166만 7천 원을 넘으면 기준을 넘을 수 있어 지역가입자로 전환돼 건강보험료를 내야 합니다. 연기로 연금액이 늘면 이 선을 넘기 쉬우니 주의하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "부분 연기(50~90%)는 어떻게 계산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "연금액의 일부(50%, 60%, 70%, 80%, 90% 중 선택)만 연기하는 방식입니다. 연기 기간 동안에는 연기하지 않은 몫과 부양가족연금을 받고, 연기 기간이 끝나면 연기한 몫에 1개월 0.6%를 가산한 금액을 더해 평생 받습니다. 예를 들어 기본연금액의 50%만 5년 연기하면 연기 중에는 나머지 50%를, 그 뒤에는 50% + 50%×1.36 = 118%를 받습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연기연금을 신청했다가 중간에 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받을 수 있습니다. 연기를 신청한 뒤에도 연금 지급을 희망하면 연기를 끝내고 받을 수 있고, 정상 지급개시연령부터 5년이 지나면 자동으로 연기가 종료됩니다. 다만 연기를 여러 번 나눠 신청한 경우 연기 기간 중에는 이전 연기에 따른 가산금이 지급되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공단 '내 연금 알아보기'의 예상 월액을 직접 넣어 비교할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. ② 탭의 '정상 수령 시 월 연금액'에 공단이 보여 주는 예상 월 연금액에서 부양가족연금을 뺀 금액을 넣으면 됩니다. 부양가족연금은 ① 탭의 부양가족 설정에서 자동으로 더해집니다. 직접 넣은 금액은 ① 탭 계산값으로 덮어쓰지 않고, '① 탭 값으로 되돌리기' 버튼으로 언제든 자동 반영으로 돌아올 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "손익분기 나이는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "조기·정상·연기 각각의 월 수령액을 나이(개월)별로 누적해 비교합니다. 할인율을 고르면 연 단위로 (1000÷(1000+r))의 거듭제곱을 곱해 미래 금액을 낮게 봅니다. 두 전략의 누적 수령액이 처음으로 뒤집히는 달을 찾아 '만 몇 세 몇 개월'로 보여 줍니다. 누적 수령액 표는 할인 없이 명목 금액을 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 소득·가입기간 정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 입력값은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며 페이지를 닫으면 남지 않습니다. 이름과 주민등록번호를 넣는 칸도 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과를 그대로 믿어도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "참고용 추정치입니다. 이 도구는 2026년 A값 3,193,511원과 현재 소득이 물가상승률만큼 오른다는 가정을 쓰고, 2025년 이전 가입기간의 계수를 1.245로 단순화했습니다. 실제 연금액은 가입기간 전체의 연도별 기준소득월액과 재평가율, 지급사유 발생 시점의 A값으로 정해지므로 공단 '내 연금 알아보기'와 1355 상담으로 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 30호 전용 — 3자 비교 카드 · 손익분기 목록 */
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .cmp3__sub, .check-body span, .fld__hint { word-break: keep-all; }
+.form-sep { display: flex; align-items: baseline; gap: 8px; margin: 24px 0 2px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.form-sep:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-sep b { font-size: 12px; font-weight: 680; letter-spacing: -.01em; color: var(--ink); }
+.form-sep span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--faint); }
+.form-sep + .fld, .form-sep + .fld2, .form-sep + .fld3 { margin-top: 8px; }
+.chk-row { display: grid; gap: 9px; margin-top: 7px; }
+.chips--presets .chip { text-align: left; line-height: 1.35; padding: 8px 10px; font-size: 11.5px; }
+.preset-strip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 13px 18px; border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.preset-strip .fld__label { margin-bottom: 0; }
+.calc__out { scroll-margin-top: 64px; }
+.cmp3 {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden;
+}
+.cmp3__col { background: var(--white); padding: 15px 16px 17px; }
+.cmp3__col.is-off { opacity: .5; }
+.cmp3__k { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+.cmp3__start { display: block; margin-top: 4px; font-size: 11.5px; color: var(--muted); }
+.cmp3__v { display: block; margin-top: 5px; font-size: clamp(17px, 2vw, 22px); font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cmp3__v small { font-size: .6em; font-weight: 600; color: var(--muted); margin-left: 2px; letter-spacing: 0; }
+.cmp3__sub { margin-top: 6px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.cmp3__tag { display: inline-block; margin-top: 9px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; color: var(--accent); }
+.cmp3__col.is-off .cmp3__tag { color: var(--faint); }
+.checklist { margin-top: 16px; border-top: 1px solid var(--line); }
+.check-item {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px;
+  align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px;
+}
+.check-mark { font-family: var(--mono); font-weight: 700; font-size: 12px; line-height: 1.6; color: var(--accent); }
+.check-body b { display: block; font-weight: 650; letter-spacing: -.01em; }
+.check-body span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+.tipbox {
+  margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line);
+  background: var(--white); border-radius: var(--r-sm);
+}
+.tipbox > b { display: block; font-size: 12px; letter-spacing: .01em; margin-bottom: 6px; color: var(--ink); }
+.tipbox--warn { border-color: #FECDCA; background: #FEF3F2; }
+.tipbox--warn > b { color: var(--warn); }
+.tbl--text th, .tbl--text td { white-space: normal; word-break: keep-all; vertical-align: top; text-align: left; }
+.tbl--text td:first-child, .tbl--text th:first-child { min-width: 68px; }
+.tbl--text td:nth-child(2) { color: var(--ink); }
+@media (max-width: 900px) {
+  .cmp3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .tbl--text th, .tbl--text td { padding: 9px 7px; font-size: 11.5px; }
+  .tbl--cmp th, .tbl--cmp td { padding: 7px 5px; font-size: 10.5px; }
+  .tbl--cmp th { white-space: normal; line-height: 1.25; letter-spacing: .02em; }
+  .tbl--cmp th:first-child, .tbl--cmp td:first-child { min-width: 48px; white-space: normal; }
+}
+@media (max-width: 620px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tab { border-right: 1px solid var(--line); padding: 11px 6px; font-size: 12px; line-height: 1.3; text-align: center; }
+  .tab:last-child { border-right: 0; }
+  .tab__no { display: block; margin: 0 0 3px; }
+}
+@media (max-width: 560px) {
+  .preset-strip { padding: 12px 18px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>롱스네이크</b><span>DAILY TOOLS</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">롱스네이크</a><span>/</span>
+      <a href="../#money">돈·세금·부동산</a><span>/</span>
+      <span>30 국민연금 · 조기·연기 손익분기</span>
+    </nav>
+    <h1 class="h1">월 350만 원·30년 가입이면 만 65세부터 월 <em>107만 1,798원</em>.<br>5년 조기 수령은 <em>75만 258원</em>, 5년 연기는 <em>145만 7,645원</em>.</h1>
+    <p class="lede">같은 연금을 5년 일찍 받으면 평생 30%가 줄고(정상의 70%), 5년 늦추면 36%가 늘어납니다(정상의 136%). 조기 수령의 누적액이 정상 수령에 추월당하는 나이는 <strong>만 76세 8개월</strong>, 연기가 정상을 따라잡는 나이는 <strong>만 83세 10개월</strong>입니다. 2026년 1월 시행 국민연금 개혁을 반영한 <strong>보험료율 9.5%·소득대체율 43%</strong>, 2026년 A값 <strong>3,193,511원</strong>, 기준소득월액 <strong>41만~659만 원</strong> 기준으로 예상 수령액을 계산하고, 공단 '내 연금 알아보기'의 예상 금액을 직접 넣어 비교할 수도 있습니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>입력하신 소득·가입기간·가족 정보는 브라우저 내부에서만 처리되며 외부로 전송되지 않습니다.</b> 어디에도 저장되지 않고, 이름·주민등록번호를 넣는 칸도 없습니다.</span></p>
+    <p class="static-note" style="margin-top:10px"><span><b>2026년 국민연금 기준</b>입니다. A값 3,193,511원, 2026년 이후 가입분 계수 1.29(소득대체율 43%), 기준소득월액 하한 410,000원·상한 6,590,000원(2026.7.1.~2027.6.30.), 부양가족연금 배우자 월 25,550원·자녀·부모 월 17,030원, 조기 1개월 0.5% 감액·연기 1개월 0.6% 가산을 반영했습니다. 실제 연금액은 공단 '내 연금 알아보기'와 1355에서 확인하세요.</span></p>
+  </section>
+
+  <section class="wrap" id="calc" aria-label="2026 국민연금 예상 수령액 · 조기·연기 손익분기 계산기">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">2026년 · 국민연금</span>
+        <span class="ws__hint">예상 수령액 추정 · 조기·정상·연기 3자 비교</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="계산 유형">
+        <button type="button" class="tab" role="tab" id="tab-a" aria-controls="pane-a" aria-selected="true" data-pane="a"><span class="tab__no">01</span>내 예상 수령액</button>
+        <button type="button" class="tab" role="tab" id="tab-b" aria-controls="pane-b" aria-selected="false" data-pane="b"><span class="tab__no">02</span>조기 · 연기 손익분기</button>
+      </div>
+
+      <div class="preset-strip">
+        <span class="fld__label">프리셋 <span class="q">누르면 조건이 입력됩니다</span></span>
+        <div class="chips chips--presets">
+          <button type="button" class="chip" data-preset="p1" aria-pressed="false">① 직장인 · 1990년생 · 월 350만 · 총 30년</button>
+          <button type="button" class="chip" data-preset="p2" aria-pressed="false">② 자영업 · 1980년생 · 월 400만 · 총 25년</button>
+          <button type="button" class="chip" data-preset="p3" aria-pressed="false">③ 50대 · 1972년생 · 월 300만 · 총 22년 · 배우자</button>
+          <button type="button" class="chip" data-preset="p4" aria-pressed="false">④ 60대 은퇴 예정 · 1964년생 · 월 250만 · 총 20년</button>
+          <button type="button" class="chip" data-preset="p5" aria-pressed="false">⑤ 공단 예상액 직접 입력 · 월 120만</button>
+        </div>
+      </div>
+
+      <!-- ================= 01 내 예상 수령액 ================= -->
+      <div class="pane" id="pane-a" role="tabpanel" aria-labelledby="tab-a">
+        <div class="calc">
+          <div class="calc__form">
+            <div class="form-sep"><b>01 · 출생연도와 소득</b><span>PROFILE</span></div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="a-birth">출생연도 <span class="q">정상 지급개시연령 판정</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-birth" type="text" inputmode="numeric" value="1990" aria-label="출생연도">
+                  <span class="suffix">년생</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="a-income">월 소득 <span class="q">세전 · 비과세 제외</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-income" type="text" inputmode="numeric" value="3,500,000" aria-label="월 소득 (원)">
+                  <span class="suffix">원 / 월</span>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint">출생연도에 따라 정상 지급개시연령이 61~65세로 달라집니다(1969년생 이후 65세). 소득은 천원 미만을 버린 <b>기준소득월액</b>으로 바꾸고 2026.7.1.~2027.6.30. 고시 <b>하한 41만 · 상한 659만 원</b>을 적용합니다.</p>
+
+            <div class="form-sep"><b>02 · 가입기간과 크레딧</b><span>CONTRIBUTION</span></div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="a-past">2025년까지 가입기간 <span class="q">계수 1.245</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-past" type="text" inputmode="numeric" value="6" aria-label="2025년까지 가입기간 (년)">
+                  <span class="suffix">년</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="a-future">2026년 이후 가입기간 <span class="q">계수 1.29 · 43%</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-future" type="text" inputmode="numeric" value="24" aria-label="2026년 이후 가입기간 (년)">
+                  <span class="suffix">년</span>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint">2025년까지 가입분은 2025년 계수 <b>1.245</b>, 2026년 이후 가입분은 <b>1.29</b>(소득대체율 43%)로 계산합니다. 가입기간이 20년을 넘으면 초과 1년마다 5%를 더합니다.</p>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="a-children">출산 크레딧 <span class="q">자녀 수</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-children" type="text" inputmode="numeric" value="0" placeholder="0" aria-label="출산 크레딧 자녀 수">
+                  <span class="suffix">명</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="a-mil">군복무 크레딧 <span class="q">2026년 개정</span></label>
+                <select class="sel" id="a-mil" aria-label="군복무 크레딧">
+                  <option value="0" selected>없음</option>
+                  <option value="6">6개월</option>
+                  <option value="12">12개월 (최대)</option>
+                </select>
+              </div>
+            </div>
+            <p class="fld__hint">2026년 개정 출산크레딧은 첫째·둘째 각 12개월, 셋째부터 1명당 18개월(상한 폐지)입니다. 군복무크레딧은 2026.1.1. 이후 병역을 이행한 경우 실제 복무기간 중 최대 12개월입니다. 크레딧 가입기간은 출산 <b>A+A</b>, 군복무 <b>A+½A</b> 기준 소득으로 들어갑니다.</p>
+
+            <div class="form-sep"><b>03 · 부양가족연금</b><span>DEPENDENTS</span></div>
+            <div class="fld">
+              <div class="chk-row">
+                <label class="check"><input type="checkbox" id="a-spouse"><span>배우자가 있습니다 <b>(월 25,550원 · 연 306,630원)</b></span></label>
+              </div>
+            </div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="a-depchild">19세 미만 자녀 <span class="q">1인당 월 17,030원</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-depchild" type="text" inputmode="numeric" value="0" placeholder="0" aria-label="부양가족연금 대상 자녀 수">
+                  <span class="suffix">명</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="a-depparent">63세 이상 부모 <span class="q">1인당 월 17,030원</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="a-depparent" type="text" inputmode="numeric" value="0" placeholder="0" aria-label="부양가족연금 대상 부모 수">
+                  <span class="suffix">명</span>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint">부양가족연금은 2026년 기준 배우자 연 306,630원(월 25,550원), 자녀·부모 1인당 연 204,360원(월 17,030원)입니다. 자녀는 19세 미만(또는 장애), 부모는 63세(급여지급연령 상향에 따라 조정) 이상이어야 하고, 다른 공적연금 수급자는 대상이 아닙니다.</p>
+          </div>
+
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k" id="a-total-k">정상 수령 시 예상 월 연금액</span>
+              <span class="out-big" id="a-total">0<small>원 / 월</small></span>
+              <p class="out-sub" id="a-sub"></p>
+            </div>
+            <div class="kv" id="a-kv"></div>
+            <div class="calc__note" id="a-notes"></div>
+            <div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+              <button type="button" class="btn btn--sm" id="a-to-cmp">이 금액으로 조기·연기 비교 →</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="a-copy">결과 요약 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 02 조기 · 연기 손익분기 ================= -->
+      <div class="pane" id="pane-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+        <div class="calc">
+          <div class="calc__form">
+            <div class="form-sep"><b>01 · 기준 연금액</b><span>BASE</span></div>
+            <div class="fld">
+              <label class="fld__label" for="c-base">정상 수령 시 월 연금액 <span class="q">부양가족연금 제외 · 기본연금액</span></label>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="c-base" type="text" inputmode="numeric" value="" aria-label="정상 수령 시 월 기본연금액 (원)">
+                <span class="suffix">원 / 월</span>
+              </div>
+              <p class="fld__hint"><span id="c-base-state">① 탭 계산값 자동 반영 중</span> · 공단 '내 연금 알아보기'의 예상 월 연금액을 넣을 때는 부양가족연금을 뺀 금액을 넣으세요. 직접 고치면 그 값으로 비교합니다. <button type="button" class="btn btn--ghost btn--sm" id="c-base-reset" style="padding:4px 8px;font-size:11px;margin-left:4px">① 탭 값으로 되돌리기</button></p>
+            </div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="c-birth">출생연도 <span class="q">① 탭과 동기화</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="c-birth" type="text" inputmode="numeric" value="1990" aria-label="출생연도">
+                  <span class="suffix">년생</span>
+                </div>
+              </div>
+              <div class="fld">
+                <span class="fld__label">정상 지급개시연령</span>
+                <div class="copy-line" style="padding:10px 12px;font-family:inherit;font-size:13.5px;font-weight:600;background:var(--surface-2)"><span class="grow" id="c-age-note">만 65세 (1990년생)</span></div>
+              </div>
+            </div>
+
+            <div class="form-sep"><b>02 · 조기 수령 / 연기 수령</b><span>TIMING</span></div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="c-early">조기 수령 <span class="q">월 0.5% · 최대 5년</span></label>
+                <select class="sel" id="c-early" aria-label="조기 수령 기간">
+                  <option value="5" selected>5년 먼저 (−30%)</option>
+                  <option value="4">4년 먼저 (−24%)</option>
+                  <option value="3">3년 먼저 (−18%)</option>
+                  <option value="2">2년 먼저 (−12%)</option>
+                  <option value="1">1년 먼저 (−6%)</option>
+                  <option value="0">조기 수령 안 함 (비교 안 함)</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="c-defer">연기 수령 <span class="q">월 0.6% · 최대 5년</span></label>
+                <select class="sel" id="c-defer" aria-label="연기 수령 기간">
+                  <option value="5" selected>5년 연기 (+36%)</option>
+                  <option value="4">4년 연기 (+28.8%)</option>
+                  <option value="3">3년 연기 (+21.6%)</option>
+                  <option value="2">2년 연기 (+14.4%)</option>
+                  <option value="1">1년 연기 (+7.2%)</option>
+                  <option value="0">연기 안 함 (비교 안 함)</option>
+                </select>
+              </div>
+            </div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="c-ratio">연기 비율 <span class="q">부분 연기 50~90%</span></label>
+                <select class="sel" id="c-ratio" aria-label="연기 비율">
+                  <option value="100" selected>100% 전부 연기</option>
+                  <option value="90">90%</option>
+                  <option value="80">80%</option>
+                  <option value="70">70%</option>
+                  <option value="60">60%</option>
+                  <option value="50">50%</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="c-discount">물가상승률·할인율 <span class="q">연 %</span></label>
+                <select class="sel" id="c-discount" aria-label="물가상승률·할인율 가정">
+                  <option value="0" selected>0% (명목 합계)</option>
+                  <option value="10">1%</option>
+                  <option value="20">2%</option>
+                  <option value="21">2.1%</option>
+                  <option value="30">3%</option>
+                  <option value="40">4%</option>
+                  <option value="50">5%</option>
+                </select>
+              </div>
+            </div>
+            <p class="fld__hint">조기 수령은 정상 지급개시연령 5년 전부터, 1개월마다 0.5%씩 감액합니다(최대 30%). 연기 수령은 1개월마다 0.6%씩 가산합니다(최대 36%). 부양가족연금은 감액·가산 대상이 아닙니다. 할인율 0%는 단순 명목 합계이고, 올리면 나중에 받는 돈을 낮게 쳐 손익분기 나이가 늦어집니다.</p>
+          </div>
+
+          <div class="calc__out">
+            <div class="out-lead">
+              <span class="out-k" id="c-normal-k">정상 수령 월 연금액</span>
+              <span class="out-big" id="c-normal-total">0<small>원 / 월</small></span>
+              <p class="out-sub" id="c-normal-sub"></p>
+            </div>
+
+            <div class="cmp3" id="c-cards" style="margin-top:14px">
+              <div class="cmp3__col" id="c-card-early">
+                <span class="cmp3__k">조기 수령</span>
+                <span class="cmp3__start" id="c-early-start">만 60세부터</span>
+                <span class="cmp3__v" id="c-early-m">—</span>
+                <span class="cmp3__sub" id="c-early-pct"></span>
+                <span class="cmp3__tag" id="c-early-tag"></span>
+              </div>
+              <div class="cmp3__col is-best" id="c-card-norm">
+                <span class="cmp3__k">정상 수령</span>
+                <span class="cmp3__start" id="c-norm-start">만 65세부터</span>
+                <span class="cmp3__v" id="c-norm-m">—</span>
+                <span class="cmp3__sub" id="c-norm-pct">기준 100%</span>
+                <span class="cmp3__tag" id="c-norm-tag">정상 수령</span>
+              </div>
+              <div class="cmp3__col" id="c-card-defer">
+                <span class="cmp3__k">연기 수령</span>
+                <span class="cmp3__start" id="c-def-start">만 70세부터</span>
+                <span class="cmp3__v" id="c-def-m">—</span>
+                <span class="cmp3__sub" id="c-def-pct"></span>
+                <span class="cmp3__tag" id="c-def-tag"></span>
+              </div>
+            </div>
+
+            <div class="kv" id="c-kv"></div>
+
+            <p class="fld__label" style="margin-top:22px">연령대별 누적 수령액 비교 <span class="q">억·만 원 단위 · 명목 누계</span></p>
+            <div class="tbl-wrap" style="margin-top:8px">
+              <table class="tbl tbl--fit tbl--cmp" id="c-table">
+                <thead><tr><th>만 나이</th><th>조기 수령</th><th>정상 수령</th><th>연기 수령</th></tr></thead>
+                <tbody id="c-tbody"></tbody>
+              </table>
+            </div>
+            <p class="calc__note" id="c-note"></p>
+            <div class="acts" style="margin-top:12px">
+              <button type="button" class="btn btn--ghost btn--sm" id="c-copy">결과 요약 복사</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">계산식</h2>
+      <p class="sec__note">도구가 쓰는 식을 그대로 적었습니다. 원 미만은 버립니다.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">기준소득월액 B</span><span class="formulas__f"><b>⌊월 소득 ÷ 1,000⌋ × 1,000</b> → 2026.7.1.~2027.6.30. 하한 410,000원 · 상한 6,590,000원으로 자름 <span style="color:var(--muted)">보건복지부 고시</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">가입기간별 계수</span><span class="formulas__f"><b>2025년까지 1.245 · 2026년 이후 1.29</b> (소득대체율 43%, 2026.1.1. 이후 가입기간분) <span style="color:var(--muted)">법 제51조</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">기본연금액 (연)</span><span class="formulas__f"><b>Σ[계수 × (A + B) × 가입월수] ÷ 총 가입월수 × (1 + 0.05 × n ÷ 12)</b> — n = 20년 초과 개월 수</span></li>
+      <li class="formulas__row"><span class="formulas__k">크레딧 가입기간</span><span class="formulas__f"><b>출산: 계수 × (A + A) × C출산 ÷ P</b> · <b>군복무: 계수 × (A + ½A) × C군 ÷ P</b> — P는 크레딧을 더한 총 가입월수</span></li>
+      <li class="formulas__row"><span class="formulas__k">노령연금 지급률</span><span class="formulas__f"><b>가입 10년 50%</b>, 1개월마다 5/12%p 가산 → <b>20년 100%</b>. 10년 미만은 노령연금 없음(반환일시금)</span></li>
+      <li class="formulas__row"><span class="formulas__k">월 연금액</span><span class="formulas__f"><b>⌊기본연금액(연) ÷ 12⌋ + 부양가족연금</b> — 배우자 월 25,550원, 자녀·부모 1인당 월 17,030원(2026년)</span></li>
+      <li class="formulas__row"><span class="formulas__k">조기 수령</span><span class="formulas__f"><b>기본연금액 × (100% − 0.5% × 앞당긴 개월) + 부양가족연금</b> — 최대 60개월, −30%</span></li>
+      <li class="formulas__row"><span class="formulas__k">연기 수령</span><span class="formulas__f"><b>연기한 몫 × (100% + 0.6% × 연기 개월) + 연기하지 않은 몫 + 부양가족연금</b> — 최대 60개월, +36%. 부양가족연금은 가산 없음</span></li>
+      <li class="formulas__row"><span class="formulas__k">부분 연기</span><span class="formulas__f"><b>연기 비율 50~90%</b> — 연기 기간 중에는 연기하지 않은 몫(+부양가족연금)을 받고, 연기 종료 뒤 연기한 몫에 가산</span></li>
+      <li class="formulas__row"><span class="formulas__k">연금보험료 (참고)</span><span class="formulas__f"><b>기준소득월액 × 9.5%</b> = 근로자 4.75% + 사용자 4.75% <span style="color:var(--muted)">2033년 13%까지 매년 0.5%p 인상</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">손익분기 나이</span><span class="formulas__f">나이(월)별로 각 전략의 월 수령액을 누적. 할인율 r이면 연 단위로 <b>(1000 ÷ (1000+r))^y</b>를 곱해 비교하고, 두 누적액이 <b>처음 뒤집히는 달</b>을 찾음</span></li>
+      <li class="formulas__row"><span class="formulas__k">연령대별 누적액</span><span class="formulas__f"><b>만 A세 생일부터 A+1세 생일 전까지</b> 열두 달치를 포함한 명목 합계</span></li>
+    </ul>
+
+    <div class="rates" style="margin-top:26px">
+      <p class="fld__label">계산에 넣은 기준 (2026년)</p>
+      <ul class="rates__list">
+        <li><span>A값 (전체 가입자 3년 평균소득월액)</span><b>3,193,511원</b></li>
+        <li><span>2026년 이후 가입분 계수</span><b>1.29 (43%)</b></li>
+        <li><span>2025년까지 가입분 계수</span><b>1.245</b></li>
+        <li><span>20년 초과 가입 가산</span><b>연 5%</b></li>
+        <li><span>지급률</span><b>10년 50% → 20년 100%</b></li>
+        <li><span>기준소득월액 하한</span><b>410,000원</b></li>
+        <li><span>기준소득월액 상한</span><b>6,590,000원</b></li>
+        <li><span>연금보험료율</span><b>9.5% (근로자 4.75%)</b></li>
+        <li><span>조기 수령 감액</span><b>월 0.5% · 연 6% · 최대 30%</b></li>
+        <li><span>연기 수령 가산</span><b>월 0.6% · 연 7.2% · 최대 36%</b></li>
+        <li><span>부분 연기 비율</span><b>50~100%</b></li>
+        <li><span>부양가족연금 (배우자)</span><b>월 25,550원 (연 306,630원)</b></li>
+        <li><span>부양가족연금 (자녀·부모)</span><b>월 17,030원 (연 204,360원)</b></li>
+        <li><span>출산크레딧</span><b>첫째·둘째 12개월, 셋째부터 18개월</b></li>
+        <li><span>군복무크레딧</span><b>최대 12개월</b></li>
+        <li><span>소득활동 감액 기준</span><b>A값+200만 원 = 5,193,511원</b></li>
+        <li><span>건강보험 피부양자 소득요건</span><b>연 2,000만 원 (월 166.7만 원)</b></li>
+        <li><span>지급개시연령</span><b>1953년생 61세 → 1969년생 65세</b></li>
+      </ul>
+      <p class="fld__hint">2026년 1월 1일 시행 국민연금법 개정 기준입니다. A값·기준소득월액 상한과 하한은 매년 바뀌므로 다음 해에는 공단 고시를 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">① 탭에서 내 금액을 구하고, ② 탭에서 조기·연기를 비교합니다. 공단 금액을 이미 알고 있으면 ② 탭부터 열어도 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>출생연도·소득·가입기간을 넣는다</h3>
+        <p>① 탭에서 출생연도, 세전 월 소득, 2025년까지와 2026년 이후 가입기간을 넣습니다. 출산 자녀 수·군복무 기간으로 크레딧을 더하고, 배우자·자녀·부모로 부양가족연금을 더하면 정상 지급개시연령부터 받는 예상 월 연금액과 산식 분해가 나옵니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>조기·연기 기간을 고른다</h3>
+        <p>② 탭에서 조기 수령(최대 5년)과 연기 수령(최대 5년, 50~100% 부분연기), 물가상승률·할인율 가정을 고릅니다. 공단 '내 연금 알아보기'의 예상 월액을 쓸 때는 부양가족연금을 뺀 금액을 '정상 수령 시 월 연금액'에 직접 넣습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>손익분기 나이와 누적표를 본다</h3>
+        <p>조기·정상·연기 세 금액의 월 수령액과 정상 대비 비율, 조기 vs 정상·연기 vs 정상·조기 vs 연기의 역전 나이, 만 60~95세 연령대별 누적 수령액 표를 한 화면에서 비교합니다. 결과 요약은 버튼으로 복사합니다.</p>
+      </div>
+    </div>
+    <div class="guide" style="margin-top:20px;border-color:var(--line-soft)">
+      <article>
+        <h3>숫자가 갈리는 지점은 세 곳입니다</h3>
+        <p><b>가입기간 20년</b>이 첫 갈림길입니다. 20년까지는 지급률이 10년 50%에서 1년마다 5%p씩 올라 20년에 100%가 되고, 20년을 넘으면 기본연금액 자체가 초과 1년마다 5%씩 커집니다. 같은 월 350만 원이라도 20년 가입과 30년 가입은 1.5배 차이가 납니다. 출산·군복무 크레딧도 가입기간에 더해져 이 20년 문턱과 5% 가산을 함께 밀어 올립니다.</p>
+        <p><b>조기·연기의 기간</b>이 두 번째입니다. 조기는 1년마다 6%씩 최대 30% 감액, 연기는 1년마다 7.2%씩 최대 36% 증액이라 5년을 다 채우면 격차가 30%p를 넘습니다. 대신 조기는 5년치를 먼저 받으므로 정상 수령이 이를 따라잡는 데 11년 8개월(76세 8개월)이 걸리고, 5년 연기는 정상 수령이 13년 10개월(83세 10개월) 앞서야 뒤집힙니다.</p>
+        <p><b>할인율(물가상승률) 가정</b>이 세 번째입니다. 나중에 받는 돈을 낮게 볼수록(할인율을 높일수록) 일찍 받는 조기가 유리해져 역전 나이가 늦어집니다. 5년 조기·5년 연기의 역전 나이는 할인율 0%에서 76세 8개월·83세 10개월, 3%에서 80세 8개월·89세 9개월로 벌어집니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="std-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="std-h">2026년 기준표</h2>
+      <p class="sec__note">계산기 없이 대조할 때 쓰는 표입니다.</p>
+    </div>
+
+    <p class="fld__label">출생연도별 노령연금 지급개시연령</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--cmp">
+        <thead><tr><th>출생연도</th><th>1953~56년</th><th>1957~60년</th><th>1961~64년</th><th>1965~68년</th><th>1969년 이후</th></tr></thead>
+        <tbody>
+          <tr><td>노령연금 정상 지급개시</td><td class="num">만 61세</td><td class="num">만 62세</td><td class="num">만 63세</td><td class="num">만 64세</td><td class="num">만 65세</td></tr>
+          <tr><td>조기노령연금 최소 나이</td><td class="num">만 56세</td><td class="num">만 57세</td><td class="num">만 58세</td><td class="num">만 59세</td><td class="num">만 60세</td></tr>
+          <tr><td>연기연금 최대 종료</td><td class="num">만 66세</td><td class="num">만 67세</td><td class="num">만 68세</td><td class="num">만 69세</td><td class="num">만 70세</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">1952년생 이전은 만 60세가 정상 지급개시연령입니다(조기 최소 55세). 연기연금은 정상 지급개시연령부터 최대 5년까지입니다.</p>
+
+    <p class="fld__label" style="margin-top:28px">조기 수령 · 연기 수령 기간별 조정률</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--cmp">
+        <thead><tr><th>기간</th><th>조기 수령 (기본연금액 기준)</th><th>연기 수령 (기본연금액 기준)</th></tr></thead>
+        <tbody>
+          <tr><td>1년 (12개월)</td><td class="num">94% (−6%)</td><td class="num">107.2% (+7.2%)</td></tr>
+          <tr><td>2년 (24개월)</td><td class="num">88% (−12%)</td><td class="num">114.4% (+14.4%)</td></tr>
+          <tr><td>3년 (36개월)</td><td class="num">82% (−18%)</td><td class="num">121.6% (+21.6%)</td></tr>
+          <tr><td>4년 (48개월)</td><td class="num">76% (−24%)</td><td class="num">128.8% (+28.8%)</td></tr>
+          <tr><td>5년 (60개월)</td><td class="num">70% (−30%)</td><td class="num">136.0% (+36%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">부양가족연금은 조기 감액·연기 가산 대상에서 빠지므로 그대로 더합니다. 부분 연기는 연기 비율(50~90%)을 곱한 몫에만 가산이 붙습니다.</p>
+
+    <p class="fld__label" style="margin-top:28px">2025년 → 2026년, 달라진 숫자</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>항목</th><th>2025년</th><th>2026년</th></tr></thead>
+        <tbody>
+          <tr><td>연금보험료율</td><td>9%</td><td><b>9.5%</b> (근로자 4.75% + 사용자 4.75%) · 2033년 13%까지 매년 0.5%p 인상</td></tr>
+          <tr><td>소득대체율</td><td>41.5%</td><td><b>43%</b> (2026.1.1. 이후 가입기간부터 적용)</td></tr>
+          <tr><td>A값</td><td>3,089,062원</td><td><b>3,193,511원</b> (+3.4%)</td></tr>
+          <tr><td>기준소득월액 하한·상한</td><td>40만·637만 원 (2025.7~2026.6)</td><td><b>41만·659만 원</b> (2026.7.1.~2027.6.30.)</td></tr>
+          <tr><td>출산크레딧</td><td>둘째 12개월, 셋째부터 18개월 · 최대 50개월</td><td><b>첫째 12개월, 둘째 12개월, 셋째부터 18개월 · 상한 폐지</b></td></tr>
+          <tr><td>군복무크레딧</td><td>6개월</td><td><b>최대 12개월</b> (실제 복무기간)</td></tr>
+          <tr><td>노령연금 소득활동 감액 기준</td><td>A값 초과</td><td><b>A값+200만 원(5,193,511원) 이상</b> (2026.6.17. 시행, 2025년 소득부터)</td></tr>
+          <tr><td>부양가족연금 (배우자)</td><td>월 25,020원</td><td><b>월 25,550원</b> (연 306,630원)</td></tr>
+          <tr><td>부양가족연금 (자녀·부모)</td><td>월 16,680원</td><td><b>월 17,030원</b> (연 204,360원)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:28px">크레딧과 부양가족연금 — 2026년 기준</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>항목</th><th>기준</th><th>유의</th></tr></thead>
+        <tbody>
+          <tr><td>출산크레딧</td><td>첫째 12개월 · 둘째 12개월 · 셋째부터 1명당 18개월</td><td>2026.1.1. 이후 출생·입양 자녀부터. 50개월 상한 폐지. 2026.1.1. 전에 노령연금 수급권을 취득했으면 종전 규정</td></tr>
+          <tr><td>군복무크레딧</td><td>최대 12개월 (실제 복무기간)</td><td>2026.1.1. 이후 「병역법」에 따라 6개월 이상 복무를 마친 경우. 그 전에 복무를 마쳤으면 종전 6개월</td></tr>
+          <tr><td>크레딧 기준소득</td><td>출산 A + A · 군복무 A + ½A</td><td>가입월수에 더해져 20년 초과 5% 가산과 지급률에도 반영</td></tr>
+          <tr><td>부양가족연금</td><td>배우자 월 25,550원 · 자녀·부모 1인당 월 17,030원</td><td>자녀는 19세 미만(또는 장애), 부모는 63세(급여지급연령 상향에 따라 조정) 이상. 다른 공적연금 수급자는 제외, 한 사람이 두 명 이상 수급자의 부양가족이 될 수 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:28px">노령연금 소득활동 감액 — 2026년 기준 (지급개시연령부터 5년간)</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>월평균 소득금액</th><th>월 감액액</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>5,193,511원 미만 (A값+200만 원)</td><td>감액 없음</td><td>2026.6.17. 시행 · 2025년 소득부터 적용</td></tr>
+          <tr><td>5,193,511원 ~ 6,193,511원 미만</td><td>15만 원 + (200만 원 초과 소득월액 × 15%)</td><td rowspan="3">감액 한도는 노령연금의 1/2, 감액 기간에는 부양가족연금 미지급</td></tr>
+          <tr><td>6,193,511원 ~ 7,193,511원 미만</td><td>30만 원 + (300만 원 초과 소득월액 × 20%)</td></tr>
+          <tr><td>7,193,511원 이상</td><td>50만 원 + (400만 원 초과 소득월액 × 25%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">소득은 근로소득금액(총급여 − 근로소득공제)과 사업소득금액(필요경비 차감)을 합해 종사 개월 수로 나눈 금액입니다. 조기노령연금은 이 감액 규정이 아니라, 정상 지급개시연령 전까지 월평균 소득금액이 A값(3,193,511원)을 넘으면 지급 자체가 정지됩니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="be-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="be-h">손익분기 나이 표</h2>
+      <p class="sec__note">정상 수령 만 65세(1969년생 이후) 기준 · 할인율 0% 명목 합계 · 같은 월 연금액을 가정했습니다.</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--cmp">
+        <thead><tr><th>기간</th><th>조기 수령률</th><th>조기 vs 정상<br>역전 나이</th><th>연기 가산률<br>(전부 연기)</th><th>연기 vs 정상<br>역전 나이</th></tr></thead>
+        <tbody>
+          <tr><td>1년</td><td class="num">94%</td><td class="num">만 80세 8개월</td><td class="num">107.2%</td><td class="num">만 79세 10개월</td></tr>
+          <tr><td>2년</td><td class="num">88%</td><td class="num">만 79세 8개월</td><td class="num">114.4%</td><td class="num">만 80세 10개월</td></tr>
+          <tr><td>3년</td><td class="num">82%</td><td class="num">만 78세 8개월</td><td class="num">121.6%</td><td class="num">만 81세 10개월</td></tr>
+          <tr><td>4년</td><td class="num">76%</td><td class="num">만 77세 8개월</td><td class="num">128.8%</td><td class="num">만 82세 10개월</td></tr>
+          <tr class="is-now"><td>5년</td><td class="num">70%</td><td class="num">만 76세 8개월</td><td class="num">136.0%</td><td class="num">만 83세 10개월</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">정상 지급개시연령이 61~64세(1953~1968년생)면 역전 나이도 그만큼 앞당겨집니다(예: 정상 63세면 5년 조기 역전 만 74세 8개월, 5년 연기 역전 만 81세 10개월). 할인율을 3%로 두면 5년 조기·5년 연기의 역전 나이는 만 80세 8개월·만 89세 9개월로 늦어집니다. 조기와 연기를 함께 비교하면 5년 조기 vs 5년 연기는 만 80세 7개월에 역전됩니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="chk-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="chk-h">실전 체크리스트 · 건강보험 피부양자</h2>
+      <p class="sec__note">연금액 숫자만 보고 고르면 놓치기 쉬운 조건입니다.</p>
+    </div>
+    <ul class="checklist">
+      <li class="check-item"><span class="check-mark">01</span><span class="check-body"><b>연금 수령액이 연 2,000만 원을 넘으면 건강보험 피부양자 자격이 위험합니다</b><span>피부양자 소득요건은 연간 합산소득 2,000만 원 이하(월 166만 7천 원)이고 국민연금은 전액 합산합니다. 월 연금액이 이 선을 넘으면 지역가입자로 전환돼 2026년 기준 건강보험료 7.19%와 장기요양보험료가 붙습니다. 연기연금으로 월액이 늘면 넘기 쉬워지니 배우자 피부양자 등재 여부와 함께 보세요.</span></span></li>
+      <li class="check-item"><span class="check-mark">02</span><span class="check-body"><b>노령연금을 받으면서 계속 일하면 감액될 수 있습니다</b><span>정상 지급개시연령부터 5년 동안 월평균 소득금액이 A값+200만 원(2026년 5,193,511원) 이상이면 구간별로 감액됩니다(최대 노령연금의 1/2, 감액 기간에는 부양가족연금 미지급). 2026.6.17. 시행, 2025년 소득부터 적용입니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">03</span><span class="check-body"><b>조기노령연금은 소득이 있으면 전액 지급 정지됩니다</b><span>정상 지급개시연령 전까지 월평균 소득금액이 A값(3,193,511원)을 넘으면 그 기간 조기노령연금은 감액이 아니라 전액 멈춥니다. 일을 잠깐 할 계획이라면 조기 수령 대신 연기·정상 수령을 비교하세요.</span></span></li>
+      <li class="check-item"><span class="check-mark">04</span><span class="check-body"><b>손익분기 나이와 기대수명을 같이 봅니다</b><span>할인율 0%에서 5년 조기 수령은 만 76세 8개월, 5년 연기는 만 83세 10개월이 역전점입니다. 그 전에 목돈이 필요하거나 건강을 자신하기 어렵다면 조기가, 오래 일할 계획이면 연기가 유리합니다. 할인율을 2~3%로 올리면 연기의 역전점은 더 늦어집니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">05</span><span class="check-body"><b>연기연금은 중간에 받을 수 있고, 자동으로 끝나기도 합니다</b><span>연기를 신청한 뒤에도 지급을 원하면 연기를 끝내고 받을 수 있습니다. 출생연도별 지급개시연령부터 5년이 지나면 자동으로 연기가 종료됩니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">06</span><span class="check-body"><b>부양가족연금은 감액·가산 대상이 아닙니다</b><span>조기 감액과 연기 가산은 기본연금액에만 붙고 부양가족연금은 그대로 더합니다. 연기 가산은 유족연금액 산정에도 반영되지 않습니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">07</span><span class="check-body"><b>크레딧은 가입기간을 늘려 20년 문턱까지 밀어 올립니다</b><span>출산·군복무 크레딧은 가입월수에 더해져 20년 초과 5% 가산과 지급률 100% 구간을 넘기는 데에도 기여합니다. 본인 크레딧 반영 여부는 공단(1355)에서 확인하세요.</span></span></li>
+      <li class="check-item"><span class="check-mark">08</span><span class="check-body"><b>연금이 늘면 연금소득세·건강보험료·기초연금에도 영향이 있습니다</b><span>연기로 월 연금액이 늘면 연금소득세와 건강보험료 부담이 커질 수 있고, 기초연금 수급 자격에도 영향을 줄 수 있습니다. 연금 수령 전 1355나 공단 지사에서 함께 상담하세요.</span></span></li>
+    </ul>
+    <div class="tipbox tipbox--warn">
+      <b>건강보험 피부양자 소득요건 (2026년)</b>
+      <p class="faq__a" style="padding:0">피부양자로 인정되려면 이자·배당·사업·근로·연금·기타소득을 모두 더한 합산소득이 연 2,000만 원 이하여야 합니다. 국민연금은 50%가 아니라 <b>전액</b> 합산됩니다. 2,000만 원 ÷ 12개월 = 월 166만 6,667원이 기준선입니다. 자세한 판정은 <a href="../29-health-insurance-calc/">건강보험료·피부양자 계산기</a>에서 확인할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 담지 못한 부분과, 놓치면 금액이 달라지는 조건입니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>2026년 A값 3,193,511원 기준</b>입니다. A값은 해마다 바뀌고, 실제 연금액은 지급사유가 생기는 해의 A값과 재평가율로 다시 계산됩니다. 다음 해에는 공단 고시를 확인하세요.</li>
+      <li><b>가입기간별 계수를 단순화했습니다.</b> 2025년까지 가입기간은 2025년 계수 1.245, 2026년 이후는 1.29를 일괄 적용했습니다. 실제로는 2008~2024년 가입기간에 1.5~1.26의 더 높은 계수가 쓰여, 이 도구의 추정치보다 실제 연금액이 클 수 있습니다.</li>
+      <li><b>B값은 현재 소득이 물가상승률만큼 오른다고 봤습니다.</b> 실제 B값은 해마다의 기준소득월액을 연도별 재평가율로 연금 수급 전년도 가치로 환산해 평균합니다. 소득이 크게 오르거나 줄면 결과가 달라집니다.</li>
+      <li><b>기준소득월액 상·하한은 2026.7.1.~2027.6.30. 고시(41만~659만 원)</b>를 적용했습니다. 2026년 1~6월은 40만~637만 원이었습니다.</li>
+      <li><b>크레딧은 2026년 개정 규정</b>을 따랐습니다. 출산크레딧은 2026.1.1. 이후 출생·입양 자녀부터 첫째 12·둘째 12·셋째부터 18개월(상한 폐지)이고, 그 전 태어난 자녀는 종전 규정(둘째 12·셋째 18·최대 50개월)입니다. 군복무크레딧도 2026.1.1. 이후 복무를 마친 경우에만 최대 12개월이고, 그 전 복무자는 6개월입니다.</li>
+      <li><b>부양가족연금 대상</b>은 배우자, 19세 미만(또는 장애) 자녀, 63세(급여지급연령 상향에 따라 조정) 이상 부모입니다. 다른 공적연금 수급자는 제외되고, 한 사람이 두 명 이상 국민연금 수급자의 부양가족연금 대상이 될 수 없습니다.</li>
+      <li><b>가입기간 10년 미만</b>은 노령연금이 아니라 반환일시금 대상이라 이 도구가 금액을 계산하지 않습니다.</li>
+      <li><b>추납·반납·임의계속가입·실업크레딧</b>은 계산에 넣지 않았습니다. 해당되면 공단(1355)에서 상담하세요.</li>
+      <li><b>소득활동 감액과 조기 지급정지</b>는 입력값과 별개로 실제 소득에 따라 결정됩니다. 이 도구는 감액 전 금액을 보여 줍니다.</li>
+      <li><b>할인율은 연 단위 지수할인</b>으로 계산합니다. 0%는 명목 합계, 2~3%는 실질가치에 가까운 비교입니다.</li>
+      <li><b>연금 수령액은 부양가족·소득·가입기간 전체를 공단이 다시 계산</b>하므로, 이 도구의 결과와 몇만 원 단위로 다를 수 있습니다.</li>
+      <li><b>이 도구는 참고용 추정치</b>입니다. 신청 전에 공단 '내 연금 알아보기'나 고객센터(1355)로 본인 금액을 확인하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">08</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>2026년 국민연금 A값과 기본연금액은 어떻게 계산하나요?</summary>
+        <p class="faq__a">2026년 A값은 3,193,511원입니다. 기본연금액은 가입기간의 해마다 다른 계수로 (A값 + B값)을 가중평균한 뒤, 20년을 넘는 가입기간 1년마다 5%를 더하고, 가입기간 지급률(10년 50%, 1년마다 5%p 가산, 20년 100%)을 곱해 정합니다. 2026년 이후 가입기간의 계수는 1.29(소득대체율 43%), 2025년까지 가입기간은 1.245입니다. B값은 내 가입기간 중 기준소득월액의 평균액입니다.</p>
+      </details>
+      <details>
+        <summary>조기노령연금은 얼마나 감액되나요?</summary>
+        <p class="faq__a">정상 지급개시연령보다 1개월 일찍 받을 때마다 0.5%(1년 6%)씩 평생 감액됩니다. 최대 5년 일찍 받으면 30%가 줄어 정상 수령의 70%가 됩니다. 감액은 기본연금액에만 적용되고 부양가족연금은 그대로 받습니다.</p>
+      </details>
+      <details>
+        <summary>연기연금은 얼마나 증액되나요?</summary>
+        <p class="faq__a">정상 지급개시연령부터 연기를 1개월 할 때마다 0.6%(1년 7.2%)씩 가산됩니다. 최대 5년을 연기하면 36%가 늘어 정상의 136%가 됩니다. 가산은 부양가족연금을 뺀 기본연금액에만 붙고, 연기 기간 동안은 연기한 몫이 지급되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>5년 조기 수령과 5년 연기는 몇 살에 손익분기가 되나요?</summary>
+        <p class="faq__a">정상 지급개시연령이 만 65세(1969년생 이후)이고 할인율 0%라면, 5년 조기 수령의 누적액은 만 76세 8개월에 정상 수령에 추월당하고, 5년 연기 수령은 만 83세 10개월에 정상 수령을 따라잡습니다. 정상 나이가 61~64세면 이 나이들도 같은 폭으로 앞당겨집니다. 할인율을 3%로 두면 5년 조기는 만 80세 8개월, 5년 연기는 만 89세 9개월이 됩니다.</p>
+      </details>
+      <details>
+        <summary>조기노령연금을 받으려면 어떤 조건이 있나요?</summary>
+        <p class="faq__a">가입기간이 10년 이상이고, 출생연도별 조기노령연금 지급개시연령(정상 나이 5년 전) 이상이며, 소득이 있는 업무에 종사하지 않아야 합니다. 여기서 소득이 있는 업무란 월평균 소득금액이 A값(2026년 3,193,511원)을 넘는 경우이고, 종사하면 그 기간 연금 지급이 정지됩니다.</p>
+      </details>
+      <details>
+        <summary>연기연금은 누가 신청할 수 있나요?</summary>
+        <p class="faq__a">노령연금 수급권을 취득한 사람으로서 출생연도별 정상 지급개시연령 전까지 연금 전부 또는 일부(50~90%, 10% 단위)의 지급 연기를 신청할 수 있습니다. 연기 기간은 정상 지급개시연령부터 최대 5년까지이고, 출생연도별 정상 지급개시연령이 61~65세인 만큼 연기 종료도 66~70세가 됩니다.</p>
+      </details>
+      <details>
+        <summary>2026년 국민연금 보험료율은 얼마인가요?</summary>
+        <p class="faq__a">2026년 국민연금 보험료율은 9.5%입니다. 2025년 9%에서 2026년부터 매년 0.5%p씩 올라 2033년 13%에 도달합니다. 사업장가입자는 근로자 4.75%와 사용자 4.75%로 나눠 내고, 지역가입자·임의가입자는 본인이 9.5%를 전부 냅니다.</p>
+      </details>
+      <details>
+        <summary>2026년 소득대체율 43%는 어느 가입기간에 적용되나요?</summary>
+        <p class="faq__a">2026년 1월 1일 이후의 가입기간부터 적용됩니다. 2025년 12월 31일까지의 가입기간에는 종전 규정(2025년 계수 1.245)이 그대로 적용되고, 이미 연금을 받고 있는 수급자의 연금액에도 새 소득대체율은 적용되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>기준소득월액 상한과 하한은 얼마인가요?</summary>
+        <p class="faq__a">2026년 7월 1일부터 2027년 6월 30일까지 하한은 41만 원, 상한은 659만 원입니다. 그 전(2025.7~2026.6)에는 40만 원·637만 원이었습니다. 상한을 적용받는 월 소득 659만 원 가입자의 2026년 연금보험료는 월 62만 6,050원(9.5%)이고, 사업장가입자는 본인 4.75%인 31만 3,025원을 냅니다.</p>
+      </details>
+      <details>
+        <summary>출산크레딧은 2026년부터 어떻게 달라지나요?</summary>
+        <p class="faq__a">2026년 1월 1일 이후 출생·입양한 자녀부터 첫째 12개월, 둘째 12개월, 셋째부터는 자녀 1명당 18개월의 가입기간을 추가로 인정합니다. 기존의 최대 50개월 상한도 폐지됐습니다. 크레딧 가입기간의 기준소득월액은 A값+A값으로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>군복무크레딧은 얼마나 인정되나요?</summary>
+        <p class="faq__a">2026년 1월 1일 이후 「병역법」에 따라 6개월 이상 군복무를 마친 경우 실제 복무기간을 가입기간으로 추가 인정하며, 최대 12개월입니다. 2026년 1월 1일 전에 군복무를 마친 사람은 종전처럼 6개월만 인정됩니다. 크레딧 가입기간의 기준소득월액은 A값+½A값입니다.</p>
+      </details>
+      <details>
+        <summary>부양가족연금은 2026년에 얼마인가요?</summary>
+        <p class="faq__a">배우자는 연 306,630원(월 25,550원), 자녀·부모는 1인당 연 204,360원(월 17,030원)입니다. 자녀는 19세 미만이거나 장애가 있어야 하고, 부모는 63세(급여지급연령 상향에 따라 조정) 이상이어야 합니다. 다른 공적연금을 받는 사람은 부양가족연금 대상이 되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>노령연금을 받으면서 일하면 감액되나요?</summary>
+        <p class="faq__a">정상 지급개시연령부터 5년 동안 월평균 소득금액(근로소득금액+사업소득금액÷종사 개월 수)이 A값+200만 원(2026년 5,193,511원) 이상이면 구간별로 감액됩니다. 200만~300만 원 초과 구간은 15만 원+(200만 원 초과분×15%), 300만~400만 원 구간은 30만 원+(300만 원 초과분×20%), 400만 원 이상 구간은 50만 원+(400만 원 초과분×25%)이고, 한도는 노령연금의 1/2입니다. 감액 기간에는 부양가족연금이 지급되지 않습니다. 2026년 6월 17일부터 시행돼 2025년 소득분부터 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>연금을 받으면 건강보험 피부양자 자격을 잃나요?</summary>
+        <p class="faq__a">연금액에 따라 달라집니다. 피부양자 소득요건은 이자·배당·사업·근로·연금·기타소득을 모두 더한 연간 합산소득 2,000만 원 이하이고, 국민연금은 전액 합산합니다. 월 연금액이 166만 7천 원을 넘으면 기준을 넘을 수 있어 지역가입자로 전환돼 건강보험료를 내야 합니다. 연기로 연금액이 늘면 이 선을 넘기 쉬우니 주의하세요.</p>
+      </details>
+      <details>
+        <summary>부분 연기(50~90%)는 어떻게 계산되나요?</summary>
+        <p class="faq__a">연금액의 일부(50%, 60%, 70%, 80%, 90% 중 선택)만 연기하는 방식입니다. 연기 기간 동안에는 연기하지 않은 몫과 부양가족연금을 받고, 연기 기간이 끝나면 연기한 몫에 1개월 0.6%를 가산한 금액을 더해 평생 받습니다. 예를 들어 기본연금액의 50%만 5년 연기하면 연기 중에는 나머지 50%를, 그 뒤에는 50% + 50%×1.36 = 118%를 받습니다.</p>
+      </details>
+      <details>
+        <summary>연기연금을 신청했다가 중간에 받을 수 있나요?</summary>
+        <p class="faq__a">받을 수 있습니다. 연기를 신청한 뒤에도 연금 지급을 희망하면 연기를 끝내고 받을 수 있고, 정상 지급개시연령부터 5년이 지나면 자동으로 연기가 종료됩니다. 다만 연기를 여러 번 나눠 신청한 경우 연기 기간 중에는 이전 연기에 따른 가산금이 지급되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>공단 '내 연금 알아보기'의 예상 월액을 직접 넣어 비교할 수 있나요?</summary>
+        <p class="faq__a">네. ② 탭의 '정상 수령 시 월 연금액'에 공단이 보여 주는 예상 월 연금액에서 부양가족연금을 뺀 금액을 넣으면 됩니다. 부양가족연금은 ① 탭의 부양가족 설정에서 자동으로 더해집니다. 직접 넣은 금액은 ① 탭 계산값으로 덮어쓰지 않고, '① 탭 값으로 되돌리기' 버튼으로 언제든 자동 반영으로 돌아올 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>손익분기 나이는 어떻게 계산하나요?</summary>
+        <p class="faq__a">조기·정상·연기 각각의 월 수령액을 나이(개월)별로 누적해 비교합니다. 할인율을 고르면 연 단위로 (1000÷(1000+r))의 거듭제곱을 곱해 미래 금액을 낮게 봅니다. 두 전략의 누적 수령액이 처음으로 뒤집히는 달을 찾아 '만 몇 세 몇 개월'로 보여 줍니다. 누적 수령액 표는 할인 없이 명목 금액을 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>입력한 소득·가입기간 정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 입력값은 브라우저 메모리에서만 계산되고 어디에도 저장되지 않으며 페이지를 닫으면 남지 않습니다. 이름과 주민등록번호를 넣는 칸도 없습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과를 그대로 믿어도 되나요?</summary>
+        <p class="faq__a">참고용 추정치입니다. 이 도구는 2026년 A값 3,193,511원과 현재 소득이 물가상승률만큼 오른다는 가정을 쓰고, 2025년 이전 가입기간의 계수를 1.245로 단순화했습니다. 실제 연금액은 가입기간 전체의 연도별 기준소득월액과 재평가율, 지급사유 발생 시점의 A값으로 정해지므로 공단 '내 연금 알아보기'와 1355 상담으로 확인하세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">09</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note">연금을 받기 전후의 건강보험료와 세금을 이어서 확인하는 계산기입니다.</p>
+    </div>
+    <div class="rows">
+      <a class="row" href="../29-health-insurance-calc/">
+        <span class="row__no">29</span>
+        <span class="row__name">2026 건강보험료 · 피부양자 · 임의계속가입 계산기</span>
+        <span class="row__desc">연금 수령액이 연 2,000만 원을 넘을 때 피부양자 자격이 어떻게 되는지, 지역가입자 보험료가 얼마인지 확인합니다</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../24-pension-irp-tax-credit/">
+        <span class="row__no">24</span>
+        <span class="row__name">연금저축 · IRP 세액공제 계산기</span>
+        <span class="row__desc">국민연금 밖에서 노후를 더 채우는 연금저축·IRP의 세액공제 한도와 12월 추가납입 금액을 계산합니다</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">재직 중 국민연금 9.5%를 포함한 4대보험료와 월 실수령액을 확인합니다</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="../07-severance-unemployment/">
+        <span class="row__no">07</span>
+        <span class="row__name">퇴직금 · 실업급여 · 주휴수당 계산기</span>
+        <span class="row__desc">퇴직 시점의 정산 금액과 구직급여를 함께 계산해 연금 개시 전 현금 흐름을 세웁니다</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>LONGSNAKE · 롱스네이크 · 2026</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
