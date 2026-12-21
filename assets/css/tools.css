@@ -545,6 +545,29 @@ a.row:hover { background: var(--surface); }
 .tab[aria-selected="true"] .tab__no { color: var(--accent); }
 .pane[hidden] { display: none; }
 
+/* ---------- Year switch (06-freelance-vat) ---------- */
+.yeartabs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+}
+.yeartab {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  padding: 11px 13px; border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+  background: var(--white); color: var(--muted); text-align: left; cursor: pointer;
+  transition: border-color .18s var(--ease), background .18s var(--ease), color .18s var(--ease);
+}
+.yeartab:hover { border-color: var(--ink-2); color: var(--ink); }
+.yeartab[aria-selected="true"] {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.yeartab__label { font-size: 14px; font-weight: 700; letter-spacing: -.02em; color: var(--ink-2); }
+.yeartab[aria-selected="true"] .yeartab__label { color: var(--accent); }
+.yeartab small { font-size: 11px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 560px) {
+  .yeartabs { grid-template-columns: 1fr; padding: 12px; }
+}
+
 /* ---------- Split: form / result ---------- */
 .calc { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 .calc__form { padding: clamp(18px, 2.4vw, 26px); border-right: 1px solid var(--line-soft); }
