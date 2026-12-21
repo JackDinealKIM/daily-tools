@@ -1,4 +1,4 @@
-# 롱스네이크 DAILY TOOLS
+# 퀵툴즈 (QuickTools)
 
 브라우저에서만 동작하는 무료 유틸리티 33종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
@@ -163,4 +163,4 @@ Playwright(Chromium)로 데스크톱 1440×900 · 모바일 390×844에서 확�
 
 ## 브랜드
 
-LONGSNAKE(롱스네이크) · longsnake.kr@gmail.com · https://open.kakao.com/o/sjAtvLKh
+퀵툴즈(QuickTools) · longsnake.kr@gmail.com · https://open.kakao.com/o/sjAtvLKh

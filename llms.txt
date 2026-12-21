@@ -1,9 +1,9 @@
-# LONGSNAKE DAILY TOOLS — 무료 브라우저 도구 33종
+# 퀵툴즈 QuickTools — 무료 브라우저 도구 33종
 
 > 설치·회원가입·파일 업로드 없이 브라우저 안에서만 동작하는 무료 유틸리티 도구 모음입니다.
 > 파일은 서버로 전송되지 않으며, 페이지를 닫으면 처리 흔적이 남지 않습니다.
 > 계산 도구는 2026년 요율·세율과 법령 조문을 근거로 쓰고, 각 페이지에 기준일과 출처를 적어 둡니다.
-> 운영: LONGSNAKE (롱스네이크) · 문의: longsnake.kr@gmail.com · 오픈채팅: https://open.kakao.com/o/sjAtvLKh
+> 운영: 퀵툴즈 (QuickTools) · 문의: longsnake.kr@gmail.com · 오픈채팅: https://open.kakao.com/o/sjAtvLKh
 > 전체 목록: https://quicktool.kr/ · 사이트맵: https://quicktool.kr/sitemap.xml
 
 ## 이미지·PDF
