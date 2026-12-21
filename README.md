@@ -2,7 +2,7 @@
 
 브라우저에서만 동작하는 무료 유틸리티 33종입니다. 서버·DB·API 키가 없고, 정적 파일만으로 돌아갑니다.
 
-- 라이브: https://jackdinealkim.github.io/daily-tools/
+- 라이브: https://quicktool.kr/
 - 저장소: https://github.com/JackDinealKIM/daily-tools
 
 ## 구성

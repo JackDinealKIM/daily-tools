@@ -580,7 +580,7 @@
       lines.push("산출세액 " + wonE(r.taxBefore) + " − 세액공제 " + wonE(r.creditsApplied) + " = 결정세액 " + wonE(r.determinedTax) + " + 지방소득세 " + wonE(r.localTax) + " = 총 " + wonE(r.totalTax));
       if (isSide) lines.push("근로소득만 " + wonE(r.sideTotalA) + " → 부업으로 늘어난 세금 " + wonE(r.incrementalTax));
       lines.push("기납부세액 " + wonE(r.prepaidTotal) + " → " + (r.settlement < 0 ? "환급 " + wonE(r.refund) : (r.settlement > 0 ? "추가 납부 " + wonE(r.additional) : "정산 0원")));
-      lines.push("참고용 추정치 · 2026년 귀속 기준 · https://jackdinealkim.github.io/daily-tools/31-comprehensive-income-tax/");
+      lines.push("참고용 추정치 · 2026년 귀속 기준 · https://quicktool.kr/31-comprehensive-income-tax/");
       btn.dataset.summary = lines.join("\n");
     }
   }
@@ -697,7 +697,7 @@
         "부업 합산: 과세표준 " + wonE(r.taxBase) + " · " + r.bracketRate + "% 구간 · 총 세액 " + wonE(r.totalTax) + " · 실효세율 " + bpPct(r.effectiveBp),
         "부업으로 늘어난 세금 " + wonE(r.incrementalTax) + " − 3.3% 원천징수 " + wonE(r.withheldTotal) + " → " +
           (r.settlement < 0 ? "환급 " + wonE(r.refund) : (r.settlement > 0 ? "추가 납부 " + wonE(r.additional) : "정산 0원")),
-        "참고용 추정치 · 2026년 귀속 기준 · https://jackdinealkim.github.io/daily-tools/31-comprehensive-income-tax/"];
+        "참고용 추정치 · 2026년 귀속 기준 · https://quicktool.kr/31-comprehensive-income-tax/"];
       btn.dataset.summary = lines2.join("\n");
     }
   }

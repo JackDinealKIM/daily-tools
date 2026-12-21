@@ -408,7 +408,7 @@
         "가입기간 " + monthsText(r.P) + " (A값 " + won(NP.A_VALUE) + "원 · B값 " + won(r.B) + "원)",
         "예상 월 연금액 " + won(r.monthly) + "원 (기본연금액 " + won(r.baseMonthly) + "원 + 부양가족연금 " + won(r.depMonthly) + "원)",
         "2026년 연금보험료 " + won(r.premiumTotal) + "원 (직장인 본인 " + won(r.premiumWorker) + "원)",
-        "참고용 추정치 · 2026년 기준 · https://jackdinealkim.github.io/daily-tools/30-national-pension-calc/"
+        "참고용 추정치 · 2026년 기준 · https://quicktool.kr/30-national-pension-calc/"
       ].join("\n");
     }
   }
@@ -511,7 +511,7 @@
       if (earlyOn) lines.push("조기 " + o.earlyYears + "년(만 " + (o.normalAge - o.earlyYears) + "세): 월 " + won(o.earlyMonthly) + "원 (정상 대비 " + pctText((1 - NP.EARLY_PM * o.mE / 1000) * 100) + ")");
       if (deferOn) lines.push("연기 " + o.deferYears + "년(만 " + (o.normalAge + o.deferYears) + "세" + (o.deferRatio < 100 ? ", " + o.deferRatio + "%만 연기" : "") + "): 월 " + won(o.deferAfter) + "원 (연기 중 월 " + won(o.deferDuring) + "원)");
       lines.push("손익분기 — 조기 vs 정상 " + beText(o.beEarlyNormal, earlyOn) + " / 연기 vs 정상 " + beText(o.beDeferNormal, deferOn) + " / 조기 vs 연기 " + beText(o.beEarlyDefer, earlyOn && deferOn));
-      lines.push("할인율 연 " + (o.discount10 / 10) + "% · 참고용 추정치 · https://jackdinealkim.github.io/daily-tools/30-national-pension-calc/");
+      lines.push("할인율 연 " + (o.discount10 / 10) + "% · 참고용 추정치 · https://quicktool.kr/30-national-pension-calc/");
       btn.dataset.summary = lines.join("\n");
     }
   }

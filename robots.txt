@@ -13,4 +13,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://jackdinealkim.github.io/daily-tools/sitemap.xml
+Sitemap: https://quicktool.kr/sitemap.xml

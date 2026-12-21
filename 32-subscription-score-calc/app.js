@@ -447,7 +447,7 @@
     lines.push(aLine);
     lines.push("일반공급 합계: " + r.generalTotal + "점 / 84점");
     lines.push("특별공급 합계: " + r.specialTotal + "점 / 84점 (배우자 통장 합산 미적용)");
-    lines.push("참고용 추정치 · 2026.11.24 시행 주택공급에 관한 규칙 별표 1 · https://jackdinealkim.github.io/daily-tools/32-subscription-score-calc/");
+    lines.push("참고용 추정치 · 2026.11.24 시행 주택공급에 관한 규칙 별표 1 · https://quicktool.kr/32-subscription-score-calc/");
     return lines.join("\n");
   }
 
@@ -605,7 +605,7 @@
         lines.push(label + " " + addYears(st.announceDate, s.off) + ": 무주택 " + rr.housingScore + " + 부양 " +
           rr.depScore + " + 통장 " + rr.accountGeneral + " = 일반공급 " + rr.generalTotal + "점 / 특별공급 " + rr.specialTotal + "점");
       });
-      lines.push("참고용 추정치 · 부양가족·주택 보유 상태 동일 가정 · https://jackdinealkim.github.io/daily-tools/32-subscription-score-calc/");
+      lines.push("참고용 추정치 · 부양가족·주택 보유 상태 동일 가정 · https://quicktool.kr/32-subscription-score-calc/");
       bb.dataset.summary = lines.join("\n");
     }
   }

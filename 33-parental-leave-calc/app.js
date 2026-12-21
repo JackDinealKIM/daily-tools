@@ -409,7 +409,7 @@
     if (r.hasSpouse) {
       lines.push("배우자 월별: " + r.spouseSeries.map(function (x) { return x.month + "월 " + wonNum(x.amount); }).join(", "));
     }
-    lines.push("참고용 추정치 · 고용보험법 시행령 제95조·제95조의3(2026.9.18. 시행) · https://jackdinealkim.github.io/daily-tools/33-parental-leave-calc/");
+    lines.push("참고용 추정치 · 고용보험법 시행령 제95조·제95조의3(2026.9.18. 시행) · https://quicktool.kr/33-parental-leave-calc/");
     return lines.join("\n");
   }
 
