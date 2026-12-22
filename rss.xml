@@ -6,8 +6,16 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 14:33:42 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 21:25:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
+    <item>
+      <title>URL 임시 메모장 — 주소창에 저장하는 서버 없는 메모장</title>
+      <link>https://quicktool.kr/35-url-notepad/</link>
+      <guid isPermaLink="true">https://quicktool.kr/35-url-notepad/</guid>
+      <pubDate>Tue, 22 Dec 2026 21:25:00 +0900</pubDate>
+      <description>제목·본문을 deflate-raw로 압축해 주소창(#z=…)에 저장하고, 링크를 열면 그대로 복원하는 서버·DB 없는 임시 메모장. 마크다운 미리보기, 편집 링크·읽기 링크(#r=…), URL 길이 게이지, .md/.txt 다운로드까지.</description>
+      <category>문서·생활</category>
+    </item>
     <item>
       <title>2026 스트레스 DSR 3단계 &amp; 주택담보대출 한도 계산기</title>
       <link>https://quicktool.kr/34-dsr-limit-calc/</link>
