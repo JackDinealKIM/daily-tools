@@ -6,8 +6,16 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 22 Dec 2026 21:25:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:00:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
+    <item>
+      <title>모임 더치페이 · 영수증 정산기 — 1·2·3차 차등 분담과 최소 송금, 카톡 정산표</title>
+      <link>https://quicktool.kr/36-split-bill-calc/</link>
+      <guid isPermaLink="true">https://quicktool.kr/36-split-bill-calc/</guid>
+      <pubDate>Wed, 23 Dec 2026 14:00:00 +0900</pubDate>
+      <description>1·2·3차 영수증 항목마다 균등 1/N·비중(가중치)·고정금액으로 차등 분담하고 술 안 마신 사람을 뺍니다. 10원·100원·1,000원 단위 올림·내림·반올림과 자투리 처리, 여러 명이 선결제해도 최소 이체 송금 안내, 카톡 단톡방 정산표와 URL 공유(#z=)·CSV 다운로드까지 100% 브라우저에서.</description>
+      <category>문서·생활</category>
+    </item>
     <item>
       <title>URL 임시 메모장 — 주소창에 저장하는 서버 없는 메모장</title>
       <link>https://quicktool.kr/35-url-notepad/</link>
