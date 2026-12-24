@@ -39,18 +39,24 @@
   "inLanguage": "ko",
   "description": "2026년 지방세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.",
   "isPartOf": {
-    "@type": "WebSite",
-    "name": "퀵툴즈",
-    "url": "https://quicktool.kr/"
+    "@id": "https://quicktool.kr/#website"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "퀵툴즈",
-    "email": "longsnake.kr@gmail.com",
-    "url": "https://quicktool.kr/"
+    "@id": "https://quicktool.kr/#org"
   },
   "mainEntity": {
     "@id": "https://quicktool.kr/asset-tax/#itemlist"
+  },
+  "dateModified": "2026-12-24",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
   }
 }
 </script>
@@ -153,6 +159,45 @@
       }
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 37종 — 세금·부동산·급여·재산·이미지·PDF·문서 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
 }
 </script>
 </head>

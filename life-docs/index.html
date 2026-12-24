@@ -39,18 +39,24 @@
   "inLanguage": "ko",
   "description": "QR코드 생성, 글자수·바이트, 한글 금액 변환, 전자도장·서명, 평수·날짜, 텍스트 비교, 스마트스토어·쿠팡 마진율, URL 메모장, 더치페이, 포커스 타이머를 무료로 씁니다. 설치 없이 브라우저에서.",
   "isPartOf": {
-    "@type": "WebSite",
-    "name": "퀵툴즈",
-    "url": "https://quicktool.kr/"
+    "@id": "https://quicktool.kr/#website"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "퀵툴즈",
-    "email": "longsnake.kr@gmail.com",
-    "url": "https://quicktool.kr/"
+    "@id": "https://quicktool.kr/#org"
   },
   "mainEntity": {
     "@id": "https://quicktool.kr/life-docs/#itemlist"
+  },
+  "dateModified": "2026-12-24",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
   }
 }
 </script>
@@ -183,6 +189,45 @@
       }
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 37종 — 세금·부동산·급여·재산·이미지·PDF·문서 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
 }
 </script>
 </head>

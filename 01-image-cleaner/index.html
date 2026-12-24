@@ -41,7 +41,11 @@
   "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
   "inLanguage": "ko",
   "isAccessibleForFree": true,
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
   "featureList": [
     "EXIF·GPS·촬영정보 메타데이터 완전 제거",
     "가로 최대 폭 리사이즈 (1920 / 1200 / 800 / 직접 입력)",
@@ -49,7 +53,23 @@
     "장당·전체 용량 절감률 표시",
     "여러 장 동시 처리와 ZIP 일괄 다운로드"
   ],
-  "publisher": {"@type": "Organization", "name": "퀵툴즈", "email": "longsnake.kr@gmail.com", "url": "https://quicktool.kr/"}
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "dateModified": "2026-12-24",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  }
 }
 </script>
 <script type="application/ld+json">
@@ -109,6 +129,45 @@
       "acceptedAnswer": {"@type": "Answer", "text": "지원하지 않습니다. JPG·PNG·WebP만 처리합니다. 아이폰 HEIC는 설정에서 '높은 호환성'으로 바꿔 저장하거나 JPG로 변환한 뒤 사용해 주세요."}
     }
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 37종 — 세금·부동산·급여·재산·이미지·PDF·문서 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
 }
 </script>
 </head>
