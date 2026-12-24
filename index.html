@@ -37,7 +37,7 @@
   "name": "퀵툴즈 — 무료 브라우저 도구 37종",
   "url": "https://quicktool.kr/",
   "inLanguage": "ko",
-  "description": "설치와 회원가입 없이 브라우저에서 동작하는 무료 유틸리티 37종. 이미지 EXIF 삭제·모자이크·포맷 변환·PDF·QR부터 연봉·퇴직금·복비·대출 상환·예금 적금 이자·스마트스토어 쿠팡 판매 마진·해외주식 양도소득세·연차 발생일수와 미사용 연차수당·연말정산 카드 소득공제·자동차세 연납 할인·자동차 취득세·부동산 취득세와 다주택 중과·부동산 양도소득세(12억 초과 안분·장특공 80%·다주택 중과 부활)·증여세(관계별 10년 공제·혼인출산 1억·세대생략 할증)·상속세(일괄 5억·배우자 상속공제 5~30억·동거주택 6억·세대생략 30% 할증)·건강보험료(피부양자 판정·지역가입자 재산 60등급·임의계속가입 비교)·국민연금(예상 수령액·소득대체율 43%·조기·연기 손익분기)·종합소득세(프리랜서 3.3% 환급·단순경비율·노란우산·투잡 한계세율)·월세액 세액공제·맞벌이 부부 부양가족 몰아주기 절세·연금저축 IRP 세액공제 시뮬레이션·육아휴직 급여(6+6 부모함께·한부모·월별 수령액)·스트레스 DSR(수도권 3.00%p·지방 0.75%p·주담대 한도·신용대출 1억 초과) 계산, 글자수·도장·평수·텍스트 비교, URL 임시 메모장(본문을 압축해 주소창 #z=…에 저장·마크다운 미리보기)·모임 더치페이·영수증 정산기(1·2·3차 차등 분담·절사·자투리·최소 송금·카톡 정산표)·포커스 타이머(뽀모도로·딥워크·스톱워치·Web Audio 백색소음·세션 로그)까지.",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 37종. 연봉 실수령액·세금·연말정산·대출·부동산 계산기, 이미지 압축·EXIF 삭제, PDF 합치기·분할, QR 생성까지. 사진과 문서는 서버로 보내지 않고 내 브라우저 안에서만 처리합니다.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "퀵툴즈",
@@ -51,457 +51,59 @@
   },
   "hasPart": [
     {
-      "@type": "WebApplication",
-      "name": "이미지 세탁기 · 압축기",
-      "url": "https://quicktool.kr/01-image-cleaner/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@type": "CollectionPage",
+      "name": "세금·연말정산",
+      "url": "https://quicktool.kr/tax/",
+      "numberOfItems": 7,
+      "description": "연말정산 카드·월세 공제부터 프리랜서 3.3%, 종합소득세 환급, 해외주식 양도세까지."
     },
     {
-      "@type": "WebApplication",
-      "name": "사진 모자이크 · 블러 처리기",
-      "url": "https://quicktool.kr/02-image-blur/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@type": "CollectionPage",
+      "name": "부동산·대출",
+      "url": "https://quicktool.kr/realestate/",
+      "numberOfItems": 5,
+      "description": "전월세 전환·복비, 대출 이자·상환, 예금·적금, 청약가점, 스트레스 DSR 한도."
     },
     {
-      "@type": "WebApplication",
-      "name": "PDF 합치기 · 분할 · 이미지→PDF",
-      "url": "https://quicktool.kr/03-pdf-tools/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@type": "CollectionPage",
+      "name": "직장·급여·육아",
+      "url": "https://quicktool.kr/salary/",
+      "numberOfItems": 6,
+      "description": "연봉 실수령액, 퇴직금·실업급여·주휴수당, 연차·연차수당, 4대보험료, 국민연금, 육아휴직급여."
     },
     {
-      "@type": "WebApplication",
-      "name": "무료 QR코드 생성기",
-      "url": "https://quicktool.kr/04-qr-generator/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@type": "CollectionPage",
+      "name": "재산·증여·상속",
+      "url": "https://quicktool.kr/asset-tax/",
+      "numberOfItems": 5,
+      "description": "자동차세 연납·자동차 취득세, 부동산 취득세·양도소득세, 증여세, 상속세."
     },
     {
-      "@type": "WebApplication",
-      "name": "2026 연봉 실수령액 계산기",
-      "url": "https://quicktool.kr/05-salary-calculator/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@type": "CollectionPage",
+      "name": "이미지·PDF",
+      "url": "https://quicktool.kr/image-pdf/",
+      "numberOfItems": 4,
+      "description": "사진 EXIF 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 포맷 변환·크롭."
     },
     {
-      "@type": "WebApplication",
-      "name": "프리랜서 원천징수 3.3%·2.2% · 부가세 계산기",
-      "url": "https://quicktool.kr/06-freelance-vat/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "퇴직금 · 실업급여 · 주휴수당 계산기",
-      "url": "https://quicktool.kr/07-severance-unemployment/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "전월세 전환율 · 중개수수료 계산기",
-      "url": "https://quicktool.kr/08-realestate-calc/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "자소서 · 블로그 글자수 · 바이트",
-      "url": "https://quicktool.kr/09-char-counter/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "숫자 → 한글 금액 변환기",
-      "url": "https://quicktool.kr/10-korean-amount/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "투명 전자도장 · 서명 PNG 생성기",
-      "url": "https://quicktool.kr/11-stamp-maker/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "평수↔㎡ · 퍼센트 · 만 나이 계산기",
-      "url": "https://quicktool.kr/12-unit-date-calc/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "대출 이자 · 상환 계산기",
-      "url": "https://quicktool.kr/13-loan-interest-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "이미지 포맷 변환 · 비율 크롭기",
-      "url": "https://quicktool.kr/14-image-crop-convert/",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "텍스트 비교(Diff) · 줄 정리기",
-      "url": "https://quicktool.kr/15-text-diff-cleaner/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "예금·적금 이자 · 복리 계산기",
-      "url": "https://quicktool.kr/16-savings-interest-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "스마트스토어·쿠팡 마진율 · 손익분기 판매가 계산기",
-      "url": "https://quicktool.kr/17-margin-calculator/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "해외주식 양도소득세 · 손익통산 · 연말 절세 계산기",
-      "url": "https://quicktool.kr/18-overseas-stock-tax/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "연차 계산기 · 미사용 연차수당 계산기",
-      "url": "https://quicktool.kr/19-annual-leave-calc/",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 연말정산 신용카드·체크카드 소득공제 계산기",
-      "url": "https://quicktool.kr/20-card-deduction-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 자동차세 연납 할인 · 자동차 취득세 계산기",
-      "url": "https://quicktool.kr/21-car-tax-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 월세 세액공제 계산기",
-      "url": "https://quicktool.kr/22-rent-tax-credit/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 맞벌이 부부 연말정산 절세 계산기",
-      "url": "https://quicktool.kr/23-dual-income-tax/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 연금저축·IRP 세액공제 & 12월 추가납입 계산기",
-      "url": "https://quicktool.kr/24-pension-irp-tax-credit/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 부동산 취득세 계산기",
-      "url": "https://quicktool.kr/25-house-acquisition-tax/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 부동산 양도소득세 계산기",
-      "url": "https://quicktool.kr/26-capital-gains-tax/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 증여세 계산기",
-      "url": "https://quicktool.kr/27-gift-tax-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 상속세 계산기",
-      "url": "https://quicktool.kr/28-inheritance-tax-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 건강보험료·피부양자 & 임의계속가입 계산기",
-      "url": "https://quicktool.kr/29-health-insurance-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 국민연금 예상 수령액 & 조기·연기연금 손익분기 계산기",
-      "url": "https://quicktool.kr/30-national-pension-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 종합소득세 계산기 & 환급·추가납부 시뮬레이터",
-      "url": "https://quicktool.kr/31-comprehensive-income-tax/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 청약가점 계산기 & 부양가족·배우자 통장 합산 시뮬레이터",
-      "url": "https://quicktool.kr/32-subscription-score-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 육아휴직 급여 & 6+6 부모함께육아휴직제 계산기",
-      "url": "https://quicktool.kr/33-parental-leave-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "2026 스트레스 DSR 3단계 & 주택담보대출 한도 계산기",
-      "url": "https://quicktool.kr/34-dsr-limit-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "URL 임시 메모장 — 주소창에 저장하는 서버 없는 메모장",
-      "url": "https://quicktool.kr/35-url-notepad/",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "모임 더치페이 · 영수증 정산기 — 1·2·3차 차등 분담과 최소 송금",
-      "url": "https://quicktool.kr/36-split-bill-calc/",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
-    },
-    {
-      "@type": "WebApplication",
-      "name": "포커스 타이머 · 백색소음 & 세션 로그 — 뽀모도로·딥워크·스톱워치",
-      "url": "https://quicktool.kr/37-focus-timer/",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "KRW"
-      }
+      "@type": "CollectionPage",
+      "name": "문서·생활·판매",
+      "url": "https://quicktool.kr/life-docs/",
+      "numberOfItems": 10,
+      "description": "QR코드, 글자수·바이트, 한글 금액, 전자도장·서명, 평수·날짜, 텍스트 비교, 판매 마진, URL 메모장, 더치페이, 포커스 타이머."
     }
-  ]
+  ],
+  "mainEntity": {
+    "@id": "https://quicktool.kr/#itemlist"
+  }
 }
 </script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "퀵툴즈 전체 도구",
+  "@id": "https://quicktool.kr/#itemlist",
+  "name": "퀵툴즈 무료 도구 37종",
   "numberOfItems": 37,
   "itemListElement": [
     {
@@ -555,7 +157,7 @@
     {
       "@type": "ListItem",
       "position": 9,
-      "name": "자소서 · 블로그 글자수 · 바이트",
+      "name": "자소서 · 블로그 글자수 · 바이트 세기",
       "url": "https://quicktool.kr/09-char-counter/"
     },
     {
@@ -591,139 +193,139 @@
     {
       "@type": "ListItem",
       "position": 15,
-      "name": "텍스트 비교(Diff) · 줄 정리기",
+      "name": "텍스트 비교 · 줄 정리기",
       "url": "https://quicktool.kr/15-text-diff-cleaner/"
     },
     {
       "@type": "ListItem",
       "position": 16,
-      "name": "예금·적금 이자 · 복리 계산기",
+      "name": "예금 · 적금 이자 계산기",
       "url": "https://quicktool.kr/16-savings-interest-calc/"
     },
     {
       "@type": "ListItem",
       "position": 17,
-      "name": "스마트스토어·쿠팡 마진율 · 손익분기 판매가 계산기",
+      "name": "스마트스토어 · 쿠팡 마진율 계산기",
       "url": "https://quicktool.kr/17-margin-calculator/"
     },
     {
       "@type": "ListItem",
       "position": 18,
-      "name": "해외주식 양도소득세 · 손익통산 · 연말 절세 계산기",
+      "name": "해외주식 양도소득세 계산기",
       "url": "https://quicktool.kr/18-overseas-stock-tax/"
     },
     {
       "@type": "ListItem",
       "position": 19,
-      "name": "연차 계산기 · 미사용 연차수당 계산기",
+      "name": "연차 · 미사용 연차수당 계산기",
       "url": "https://quicktool.kr/19-annual-leave-calc/"
     },
     {
       "@type": "ListItem",
       "position": 20,
-      "name": "2026 연말정산 신용카드·체크카드 소득공제 계산기",
+      "name": "2026 연말정산 카드 소득공제 계산기",
       "url": "https://quicktool.kr/20-card-deduction-calc/"
     },
     {
       "@type": "ListItem",
       "position": 21,
-      "name": "2026 자동차세 연납 할인 · 자동차 취득세 계산기",
+      "name": "자동차세 연납 · 자동차 취득세 계산기",
       "url": "https://quicktool.kr/21-car-tax-calc/"
     },
     {
       "@type": "ListItem",
       "position": 22,
-      "name": "2026 월세액 세액공제 계산기",
+      "name": "2026 월세 세액공제 계산기",
       "url": "https://quicktool.kr/22-rent-tax-credit/"
     },
     {
       "@type": "ListItem",
       "position": 23,
-      "name": "2026 맞벌이 부부 연말정산 절세 계산기",
+      "name": "맞벌이 부부 절세 시뮬레이터",
       "url": "https://quicktool.kr/23-dual-income-tax/"
     },
     {
       "@type": "ListItem",
       "position": 24,
-      "name": "2026 연금저축·IRP 세액공제 · 12월 추가납입 계산기",
+      "name": "연금저축 · IRP 세액공제 계산기",
       "url": "https://quicktool.kr/24-pension-irp-tax-credit/"
     },
     {
       "@type": "ListItem",
       "position": 25,
-      "name": "2026 부동산 취득세 계산기",
+      "name": "부동산 취득세 계산기",
       "url": "https://quicktool.kr/25-house-acquisition-tax/"
     },
     {
       "@type": "ListItem",
       "position": 26,
-      "name": "2026 부동산 양도소득세 계산기",
+      "name": "부동산 양도소득세 계산기",
       "url": "https://quicktool.kr/26-capital-gains-tax/"
     },
     {
       "@type": "ListItem",
       "position": 27,
-      "name": "2026 증여세 계산기",
+      "name": "증여세 계산기",
       "url": "https://quicktool.kr/27-gift-tax-calc/"
     },
     {
       "@type": "ListItem",
       "position": 28,
-      "name": "2026 상속세 계산기",
+      "name": "상속세 계산기",
       "url": "https://quicktool.kr/28-inheritance-tax-calc/"
     },
     {
       "@type": "ListItem",
       "position": 29,
-      "name": "2026 건강보험료·피부양자 & 임의계속가입 계산기",
+      "name": "건강보험료 · 피부양자 계산기",
       "url": "https://quicktool.kr/29-health-insurance-calc/"
     },
     {
       "@type": "ListItem",
       "position": 30,
-      "name": "2026 국민연금 예상 수령액 & 조기·연기연금 손익분기 계산기",
+      "name": "국민연금 예상 수령액 · 조기·연기 손익분기",
       "url": "https://quicktool.kr/30-national-pension-calc/"
     },
     {
       "@type": "ListItem",
       "position": 31,
-      "name": "2026 종합소득세 계산기 & 환급·추가납부 시뮬레이터",
+      "name": "종합소득세 계산기 · 환급·추가납부",
       "url": "https://quicktool.kr/31-comprehensive-income-tax/"
     },
     {
       "@type": "ListItem",
       "position": 32,
-      "name": "2026 청약가점 계산기 & 부양가족·배우자 통장 합산 시뮬레이터",
+      "name": "청약가점 계산기 · 배우자 통장 합산",
       "url": "https://quicktool.kr/32-subscription-score-calc/"
     },
     {
       "@type": "ListItem",
       "position": 33,
-      "name": "2026 육아휴직 급여 & 6+6 부모함께육아휴직제 계산기",
+      "name": "육아휴직급여 계산기 · 6+6 부모함께",
       "url": "https://quicktool.kr/33-parental-leave-calc/"
     },
     {
       "@type": "ListItem",
       "position": 34,
-      "name": "2026 스트레스 DSR 3단계 & 주택담보대출 한도 계산기",
+      "name": "스트레스 DSR 계산기 · 주택담보대출 한도",
       "url": "https://quicktool.kr/34-dsr-limit-calc/"
     },
     {
       "@type": "ListItem",
       "position": 35,
-      "name": "URL 임시 메모장 — 주소창에 저장하는 서버 없는 메모장",
+      "name": "URL 임시 메모장 · 주소창 압축 저장",
       "url": "https://quicktool.kr/35-url-notepad/"
     },
     {
       "@type": "ListItem",
       "position": 36,
-      "name": "모임 더치페이 · 영수증 정산기 — 1·2·3차 차등 분담과 최소 송금",
+      "name": "모임 더치페이 · 영수증 정산기",
       "url": "https://quicktool.kr/36-split-bill-calc/"
     },
     {
       "@type": "ListItem",
       "position": 37,
-      "name": "포커스 타이머 · 백색소음 & 세션 로그 — 뽀모도로·딥워크·스톱워치",
+      "name": "포커스 타이머 · 백색소음 & 세션 로그",
       "url": "https://quicktool.kr/37-focus-timer/"
     }
   ]
@@ -785,315 +387,476 @@
   ]
 }
 </script>
-<style>
-/* 돈·세금·부동산 — 5열에 남는 카드를 2+3 또는 2+2+1로 나눠 채운다 (28호) */
-@media (min-width: 901px) {
-  /* 마지막 한 장이 줄에 홀로 남으면 가로 줄 카드로 펼친다 */
-  #money .cards, #doc .cards .card:last-child:nth-child(5n+1) {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 44px minmax(0, 300px) minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 6px 22px;
-    min-height: 0;
-    padding: 22px 24px;
-  }
-  #money .cards, #doc .cards .card:last-child:nth-child(5n+1) .card__top { display: block; }
-  #money .cards, #doc .cards .card:last-child:nth-child(5n+1) .card__name { margin: 0; }
-  #money .cards, #doc .cards .card:last-child:nth-child(5n+1) .card__desc { margin: 0; }
-  #money .cards, #doc .cards .card:last-child:nth-child(5n+1) .card__go { margin: 0; align-self: center; white-space: nowrap; }
-  /* 마지막 줄에 두 장이 남으면 2칸 + 3칸으로 채운다 */
-  #money .cards, #doc .cards .card:nth-last-child(2):nth-child(5n+1) { grid-column: span 2; }
-  #money .cards, #doc .cards .card:last-child:nth-child(5n+2) { grid-column: span 3; }
-  /* 마지막 줄에 네 장이 남으면 첫 카드를 2칸으로 (29호) */
-  #money .cards, #doc .cards .card:nth-last-child(4):nth-child(5n+1) { grid-column: span 2; }
-  /* 마지막 줄에 세 장이 남으면 2칸 + 2칸 + 1칸으로 채운다 (28호) */
-  #money .cards, #doc .cards .card:nth-last-child(3):nth-child(5n+1) { grid-column: span 2; }
-  #money .cards, #doc .cards .card:nth-last-child(2):nth-child(5n+2) { grid-column: span 2; }
-  /* 37호 추가로 문서·생활 8장 — 마지막 줄 세 장을 2칸 + 2칸 + 1칸으로 */
-  #doc .cards .card:nth-last-child(3):nth-child(5n+3) { grid-column: span 2; }
-  #doc .cards .card:nth-last-child(2):nth-child(5n+3) { grid-column: span 2; }
-}
-</style>
 </head>
-<body>
+<body data-qt-scope="all">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <header class="bar">
   <a class="mark" href="./"><b>퀵툴즈</b><span>QuickTools</span></a>
-  <nav class="bar__nav" aria-label="도구 분류">
-    <a href="#image-file">이미지·PDF</a>
-    <a href="#money">돈·세금·부동산</a>
-    <a href="#doc">문서·생활</a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="#categories">분류</a>
+    <a href="#picks">인기</a>
+    <a href="#all-sec">전체 목록</a>
+    <a href="#faq">질문</a>
     <a href="#about">소개</a>
     <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
   </nav>
   <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
 </header>
 
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/" aria-current="page">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/">이미지·PDF</a>
+    <a href="/life-docs/">문서·생활·판매</a>
+  </div>
+</nav>
+
 <main id="main">
   <section class="wrap hero">
-    <p class="kick">퀵툴즈 · 서른일곱 개의 작은 도구</p>
+    <p class="kick">퀵툴즈 · 서른일곱 개의 작은 도구 · 6개 분류</p>
     <h1 class="h1">설치 없이,<br>브라우저에서 <em>바로</em>.</h1>
-    <p class="lede">사진에서 위치 정보를 지우고 용량을 줄이는 일부터, 이미지를 자르고 포맷을 바꾸는 일, 연봉 실수령액과 대출 상환금·예금 적금 이자·남은 연차의 수당을 계산하는 일, 연말정산 카드 소득공제와 월세 세액공제, 맞벌이 부부 부양가족 배분이 얼마인지 계산하는 일, 주택을 살 때 내는 취득세와 다주택 중과가 얼마인지, 그 집을 팔 때 내는 양도소득세가 장기보유특별공제와 다주택 중과로 얼마까지 벌어지는지, 자녀에게 재산을 넘길 때 내는 증여세가 관계와 10년 공제로 얼마까지 달라지는지, 물려받을 때 내는 상속세가 일괄·배우자·동거주택 공제로 얼마까지 줄어드는지, 퇴직 후 건강보험료가 임의계속가입·지역가입자·피부양자 중 어디서 가장 싼지 계산하는 일, 국민연금을 얼마 받게 될지와 조기·연기 수령의 손익분기 나이를 계산하는 일, 프리랜서 3.3% 원천징수를 정산해 5월에 돌려받거나 더 낼 종합소득세가 얼마인지와 투잡의 한계세율이 어디서 점프하는지 계산하는 일, 두 개의 글을 비교해 다른 줄만 찾는 일, 84점 만점 청약가점을 무주택기간·부양가족수·청약통장 가입기간으로 계산하고 배우자 통장 50% 합산과 5년 뒤 가점까지 미리 보는 일까지, 2026년 육아휴직 급여와 6+6 부모함께육아휴직제·한부모 특례를 월별로 계산하는 일까지, 제목과 본문을 압축해 주소창(#z=…)에 넣어 링크 하나로 복원하는 URL 임시 메모장, 모임 회식·여행 경비를 1·2·3차 항목별로 균등·비중·고정금액으로 나눠 부담하고 절사·자투리까지 정리해 최소 송금으로 끝내는 모임 더치페이·영수증 정산기, 뽀모도로·딥워크·스톱워치로 시간을 재며 화이트·핑크·브라운 노이즈와 빗소리·모닥불·카페 소리를 브라우저에서 합성하고 완료한 세션을 오늘 집중·7일 그래프·연속 달성일로 기록하는 포커스 타이머까지. 회원가입도 설치도 없습니다. <strong>파일은 서버로 전송되지 않고, 지금 쓰는 브라우저 안에서만 처리됩니다.</strong> 계산 도구는 2026년 요율·세율과 근거 조문을 페이지마다 적어 두었습니다.</p>
+    <p class="lede">사진에서 위치 정보를 지우고 PDF를 묶는 일부터, 연봉 실수령액·세금·부동산·대출·육아 계산까지 37가지 도구를 여섯 분류로 정리했습니다. 회원가입도 설치도 없고, <strong>파일과 입력값은 서버로 보내지 않고 지금 쓰는 브라우저 안에서만 처리합니다.</strong> 계산 도구는 2026년 요율·세율과 근거 조문을 페이지마다 적어 두었습니다.</p>
+    <form class="qsearch" id="qsearch" role="search">
+      <div class="qsearch__box">
+        <svg class="qsearch__ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <input class="qsearch__input" id="qsearch-input" type="search" name="q" placeholder="도구 이름이나 키워드 검색 (예: 연봉, 취득세, PDF, 타이머)" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="도구 검색" aria-controls="qresults" aria-describedby="qsearch-count">
+        <button type="button" class="qsearch__clear" id="qsearch-clear" hidden>초기화</button>
+        <kbd class="qsearch__key" aria-hidden="true">/</kbd>
+      </div>
+      <div class="qsearch__meta">
+        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">도구 37종 전체에서 검색합니다.</span>
+        <span class="qsearch__hint" aria-hidden="true">/ 키로 바로 입력 · Esc 초기화</span>
+      </div>
+    </form>
+    <div class="qresults" id="qresults" hidden>
+      <ul class="rows qresults__list" id="qresults-list" aria-label="검색 결과"></ul>
+      <div class="qresults__empty" id="qresults-empty" hidden>
+        <p class="qresults__empty-t" id="qresults-empty-msg">검색어에 맞는 도구가 없습니다.</p>
+        <p class="qresults__empty-d">다른 키워드로 검색하거나 전체 목록에서 찾아보세요.</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="qresults-all">전체 보기</button>
+      </div>
+    </div>
     <ul class="hero__meta">
       <li><span class="k">운영</span><span class="v">퀵툴즈 (QuickTools)</span></li>
-      <li><span class="k">도구</span><span class="v">37종 · 전부 무료</span></li>
+      <li><span class="k">도구</span><span class="v">37종 · 6개 분류 · 전부 무료</span></li>
       <li><span class="k">데이터</span><span class="v">서버 전송 없음 · 기기에서 처리</span></li>
       <li><span class="k">기준</span><span class="v">2026년 요율·법령 반영</span></li>
     </ul>
   </section>
 
-  <section class="wrap sec" id="image-file" aria-labelledby="image-file-h">
+  <section class="wrap sec" id="categories" aria-labelledby="categories-h" data-qt-hide-when-search>
+    <span id="money" class="anchor" aria-hidden="true"></span><span id="image-file" class="anchor" aria-hidden="true"></span><span id="doc" class="anchor" aria-hidden="true"></span>
     <div class="sec__head">
       <span class="sec__no">01</span>
-      <h2 class="h2" id="image-file-h">이미지·PDF</h2>
-      <p class="sec__note">사진과 문서를 올리지 않고 브라우저 안에서 변환합니다. 개인정보가 섞이기 쉬운 파일부터 만듭니다.</p>
+      <h2 class="h2" id="categories-h">여섯 분류로 찾기</h2>
+      <p class="sec__note">필요한 일에 맞는 분류를 고르면 그 분류만 모은 페이지로 이동합니다. 검색창에 키워드를 넣어 37종 전체에서 바로 찾을 수도 있습니다.</p>
     </div>
-    <div class="cards">
-      <a class="card" href="01-image-cleaner/">
-        <span class="card__top"><span class="card__no">01</span></span>
-        <span class="card__name">이미지 세탁기 · 압축기</span>
-        <span class="card__desc">사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고, 가로 폭과 품질을 다시 잡아 용량을 줄입니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="02-image-blur/">
-        <span class="card__top"><span class="card__no">02</span></span>
-        <span class="card__name">사진 모자이크 · 블러 처리기</span>
-        <span class="card__desc">가리고 싶은 부분을 끌어서 지정하면 모자이크·블러·단색으로 덮고 PNG로 내려받습니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="03-pdf-tools/">
-        <span class="card__top"><span class="card__no">03</span></span>
-        <span class="card__name">PDF 합치기 · 분할 · 이미지→PDF</span>
-        <span class="card__desc">여러 PDF를 순서대로 묶고, 필요한 페이지만 뽑아내고, 사진을 PDF 한 장으로 만듭니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="04-qr-generator/">
-        <span class="card__top"><span class="card__no">04</span></span>
-        <span class="card__name">무료 QR코드 생성기</span>
-        <span class="card__desc">링크·텍스트·와이파이를 QR로 만들어 크기와 여백을 조절하고 PNG·SVG로 저장합니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="14-image-crop-convert/">
-        <span class="card__top"><span class="card__no">14</span></span>
-        <span class="card__name">이미지 포맷 변환 · 비율 크롭기</span>
-        <span class="card__desc">WebP·PNG·JPG를 서로 바꾸고 품질을 잡으며, 인스타·유튜브·증명사진 비율로 잘라 바로 내려받습니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
+    <div class="catgrid">
+    <article class="catcard">
+      <div class="catcard__top"><span class="catcard__no">01</span><span class="catcard__count">7종</span></div>
+      <h3 class="catcard__name"><a href="/tax/">세금·연말정산</a></h3>
+      <p class="catcard__desc">연말정산 카드·월세 공제부터 프리랜서 3.3%, 종합소득세 환급, 해외주식 양도세까지.</p>
+      <div class="catcard__tools">
+          <a href="/20-card-deduction-calc/"><span class="no">20</span>2026 연말정산 카드 소득공제 계산기</a>
+          <a href="/24-pension-irp-tax-credit/"><span class="no">24</span>연금저축 · IRP 세액공제 계산기</a>
+          <a href="/31-comprehensive-income-tax/"><span class="no">31</span>종합소득세 계산기 · 환급·추가납부</a>
+      </div>
+      <a class="catcard__more" href="/tax/">전체 보기 →</a>
+    </article>
+    <article class="catcard">
+      <div class="catcard__top"><span class="catcard__no">02</span><span class="catcard__count">5종</span></div>
+      <h3 class="catcard__name"><a href="/realestate/">부동산·대출</a></h3>
+      <p class="catcard__desc">전월세 전환·복비, 대출 이자·상환, 예금·적금, 청약가점, 스트레스 DSR 한도.</p>
+      <div class="catcard__tools">
+          <a href="/34-dsr-limit-calc/"><span class="no">34</span>스트레스 DSR 계산기 · 주택담보대출 한도</a>
+          <a href="/32-subscription-score-calc/"><span class="no">32</span>청약가점 계산기 · 배우자 통장 합산</a>
+          <a href="/08-realestate-calc/"><span class="no">08</span>전월세 전환율 · 중개수수료 계산기</a>
+      </div>
+      <a class="catcard__more" href="/realestate/">전체 보기 →</a>
+    </article>
+    <article class="catcard">
+      <div class="catcard__top"><span class="catcard__no">03</span><span class="catcard__count">6종</span></div>
+      <h3 class="catcard__name"><a href="/salary/">직장·급여·육아</a></h3>
+      <p class="catcard__desc">연봉 실수령액, 퇴직금·실업급여·주휴수당, 연차·연차수당, 4대보험료, 국민연금, 육아휴직급여.</p>
+      <div class="catcard__tools">
+          <a href="/05-salary-calculator/"><span class="no">05</span>2026 연봉 실수령액 계산기</a>
+          <a href="/33-parental-leave-calc/"><span class="no">33</span>육아휴직급여 계산기 · 6+6 부모함께</a>
+          <a href="/19-annual-leave-calc/"><span class="no">19</span>연차 · 미사용 연차수당 계산기</a>
+      </div>
+      <a class="catcard__more" href="/salary/">전체 보기 →</a>
+    </article>
+    <article class="catcard">
+      <div class="catcard__top"><span class="catcard__no">04</span><span class="catcard__count">5종</span></div>
+      <h3 class="catcard__name"><a href="/asset-tax/">재산·증여·상속</a></h3>
+      <p class="catcard__desc">자동차세 연납·자동차 취득세, 부동산 취득세·양도소득세, 증여세, 상속세.</p>
+      <div class="catcard__tools">
+          <a href="/25-house-acquisition-tax/"><span class="no">25</span>부동산 취득세 계산기</a>
+          <a href="/26-capital-gains-tax/"><span class="no">26</span>부동산 양도소득세 계산기</a>
+          <a href="/27-gift-tax-calc/"><span class="no">27</span>증여세 계산기</a>
+      </div>
+      <a class="catcard__more" href="/asset-tax/">전체 보기 →</a>
+    </article>
+    <article class="catcard">
+      <div class="catcard__top"><span class="catcard__no">05</span><span class="catcard__count">4종</span></div>
+      <h3 class="catcard__name"><a href="/image-pdf/">이미지·PDF</a></h3>
+      <p class="catcard__desc">사진 EXIF 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 포맷 변환·크롭.</p>
+      <div class="catcard__tools">
+          <a href="/01-image-cleaner/"><span class="no">01</span>이미지 세탁기 · 압축기</a>
+          <a href="/03-pdf-tools/"><span class="no">03</span>PDF 합치기 · 분할 · 이미지→PDF</a>
+          <a href="/14-image-crop-convert/"><span class="no">14</span>이미지 포맷 변환 · 비율 크롭기</a>
+      </div>
+      <a class="catcard__more" href="/image-pdf/">전체 보기 →</a>
+    </article>
+    <article class="catcard">
+      <div class="catcard__top"><span class="catcard__no">06</span><span class="catcard__count">10종</span></div>
+      <h3 class="catcard__name"><a href="/life-docs/">문서·생활·판매</a></h3>
+      <p class="catcard__desc">QR코드, 글자수·바이트, 한글 금액, 전자도장·서명, 평수·날짜, 텍스트 비교, 판매 마진, URL 메모장, 더치페이, 포커스 타이머.</p>
+      <div class="catcard__tools">
+          <a href="/04-qr-generator/"><span class="no">04</span>무료 QR코드 생성기</a>
+          <a href="/09-char-counter/"><span class="no">09</span>자소서 · 블로그 글자수 · 바이트 세기</a>
+          <a href="/17-margin-calculator/"><span class="no">17</span>스마트스토어 · 쿠팡 마진율 계산기</a>
+      </div>
+      <a class="catcard__more" href="/life-docs/">전체 보기 →</a>
+    </article>
     </div>
   </section>
 
-  <section class="wrap sec" id="money" aria-labelledby="money-h">
+  <section class="wrap sec" id="picks" aria-labelledby="picks-h" data-qt-hide-when-search>
     <div class="sec__head">
       <span class="sec__no">02</span>
-      <h2 class="h2" id="money-h">돈·세금·부동산</h2>
-      <p class="sec__note">2026년 요율·세율을 코드에 넣고, 계산 과정과 근거를 함께 보여 주는 방식으로 만듭니다.</p>
+      <h2 class="h2" id="picks-h">지금 많이 찾는 도구</h2>
+      <p class="sec__note">이맘때 자주 쓰는 도구와 새로 올린 도구만 간추렸습니다.</p>
     </div>
-    <div class="cards">
-      <a class="card" href="05-salary-calculator/">
-        <span class="card__top"><span class="card__no">05</span></span>
-        <span class="card__name">2026 연봉 실수령액 계산기</span>
-        <span class="card__desc">2026년 4대보험 요율과 근로소득세·지방소득세를 반영한 월 실수령액과 연봉별 비교표.</span>
-        <span class="card__go">열기 →</span>
+    <div class="picks">
+      <div class="pick">
+        <h3 class="pick__h"><span>Popular</span>자주 찾는 도구</h3>
+        <div class="rows">
+      <a class="row" href="/20-card-deduction-calc/">
+        <span class="row__no">20</span>
+        <span class="row__name">2026 연말정산 카드 소득공제 계산기</span>
+        <span class="row__desc">총급여 25% 문턱과 자녀 수별 한도를 반영해 신용·체크카드 소득공제와 12월 결제 전략을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="06-freelance-vat/">
-        <span class="card__top"><span class="card__no">06</span></span>
-        <span class="card__name">프리랜서 원천징수 3.3%·2.2% · 부가세 계산기</span>
-        <span class="card__desc">2026년 지급분 3.3%·2027년~ 2.2% 연도 탭, 세전↔세후 역산, 공급가액↔부가세 포함가 분리, 원천징수 영수증 요약까지.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">2026년 4대보험 요율과 근로소득세·지방소득세를 빼고 월 실수령액과 연봉별 비교표를 보여 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="07-severance-unemployment/">
-        <span class="card__top"><span class="card__no">07</span></span>
-        <span class="card__name">퇴직금 · 실업급여 · 주휴수당 계산기</span>
-        <span class="card__desc">재직일수와 평균임금으로 퇴직금, 고용보험 가입기간으로 구직급여, 시급으로 주휴수당.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/25-house-acquisition-tax/">
+        <span class="row__no">25</span>
+        <span class="row__name">부동산 취득세 계산기</span>
+        <span class="row__desc">주택 매매 1~3%, 다주택 8%·12% 중과, 생애최초 감면을 반영해 취득세를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="08-realestate-calc/">
-        <span class="card__top"><span class="card__no">08</span></span>
-        <span class="card__name">전월세 전환율 · 중개수수료 계산기</span>
-        <span class="card__desc">법정 전환율 상한으로 전세↔월세를 환산하고, 매매·전월세 중개보수 상한을 구간표로 확인.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄입니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="13-loan-interest-calc/">
-        <span class="card__top"><span class="card__no">13</span></span>
-        <span class="card__name">대출 이자 · 상환 계산기</span>
-        <span class="card__desc">원리금균등·원금균등·만기일시를 같은 조건에서 나란히 비교하고, 회차별 상환표와 중도상환수수료까지.</span>
-        <span class="card__go">열기 →</span>
+        </div>
+      </div>
+      <div class="pick">
+        <h3 class="pick__h"><span>New</span>최근 추가 · 34~37호</h3>
+        <div class="rows">
+      <a class="row" href="/34-dsr-limit-calc/">
+        <span class="row__no">34</span>
+        <span class="row__name">스트레스 DSR 계산기 · 주택담보대출 한도</span>
+        <span class="row__desc">스트레스 금리와 DSR 40%로 주택담보대출 한도와 월 상환액을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="16-savings-interest-calc/">
-        <span class="card__top"><span class="card__no">16</span></span>
-        <span class="card__name">예금 · 적금 이자 계산기</span>
-        <span class="card__desc">예금과 적금의 단리·월복리를 같은 조건에서 비교하고, 15.4% 세금을 뺀 세후 만기 수령액과 목표 역산까지.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/35-url-notepad/">
+        <span class="row__no">35</span>
+        <span class="row__name">URL 임시 메모장 · 주소창 압축 저장</span>
+        <span class="row__desc">제목·본문을 압축해 주소창(#z=…)에 담아 링크로 복원하는 서버 없는 메모장입니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="17-margin-calculator/">
-        <span class="card__top"><span class="card__no">17</span></span>
-        <span class="card__name">스마트스토어 · 쿠팡 마진율 계산기</span>
-        <span class="card__desc">Npay 등급 수수료와 판매수수료, 쿠팡 카테고리 수수료에 부가세까지 반영해 한 건 순이익과 실질 마진율을 비교합니다. 손익분기 판매가와 목표 마진 판매가 역산, 할인 시뮬레이션까지.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/36-split-bill-calc/">
+        <span class="row__no">36</span>
+        <span class="row__name">모임 더치페이 · 영수증 정산기</span>
+        <span class="row__desc">차수별 차등 분담·술 분리·최소 송금을 정리해 카톡 정산표를 만들어 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="18-overseas-stock-tax/">
-        <span class="card__top"><span class="card__no">18</span></span>
-        <span class="card__name">해외주식 양도소득세 계산기</span>
-        <span class="card__desc">종목별 실현 손익을 통산해 250만 원 공제와 22%로 올해 낼 세금을 계산합니다. 연말 평가손실 확정매도 절세액, 남은 공제 한도 채우기, 미국 T+1 결제일까지.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/37-focus-timer/">
+        <span class="row__no">37</span>
+        <span class="row__name">포커스 타이머 · 백색소음 &amp; 세션 로그</span>
+        <span class="row__desc">뽀모도로·딥워크·스톱워치와 Web Audio 백색소음을 제공하고 세션 기록을 남깁니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="19-annual-leave-calc/">
-        <span class="card__top"><span class="card__no">19</span></span>
-        <span class="card__name">연차 · 미사용 연차수당 계산기</span>
-        <span class="card__desc">입사일 기준과 회계연도 기준 발생일수를 나란히 계산해 퇴사 정산에 유리한 쪽을 가립니다. 1년 미만 월차 11일부터 25일 상한, 통상임금 209시간으로 남은 연차 수당까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="20-card-deduction-calc/">
-        <span class="card__top"><span class="card__no">20</span></span>
-        <span class="card__name">2026 연말정산 카드 소득공제 계산기</span>
-        <span class="card__desc">총급여 25% 문턱과 차감 순서까지 반영해 신용카드 15%·체크 30%·전통시장·대중교통 40%·문화체육 30%를 계산합니다. 자녀 수별 기본한도(최대 400만 원), 남은 12월 결제 전략과 100만 원 비교까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="21-car-tax-calc/">
-        <span class="card__top"><span class="card__no">21</span></span>
-        <span class="card__name">자동차세 연납 · 자동차 취득세 계산기</span>
-        <span class="card__desc">배기량·차령·등록 시기로 자동차세와 지방교육세 30%를 계산하고, 1월 4.58%부터 9월 1.25%까지 연납 시기별 공제액을 비교합니다. 취득세는 승용 7%·경차 4%·승합·화물 5%에 경차 75만·전기차 140만·다자녀 감면까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="22-rent-tax-credit/">
-        <span class="card__top"><span class="card__no">22</span></span>
-        <span class="card__name">월세 세액공제 계산기</span>
-        <span class="card__desc">총급여 8,000만 원 이하 무주택 세대라면 월세 1,000만 원까지 17%(5,500만 원 초과 15%)를 세금에서 뺍니다. 무주택·전입신고·85㎡ 요건을 진단하고, 2026년부터 달라진 주말부부 배우자 공제와 다자녀 100㎡, 현금영수증 30% 소득공제와의 유불리까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="23-dual-income-tax/">
-        <span class="card__top"><span class="card__no">23</span></span>
-        <span class="card__name">맞벌이 부부 절세 시뮬레이터</span>
-        <span class="card__desc">같은 부양가족, 같은 소득이라도 어느 쪽 이름으로 올리느냐에 따라 부부 합산 결정세액이 달라집니다. 고소득자 몰아주기·저소득자 몰아주기·최적 분할을 나란히 계산하고, 2026년 확대 자녀세액공제와 카드 한도, 의료비 3% 문턱, 결정세액 0원으로 버려지는 세액공제까지 반영합니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="24-pension-irp-tax-credit/">
-        <span class="card__top"><span class="card__no">24</span></span>
-        <span class="card__name">연금저축·IRP 세액공제 계산기</span>
-        <span class="card__desc">연 900만 원(ISA 전환 시 1,200만 원) 한도에서 12월 31일까지 얼마를 어느 계좌에 넣어야 하는지 계산합니다. 공제율 16.5%·13.2%, 연금저축 600만 먼저 채우고 IRP로 남은 한도, 결정세액이 모자라 버려지는 공제와 납입연도 전환 특례까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="25-house-acquisition-tax/">
-        <span class="card__top"><span class="card__no">25</span></span>
-        <span class="card__name">부동산 취득세 계산기</span>
-        <span class="card__desc">7억 아파트 1주택은 취득세 1,169만 원, 조정대상지역 2주택이면 5,600만 원. 취득가액·주택 수·지역·전용면적과 생애최초 감면을 넣으면 취득세와 지방교육세·농어촌특별세를 세목별로 계산합니다. 6억 초과 9억 이하 세율 공식, 일시적 2주택, 법인 12%, 상가·오피스텔 4.6%까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="26-capital-gains-tax/">
-        <span class="card__top"><span class="card__no">26</span></span>
-        <span class="card__name">부동산 양도소득세 계산기</span>
-        <span class="card__desc">5억에 사서 15억에 판 집, 10년 보유·거주 1세대 1주택은 466만 원이지만 조정대상지역 3주택이면 7억 3,464만 원. 12억 원 초과 안분, 장기보유특별공제 최대 80%, 2026년 5월 10일 부활한 다주택 중과(+20%p·+30%p), 단기 70%·60%, 분양권·입주권까지 단계별로 계산합니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="27-gift-tax-calc/">
-        <span class="card__top"><span class="card__no">27</span></span>
-        <span class="card__name">증여세 계산기</span>
-        <span class="card__desc">같은 10억 원이 배우자에게는 6,790만 원, 성인 자녀 2억 1,825만 원, 미성년 손자녀 2억 9,507만 원. 배우자 6억·직계존속 성인 5,000만·미성년 2,000만·기타 친족 1,000만 원의 10년 합산 공제, 혼인·출산 공제 1억, 부담부증여 채무인수, 10년 사전증여 합산, 세대생략 30% 할증, 신고세액공제 3%까지 단계별로 계산합니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="28-inheritance-tax-calc/">
-        <span class="card__top"><span class="card__no">28</span></span>
-        <span class="card__name">상속세 계산기</span>
-        <span class="card__desc">같은 15억 아파트, 배우자와 함께면 5,903만 원, 자녀 둘만이면 2억 3,134만 원. 기초 2억·일괄 5억, 배우자 상속공제 최소 5억~최대 30억, 금융재산 20%·동거주택 6억, 상속공제 종합한도, 10~50% 5단계 누진세율, 세대생략 30% 할증, 증여세액공제·신고세액공제 3%, 분납·연부연납까지 단계별로 계산합니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="29-health-insurance-calc/">
-        <span class="card__top"><span class="card__no">29</span></span>
-        <span class="card__name">건강보험료·피부양자 계산기</span>
-        <span class="card__desc">보수월액 400만 원으로 퇴직하면 임의계속 16만 2,696원, 같은 사람의 지역가입자는 재산 과표 2억이면 10만 5,048원, 8억이면 22만 387원. 피부양자 소득 2,000만·재산 과표 5.4억 판정, 재산등급 60등급×211.5원, 근로·연금 50% 반영, 임의계속가입 36개월 비교까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="30-national-pension-calc/">
-        <span class="card__top"><span class="card__no">30</span></span>
-        <span class="card__name">국민연금 예상 수령액 · 조기·연기 손익분기</span>
-        <span class="card__desc">월 350만 원·30년 가입이면 만 65세부터 월 107만 1,798원. 5년 조기 수령은 70%(75만 258원), 5년 연기하면 136%(145만 7,645원)이고, 정상 수령에 추월당하는 나이는 76세 8개월·83세 10개월. 2026년 A값 3,193,511원·소득대체율 43%·보험료율 9.5%, 출산·군복무 크레딧, 부양가족연금, 공단 예상액 직접 입력 비교까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="31-comprehensive-income-tax/">
-        <span class="card__top"><span class="card__no">31</span></span>
-        <span class="card__name">종합소득세 계산기 · 환급·추가납부</span>
-        <span class="card__desc">수입 6,000만 원 IT 프리랜서(부양가족 2명)는 5월에 16만 7,200원 환급. 3.3% 원천징수·업종별 단순경비율(IT 64.1%·디자인 78.8%·배달 79.4%), 기본공제 150만·국민연금·노란우산공제, 표준세액공제 7만·전자신고 1만 원, 8단계 누진세율 6~45%와 지방소득세 10%까지. 투잡은 총급여 6,000만에 부업 3,000만이면 세율이 15%→24%로 뛰어 5월에 128만 4,030원 추가 납부.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="32-subscription-score-calc/">
-        <span class="card__top"><span class="card__no">32</span></span>
-        <span class="card__name">청약가점 계산기 · 배우자 통장 합산</span>
-        <span class="card__desc">4인 가족 신혼부부(무주택 16점·부양 20점·통장 17점)는 53점. 84점 만점을 무주택기간(최대 32점)·부양가족수(최대 35점)·청약통장 가입기간(최대 17점)으로 계산합니다. 만 30세·30세 전 혼인신고일·주택 처분일 기산, 60세 이상 부모님 집 소유 시 부양가족 제외 경고, 미성년 가입기간 상한(2023.12.31 이전 2년·합계 5년), 배우자 통장 50% 합산(최대 3점·17점 상한·특별공급 제외), 1·3·5년 뒤 시뮬레이터까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="33-parental-leave-calc/">
-        <span class="card__top"><span class="card__no">33</span></span>
-        <span class="card__name">육아휴직급여 계산기 · 6+6 부모함께</span>
-        <span class="card__desc">월 450만 원 부부가 6+6로 각 6개월 쓰면 각 2,000만 원·합쳐 4,000만 원. 일반 육아휴직(1~3개월 250만·4~6개월 200만·7개월~ 160만, 하한 70만), 6+6 부모함께(250·250·300·350·400·450만, 두 사람 중 짧게 쓴 기간까지만 공통), 한부모 첫 3개월 300만까지 월별 타임라인과 3·6·12·18개월 비교표로 계산합니다.</span>
-        <span class="card__go">열기 →</span>
-      </a>
-      <a class="card" href="34-dsr-limit-calc/">
-        <span class="card__top"><span class="card__no">34</span></span>
-        <span class="card__name">스트레스 DSR 계산기 · 주택담보대출 한도</span>
-        <span class="card__desc">연봉 5,000만 원·30년·4.5%·원리금균등이면 수도권 변동형 2억 3,836만 원, 지방 3억 182만 원, 혼합형 10년 고정 2억 6,926만 원. 3단계 스트레스 가산금리(수도권·규제지역 3.00%p·지방 0.75%p, 변동 100%·혼합 80/60/40%·주기 40/30/20%, 지방 2단계), DSR 40%·50%, 신용대출 1억 초과 시 +1.50%p, 신용·주담대·전세자금·자동차 할부 차감, 6개 조합 비교표와 연소득별 한도표까지.</span>
-        <span class="card__go">열기 →</span>
-      </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap sec" id="doc" aria-labelledby="doc-h">
+  <section class="wrap sec" id="all-sec" aria-labelledby="all-sec-h" data-qt-hide-when-search>
     <div class="sec__head">
       <span class="sec__no">03</span>
-      <h2 class="h2" id="doc-h">문서·생활</h2>
-      <p class="sec__note">문서를 쓰다가, 계약서를 쓰다가 자주 막히는 지점을 도구로 뺍니다.</p>
+      <h2 class="h2" id="all-sec-h">37종 전체 목록</h2>
+      <p class="sec__note">목록이 길어 접어 두었습니다. 펼치면 분류별로 37종을 한눈에 볼 수 있습니다.</p>
     </div>
-    <div class="cards">
-      <a class="card" href="09-char-counter/">
-        <span class="card__top"><span class="card__no">09</span></span>
-        <span class="card__name">자소서 · 블로그 글자수 · 바이트</span>
-        <span class="card__desc">공백 포함·제외, UTF-8·EUC-KR 바이트, 원고지 매수, 네이버 블로그 권장 분량을 실시간 표시.</span>
-        <span class="card__go">열기 →</span>
+    <details class="alltools" id="all-details">
+      <summary>37종 전체 목록 펼치기 <span class="n">6개 분류 · 37종</span></summary>
+      <div class="alltools__in">
+        <div class="allgroup">
+          <div class="allgroup__h"><span class="t">세금·연말정산</span><span class="n">7종</span><a href="/tax/">세금·연말정산 전체 보기 →</a></div>
+          <div class="rows">
+      <a class="row" href="/06-freelance-vat/">
+        <span class="row__no">06</span>
+        <span class="row__name">프리랜서 원천징수 3.3%·2.2% · 부가세 계산기</span>
+        <span class="row__desc">2026년 3.3%, 2027년부터 2.2% 원천징수를 세전↔세후로 역산하고 부가세 포함가를 분리합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="10-korean-amount/">
-        <span class="card__top"><span class="card__no">10</span></span>
-        <span class="card__name">숫자 → 한글 금액 변환기</span>
-        <span class="card__desc">1,500,000을 '금 일백오십만 원정'으로. 계약서·견적서에 그대로 붙여 넣습니다.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/18-overseas-stock-tax/">
+        <span class="row__no">18</span>
+        <span class="row__name">해외주식 양도소득세 계산기</span>
+        <span class="row__desc">250만 원 공제와 22% 세율로 손익통산 후 양도소득세를 계산하고 연말 절세 시나리오를 보여 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="11-stamp-maker/">
-        <span class="card__top"><span class="card__no">11</span></span>
-        <span class="card__name">투명 전자도장 · 서명 PNG 생성기</span>
-        <span class="card__desc">이름을 넣어 원형·사각 도장을 만들거나, 화면에 직접 서명해 배경 투명 PNG로 저장.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/20-card-deduction-calc/">
+        <span class="row__no">20</span>
+        <span class="row__name">2026 연말정산 카드 소득공제 계산기</span>
+        <span class="row__desc">총급여 25% 문턱과 자녀 수별 한도를 반영해 신용·체크카드 소득공제와 12월 결제 전략을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="12-unit-date-calc/">
-        <span class="card__top"><span class="card__no">12</span></span>
-        <span class="card__name">평수↔㎡ · 퍼센트 · 만 나이 계산기</span>
-        <span class="card__desc">평↔제곱미터, 할인율·증감률, 공휴일 제외 영업일과 만 나이·D-day를 탭으로 계산.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/22-rent-tax-credit/">
+        <span class="row__no">22</span>
+        <span class="row__name">2026 월세 세액공제 계산기</span>
+        <span class="row__desc">월세 17%·15% 세액공제와 요건 진단, 월세 현금영수증 소득공제 비교를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="15-text-diff-cleaner/">
-        <span class="card__top"><span class="card__no">15</span></span>
-        <span class="card__name">텍스트 비교 · 줄 정리기</span>
-        <span class="card__desc">두 글을 줄 단위로 비교해 추가·삭제·변경을 표시하고, 중복 줄·빈 줄 정리와 정렬까지 한 번에.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/23-dual-income-tax/">
+        <span class="row__no">23</span>
+        <span class="row__name">맞벌이 부부 절세 시뮬레이터</span>
+        <span class="row__desc">부양가족·의료비·카드 배분에 따른 부부 합산 세금을 비교해 몰아주기 최적안을 찾습니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="35-url-notepad/">
-        <span class="card__top"><span class="card__no">35</span></span>
-        <span class="card__name">URL 임시 메모장 · 주소창 압축 저장</span>
-        <span class="card__desc">쓰는 즉시 본문을 deflate-raw로 압축해 주소(#z=…)에 넣고, 링크를 열면 그대로 복원합니다. 마크다운 미리보기, 편집 링크·읽기 링크(#r=…) 2종 복사, URL 길이 게이지, .md/.txt 다운로드까지 서버·DB 없이.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/24-pension-irp-tax-credit/">
+        <span class="row__no">24</span>
+        <span class="row__name">연금저축 · IRP 세액공제 계산기</span>
+        <span class="row__desc">900만 원 한도와 16.5%·13.2% 공제율로 세액공제를 계산하고 12월 추가납입 순서를 안내합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="36-split-bill-calc/">
-        <span class="card__top"><span class="card__no">36</span></span>
-        <span class="card__name">모임 더치페이 · 영수증 정산기</span>
-        <span class="card__desc">1·2·3차 항목마다 균등 1/N·비중·고정금액으로 나누고 술 안 마신 사람을 뺍니다. 10원·100원·1,000원 절사와 자투리 처리, 여러 명이 선결제해도 최소 이체 송금 안내, 카톡 정산표 복사·URL 공유·CSV까지.</span>
-        <span class="card__go">열기 →</span>
+      <a class="row" href="/31-comprehensive-income-tax/">
+        <span class="row__no">31</span>
+        <span class="row__name">종합소득세 계산기 · 환급·추가납부</span>
+        <span class="row__desc">프리랜서 3.3%·단순경비율과 8단계 세율로 5월 환급·추가납부액과 투잡 한계세율을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-      <a class="card" href="37-focus-timer/">
-        <span class="card__top"><span class="card__no">37</span></span>
-        <span class="card__name">포커스 타이머 · 백색소음 &amp; 세션 로그</span>
-        <span class="card__desc">뽀모도로(25·5·15)·딥워크·단기 집중·자유 카운트다운·스톱워치. 화이트·핑크·브라운 노이즈와 빗소리·모닥불·카페 소리를 Web Audio로 합성하고, 완료 세션을 오늘 집중·7일 그래프·연속 달성일로 기록. CSV·JSON·URL 공유.</span>
-        <span class="card__go">열기 →</span>
+          </div>
+        </div>
+        <div class="allgroup">
+          <div class="allgroup__h"><span class="t">부동산·대출</span><span class="n">5종</span><a href="/realestate/">부동산·대출 전체 보기 →</a></div>
+          <div class="rows">
+      <a class="row" href="/08-realestate-calc/">
+        <span class="row__no">08</span>
+        <span class="row__name">전월세 전환율 · 중개수수료 계산기</span>
+        <span class="row__desc">법정 전환율 상한으로 전세↔월세를 환산하고 매매·전월세 중개보수 상한을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
       </a>
-    </div>
+      <a class="row" href="/13-loan-interest-calc/">
+        <span class="row__no">13</span>
+        <span class="row__name">대출 이자 · 상환 계산기</span>
+        <span class="row__desc">원리금균등·원금균등·만기일시를 비교하고 회차별 상환표와 중도상환수수료를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/16-savings-interest-calc/">
+        <span class="row__no">16</span>
+        <span class="row__name">예금 · 적금 이자 계산기</span>
+        <span class="row__desc">단리·월복리를 비교하고 15.4% 세금을 뺀 세후 만기 수령액과 목표 금액 역산을 보여 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/32-subscription-score-calc/">
+        <span class="row__no">32</span>
+        <span class="row__name">청약가점 계산기 · 배우자 통장 합산</span>
+        <span class="row__desc">무주택기간·부양가족·청약통장 가입기간 점수와 배우자 통장 50% 합산을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/34-dsr-limit-calc/">
+        <span class="row__no">34</span>
+        <span class="row__name">스트레스 DSR 계산기 · 주택담보대출 한도</span>
+        <span class="row__desc">스트레스 금리와 DSR 40%로 주택담보대출 한도와 월 상환액을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+          </div>
+        </div>
+        <div class="allgroup">
+          <div class="allgroup__h"><span class="t">직장·급여·육아</span><span class="n">6종</span><a href="/salary/">직장·급여·육아 전체 보기 →</a></div>
+          <div class="rows">
+      <a class="row" href="/05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">2026년 4대보험 요율과 근로소득세·지방소득세를 빼고 월 실수령액과 연봉별 비교표를 보여 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/07-severance-unemployment/">
+        <span class="row__no">07</span>
+        <span class="row__name">퇴직금 · 실업급여 · 주휴수당 계산기</span>
+        <span class="row__desc">재직일수와 평균임금으로 퇴직금, 고용보험 가입기간으로 실업급여, 시급으로 주휴수당을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/19-annual-leave-calc/">
+        <span class="row__no">19</span>
+        <span class="row__name">연차 · 미사용 연차수당 계산기</span>
+        <span class="row__desc">입사일·회계연도 기준 연차 발생일수를 비교하고 남은 연차수당을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/29-health-insurance-calc/">
+        <span class="row__no">29</span>
+        <span class="row__name">건강보험료 · 피부양자 계산기</span>
+        <span class="row__desc">직장·지역 건강보험료와 피부양자 자격 판정, 임의계속가입 비교를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/30-national-pension-calc/">
+        <span class="row__no">30</span>
+        <span class="row__name">국민연금 예상 수령액 · 조기·연기 손익분기</span>
+        <span class="row__desc">출생연도·소득·가입기간으로 예상 연금액을 계산하고 조기·연기 수령의 손익분기를 비교합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/33-parental-leave-calc/">
+        <span class="row__no">33</span>
+        <span class="row__name">육아휴직급여 계산기 · 6+6 부모함께</span>
+        <span class="row__desc">일반·6+6·한부모 육아휴직 급여를 월별로 계산하고 부부 합산 혜택을 비교합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+          </div>
+        </div>
+        <div class="allgroup">
+          <div class="allgroup__h"><span class="t">재산·증여·상속</span><span class="n">5종</span><a href="/asset-tax/">재산·증여·상속 전체 보기 →</a></div>
+          <div class="rows">
+      <a class="row" href="/21-car-tax-calc/">
+        <span class="row__no">21</span>
+        <span class="row__name">자동차세 연납 · 자동차 취득세 계산기</span>
+        <span class="row__desc">배기량·차령으로 자동차세와 연납 공제액을, 차종·가격으로 자동차 취득세와 감면을 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/25-house-acquisition-tax/">
+        <span class="row__no">25</span>
+        <span class="row__name">부동산 취득세 계산기</span>
+        <span class="row__desc">주택 매매 1~3%, 다주택 8%·12% 중과, 생애최초 감면을 반영해 취득세를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/26-capital-gains-tax/">
+        <span class="row__no">26</span>
+        <span class="row__name">부동산 양도소득세 계산기</span>
+        <span class="row__desc">1세대 1주택 12억 안분, 장기보유특별공제 80%, 다주택 중과를 반영해 양도세를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/27-gift-tax-calc/">
+        <span class="row__no">27</span>
+        <span class="row__name">증여세 계산기</span>
+        <span class="row__desc">배우자 6억·자녀 5천만 공제, 혼인·출산 1억, 세대생략 30% 할증을 반영해 증여세를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/28-inheritance-tax-calc/">
+        <span class="row__no">28</span>
+        <span class="row__name">상속세 계산기</span>
+        <span class="row__desc">일괄 5억·배우자 5~30억·동거주택 6억 공제와 세대생략 할증을 반영해 상속세를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+          </div>
+        </div>
+        <div class="allgroup">
+          <div class="allgroup__h"><span class="t">이미지·PDF</span><span class="n">4종</span><a href="/image-pdf/">이미지·PDF 전체 보기 →</a></div>
+          <div class="rows">
+      <a class="row" href="/01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄입니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/02-image-blur/">
+        <span class="row__no">02</span>
+        <span class="row__name">사진 모자이크 · 블러 처리기</span>
+        <span class="row__desc">얼굴·번호판·주소를 모자이크·블러·단색으로 가리고 원본 해상도 PNG·JPEG로 저장합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/03-pdf-tools/">
+        <span class="row__no">03</span>
+        <span class="row__name">PDF 합치기 · 분할 · 이미지→PDF</span>
+        <span class="row__desc">여러 PDF를 순서대로 묶고, 필요한 페이지만 뽑거나 나누고, 사진을 A4 PDF로 만듭니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/14-image-crop-convert/">
+        <span class="row__no">14</span>
+        <span class="row__name">이미지 포맷 변환 · 비율 크롭기</span>
+        <span class="row__desc">WebP·PNG·JPG를 서로 바꾸고 인스타·유튜브·증명사진 비율로 잘라 바로 저장합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+          </div>
+        </div>
+        <div class="allgroup">
+          <div class="allgroup__h"><span class="t">문서·생활·판매</span><span class="n">10종</span><a href="/life-docs/">문서·생활·판매 전체 보기 →</a></div>
+          <div class="rows">
+      <a class="row" href="/04-qr-generator/">
+        <span class="row__no">04</span>
+        <span class="row__name">무료 QR코드 생성기</span>
+        <span class="row__desc">링크·텍스트·와이파이를 QR로 만들고 크기·여백·색을 조절해 PNG·SVG로 저장합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/09-char-counter/">
+        <span class="row__no">09</span>
+        <span class="row__name">자소서 · 블로그 글자수 · 바이트 세기</span>
+        <span class="row__desc">공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 200자 원고지 매수, 자소서 제한 대비를 셉니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/10-korean-amount/">
+        <span class="row__no">10</span>
+        <span class="row__name">숫자 → 한글 금액 변환기</span>
+        <span class="row__desc">1500000을 &#x27;금 일백오십만 원정&#x27;처럼 계약서·견적서 표기로 바꿔 복사합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/11-stamp-maker/">
+        <span class="row__no">11</span>
+        <span class="row__name">투명 전자도장 · 서명 PNG 생성기</span>
+        <span class="row__desc">이름으로 원형·사각 도장을 만들거나 화면에 서명을 그려 투명 PNG로 내려받습니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/12-unit-date-calc/">
+        <span class="row__no">12</span>
+        <span class="row__name">평수↔㎡ · 퍼센트 · 만 나이 계산기</span>
+        <span class="row__desc">평↔제곱미터, 할인율·증감률·비율, 2026년 공휴일 제외 영업일, 만 나이·D-day를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/15-text-diff-cleaner/">
+        <span class="row__no">15</span>
+        <span class="row__name">텍스트 비교 · 줄 정리기</span>
+        <span class="row__desc">두 글의 다른 줄을 표시하고 중복 줄·빈 줄 삭제, 정렬, 앞뒤 공백 정리를 합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/17-margin-calculator/">
+        <span class="row__no">17</span>
+        <span class="row__name">스마트스토어 · 쿠팡 마진율 계산기</span>
+        <span class="row__desc">수수료·부가세를 뺀 한 건 순이익과 실질 마진율, 손익분기·목표 마진 판매가를 계산합니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/35-url-notepad/">
+        <span class="row__no">35</span>
+        <span class="row__name">URL 임시 메모장 · 주소창 압축 저장</span>
+        <span class="row__desc">제목·본문을 압축해 주소창(#z=…)에 담아 링크로 복원하는 서버 없는 메모장입니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/36-split-bill-calc/">
+        <span class="row__no">36</span>
+        <span class="row__name">모임 더치페이 · 영수증 정산기</span>
+        <span class="row__desc">차수별 차등 분담·술 분리·최소 송금을 정리해 카톡 정산표를 만들어 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/37-focus-timer/">
+        <span class="row__no">37</span>
+        <span class="row__name">포커스 타이머 · 백색소음 &amp; 세션 로그</span>
+        <span class="row__desc">뽀모도로·딥워크·스톱워치와 Web Audio 백색소음을 제공하고 세션 기록을 남깁니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="wrap sec" aria-labelledby="why-h">
@@ -1112,7 +875,7 @@
 
   <section class="wrap sec" id="about" aria-labelledby="about-h">
     <div class="sec__head">
-      <span class="sec__no">04</span>
+      <span class="sec__no">05</span>
       <h2 class="h2" id="about-h">이 도구들을 만드는 사람</h2>
       <p class="sec__note">누가, 무엇을 위해 만드는지 먼저 적어 둡니다.</p>
     </div>
@@ -1132,7 +895,7 @@
 
   <section class="wrap sec" id="principle" aria-labelledby="principle-h">
     <div class="sec__head">
-      <span class="sec__no">05</span>
+      <span class="sec__no">06</span>
       <h2 class="h2" id="principle-h">도구를 만드는 기준</h2>
       <p class="sec__note">기능을 늘리는 것보다, 믿고 쓸 수 있는지를 먼저 봅니다.</p>
     </div>
@@ -1162,7 +925,7 @@
 
   <section class="wrap sec" id="faq" aria-labelledby="faq-h">
     <div class="sec__head">
-      <span class="sec__no">06</span>
+      <span class="sec__no">07</span>
       <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
     </div>
     <div class="faq">
@@ -1192,6 +955,7 @@
       </details>
     </div>
   </section>
+
 </main>
 
 <footer class="foot">
@@ -1204,5 +968,6 @@
     <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
   </div>
 </footer>
+<script src="assets/js/quicktools-search.js" defer></script>
 </body>
 </html>

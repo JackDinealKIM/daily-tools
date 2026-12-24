@@ -1,0 +1,236 @@
+/*!
+ * 퀵툴즈(QuickTools) 실시간 검색 — 홈·카테고리 허브 공용 (2026-12-24)
+ * 카탈로그 데이터는 build_quicktools_hub_v2.py가 quicktools_hub_data.py에서 생성합니다.
+ */
+(function () {
+  'use strict';
+
+  var DATA = {"cats":[{"key":"tax","slug":"tax","label":"세금·연말정산"},{"key":"realestate","slug":"realestate","label":"부동산·대출"},{"key":"salary","slug":"salary","label":"직장·급여·육아"},{"key":"asset-tax","slug":"asset-tax","label":"재산·증여·상속"},{"key":"image-pdf","slug":"image-pdf","label":"이미지·PDF"},{"key":"life-docs","slug":"life-docs","label":"문서·생활·판매"}],"tools":[{"no":"01","dir":"01-image-cleaner","cat":"image-pdf","name":"이미지 세탁기 · 압축기","desc":"사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄입니다.","keys":"사진 exif gps 위치정보 제거 삭제 메타데이터 청소 용량 줄이기 압축 리사이즈 jpg png webp 이미지 세탁 세탁기"},{"no":"02","dir":"02-image-blur","cat":"image-pdf","name":"사진 모자이크 · 블러 처리기","desc":"얼굴·번호판·주소를 모자이크·블러·단색으로 가리고 원본 해상도 PNG·JPEG로 저장합니다.","keys":"사진 모자이크 블러 가리기 얼굴 번호판 주소 계좌번호 흐리기 픽셀화 가림"},{"no":"03","dir":"03-pdf-tools","cat":"image-pdf","name":"PDF 합치기 · 분할 · 이미지→PDF","desc":"여러 PDF를 순서대로 묶고, 필요한 페이지만 뽑거나 나누고, 사진을 A4 PDF로 만듭니다.","keys":"pdf 합치기 병합 분할 자르기 페이지 추출 이미지 사진 a4 변환 pdf-lib"},{"no":"04","dir":"04-qr-generator","cat":"life-docs","name":"무료 QR코드 생성기","desc":"링크·텍스트·와이파이를 QR로 만들고 크기·여백·색을 조절해 PNG·SVG로 저장합니다.","keys":"qr qr코드 큐알 코드 생성기 만들기 링크 와이파이 wifi 텍스트 png svg"},{"no":"05","dir":"05-salary-calculator","cat":"salary","name":"2026 연봉 실수령액 계산기","desc":"2026년 4대보험 요율과 근로소득세·지방소득세를 빼고 월 실수령액과 연봉별 비교표를 보여 줍니다.","keys":"연봉 실수령액 월급 세후 월급계산기 세전 4대보험 국민연금 건강보험 고용보험 근로소득세 식대 비과세 연봉계산기"},{"no":"06","dir":"06-freelance-vat","cat":"tax","name":"프리랜서 원천징수 3.3%·2.2% · 부가세 계산기","desc":"2026년 3.3%, 2027년부터 2.2% 원천징수를 세전↔세후로 역산하고 부가세 포함가를 분리합니다.","keys":"프리랜서 3.3% 2.2% 원천징수 부가세 vat 세전 세후 역산 사업소득 용역"},{"no":"07","dir":"07-severance-unemployment","cat":"salary","name":"퇴직금 · 실업급여 · 주휴수당 계산기","desc":"재직일수와 평균임금으로 퇴직금, 고용보험 가입기간으로 실업급여, 시급으로 주휴수당을 계산합니다.","keys":"퇴직금 실업급여 구직급여 주휴수당 퇴사 퇴직 정산 평균임금"},{"no":"08","dir":"08-realestate-calc","cat":"realestate","name":"전월세 전환율 · 중개수수료 계산기","desc":"법정 전환율 상한으로 전세↔월세를 환산하고 매매·전월세 중개보수 상한을 계산합니다.","keys":"전월세 전환율 전세 월세 환산 중개수수료 복비 중개보수 전세보증금"},{"no":"09","dir":"09-char-counter","cat":"life-docs","name":"자소서 · 블로그 글자수 · 바이트 세기","desc":"공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 200자 원고지 매수, 자소서 제한 대비를 셉니다.","keys":"글자수 세기 자소서 블로그 바이트 원고지 단어수 네이버 분량 글자수세기"},{"no":"10","dir":"10-korean-amount","cat":"life-docs","name":"숫자 → 한글 금액 변환기","desc":"1500000을 '금 일백오십만 원정'처럼 계약서·견적서 표기로 바꿔 복사합니다.","keys":"한글 금액 숫자 변환 계약서 견적서 일금 원정 돈 금액표기"},{"no":"11","dir":"11-stamp-maker","cat":"life-docs","name":"투명 전자도장 · 서명 PNG 생성기","desc":"이름으로 원형·사각 도장을 만들거나 화면에 서명을 그려 투명 PNG로 내려받습니다.","keys":"도장 전자도장 직인 서명 사인 png 투명 만들기 계약서"},{"no":"12","dir":"12-unit-date-calc","cat":"life-docs","name":"평수↔㎡ · 퍼센트 · 만 나이 계산기","desc":"평↔제곱미터, 할인율·증감률·비율, 2026년 공휴일 제외 영업일, 만 나이·D-day를 계산합니다.","keys":"평수 평 ㎡ 제곱미터 퍼센트 할인율 증감률 비율 만나이 영업일 디데이 d-day 날짜 계산기"},{"no":"13","dir":"13-loan-interest-calc","cat":"realestate","name":"대출 이자 · 상환 계산기","desc":"원리금균등·원금균등·만기일시를 비교하고 회차별 상환표와 중도상환수수료를 계산합니다.","keys":"대출 이자 상환 계산기 원리금균등 원금균등 만기일시 금리 중도상환수수료 대출상환"},{"no":"14","dir":"14-image-crop-convert","cat":"image-pdf","name":"이미지 포맷 변환 · 비율 크롭기","desc":"WebP·PNG·JPG를 서로 바꾸고 인스타·유튜브·증명사진 비율로 잘라 바로 저장합니다.","keys":"이미지 변환 포맷 webp png jpg 크롭 자르기 증명사진 인스타 비율 리사이즈"},{"no":"15","dir":"15-text-diff-cleaner","cat":"life-docs","name":"텍스트 비교 · 줄 정리기","desc":"두 글의 다른 줄을 표시하고 중복 줄·빈 줄 삭제, 정렬, 앞뒤 공백 정리를 합니다.","keys":"텍스트 비교 diff 줄 정리 중복 제거 빈줄 정렬 공백 제거 문장비교"},{"no":"16","dir":"16-savings-interest-calc","cat":"realestate","name":"예금 · 적금 이자 계산기","desc":"단리·월복리를 비교하고 15.4% 세금을 뺀 세후 만기 수령액과 목표 금액 역산을 보여 줍니다.","keys":"예금 적금 이자 계산기 단리 월복리 세후 이자율 금리 목돈 적립"},{"no":"17","dir":"17-margin-calculator","cat":"life-docs","name":"스마트스토어 · 쿠팡 마진율 계산기","desc":"수수료·부가세를 뺀 한 건 순이익과 실질 마진율, 손익분기·목표 마진 판매가를 계산합니다.","keys":"마진율 마진 계산기 스마트스토어 쿠팡 수수료 판매가 손익분기 부가세 셀러 온라인판매"},{"no":"18","dir":"18-overseas-stock-tax","cat":"tax","name":"해외주식 양도소득세 계산기","desc":"250만 원 공제와 22% 세율로 손익통산 후 양도소득세를 계산하고 연말 절세 시나리오를 보여 줍니다.","keys":"해외주식 양도소득세 양도세 미국주식 250만원 손익통산 22% 절세 연말"},{"no":"19","dir":"19-annual-leave-calc","cat":"salary","name":"연차 · 미사용 연차수당 계산기","desc":"입사일·회계연도 기준 연차 발생일수를 비교하고 남은 연차수당을 계산합니다.","keys":"연차 연차수당 미사용 연차 계산기 회계연도 입사일 퇴사 정산 월차"},{"no":"20","dir":"20-card-deduction-calc","cat":"tax","name":"2026 연말정산 카드 소득공제 계산기","desc":"총급여 25% 문턱과 자녀 수별 한도를 반영해 신용·체크카드 소득공제와 12월 결제 전략을 계산합니다.","keys":"연말정산 카드 소득공제 신용카드 체크카드 현금영수증 전통시장 대중교통 문화체육 자녀 한도 절세액"},{"no":"21","dir":"21-car-tax-calc","cat":"asset-tax","name":"자동차세 연납 · 자동차 취득세 계산기","desc":"배기량·차령으로 자동차세와 연납 공제액을, 차종·가격으로 자동차 취득세와 감면을 계산합니다.","keys":"자동차세 연납 자동차 취득세 자동차세 계산기 배기량 경차 전기차 감면 차령"},{"no":"22","dir":"22-rent-tax-credit","cat":"tax","name":"2026 월세 세액공제 계산기","desc":"월세 17%·15% 세액공제와 요건 진단, 월세 현금영수증 소득공제 비교를 계산합니다.","keys":"월세 세액공제 월세 공제 17% 15% 무주택 전입신고 현금영수증 연말정산"},{"no":"23","dir":"23-dual-income-tax","cat":"tax","name":"맞벌이 부부 절세 시뮬레이터","desc":"부양가족·의료비·카드 배분에 따른 부부 합산 세금을 비교해 몰아주기 최적안을 찾습니다.","keys":"맞벌이 부부 연말정산 절세 몰아주기 부양가족 의료비 자녀세액공제 부부"},{"no":"24","dir":"24-pension-irp-tax-credit","cat":"tax","name":"연금저축 · IRP 세액공제 계산기","desc":"900만 원 한도와 16.5%·13.2% 공제율로 세액공제를 계산하고 12월 추가납입 순서를 안내합니다.","keys":"연금저축 irp 세액공제 노후 연금 12월 추가납입 900만원 isa 전환 연말정산"},{"no":"25","dir":"25-house-acquisition-tax","cat":"asset-tax","name":"부동산 취득세 계산기","desc":"주택 매매 1~3%, 다주택 8%·12% 중과, 생애최초 감면을 반영해 취득세를 계산합니다.","keys":"부동산 취득세 집 살때 취득세 다주택 중과 생애최초 감면 조정대상지역 지방교육세 농어촌특별세"},{"no":"26","dir":"26-capital-gains-tax","cat":"asset-tax","name":"부동산 양도소득세 계산기","desc":"1세대 1주택 12억 안분, 장기보유특별공제 80%, 다주택 중과를 반영해 양도세를 계산합니다.","keys":"부동산 양도소득세 양도세 집 팔때 12억 안분 장기보유특별공제 장특공 다주택 중과"},{"no":"27","dir":"27-gift-tax-calc","cat":"asset-tax","name":"증여세 계산기","desc":"배우자 6억·자녀 5천만 공제, 혼인·출산 1억, 세대생략 30% 할증을 반영해 증여세를 계산합니다.","keys":"증여세 증여 재산 증여 부모 자녀 배우자 공제 혼인 출산 세대생략 할증"},{"no":"28","dir":"28-inheritance-tax-calc","cat":"asset-tax","name":"상속세 계산기","desc":"일괄 5억·배우자 5~30억·동거주택 6억 공제와 세대생략 할증을 반영해 상속세를 계산합니다.","keys":"상속세 상속 물려받기 일괄공제 배우자 공제 동거주택 금융재산 세대생략 할증 분납"},{"no":"29","dir":"29-health-insurance-calc","cat":"salary","name":"건강보험료 · 피부양자 계산기","desc":"직장·지역 건강보험료와 피부양자 자격 판정, 임의계속가입 비교를 계산합니다.","keys":"건강보험료 피부양자 자격 임의계속가입 지역가입자 소득월액 장기요양보험료 보험료"},{"no":"30","dir":"30-national-pension-calc","cat":"salary","name":"국민연금 예상 수령액 · 조기·연기 손익분기","desc":"출생연도·소득·가입기간으로 예상 연금액을 계산하고 조기·연기 수령의 손익분기를 비교합니다.","keys":"국민연금 예상 수령액 연금 조기연금 연기연금 손익분기 노령연금 소득대체율 가입기간"},{"no":"31","dir":"31-comprehensive-income-tax","cat":"tax","name":"종합소득세 계산기 · 환급·추가납부","desc":"프리랜서 3.3%·단순경비율과 8단계 세율로 5월 환급·추가납부액과 투잡 한계세율을 계산합니다.","keys":"종합소득세 5월 환급 추가납부 소득세 프리랜서 사업자 단순경비율 노란우산 투잡"},{"no":"32","dir":"32-subscription-score-calc","cat":"realestate","name":"청약가점 계산기 · 배우자 통장 합산","desc":"무주택기간·부양가족·청약통장 가입기간 점수와 배우자 통장 50% 합산을 계산합니다.","keys":"청약가점 청약 아파트 무주택 부양가족 청약통장 가입기간 배우자 통장 합산"},{"no":"33","dir":"33-parental-leave-calc","cat":"salary","name":"육아휴직급여 계산기 · 6+6 부모함께","desc":"일반·6+6·한부모 육아휴직 급여를 월별로 계산하고 부부 합산 혜택을 비교합니다.","keys":"육아휴직 육아휴직급여 6+6 부모함께육아휴직 한부모 출산 휴직 급여 계산기"},{"no":"34","dir":"34-dsr-limit-calc","cat":"realestate","name":"스트레스 DSR 계산기 · 주택담보대출 한도","desc":"스트레스 금리와 DSR 40%로 주택담보대출 한도와 월 상환액을 계산합니다.","keys":"스트레스 dsr 주택담보대출 주담대 한도 대출한도 대출 규제 신용대출 3단계"},{"no":"35","dir":"35-url-notepad","cat":"life-docs","name":"URL 임시 메모장 · 주소창 압축 저장","desc":"제목·본문을 압축해 주소창(#z=…)에 담아 링크로 복원하는 서버 없는 메모장입니다.","keys":"메모장 url 메모 임시 메모 주소창 링크 마크다운 서버없는 압축"},{"no":"36","dir":"36-split-bill-calc","cat":"life-docs","name":"모임 더치페이 · 영수증 정산기","desc":"차수별 차등 분담·술 분리·최소 송금을 정리해 카톡 정산표를 만들어 줍니다.","keys":"더치페이 회식비 정산 영수증 정산 n빵 나눠내기 모임 송금 카톡"},{"no":"37","dir":"37-focus-timer","cat":"life-docs","name":"포커스 타이머 · 백색소음 & 세션 로그","desc":"뽀모도로·딥워크·스톱워치와 Web Audio 백색소음을 제공하고 세션 기록을 남깁니다.","keys":"포커스 타이머 뽀모도로 딥워크 스톱워치 백색소음 화이트노이즈 빗소리 모닥불 카페 소음 공부 타이머"}]};
+  var CATS = DATA.cats;
+  var TOOLS = DATA.tools;
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+
+  var SYN = {
+    '월급': ['연봉', '실수령'], '실수령': ['연봉'], '연봉계산': ['연봉'],
+    '사진': ['이미지'], '용량': ['압축'], '리사이즈': ['리사이즈', '크롭'],
+    '복비': ['중개수수료'], '집': ['부동산'], '집값': ['부동산'], '전세': ['전월세'],
+    '연말': ['연말정산'], '소득세': ['소득세'], '절세': ['절세'],
+    '노후': ['연금저축', 'irp', '국민연금'], '적금': ['예금', '적금'],
+    '이력서': ['자소서'], '사인': ['서명'], '도장': ['도장'],
+    'n빵': ['더치페이'], '회식': ['더치페이'], '회식비': ['더치페이'], '술': ['더치페이'],
+    '뽀모도로': ['타이머', '뽀모도로'], '공부': ['타이머', '포커스'], '집중': ['포커스', '집중'],
+    '아기': ['육아', '육아휴직'], '출산': ['육아', '육아휴직'], '휴직': ['육아휴직'],
+    '보험': ['건강보험', '국민연금'], '연금': ['국민연금', '연금저축'],
+    '카드': ['카드', '소득공제'], '신용카드': ['카드'], '체크카드': ['카드'],
+    '주담대': ['dsr', '주택담보대출'], '대출한도': ['dsr', '한도'],
+    '취득': ['취득세'], '양도': ['양도소득세'], '상속': ['상속세'], '증여': ['증여세'],
+    '복리': ['예금', '적금'], '이자': ['이자'], '금리': ['금리'],
+    'qrcode': ['qr'], '큐알': ['qr'], '와이파이': ['와이파이'],
+    '문서': ['글자수', '텍스트'], '메모': ['메모장']
+  };
+
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function chosung(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHO[Math.floor((c - 0xAC00) / 588)];
+      else out += s.charAt(i);
+    }
+    return out;
+  }
+
+  var catMap = {};
+  CATS.forEach(function (c) { catMap[c.key] = c; });
+
+  TOOLS.forEach(function (t) {
+    var c = catMap[t.cat] || { label: t.cat };
+    t._name = norm(t.name);
+    t._desc = norm(t.desc);
+    t._keys = norm(t.keys);
+    t._cat = norm(c.label);
+    t._catLabel = c.label;
+    t._ch = chosung((t._name + ' ' + t._keys).replace(/\s+/g, ''));
+  });
+
+  function tokenScore(t, tok) {
+    if (/^[ㄱ-ㅎ]+$/.test(tok)) {
+      return t._ch.indexOf(tok.replace(/\s+/g, '')) >= 0 ? 55 : 0;
+    }
+    var s = 0;
+    if (t._name.indexOf(tok) >= 0) s += 100;
+    if (t._keys.indexOf(tok) >= 0) s += 60;
+    if (t._desc.indexOf(tok) >= 0) s += 30;
+    if (t._cat.indexOf(tok) >= 0) s += 45;
+    if (s > 0) return s;
+    var alts = SYN[tok];
+    if (alts) {
+      for (var i = 0; i < alts.length; i++) {
+        var a = alts[i];
+        if (t._name.indexOf(a) >= 0) return 80;
+        if (t._keys.indexOf(a) >= 0) return 45;
+        if (t._desc.indexOf(a) >= 0) return 20;
+      }
+    }
+    return 0;
+  }
+
+  function search(query) {
+    var q = norm(query);
+    if (!q) return [];
+    var tokens = q.split(' ');
+    var out = [];
+    for (var i = 0; i < TOOLS.length; i++) {
+      var t = TOOLS[i];
+      var total = 0;
+      var ok = true;
+      for (var j = 0; j < tokens.length; j++) {
+        var sc = tokenScore(t, tokens[j]);
+        if (!sc) { ok = false; break; }
+        total += sc;
+      }
+      if (ok) out.push({ t: t, score: total });
+    }
+    out.sort(function (a, b) {
+      return b.score - a.score || a.t._name.length - b.t._name.length || a.t.no.localeCompare(b.t.no);
+    });
+    return out.map(function (x) { return x.t; });
+  }
+
+  function init() {
+    var form = document.getElementById('qsearch');
+    var input = document.getElementById('qsearch-input');
+    var clearBtn = document.getElementById('qsearch-clear');
+    var countEl = document.getElementById('qsearch-count');
+    var resultsEl = document.getElementById('qresults');
+    var listEl = document.getElementById('qresults-list');
+    var emptyEl = document.getElementById('qresults-empty');
+    var emptyMsgEl = document.getElementById('qresults-empty-msg');
+    var allBtn = document.getElementById('qresults-all');
+    if (!form || !input || !resultsEl || !listEl || !countEl) return;
+
+    var scope = (document.body.getAttribute('data-qt-scope') || 'all').trim();
+    var scopeCat = catMap[scope] || null;
+    var scopeTools = TOOLS.filter(function (t) { return scope === 'all' || t.cat === scope; });
+    var hideEls = Array.prototype.slice.call(document.querySelectorAll('[data-qt-hide-when-search]'));
+    var defaultMsg = scopeCat
+      ? scopeCat.label + ' 도구 ' + scopeTools.length + '종에서 검색합니다.'
+      : '도구 ' + TOOLS.length + '종 전체에서 검색합니다.';
+
+    function makeRow(t) {
+      var a = document.createElement('a');
+      a.className = 'row qrow';
+      a.href = '/' + t.dir + '/';
+
+      var no = document.createElement('span');
+      no.className = 'row__no';
+      no.textContent = t.no;
+
+      var name = document.createElement('span');
+      name.className = 'row__name';
+      name.appendChild(document.createTextNode(t.name));
+      var cat = document.createElement('span');
+      cat.className = 'qrow__cat';
+      cat.textContent = t._catLabel;
+      name.appendChild(cat);
+
+      var desc = document.createElement('span');
+      desc.className = 'row__desc';
+      desc.textContent = t.desc;
+
+      var state = document.createElement('span');
+      state.className = 'row__state row__state--live';
+      state.textContent = '열기 →';
+
+      a.appendChild(no);
+      a.appendChild(name);
+      a.appendChild(desc);
+      a.appendChild(state);
+      return a;
+    }
+
+    function render() {
+      var raw = input.value || '';
+      var q = norm(raw);
+      var active = q.length > 0;
+
+      clearBtn.hidden = !active;
+      hideEls.forEach(function (el) { el.hidden = active; });
+
+      if (!active) {
+        resultsEl.hidden = true;
+        listEl.textContent = '';
+        emptyEl.hidden = true;
+        countEl.textContent = defaultMsg;
+        return;
+      }
+
+      var found = search(q).filter(function (t) { return scope === 'all' || t.cat === scope; });
+      resultsEl.hidden = false;
+      listEl.textContent = '';
+      found.forEach(function (t) { listEl.appendChild(makeRow(t)); });
+      emptyEl.hidden = found.length > 0;
+
+      countEl.textContent = '';
+      countEl.appendChild(document.createTextNode('검색 결과 '));
+      var b = document.createElement('b');
+      b.textContent = String(found.length);
+      countEl.appendChild(b);
+      countEl.appendChild(document.createTextNode('개'));
+
+      if (!found.length && emptyMsgEl) {
+        emptyMsgEl.textContent = '‘' + raw.trim() + '’에 맞는 도구가 없습니다.';
+      }
+    }
+
+    function reset(keepFocus) {
+      input.value = '';
+      render();
+      if (keepFocus) input.focus();
+    }
+
+    input.addEventListener('input', render);
+    clearBtn.addEventListener('click', function () { reset(true); });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (input.value) reset(true);
+        else input.blur();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      var el = document.activeElement;
+      var tag = el ? el.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
+      e.preventDefault();
+      input.focus();
+      input.select();
+    });
+
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        reset(false);
+        var target = document.getElementById('all-details') || document.getElementById('cat-tools');
+        if (target) {
+          if (target.tagName === 'DETAILS') target.open = true;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  // 디버그·검증용 읽기 전용 핸들
+  window.QT_SEARCH = { search: search, tools: TOOLS, cats: CATS };
+})();
