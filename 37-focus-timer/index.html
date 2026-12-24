@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포커스 타이머 · 백색소음 &amp; 세션 로그 — 뽀모도로·딥워크 | 퀵툴즈</title>
+<meta name="description" content="뽀모도로(25·5·15)·딥워크·단기 집중·자유 타이머·스톱워치. 화이트·핑크·브라운 노이즈와 빗소리·모닥불·카페 소리를 Web Audio로 합성하고, 완료 세션을 일간·7일 그래프·연속일로 기록합니다. CSV·JSON·URL 공유, 100% 브라우저에서 동작.">
+<meta name="keywords" content="포커스 타이머, 뽀모도로 타이머, 뽀모도로 25분, 딥워크 타이머, 공부 타이머, 집중 타이머, 스톱워치, 카운트다운 타이머, 백색소음, 화이트 노이즈, 핑크 노이즈, 브라운 노이즈, 빗소리, 모닥불 소리, 카페 소리, 소음 차단, 집중력, 공부 Timer, 집중 시간 기록, 세션 로그, 공부 시간 기록, 연속 달성, 7일 그래프, 타이머 CSV, 스톱워치 기록, 탭 제목 타이머, Web Audio 백색소음, 오디오 파일 없는 소음">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/37-focus-timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="포커스 타이머 · 백색소음 &amp; 세션 로그 — 뽀모도로·딥워크 | 퀵툴즈">
+<meta property="og:description" content="뽀모도로·딥워크·스톱워치 타이머와 화이트·핑크·브라운 노이즈, 빗소리·모닥불·카페 소리를 브라우저에서 합성합니다. 완료한 세션은 오늘 집중·7일 그래프·연속 달성일로 기록하고 CSV·JSON·공유 링크로 정리합니다.">
+<meta property="og:url" content="https://quicktool.kr/37-focus-timer/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "포커스 타이머 · 백색소음 & 세션 로그 — 뽀모도로·딥워크·스톱워치",
+  "url": "https://quicktool.kr/37-focus-timer/",
+  "description": "뽀모도로(기본 25분 집중·5분 휴식·4세션 뒤 15분 긴 휴식), 딥워크(50분 집중·10분 휴식), 단기 집중(15분 집중·3분 휴식), 자유 카운트다운, 스톱워치 다섯 가지 모드를 갖춘 브라우저 포커스 타이머입니다. 원형 진행 표시와 남은 시간이 브라우저 탭 제목에 실시간으로 표시되며, 완료 시 Web Audio API로 합성한 차임벨(사인파 880·1,318.5·1,760Hz)과 선택형 브라우저 알림으로 알립니다. 오디오 파일 없이 Web Audio API로 4초짜리 노이즈 버퍼를 그 자리에서 합성해 반복 재생하는 백색소음 믹서를 갖췄습니다. 화이트 노이즈(난수), 핑크 노이즈(Paul Kellet 필터), 브라운 노이즈(저음 강조 누적 난수), 빗소리(핑크 노이즈 500Hz~5.2kHz 여과 + 0.22Hz 흔들림), 모닥불(저음 럼블 + 불규칙 크랙), 카페(420Hz 저역 통과 웅성거림) 6개 채널의 개별 볼륨 슬라이더, 마스터 볼륨과 음소거, 프리셋 4종(독서·공부, 코딩 딥워크, 수면·휴식, 무음)을 제공합니다. 끝까지 보낸 세션은 과제명·카테고리·모드·집중 시간(초)·메모와 함께 localStorage에 기록되어 오늘 집중 시간·완료 세션 수·연속 달성일·최근 7일 막대 그래프로 집계되고, 세션 수정·삭제, CSV 다운로드, JSON 백업·복원을 지원합니다. 현재 타이머 설정과 과제명은 JSON → UTF-8 → CompressionStream('deflate-raw') → Base64url로 압축해 주소의 #z=…에 담을 수 있으며(미지원 시 #u=…), 키보드 단축키는 Space(시작·일시정지)·R(리셋)·M(음소거)입니다. 서버·DB·회원가입 없이 100% 브라우저에서만 동작합니다.",
+  "applicationCategory": "ProductivityApplication",
+  "applicationSubCategory": "포커스 타이머·백색소음·세션 기록",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox (소리는 Web Audio API, 주소 저장은 CompressionStream deflate-raw 지원 브라우저, 미지원 시 자동 폴백)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "타이머 모드 5종 — 뽀모도로(25/5/15분·4세션 사이클), 딥워크(50/10분), 단기 집중(15/3분), 자유 카운트다운(분·초 직접 입력), 스톱워치(카운트업)",
+    "원형 진행 표시와 큰 남은 시간, 일시정지·재개·건너뛰기·리셋, 브라우저 탭 제목 실시간 남은 시간",
+    "완료 시 Web Audio API 차임벨(880·1,318.5·1,760Hz 사인파)과 선택형 Browser Notification",
+    "키보드 단축키 — Space 시작·일시정지, R 리셋, M 음소거 (입력 칸에서는 동작하지 않음)",
+    "오디오 파일 없는 백색소음 믹서 6채널 — 화이트, 핑크(Paul Kellet), 브라운, 빗소리(필터+흔들림), 모닥불(럼블+크랙), 카페(저역 웅성거림)",
+    "채널별 볼륨 슬라이더, 마스터 볼륨·음소거, 프리셋 4종(독서·공부, 코딩 딥워크, 수면·휴식, 무음)",
+    "세션 로그 자동 기록 — 과제명·카테고리·모드·집중 시간(초)·메모, 세션 수정·삭제",
+    "오늘 집중 시간·완료 세션 수·연속 달성일·최근 7일 막대 그래프(순수 CSS)",
+    "CSV 다운로드(UTF-8 BOM), JSON 백업·복원(중복 id 건너뛰기)",
+    "설정 공유 링크 — JSON → UTF-8 → deflate-raw → Base64url #z=… (미지원 시 #u=…), 주소 반영·복사, 다크·라이트 테마"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "문서·생활",
+      "item": "https://quicktool.kr/#doc"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "포커스 타이머 · 백색소음 & 세션 로그",
+      "item": "https://quicktool.kr/37-focus-timer/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "포커스 타이머는 어떤 모드가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "뽀모도로(기본 25분 집중·5분 휴식·4세션 뒤 15분 긴 휴식), 딥워크(50분 집중·10분 휴식), 단기 집중(15분 집중·3분 휴식), 자유 카운트다운(분·초 직접 입력), 스톱워치(0:00부터 카운트업) 다섯 가지입니다. 집중·휴식·긴 휴식 시간과 반복 세션 수는 화면에서 바꿀 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시작·일시정지·건너뛰기·리셋은 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "큰 '시작' 버튼을 누르면 시간이 흐르고 같은 버튼이 '일시정지'로 바뀝니다. '건너뛰기'는 뽀모도로·딥워크·단기 집중에서 집중과 휴식 단계를 기록 없이 넘깁니다. '리셋'은 현재 모드의 첫 집중 단계로 되돌리고 사이클 횟수와 스톱워치 시간을 0으로 만듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "키보드 단축키는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력 칸에 커서가 없을 때 Space가 시작·일시정지, R이 리셋, M이 음소거입니다. 과제명이나 메모를 입력하는 중에는 글자가 그대로 들어가도록 단축키가 동작하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "완료하면 어떻게 알려 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "집중이나 휴식이 끝나면 사인파 880·1,318.5·1,760Hz를 겹친 Web Audio 차임벨이 울리고, 브라우저 탭 제목에 남은 시간이 실시간으로 표시됩니다. '완료 알림 허용'을 누르고 알림을 허용하면 시스템 알림도 함께 뜹니다. 음소거 상태에서는 차임벨도 울리지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "백색소리는 어떻게 오디오 파일 없이 나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Web Audio API로 그 자리에서 소리를 만듭니다. 화이트는 난수, 핑크는 Paul Kellet 필터, 브라운은 저음을 강조한 누적 난수로 4초짜리 버퍼를 만들고 반복 재생합니다. 빗소리는 핑크 노이즈를 500Hz~5.2kHz로 거르고 0.22Hz로 천천히 흔들며, 모닥불은 저음 럼블에 불규칙한 크랙을, 카페는 420Hz 저역 통과 웅성거림을 섞습니다. 내려받는 오디오 파일은 0개입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소리는 언제부터 들리나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저 정책상 사용자가 버튼이나 슬라이더를 처음 건드릴 때 Web Audio가 켜집니다. 소음 슬라이더를 움직이거나 프리셋을 누르거나 '시작'을 누르면 오디오가 시작되고, 왼쪽 아래 상태 문구가 '오디오 켜짐'으로 바뀝니다. 처음에는 '무음'입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "프리셋 4종은 어떤 조합인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'독서·공부'는 빗소리 55·카페 25·핑크 10, '코딩 딥워크'는 브라운 45·카페 30·핑크 10, '수면·휴식'은 브라운 50·빗소리 30·모닥불 20, '무음'은 모든 채널 0입니다. 프리셋을 누른 뒤 개별 슬라이더를 움직이면 내 조합으로 바꿀 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세션은 언제 기록되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "뽀모도로·딥워크·단기 집중은 집중 단계를 끝까지 보내면 자동으로 기록됩니다. 자유 카운트다운은 카운트다운이 끝나면, 스톱워치는 '세션 저장'을 누르면 경과 시간이 기록됩니다. 휴식 단계와 건너뛴 단계는 기록하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연속 달성일과 7일 그래프는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기록이 있는 날을 하루 단위로 셉니다. 오늘 기록이 있으면 오늘부터, 없으면 어제부터 거꾸로 이어지는 동안의 날 수가 연속 달성일입니다. 7일 그래프는 오늘을 포함한 최근 7일의 하루 집중 시간(분)을 막대로 그리고, 가장 긴 날을 100%로 높이를 맞춥니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기록을 수정하거나 지울 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세션 로그 표에서 행 오른쪽 '수정'을 누르면 과제명·카테고리·집중 시간·메모를 고칠 수 있고, '삭제'를 누르면 그 세션이 바로 지워집니다. 오늘 집중 시간·세션 수·연속 달성일·7일 그래프도 즉시 다시 계산됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "CSV·JSON 백업은 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'CSV 다운로드'는 엑셀에서 바로 열 수 있는 UTF-8(BOM) CSV로 날짜·시각·태스크·카테고리·모드·집중 시간·메모를 내려받습니다. 'JSON 백업'은 세션과 설정을 한 파일로 저장하고, 'JSON 복원'은 같은 파일에서 아직 없는 기록(id가 다른 기록)만 더합니다. 기존 기록은 덮어쓰지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공유 링크에는 무엇이 담기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현재 모드, 집중·휴식·긴 휴식·반복 시간 설정, 과제명, 카테고리, 휴식 자동 시작 여부만 JSON으로 묶어 deflate-raw로 압축하고 Base64url로 주소의 #z=…에 담습니다. 세션 기록과 메모는 담기지 않습니다. '주소에 반영'을 누르면 주소창의 해시가 바뀌어 그 주소를 북마크하거나 공유할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기록은 어디에 저장되나요? 다른 기기에서도 보이나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "설정은 localStorage quicktools.focus-timer.v1, 세션 로그는 quicktools.focus-timer-log.v1에 이 브라우저에만 저장됩니다. 서버·DB·회원가입이 없어 다른 기기나 다른 브라우저에서는 보이지 않습니다. 옮기려면 JSON 백업으로 내려받아 새 기기에서 복원하세요. 시크릿 모드나 사이트 데이터 삭제 시 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "소리가 여러 개면 크기가 커지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 슬라이더가 0인 채널은 소리 크기 0으로 재생될 뿐이고, 모든 소리는 기기에서 실시간으로 합성되므로 네트워크 전송이나 파일 다운로드가 없습니다. 여러 채널을 동시에 켜면 그만큼 기기 CPU를 조금 더 쓰고, 배터리 소모가 늘 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 37호 전용 — 포커스 타이머 · 백색소음 & 세션 로그 */
+[hidden] { display: none !important; }
+:root[data-theme="dark"] {
+  --paper: #0B1220;
+  --surface: #111A2E;
+  --surface-2: #16213A;
+  --white: #0F1729;
+  --ink: #E6EDF7;
+  --ink-2: #C3D0E4;
+  --muted: #8FA1BC;
+  --faint: #64748B;
+  --line: #22304A;
+  --line-strong: #33466A;
+  --line-soft: #1B273E;
+  --accent: #7FA9FF;
+  --accent-hover: #A9C4FF;
+  --accent-soft: #16264A;
+  --ok: #4ADE80;
+  --warn: #F87171;
+}
+:root[data-theme="dark"] .bar { background: rgba(11, 18, 32, .94); }
+:root[data-theme="dark"] .btn { color: #081120; }
+:root[data-theme="dark"] .btn--ghost { color: var(--ink); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"],
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #081120; }
+:root[data-theme="dark"] ::selection { background: #1E3A8A; color: #FFFFFF; }
+
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+.tool-head .lede code, .formulas code, .guide code, .limits code, .faq__a code, .tbl code, .fld__hint code, .static-note code, .check-body code {
+  font-family: var(--mono); font-size: .88em; padding: 1px 5px; border: 1px solid var(--line-soft);
+  background: var(--surface); border-radius: 3px; color: var(--ink-2); white-space: nowrap;
+}
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .fld__hint, .tbl--text td, .tbl--text th, .check-body span, .ft-kbd, .noise__desc { word-break: keep-all; }
+kbd {
+  display: inline-block; min-width: 20px; padding: 1px 6px; margin: 0 1px; text-align: center;
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--white); font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); line-height: 1.5;
+}
+
+/* 공유 배너 */
+.share-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  padding: 12px clamp(18px, 2.4vw, 26px); border-bottom: 1px solid var(--line);
+  background: var(--accent-soft); font-size: 12.5px; line-height: 1.6; color: var(--ink-2);
+}
+.share-banner b { color: var(--ink); font-weight: 650; }
+
+/* 2단 그리드: 타이머 · 믹서 */
+.ft-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+.ft-panel { padding: clamp(18px, 2.4vw, 26px); min-width: 0; }
+.ft-panel + .ft-panel { border-left: 1px solid var(--line-soft); background: var(--surface); }
+
+/* ---------- 타이머 ---------- */
+.seg--modes { display: flex; width: 100%; }
+.seg--modes button { flex: 1 1 0; padding: 9px 6px; font-size: 12.5px; font-weight: 600; letter-spacing: -.01em; }
+.ring-wrap { position: relative; width: min(268px, 72vw); margin: 22px auto 6px; aspect-ratio: 1 / 1; }
+.ring { width: 100%; height: 100%; display: block; }
+.ring__bg { fill: none; stroke: var(--line-soft); stroke-width: 9; }
+.ring__fg {
+  fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round;
+  stroke-dasharray: 703.717; stroke-dashoffset: 703.717;
+  transform: rotate(-90deg); transform-origin: 130px 130px;
+  transition: stroke-dashoffset .16s linear, stroke .25s var(--ease);
+}
+.ring__fg.is-break { stroke: var(--ok); }
+.ring__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 0 18px; }
+.ring__phase { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.ring__time { font-family: var(--mono); font-size: clamp(40px, 6.4vw, 54px); font-weight: 650; line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.ring__sub { font-size: 11.5px; line-height: 1.45; color: var(--muted); max-width: 190px; }
+.ft-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.ft-controls .btn { min-width: 92px; text-align: center; }
+#btn-start { min-width: 128px; }
+#btn-start[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.ft-kbd { margin-top: 10px; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.9; }
+
+.dur-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.dur-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dur-grid .fld { margin-top: 0; }
+.dur-grid .ipt { padding: 8px 10px; font-size: 14px; }
+.dur-note { margin-top: 16px; padding: 11px 13px; border: 1px solid var(--line-soft); background: var(--surface); border-radius: var(--r-sm); font-size: 12px; line-height: 1.65; color: var(--muted); }
+.ft-togrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.ft-state { font-size: 11.5px; color: var(--muted); }
+.ft-togrow .btn { margin-left: 0; }
+.ft-togrow #btn-theme { margin-left: auto; }
+
+/* ---------- 믹서 ---------- */
+.mix-top { display: flex; align-items: flex-end; gap: 14px; }
+.mix-top #btn-mute { flex: none; min-width: 112px; }
+.mix-master { flex: 1; min-width: 0; }
+.mix-master .fld__label { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
+.mix-master .fld__label .q { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin: 0; }
+.chips--presets { margin-top: 14px; }
+.chips--presets .chip { padding: 7px 11px; font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.noise-list { margin-top: 14px; border-top: 1px solid var(--line-soft); }
+.noise { padding: 12px 0 11px; border-bottom: 1px solid var(--line-soft); }
+.noise__top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 6px; }
+.noise__name { font-size: 13px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); }
+.noise__desc { font-size: 11px; color: var(--muted); flex: 1 1 160px; min-width: 0; line-height: 1.5; }
+.noise__val { font-family: var(--mono); font-size: 12px; color: var(--ink-2); min-width: 30px; text-align: right; font-variant-numeric: tabular-nums; }
+.noise .range { width: 100%; display: block; }
+#audio-state { margin-top: 12px; }
+.noise-note { margin-top: 12px; padding: 11px 13px; border: 1px solid var(--line-soft); background: var(--white); border-radius: var(--r-sm); font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+
+/* ---------- 통계·그래프 ---------- */
+.ft-section { padding: clamp(18px, 2.4vw, 26px); border-top: 1px solid var(--line-soft); min-width: 0; }
+.ft-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 12px; }
+.ws__title { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.ws__title b { color: var(--ink); font-weight: 650; letter-spacing: .02em; }
+.ft-hint { font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.stats-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px 26px; align-items: stretch; }
+.ft-counts { margin-top: 0; }
+.ft-counts dd { font-size: 18px; white-space: nowrap; }
+.ft-counts dd em { font-style: normal; font-size: 11px; color: var(--muted); font-weight: 500; margin-left: 3px; }
+.chart-wrap { min-width: 0; }
+.chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; height: 168px; align-items: end; padding: 4px 2px 0; }
+.chart__col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; min-width: 0; }
+.chart__v { font-family: var(--mono); font-size: 10.5px; color: var(--muted); height: 15px; line-height: 15px; font-variant-numeric: tabular-nums; }
+.chart__track { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.chart__bar { width: 100%; max-width: 34px; background: var(--accent); border-radius: 2px 2px 0 0; opacity: .82; transition: height .3s var(--ease); }
+.chart__bar.is-zero { background: var(--line); opacity: 1; height: 2px; }
+.chart__col.is-today .chart__bar { opacity: 1; }
+.chart__col.is-today .chart__v { color: var(--ink); font-weight: 650; }
+.chart__d { font-size: 11.5px; font-weight: 600; color: var(--ink-2); }
+.chart__col.is-today .chart__d { color: var(--accent); }
+.chart__date { font-family: var(--mono); font-size: 9.5px; color: var(--faint); }
+.ft-chart-note { margin-top: 8px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+
+/* ---------- 로그 표 ---------- */
+.ft-tbl th, .ft-tbl td { text-align: left; white-space: normal; vertical-align: top; }
+.ft-tbl td.num { text-align: right; white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ft-tbl .ft-col-date { font-family: var(--mono); font-size: 11.5px; white-space: nowrap; color: var(--ink-2); }
+.ft-tbl .ft-col-task { font-weight: 650; word-break: break-word; min-width: 80px; }
+.ft-tbl .ft-col-cat, .ft-tbl .ft-col-mode { white-space: nowrap; font-size: 11.5px; color: var(--ink-2); }
+.ft-tbl .ft-col-dur { white-space: nowrap; }
+.ft-tbl .ft-col-memo { color: var(--muted); font-size: 12px; word-break: break-word; min-width: 90px; }
+.ft-tbl .ft-col-act { white-space: nowrap; text-align: right; }
+.ft-tbl .ft-col-act .mini + .mini { margin-left: 4px; }
+.mini { border: 1px solid var(--line-strong); background: var(--white); padding: 4px 8px; font-size: 10.5px; color: var(--ink-2); border-radius: 4px; cursor: pointer; }
+.mini:hover { border-color: var(--ink); color: var(--ink); }
+.mini--del:hover { border-color: var(--warn); color: var(--warn); }
+.ft-empty { margin-top: 12px; padding: 16px; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); font-size: 12.5px; line-height: 1.65; color: var(--muted); text-align: center; }
+.edit-box { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: var(--r-sm); background: var(--accent-soft); }
+.edit-box__head { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.edit-box .fld3 { margin-top: 8px; }
+.edit-box .fld { margin-top: 10px; }
+.edit-box .acts { margin-top: 12px; }
+.ft-file { position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; }
+.ft-file input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.np-toast { min-height: 18px; margin-top: 10px; font-size: 12px; line-height: 1.55; color: var(--accent); word-break: keep-all; }
+
+/* ---------- 공유 ---------- */
+.sb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.sb-link__url { flex: 1 1 260px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line-strong); background: var(--white); font-family: var(--mono); font-size: 11px; color: var(--ink-2); border-radius: var(--r-sm); text-overflow: ellipsis; }
+.sb-link__url:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sb-row .btn { flex: none; }
+.share-meta { margin-top: 8px; }
+.share-meta b { font-family: var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- 본문 표 ---------- */
+.tbl--text th, .tbl--text td { white-space: normal; word-break: keep-all; vertical-align: top; text-align: left; }
+.tbl--text td:first-child { font-weight: 650; white-space: nowrap; }
+.tbl--text th.num, .tbl--text td.num { text-align: right; white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tbl--text tr.row-sum td { background: var(--surface); font-weight: 650; }
+.checklist { margin-top: 16px; border-top: 1px solid var(--line); }
+.check-item { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 9px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
+.check-mark { font-family: var(--mono); font-weight: 700; font-size: 12px; line-height: 1.6; color: var(--accent); }
+.check-body > b { display: block; font-weight: 650; letter-spacing: -.01em; }
+.check-body span b { font-weight: 650; color: var(--ink); }
+.check-body span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+.tipbox { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); background: var(--white); border-radius: var(--r-sm); }
+.tipbox > b { display: block; font-size: 12px; letter-spacing: .01em; margin-bottom: 6px; color: var(--ink); }
+.tipbox--warn { border-color: #FECDCA; background: #FEF3F2; }
+:root[data-theme="dark"] .tipbox--warn { border-color: #7F1D1D; background: #2A1518; }
+.tipbox--warn > b { color: var(--warn); }
+
+@media (max-width: 900px) {
+  .ft-grid { grid-template-columns: 1fr; }
+  .ft-panel + .ft-panel { border-left: 0; border-top: 1px solid var(--line-soft); }
+  .stats-grid { grid-template-columns: 1fr; }
+  .chart { height: 150px; }
+}
+@media (max-width: 620px) {
+  .seg--modes { flex-wrap: wrap; }
+  .seg--modes button { flex: 1 1 33%; border-bottom: 1px solid var(--line-soft); }
+  .dur-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft-controls .btn { flex: 1 1 40%; }
+  #btn-start { flex: 1 1 100%; }
+  .ft-togrow #btn-theme { margin-left: 0; }
+  .ft-tbl th, .ft-tbl td { padding: 8px 6px; font-size: 11px; }
+  .ft-tbl .ft-col-mode { display: none; }
+  .ft-tbl thead th:nth-child(4) { display: none; }
+  .ft-tbl .ft-col-memo { min-width: 60px; }
+  .edit-box .fld3 { grid-template-columns: 1fr; }
+  .chart { gap: 4px; }
+  .chart__date { font-size: 8.5px; }
+  .ring-wrap { margin-top: 16px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../#doc">문서·생활</a><span>/</span>
+      <span>37 포커스 타이머 · 백색소음 &amp; 세션 로그</span>
+    </nav>
+    <h1 class="h1">25분 집중, 5분 휴식.<br><em>뽀모도로·딥워크·스톱워치</em>와 <em>백색소음</em>을 한 화면에.</h1>
+    <p class="lede">모드를 고르면 원형 진행 표시와 남은 시간이 브라우저 탭 제목에도 실시간으로 보입니다. <strong>화이트·핑크·브라운 노이즈</strong>와 <strong>빗소리·모닥불·카페 소리</strong>는 오디오 파일 없이 Web Audio API로 그 자리에서 합성하고, 끝까지 보낸 세션은 과제명·카테고리·메모와 함께 기록되어 <strong>오늘 집중 시간·7일 막대 그래프·연속 달성일</strong>로 정리됩니다. CSV·JSON 백업과 설정 공유 링크(<code>#z=…</code>)까지, <strong>서버·DB·회원가입 없이</strong> 브라우저 안에서만 동작합니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>과제명·세션 기록·소리 설정은 이 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.</b> 공유 링크에는 현재 타이머 설정과 과제명만 담기고 세션 기록·메모는 담기지 않습니다.</span></p>
+    <p class="static-note" style="margin-top:10px"><span><b>동작 기준</b> — 뽀모도로 25/5/15분(4세션 뒤 긴 휴식) · 딥워크 50/10분 · 단기 집중 15/3분(모두 수정 가능) · 자유 카운트다운 · 스톱워치. 완료 시 Web Audio 차임벨과 선택형 브라우저 알림, 단축키 Space·R·M. 2026.12.24. 기준 동작 확인.</span></p>
+  </section>
+
+  <section class="wrap" id="tool" aria-label="포커스 타이머 · 백색소음 &amp; 세션 로그">
+    <div class="workspace" id="app">
+      <div class="ws__head">
+        <span class="ws__title">FOCUS TIMER · 37</span>
+        <span class="ws__hint">뽀모도로·딥워크·스톱워치 · Web Audio 백색소음 · 세션 로그 · CSV/JSON · URL 공유(#z=)</span>
+      </div>
+
+      <div class="share-banner" id="share-banner" hidden>
+        <span><b>공유 링크의 타이머 설정</b>을 불러왔습니다. 세션 기록은 이 기기에만 남습니다.</span>
+      </div>
+
+      <div class="ft-grid">
+        <section class="ft-panel" id="timer-panel" aria-label="타이머">
+          <div class="seg seg--modes" id="mode-seg" role="group" aria-label="타이머 모드">
+            <button type="button" data-mode="pomodoro" aria-pressed="true">뽀모도로</button>
+            <button type="button" data-mode="deep" aria-pressed="false">딥워크</button>
+            <button type="button" data-mode="short" aria-pressed="false">단기 집중</button>
+            <button type="button" data-mode="custom" aria-pressed="false">자유 카운트다운</button>
+            <button type="button" data-mode="stopwatch" aria-pressed="false">스톱워치</button>
+          </div>
+
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 260 260" aria-hidden="true">
+              <circle class="ring__bg" cx="130" cy="130" r="112"></circle>
+              <circle class="ring__fg" id="ring-fg" cx="130" cy="130" r="112"></circle>
+            </svg>
+            <div class="ring__center">
+              <span class="ring__phase" id="phase-label">집중</span>
+              <span class="ring__time" id="time-display" role="timer">25:00</span>
+              <span class="ring__sub" id="time-sub">뽀모도로 · 집중 25:00 · 사이클 0/4</span>
+            </div>
+          </div>
+
+          <div class="ft-controls">
+            <button type="button" class="btn" id="btn-start" aria-pressed="false">시작</button>
+            <button type="button" class="btn btn--ghost" id="btn-skip">건너뛰기</button>
+            <button type="button" class="btn btn--ghost" id="btn-reset">리셋</button>
+            <button type="button" class="btn btn--ghost" id="btn-finish" hidden>세션 저장</button>
+          </div>
+          <p class="ft-kbd">단축키 <kbd>Space</kbd> 시작·일시정지 · <kbd>R</kbd> 리셋 · <kbd>M</kbd> 음소거</p>
+
+          <div class="fld">
+            <label class="fld__label" for="in-task">오늘의 과제 <span class="q">세션 기록에 저장됩니다</span></label>
+            <input class="ipt" id="in-task" type="text" maxlength="40" placeholder="예: 포트폴리오 리팩터링" autocomplete="off">
+          </div>
+          <div class="fld2">
+            <div class="fld">
+              <label class="fld__label" for="sel-category">카테고리</label>
+              <select class="sel" id="sel-category">
+                <option value="공부">공부</option>
+                <option value="업무·코딩">업무·코딩</option>
+                <option value="독서">독서</option>
+                <option value="글쓰기">글쓰기</option>
+                <option value="운동">운동</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="in-memo">메모 <span class="q">선택</span></label>
+              <input class="ipt" id="in-memo" type="text" maxlength="80" placeholder="예: 2장까지 마무리" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="dur-grid" id="dur-pomo">
+            <div class="fld">
+              <label class="fld__label" for="in-focus">집중 (분)</label>
+              <input class="ipt ipt--num" id="in-focus" type="number" min="1" max="180" step="1" value="25" inputmode="numeric">
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="in-brk">휴식 (분)</label>
+              <input class="ipt ipt--num" id="in-brk" type="number" min="1" max="180" step="1" value="5" inputmode="numeric">
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="in-long">긴 휴식 (분)</label>
+              <input class="ipt ipt--num" id="in-long" type="number" min="1" max="180" step="1" value="15" inputmode="numeric">
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="in-rounds">반복 세션</label>
+              <input class="ipt ipt--num" id="in-rounds" type="number" min="1" max="12" step="1" value="4" inputmode="numeric">
+            </div>
+          </div>
+          <div class="dur-grid dur-grid--2" id="dur-custom" hidden>
+            <div class="fld">
+              <label class="fld__label" for="in-c-min">분 (0~300)</label>
+              <input class="ipt ipt--num" id="in-c-min" type="number" min="0" max="300" step="1" value="30" inputmode="numeric">
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="in-c-sec">초 (0~59)</label>
+              <input class="ipt ipt--num" id="in-c-sec" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
+            </div>
+          </div>
+          <p class="dur-note" id="dur-note" hidden>스톱워치는 0:00부터 카운트업합니다. 시작·일시정지로 시간을 재고, 멈춘 뒤 <b>세션 저장</b>을 누르면 과제명·카테고리와 함께 기록됩니다.</p>
+
+          <div class="ft-togrow">
+            <label class="check" style="margin:0"><input type="checkbox" id="chk-autobreak" checked><span>휴식·다음 세션 자동 시작</span></label>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-notify">완료 알림 허용</button>
+            <span class="ft-state" id="notify-state">알림 꺼짐</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-theme" aria-pressed="false">다크 모드</button>
+          </div>
+        </section>
+
+        <section class="ft-panel" id="mixer-panel" aria-label="백색소음 믹서">
+          <div class="mix-top">
+            <button type="button" class="btn btn--sm" id="btn-mute" aria-pressed="false">소리 켜짐 · 음소거</button>
+            <div class="mix-master">
+              <label class="fld__label" for="master-vol">마스터 볼륨 <span class="q" id="master-val">80</span></label>
+              <input class="range" id="master-vol" type="range" min="0" max="100" step="1" value="80">
+            </div>
+          </div>
+
+          <div class="chips chips--presets" role="group" aria-label="소리 프리셋">
+            <button type="button" class="chip" data-preset="study" aria-pressed="false">독서·공부</button>
+            <button type="button" class="chip" data-preset="code" aria-pressed="false">코딩 딥워크</button>
+            <button type="button" class="chip" data-preset="sleep" aria-pressed="false">수면·휴식</button>
+            <button type="button" class="chip" data-preset="silent" aria-pressed="false">무음</button>
+          </div>
+
+          <div class="noise-list">
+            <div class="noise" data-ch="white">
+              <div class="noise__top"><span class="noise__name">화이트 노이즈</span><span class="noise__desc">모든 주파수를 고르게 — 주변 소리를 가리는 기본</span><span class="noise__val" id="vol-white">0</span></div>
+              <input class="range" type="range" min="0" max="100" step="1" value="0" data-vol="white" aria-label="화이트 노이즈 볼륨">
+            </div>
+            <div class="noise" data-ch="pink">
+              <div class="noise__top"><span class="noise__name">핑크 노이즈</span><span class="noise__desc">저음을 조금 더한 필터 — 화이트보다 부드럽게</span><span class="noise__val" id="vol-pink">0</span></div>
+              <input class="range" type="range" min="0" max="100" step="1" value="0" data-vol="pink" aria-label="핑크 노이즈 볼륨">
+            </div>
+            <div class="noise" data-ch="brown">
+              <div class="noise__top"><span class="noise__name">브라운 노이즈</span><span class="noise__desc">깊은 저음 — 물소리·폭포처럼 묵직하게</span><span class="noise__val" id="vol-brown">0</span></div>
+              <input class="range" type="range" min="0" max="100" step="1" value="0" data-vol="brown" aria-label="브라운 노이즈 볼륨">
+            </div>
+            <div class="noise" data-ch="rain">
+              <div class="noise__top"><span class="noise__name">빗소리</span><span class="noise__desc">500Hz~5.2kHz로 거르고 천천히 흔드는 부드러운 비</span><span class="noise__val" id="vol-rain">0</span></div>
+              <input class="range" type="range" min="0" max="100" step="1" value="0" data-vol="rain" aria-label="빗소리 볼륨">
+            </div>
+            <div class="noise" data-ch="fire">
+              <div class="noise__top"><span class="noise__name">모닥불</span><span class="noise__desc">저음 럼블에 가끔 톡톡 튀는 소리</span><span class="noise__val" id="vol-fire">0</span></div>
+              <input class="range" type="range" min="0" max="100" step="1" value="0" data-vol="fire" aria-label="모닥불 볼륨">
+            </div>
+            <div class="noise" data-ch="cafe">
+              <div class="noise__top"><span class="noise__name">카페</span><span class="noise__desc">420Hz 저역 통과 웅성거림 — 낮은 저음 럼블</span><span class="noise__val" id="vol-cafe">0</span></div>
+              <input class="range" type="range" min="0" max="100" step="1" value="0" data-vol="cafe" aria-label="카페 볼륨">
+            </div>
+          </div>
+          <p class="fld__hint" id="audio-state">오디오 꺼짐 — 슬라이더나 프리셋을 누르면 Web Audio가 켜집니다.</p>
+          <p class="noise-note">소리는 모두 브라우저가 그 자리에서 합성합니다. 내려받는 오디오 파일은 0개이고, 슬라이더가 0인 채널은 소리가 나지 않습니다. 마스터가 음소거(<kbd>M</kbd>)면 차임벨도 울리지 않습니다.</p>
+        </section>
+      </div>
+
+      <div class="ft-section" id="stats-sec">
+        <div class="ft-sec-head">
+          <span class="ws__title">FOCUS LOG · 집중 기록</span>
+          <span class="ft-hint">완료한 세션은 이 브라우저(localStorage)에만 저장됩니다 · 오늘 날짜 기준</span>
+        </div>
+        <div class="stats-grid">
+          <dl class="counts ft-counts">
+            <div><dt>오늘 집중</dt><dd id="st-today">0분</dd></div>
+            <div><dt>오늘 세션</dt><dd id="st-count">0<em>회</em></dd></div>
+            <div><dt>연속 달성</dt><dd id="st-streak">0<em>일</em></dd></div>
+            <div><dt>최근 7일</dt><dd id="st-week">0분</dd></div>
+          </dl>
+          <div class="chart-wrap">
+            <div class="chart" id="chart" role="img" aria-label="최근 7일 집중 시간 막대 그래프"></div>
+            <p class="ft-chart-note" id="chart-note">최근 7일 합계 0분 · 막대 위 숫자는 분(分), 가장 긴 날을 100%로 표시합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ft-section" id="log-sec">
+        <div class="ft-sec-head">
+          <span class="ws__title">세션 로그 · <b id="log-count">0건</b></span>
+          <span class="ft-hint">수정·삭제 · CSV 다운로드 · JSON 백업/복원</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--text ft-tbl" id="tbl-log">
+            <thead>
+              <tr><th>날짜·시각</th><th>태스크</th><th>카테고리</th><th>모드</th><th class="num">집중 시간</th><th>메모</th><th>관리</th></tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+        <p class="ft-empty" id="log-empty">아직 기록된 세션이 없습니다. 타이머를 끝까지 보내거나 스톱워치에서 '세션 저장'을 누르면 여기에 쌓입니다.</p>
+
+        <div class="edit-box" id="edit-box" hidden>
+          <div class="edit-box__head">세션 수정</div>
+          <div class="fld3">
+            <div class="fld">
+              <label class="fld__label" for="e-task">태스크</label>
+              <input class="ipt" id="e-task" type="text" maxlength="40" autocomplete="off">
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="e-category">카테고리</label>
+              <select class="sel" id="e-category">
+                <option value="공부">공부</option>
+                <option value="업무·코딩">업무·코딩</option>
+                <option value="독서">독서</option>
+                <option value="글쓰기">글쓰기</option>
+                <option value="운동">운동</option>
+                <option value="기타">기타</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="e-min">집중 시간 (분)</label>
+              <input class="ipt ipt--num" id="e-min" type="number" min="0.1" max="999" step="0.1" inputmode="decimal">
+            </div>
+          </div>
+          <div class="fld">
+            <label class="fld__label" for="e-memo">메모</label>
+            <input class="ipt" id="e-memo" type="text" maxlength="80" autocomplete="off">
+          </div>
+          <div class="acts">
+            <button type="button" class="btn btn--sm" id="btn-save-edit">저장</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-cancel-edit">취소</button>
+          </div>
+        </div>
+
+        <div class="acts">
+          <button type="button" class="btn btn--sm" id="btn-dl-csv">CSV 다운로드</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-dl-json">JSON 백업</button>
+          <label class="btn btn--ghost btn--sm ft-file">JSON 복원<input type="file" id="file-json" accept="application/json,.json"></label>
+        </div>
+        <p class="np-toast" id="toast" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="ft-section" id="share-sec">
+        <div class="ft-sec-head">
+          <span class="ws__title">설정 공유 링크</span>
+          <span class="ft-hint">현재 모드·시간 설정·과제명·카테고리만 주소 해시(#z=…)에 압축해 담습니다 · 세션 기록은 담기지 않습니다</span>
+        </div>
+        <div class="sb-row">
+          <input class="sb-link__url" id="url-share" type="text" readonly aria-label="공유 링크 주소" value="">
+          <button type="button" class="btn btn--sm" id="btn-make-url">주소에 반영</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-url">링크 복사</button>
+        </div>
+        <p class="fld__hint share-meta">URL <b id="url-len">0</b>자 · <span id="share-state">아직 주소에 반영하지 않았습니다</span></p>
+        <p class="fld__hint">'주소에 반영'을 누르면 주소창이 <code>#z=…</code>로 바뀌어 북마크하거나 링크로 보낼 수 있습니다. 압축은 암호화가 아니므로 과제명에 민감한 내용은 적지 마세요.</p>
+      </div>
+
+      <div class="static-note static-note--warn" style="margin:0;border-left:0;border-right:0;border-bottom:0;border-radius:0">
+        <span><b>세션 기록·설정은 이 브라우저에만 남습니다.</b> 서버·DB가 없어 다른 기기에서는 보이지 않으니, 오래 보관하려면 JSON 백업으로 내려받으세요. 시크릿 모드나 사이트 데이터 삭제 시 함께 사라집니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">동작 원리</h2>
+      <p class="sec__note">타이머·소리 합성·기록 집계가 실제로 계산하는 방식을 그대로 적었습니다.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">뽀모도로 (기본)</span><span class="formulas__f"><b>집중 25분 → 짧은 휴식 5분</b>을 4세션 반복 → <b>긴 휴식 15분</b> · 집중·휴식·긴 휴식·반복 세션 수 모두 수정 가능</span></li>
+      <li class="formulas__row"><span class="formulas__k">딥워크</span><span class="formulas__f"><b>집중 50분 → 휴식 10분</b> — 한 번에 길게 몰입할 때</span></li>
+      <li class="formulas__row"><span class="formulas__k">단기 집중</span><span class="formulas__f"><b>집중 15분 → 휴식 3분</b> — 시작이 부담스러울 때 짧게</span></li>
+      <li class="formulas__row"><span class="formulas__k">자유 카운트다운</span><span class="formulas__f"><b>분(0~300)·초(0~59)를 직접 정해</b> 한 번 카운트다운 · 끝나면 세션 1건으로 기록</span></li>
+      <li class="formulas__row"><span class="formulas__k">스톱워치</span><span class="formulas__f"><b>0:00부터 카운트업</b> · '세션 저장'을 누르면 그때까지 경과 시간을 기록</span></li>
+      <li class="formulas__row"><span class="formulas__k">남은 시간</span><span class="formulas__f"><b>종료 시각 − 현재 시각</b> (performance.now 기준, 100ms 간격 갱신). 화면 표시는 <b>올림(ceil) 초</b>라 25:00에서 시작합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">원형 진행률</span><span class="formulas__f"><b>1 − 남은 시간 ÷ 전체 시간</b> → 둘레(반지름 112, 703.72px) × (1 − 진행률)만큼 호를 비웁니다. 스톱워치는 <b>경과 초 ÷ 60</b>으로 한 바퀴.</span></li>
+      <li class="formulas__row"><span class="formulas__k">탭 제목</span><span class="formulas__f">실행 중이거나 진행 중이면 <b>25:00 집중 — 퀵툴즈 포커스 타이머</b>처럼 남은 시간을 탭 제목에 표시, 리셋하면 원래 제목으로 복귀</span></li>
+      <li class="formulas__row"><span class="formulas__k">차임벨</span><span class="formulas__f"><b>사인파 880 · 1,318.5 · 1,760Hz</b>를 0.16초 간격으로 겹쳐 재생하고 약 1.1초에 걸쳐 감쇠 (오실레이터 3개, 오디오 파일 없음)</span></li>
+      <li class="formulas__row"><span class="formulas__k">세션 기록</span><span class="formulas__f"><b>완료 시각 · 과제명 · 카테고리 · 모드 · 집중 시간(초) · 메모</b> → localStorage <code>quicktools.focus-timer-log.v1</code> (최대 2,000건, 초과 시 오래된 것부터 정리)</span></li>
+      <li class="formulas__row"><span class="formulas__k">오늘 집중 · 세션 수</span><span class="formulas__f">오늘(기기 로컬 날짜) 기록의 <b>초 합계</b>와 <b>건수</b> · 화면 표시는 60초 미만 'N초', 60분 미만 'N분', 그 이상 'H시간 M분'</span></li>
+      <li class="formulas__row"><span class="formulas__k">연속 달성일</span><span class="formulas__f">오늘 기록이 있으면 오늘부터, 없으면 어제부터 <b>거꾸로 하루씩 이어지는 동안 기록이 있는 날의 수</b></span></li>
+      <li class="formulas__row"><span class="formulas__k">7일 그래프</span><span class="formulas__f">오늘 포함 <b>최근 7일</b>의 하루 집중 시간(초 → 분) · 막대 높이 = <b>그날 초 ÷ 7일 중 최댓값</b> (최소 5%), 기록이 없으면 2px 바닥선</span></li>
+      <li class="formulas__row"><span class="formulas__k">화이트 · 핑크 · 브라운</span><span class="formulas__f"><b>화이트</b> = 난수(−1~1) · <b>핑크</b> = Paul Kellet 경제형 필터(7개 1차 필터 합) · <b>브라운</b> = 누적 난수 (last + 0.02 × 난수) ÷ 1.02 × 3.2 — 각각 4초 버퍼를 만들어 반복 재생</span></li>
+      <li class="formulas__row"><span class="formulas__k">빗소리 · 모닥불 · 카페</span><span class="formulas__f"><b>빗소리</b> = 핑크 노이즈 → 하이패스 500Hz → 로우패스 5.2kHz → 0.22Hz LFO ±0.15로 천천히 흔들기 · <b>모닥불</b> = 저역 통과 0.012 럼블 + 무작위 크랙(확률 0.00022/샘플) → 로우패스 2.6kHz · <b>카페</b> = 420Hz 1차 로우패스 웅성거림 + 0.37·0.91Hz 느린 흔들림 → 로우패스 900Hz</span></li>
+      <li class="formulas__row"><span class="formulas__k">볼륨 곡선</span><span class="formulas__f"><b>채널 = (슬라이더 ÷ 100)^1.5 × 0.85 × 채널 보정</b> · <b>마스터 = (마스터 ÷ 100)^1.5 × 0.9</b> · 음소거면 마스터 0 (차임벨도 0)</span></li>
+      <li class="formulas__row"><span class="formulas__k">설정 공유</span><span class="formulas__f"><b>JSON → UTF-8 → CompressionStream('deflate-raw') → Base64url</b> → <code>#z=…</code> · 미지원 시 <code>#u=…</code> · 담기는 값: 모드·과제명·카테고리·설정·자동 시작 여부</span></li>
+      <li class="formulas__row"><span class="formulas__k">저장 키</span><span class="formulas__f">설정 <code>quicktools.focus-timer.v1</code> · 세션 로그 <code>quicktools.focus-timer-log.v1</code> (둘 다 이 브라우저 localStorage)</span></li>
+      <li class="formulas__row"><span class="formulas__k">상한</span><span class="formulas__f">집중·휴식·긴 휴식 <b>1~180분</b> · 반복 <b>1~12세션</b> · 자유 카운트다운 <b>최대 300분 59초</b> · 과제명 40자 · 메모 80자 · 세션 <b>2,000건</b></span></li>
+    </ul>
+
+    <div class="rates" style="margin-top:26px">
+      <p class="fld__label">동작 환경 (2026.12.24.)</p>
+      <ul class="rates__list">
+        <li><span>실행</span><b>100% 브라우저 (JavaScript)</b></li>
+        <li><span>서버·DB·API</span><b>없음</b></li>
+        <li><span>소리 합성</span><b>Web Audio API · 오디오 파일 0개</b></li>
+        <li><span>소음 채널</span><b>화이트 · 핑크 · 브라운 · 빗소리 · 모닥불 · 카페 6종</b></li>
+        <li><span>프리셋</span><b>독서·공부 / 코딩 딥워크 / 수면·휴식 / 무음</b></li>
+        <li><span>완료 알림</span><b>Web Audio 차임벨 + Browser Notification(선택)</b></li>
+        <li><span>단축키</span><b>Space 시작·일시정지 · R 리셋 · M 음소거</b></li>
+        <li><span>기록 저장</span><b>localStorage (이 기기·브라우저)</b></li>
+        <li><span>내보내기</span><b>CSV · JSON 백업/복원 · 공유 링크 #z=</b></li>
+        <li><span>확인 기준일</span><b>2026.12.24.</b></li>
+      </ul>
+      <p class="fld__hint">법령·요율이 필요한 계산이 아닌 시간 측정·소리 합성·기록 집계 도구입니다. 시간은 기기 시계가 아니라 페이지가 열린 뒤 흐른 시간(performance.now)을 기준으로 잽니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">① 모드와 시간을 고르고, ② 시작하며 소리를 맞추고, ③ 기록을 확인·백업합니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>모드·시간·과제를 정한다</h3>
+        <p>맨 위에서 <b>뽀모도로·딥워크·단기 집중·자유 카운트다운·스톱워치</b> 중 하나를 고릅니다. 뽀모도로 계열은 집중·휴식·긴 휴식 시간과 반복 세션 수를, 자유 카운트다운은 분·초를 직접 적습니다. <b>오늘의 과제</b>와 카테고리, 메모를 넣어 두면 완료한 세션이 그대로 기록됩니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>시작하고 백색소음을 맞춘다</h3>
+        <p><b>시작</b>을 누르면 원형 진행 표시와 큰 시간이 흐르고 탭 제목에도 남은 시간이 보입니다. 같은 버튼이 <b>일시정지</b>로 바뀌고, <b>건너뛰기</b>로 집중↔휴식 단계를 기록 없이 넘기며, <b>리셋</b>으로 처음으로 되돌립니다. 오른쪽 믹서에서 프리셋을 누르거나 슬라이더를 움직이면 소리가 켜집니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>기록을 확인하고 내려받는다</h3>
+        <p>아래 <b>집중 기록</b>에서 오늘 집중 시간·세션 수·연속 달성일·최근 7일 막대 그래프를 확인합니다. 표에서 <b>수정·삭제</b>를 누르면 바로 고쳐지고, <b>CSV 다운로드</b>로 엑셀에, <b>JSON 백업</b>으로 다른 기기로 옮길 파일을 만듭니다. 마지막 줄에서 <b>주소에 반영</b>을 누르면 현재 설정이 담긴 링크가 주소창에 들어갑니다.</p>
+      </div>
+    </div>
+    <div class="guide" style="margin-top:20px;border-color:var(--line-soft)">
+      <article>
+        <h3>왜 백색소음을 오디오 파일 없이 합성하나 — 용량·저작권·백그라운드 재생</h3>
+        <p><b>오디오 파일을 하나도 내려받지 않습니다.</b> 흔한 백색소음 사이트는 긴 mp3를 내려받아 반복 재생하지만, 이 도구는 브라우저가 가진 Web Audio API로 4초짜리 무작위 소리 버퍼를 그 자리에서 만들고 이어 붙여 재생합니다. 그래서 페이지가 가볍고, 소리마다 저작권 걱정이 없고, 인터넷이 끊겨도 이미 열어 둔 페이지에서는 그대로 들립니다. 화이트·핑크·브라운은 난수를 거르는 방식만 다르고, 빗소리는 핑크 노이즈에 고역·저역 필터와 느린 흔들림을 더해 비가 내리는 느낌을 냅니다.</p>
+        <p><b>뽀모도로의 25·5는 시작점일 뿐입니다.</b> 25분 집중·5분 휴식은 1980년대 후반 프란체스코 시릴로가 처음 쓴 방식이고, 사람마다 맞는 길이는 다릅니다. 집중이 길게 이어지는 날은 <b>딥워크(50/10)</b>를, 시작이 무거운 날은 <b>단기 집중(15/3)</b>을 고르세요. 뽀모도로 모드는 <b>4세션을 채우면 긴 휴식</b>으로 넘어가고, 기본값으로 휴식과 다음 세션이 자동으로 시작되니 '휴식·다음 세션 자동 시작'을 끄면 한 단계씩 직접 시작할 수 있습니다.</p>
+        <p><b>기록은 '끝까지 보낸 세션'만 쌓입니다.</b> 건너뛴 단계와 휴식은 기록하지 않으므로 하루 집중 시간이 부풀지 않습니다. 스톱워치는 원하는 만큼 재고 <b>세션 저장</b>을 누르면 그 시간이 그대로 1건이 됩니다. 기록은 이 브라우저의 localStorage에만 있어 다른 기기에서는 보이지 않으니, 기기를 바꾸기 전에는 <b>JSON 백업</b>을 눌러 두세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="std-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="std-h">모드·소리·단축키 기준표</h2>
+      <p class="sec__note">화면에서 고를 수 있는 값과 기본 동작을 한 표로 정리했습니다. (2026.12.24. 기준)</p>
+    </div>
+
+    <p class="fld__label">① 타이머 모드 5종 기본값</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--text">
+        <thead><tr><th>모드</th><th>집중</th><th>휴식</th><th>특징</th></tr></thead>
+        <tbody>
+          <tr><td>뽀모도로</td><td>25분</td><td>5분 (4세션 뒤 긴 휴식 15분)</td><td>기본값 · 사이클 4세션, 모두 수정 가능</td></tr>
+          <tr><td>딥워크</td><td>50분</td><td>10분</td><td>길게 한 번에 몰입할 때</td></tr>
+          <tr><td>단기 집중</td><td>15분</td><td>3분</td><td>짧게 시작해 리듬을 만들 때</td></tr>
+          <tr><td>자유 카운트다운</td><td>직접 입력 (분·초)</td><td>—</td><td>한 번만 카운트다운, 끝나면 1건 기록</td></tr>
+          <tr><td>스톱워치</td><td>0:00부터 카운트업</td><td>—</td><td>'세션 저장'으로 경과 시간 기록</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">집중·휴식·긴 휴식은 1~180분, 반복 세션은 1~12회까지 입력할 수 있습니다. 뽀모도로 계열은 집중이 끝나면 세션을 기록하고 휴식으로, 긴 휴식이 끝나면 사이클을 0으로 되돌립니다.</p>
+
+    <p class="fld__label" style="margin-top:28px">② 백색소음 6채널 — 합성 방법과 어울리는 상황</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--text">
+        <thead><tr><th>채널</th><th>합성 방법</th><th>어울리는 상황</th></tr></thead>
+        <tbody>
+          <tr><td>화이트 노이즈</td><td>모든 주파수를 고르게 — 난수(−1~1)</td><td>주변 소리를 가리고 싶을 때</td></tr>
+          <tr><td>핑크 노이즈</td><td>Paul Kellet 경제형 필터 (저음에 조금 더 실림)</td><td>화이트보다 부드러운 차단</td></tr>
+          <tr><td>브라운 노이즈</td><td>저음 강조 누적 난수 × 3.2</td><td>깊은 저음, 물소리처럼 묵직하게</td></tr>
+          <tr><td>빗소리</td><td>핑크 노이즈 → 하이패스 500Hz → 로우패스 5.2kHz + 0.22Hz 흔들림</td><td>독서 · 수면</td></tr>
+          <tr><td>모닥불</td><td>저음 럼블 + 불규칙 크랙(무작위) → 로우패스 2.6kHz</td><td>밤 작업 · 휴식</td></tr>
+          <tr><td>카페</td><td>420Hz 저역 통과 웅성거림 + 느린 흔들림 → 로우패스 900Hz</td><td>공부 · 코딩</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">프리셋 4종 — 독서·공부(빗소리 55·카페 25·핑크 10), 코딩 딥워크(브라운 45·카페 30·핑크 10), 수면·휴식(브라운 50·빗소리 30·모닥불 20), 무음(전 채널 0).</p>
+
+    <p class="fld__label" style="margin-top:28px">③ 키보드 단축키</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--text">
+        <thead><tr><th>키</th><th>동작</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd></td><td>시작 · 일시정지</td><td>과제명·메모 입력 중에는 글자 그대로 입력됩니다</td></tr>
+          <tr><td><kbd>R</kbd></td><td>리셋</td><td>현재 모드의 첫 집중 단계로, 사이클·스톱워치 0</td></tr>
+          <tr><td><kbd>M</kbd></td><td>음소거</td><td>소음과 차임벨 모두 끔</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="calc__note">단축키는 페이지 어디를 보고 있어도 동작하며, 링크에 포커스가 있을 때 Space는 기본 동작(링크 열기)을 따릅니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="chk-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="chk-h">놓치기 쉬운 유의사항 체크리스트</h2>
+      <p class="sec__note">기록이 어긋나거나 소리가 안 들릴 때 확인할 지점만 모았습니다.</p>
+    </div>
+    <ul class="checklist">
+      <li class="check-item"><span class="check-mark">01</span><span class="check-body"><b>과제명을 먼저 적어 두면 기록이 나중에 읽힙니다</b><span>세션은 시작이 아니라 완료 시점의 과제명·카테고리·메모로 저장됩니다. 타이머 도중에 바꾼 값도 완료 시점에 반영됩니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">02</span><span class="check-body"><b>소리는 첫 조작 뒤에 켜집니다</b><span>브라우저가 소리를 막기 때문에 슬라이더를 움직이거나 프리셋·시작 버튼을 처음 누를 때 Web Audio가 켜집니다. 상태 문구가 '오디오 켜짐'으로 바뀌면 정상입니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">03</span><span class="check-body"><b>음소거(M)는 차임벨까지 끕니다</b><span>소리를 듣지 않을 때 음소거하면 완료 차임벨도 울리지 않습니다. 탭 제목과 화면 표시, 브라우저 알림은 그대로 동작합니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">04</span><span class="check-body"><b>건너뛰기와 휴식 단계는 기록하지 않습니다</b><span>집중 단계를 끝까지 보낸 경우에만 세션이 쌓입니다. 스톱워치는 '세션 저장'을 눌러야 기록되고, 저장 후 시간은 0으로 돌아갑니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">05</span><span class="check-body"><b>자동 시작을 끄면 한 단계씩 직접 시작합니다</b><span>'휴식·다음 세션 자동 시작'을 켜 두면 집중이 끝나자마자 휴식이, 휴식이 끝나자마자 다음 집중이 시작됩니다. 천천히 갈 때는 꺼 두세요.</span></span></li>
+      <li class="check-item"><span class="check-mark">06</span><span class="check-body"><b>브라우저 알림은 권한을 허용해야 뜹니다</b><span>'완료 알림 허용'을 누르고 주소창의 알림 요청에서 허용을 고르세요. 한 번 차단하면 주소창 왼쪽 사이트 설정에서 직접 바꿔야 합니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">07</span><span class="check-body"><b>세션 기록은 이 브라우저에만 있습니다</b><span>서버·계정이 없어 다른 기기·다른 브라우저와 자동으로 동기화되지 않습니다. 시크릿 모드나 사이트 데이터 삭제 시 사라지므로 JSON 백업으로 보관하세요.</span></span></li>
+      <li class="check-item"><span class="check-mark">08</span><span class="check-body"><b>JSON 복원은 기존 기록을 덮어쓰지 않습니다</b><span>같은 id의 기록은 건너뛰고 없는 기록만 더합니다. 같은 파일을 두 번 복원해도 중복이 생기지 않습니다.</span></span></li>
+      <li class="check-item"><span class="check-mark">09</span><span class="check-body"><b>공유 링크에는 세션 기록이 담기지 않습니다</b><span>모드·시간 설정·과제명·카테고리·자동 시작 여부만 #z=…에 들어갑니다. 다만 과제명은 담기므로 민감한 이름은 피하세요.</span></span></li>
+      <li class="check-item"><span class="check-mark">10</span><span class="check-body"><b>7일 그래프와 오늘 집계는 기기 로컬 날짜 기준입니다</b><span>자정을 넘기면 오늘 집계가 0에서 다시 시작되고, 어제 기록은 연속 달성일과 7일 그래프에 남습니다. 연속 달성일은 오늘 아직 기록이 없으면 어제까지 이어진 날 수로 보여 줍니다.</span></span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 담지 못한 부분과, 놓치면 결과가 달라지는 조건입니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>시간은 종료 시각 기준으로 잽니다.</b> 100ms 간격으로 화면만 갱신하고 남은 시간은 종료 시각(endAt)에서 현재 시각을 빼서 구하므로, 다른 탭을 보고 있어 갱신이 늦어져도 돌아왔을 때 시간은 맞습니다. 다만 기기가 절전에 들어가면 흐른 시간이 멈출 수 있습니다.</li>
+      <li><b>브라우저 알림은 페이지가 열려 있을 때만 뜹니다.</b> 탭을 닫으면 알림과 차임벨이 울리지 않습니다. 휴대폰에서는 브라우저가 백그라운드 탭의 소리를 멈출 수 있으니 화면을 켜 둔 채 쓰는 것이 안전합니다.</li>
+      <li><b>소리 크기는 기기 미디어 볼륨을 함께 따릅니다.</b> 마스터 볼륨과 음소거는 이 페이지 안의 소리에만 적용됩니다. 이어폰·스피커의 시스템 볼륨이 0이면 슬라이더를 올려도 들리지 않습니다.</li>
+      <li><b>백색소음은 무작위 합성이라 재생할 때마다 미세하게 다릅니다.</b> 같은 소리를 녹음·저장해 다시 들려주는 기능은 없습니다. 여러 채널을 동시에 켜면 기기 CPU와 배터리를 조금 더 씁니다.</li>
+      <li><b>소리는 Web Audio API가 있는 최신 브라우저에서만 납니다.</b> 아주 오래된 브라우저에서는 오디오를 시작하지 못하고 상태 문구에 안내가 표시됩니다. 타이머와 기록은 소리 없이도 그대로 동작합니다.</li>
+      <li><b>세션 로그는 최대 2,000건까지 보관합니다.</b> 이를 넘으면 오래된 기록부터 정리됩니다. 기록이 많아지면 JSON 백업으로 내려받아 두세요.</li>
+      <li><b>집중 시간은 초 단위로 저장하고 화면에는 분으로 반올림해 보여 줍니다.</b> 세션 수정에서 12.5처럼 소수 분을 넣으면 초로 환산해 저장합니다. CSV에는 분(소수 1자리)과 초가 함께 들어갑니다.</li>
+      <li><b>연속 달성일은 '기록이 있는 날'을 셉니다.</b> 자정을 넘겨 기록하면 다음 날짜의 1일째가 됩니다. 오늘 기록이 없을 때는 어제까지 이어진 연속일을 보여 주며, 하루를 건너뛰면 0일부터 다시 셉니다.</li>
+      <li><b>7일 그래프는 초를 분으로 바꿔 막대 위에 적습니다.</b> 1분 미만 기록은 막대 높이는 최소 5%로 보이지만 숫자는 1분으로 표시됩니다. 정확한 초는 세션 로그와 CSV에서 확인하세요.</li>
+      <li><b>CSV는 UTF-8(BOM 포함)입니다.</b> 엑셀에서 바로 열면 한글이 깨지지 않습니다. 다른 프로그램에서 연다면 UTF-8로 열어 주세요.</li>
+      <li><b>공유 링크는 압축이며 암호화가 아닙니다.</b> 주소의 # 뒤(프래그먼트)는 서버로 전송되지 않지만 기기 방문 기록·동기화 프로필·복사한 클립보드·보낸 대화방에 남습니다. 공용 PC에서는 사용 후 주소를 지우세요.</li>
+      <li><b>이 도구는 정적 페이지입니다.</b> 계정·서버·DB가 없고 어떤 입력도 어디로도 전송·보관되지 않습니다. 설정과 기록은 이 브라우저의 localStorage에만 남습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>포커스 타이머는 어떤 모드가 있나요?</summary>
+        <p class="faq__a">뽀모도로(기본 25분 집중·5분 휴식·4세션 뒤 15분 긴 휴식), 딥워크(50분 집중·10분 휴식), 단기 집중(15분 집중·3분 휴식), 자유 카운트다운(분·초 직접 입력), 스톱워치(0:00부터 카운트업) 다섯 가지입니다. 집중·휴식·긴 휴식 시간과 반복 세션 수는 화면에서 바꿀 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>시작·일시정지·건너뛰기·리셋은 어떻게 쓰나요?</summary>
+        <p class="faq__a">큰 '시작' 버튼을 누르면 시간이 흐르고 같은 버튼이 '일시정지'로 바뀝니다. '건너뛰기'는 뽀모도로·딥워크·단기 집중에서 집중과 휴식 단계를 기록 없이 넘깁니다. '리셋'은 현재 모드의 첫 집중 단계로 되돌리고 사이클 횟수와 스톱워치 시간을 0으로 만듭니다.</p>
+      </details>
+      <details>
+        <summary>키보드 단축키는 무엇인가요?</summary>
+        <p class="faq__a">입력 칸에 커서가 없을 때 Space가 시작·일시정지, R이 리셋, M이 음소거입니다. 과제명이나 메모를 입력하는 중에는 글자가 그대로 들어가도록 단축키가 동작하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>완료하면 어떻게 알려 주나요?</summary>
+        <p class="faq__a">집중이나 휴식이 끝나면 사인파 880·1,318.5·1,760Hz를 겹친 Web Audio 차임벨이 울리고, 브라우저 탭 제목에 남은 시간이 실시간으로 표시됩니다. '완료 알림 허용'을 누르고 알림을 허용하면 시스템 알림도 함께 뜹니다. 음소거 상태에서는 차임벨도 울리지 않습니다.</p>
+      </details>
+      <details>
+        <summary>백색소리는 어떻게 오디오 파일 없이 나나요?</summary>
+        <p class="faq__a">Web Audio API로 그 자리에서 소리를 만듭니다. 화이트는 난수, 핑크는 Paul Kellet 필터, 브라운은 저음을 강조한 누적 난수로 4초짜리 버퍼를 만들고 반복 재생합니다. 빗소리는 핑크 노이즈를 500Hz~5.2kHz로 거르고 0.22Hz로 천천히 흔들며, 모닥불은 저음 럼블에 불규칙한 크랙을, 카페는 420Hz 저역 통과 웅성거림을 섞습니다. 내려받는 오디오 파일은 0개입니다.</p>
+      </details>
+      <details>
+        <summary>소리는 언제부터 들리나요?</summary>
+        <p class="faq__a">브라우저 정책상 사용자가 버튼이나 슬라이더를 처음 건드릴 때 Web Audio가 켜집니다. 소음 슬라이더를 움직이거나 프리셋을 누르거나 '시작'을 누르면 오디오가 시작되고, 왼쪽 아래 상태 문구가 '오디오 켜짐'으로 바뀝니다. 처음에는 '무음'입니다.</p>
+      </details>
+      <details>
+        <summary>프리셋 4종은 어떤 조합인가요?</summary>
+        <p class="faq__a">'독서·공부'는 빗소리 55·카페 25·핑크 10, '코딩 딥워크'는 브라운 45·카페 30·핑크 10, '수면·휴식'은 브라운 50·빗소리 30·모닥불 20, '무음'은 모든 채널 0입니다. 프리셋을 누른 뒤 개별 슬라이더를 움직이면 내 조합으로 바꿀 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>세션은 언제 기록되나요?</summary>
+        <p class="faq__a">뽀모도로·딥워크·단기 집중은 집중 단계를 끝까지 보내면 자동으로 기록됩니다. 자유 카운트다운은 카운트다운이 끝나면, 스톱워치는 '세션 저장'을 누르면 경과 시간이 기록됩니다. 휴식 단계와 건너뛴 단계는 기록하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>연속 달성일과 7일 그래프는 어떻게 계산하나요?</summary>
+        <p class="faq__a">기록이 있는 날을 하루 단위로 셉니다. 오늘 기록이 있으면 오늘부터, 없으면 어제부터 거꾸로 이어지는 동안의 날 수가 연속 달성일입니다. 7일 그래프는 오늘을 포함한 최근 7일의 하루 집중 시간(분)을 막대로 그리고, 가장 긴 날을 100%로 높이를 맞춥니다.</p>
+      </details>
+      <details>
+        <summary>기록을 수정하거나 지울 수 있나요?</summary>
+        <p class="faq__a">세션 로그 표에서 행 오른쪽 '수정'을 누르면 과제명·카테고리·집중 시간·메모를 고칠 수 있고, '삭제'를 누르면 그 세션이 바로 지워집니다. 오늘 집중 시간·세션 수·연속 달성일·7일 그래프도 즉시 다시 계산됩니다.</p>
+      </details>
+      <details>
+        <summary>CSV·JSON 백업은 어떻게 쓰나요?</summary>
+        <p class="faq__a">'CSV 다운로드'는 엑셀에서 바로 열 수 있는 UTF-8(BOM) CSV로 날짜·시각·태스크·카테고리·모드·집중 시간·메모를 내려받습니다. 'JSON 백업'은 세션과 설정을 한 파일로 저장하고, 'JSON 복원'은 같은 파일에서 아직 없는 기록(id가 다른 기록)만 더합니다. 기존 기록은 덮어쓰지 않습니다.</p>
+      </details>
+      <details>
+        <summary>공유 링크에는 무엇이 담기나요?</summary>
+        <p class="faq__a">현재 모드, 집중·휴식·긴 휴식·반복 시간 설정, 과제명, 카테고리, 휴식 자동 시작 여부만 JSON으로 묶어 deflate-raw로 압축하고 Base64url로 주소의 #z=…에 담습니다. 세션 기록과 메모는 담기지 않습니다. '주소에 반영'을 누르면 주소창의 해시가 바뀌어 그 주소를 북마크하거나 공유할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>기록은 어디에 저장되나요? 다른 기기에서도 보이나요?</summary>
+        <p class="faq__a">설정은 localStorage quicktools.focus-timer.v1, 세션 로그는 quicktools.focus-timer-log.v1에 이 브라우저에만 저장됩니다. 서버·DB·회원가입이 없어 다른 기기나 다른 브라우저에서는 보이지 않습니다. 옮기려면 JSON 백업으로 내려받아 새 기기에서 복원하세요. 시크릿 모드나 사이트 데이터 삭제 시 사라집니다.</p>
+      </details>
+      <details>
+        <summary>소리가 여러 개면 크기가 커지나요?</summary>
+        <p class="faq__a">아닙니다. 슬라이더가 0인 채널은 소리 크기 0으로 재생될 뿐이고, 모든 소리는 기기에서 실시간으로 합성되므로 네트워크 전송이나 파일 다운로드가 없습니다. 여러 채널을 동시에 켜면 그만큼 기기 CPU를 조금 더 쓰고, 배터리 소모가 늘 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">08</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">문서·생활·판매</span> 작업 메모·글자수·텍스트 정리처럼 공부·업무 흐름에 이어서 쓰는 도구입니다. <a class="sec__more" href="/#doc">문서·생활 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/35-url-notepad/">
+        <span class="row__no">35</span>
+        <span class="row__name">URL 임시 메모장</span>
+        <span class="row__desc">주소창에 압축 저장하는 서버 없는 메모장, 마크다운 미리보기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/09-char-counter/">
+        <span class="row__no">09</span>
+        <span class="row__name">글자수 · 바이트 세기</span>
+        <span class="row__desc">자소서·블로그 글자수, UTF-8·EUC-KR 바이트, 원고지 매수</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/15-text-diff-cleaner/">
+        <span class="row__no">15</span>
+        <span class="row__name">텍스트 비교 · 줄 정리기</span>
+        <span class="row__desc">두 글의 다른 줄을 표시하고, 중복 줄·빈 줄 정리와 정렬까지</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/12-unit-date-calc/">
+        <span class="row__no">12</span>
+        <span class="row__name">평수·퍼센트·날짜 계산기</span>
+        <span class="row__desc">평↔㎡, 퍼센트·할인율, 만 나이, 영업일·D-day</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

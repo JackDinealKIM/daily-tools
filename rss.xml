@@ -6,8 +6,16 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 14:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 14:00:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
+    <item>
+      <title>포커스 타이머 · 백색소음 &amp; 세션 로그 — 뽀모도로·딥워크·스톱워치</title>
+      <link>https://quicktool.kr/37-focus-timer/</link>
+      <guid isPermaLink="true">https://quicktool.kr/37-focus-timer/</guid>
+      <pubDate>Thu, 24 Dec 2026 14:00:00 +0900</pubDate>
+      <description>뽀모도로(25·5·15)·딥워크(50·10)·단기 집중(15·3)·자유 카운트다운·스톱워치 포커스 타이머. 화이트·핑크·브라운 노이즈와 빗소리·모닥불·카페 소리를 오디오 파일 없이 Web Audio로 합성하고, 완료한 세션을 오늘 집중·연속 달성일·최근 7일 막대 그래프로 기록합니다. CSV·JSON 백업·공유 링크(#z=)까지 100% 브라우저에서.</description>
+      <category>문서·생활</category>
+    </item>
     <item>
       <title>모임 더치페이 · 영수증 정산기 — 1·2·3차 차등 분담과 최소 송금, 카톡 정산표</title>
       <link>https://quicktool.kr/36-split-bill-calc/</link>
