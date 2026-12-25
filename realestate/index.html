@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>부동산·대출 계산기 5종 — DSR·청약가점·전월세·대출이자 | 퀵툴즈</title>
-<meta name="description" content="2026년 기준. 스트레스 DSR 주택담보대출 한도, 청약가점, 전월세 전환율·중개수수료, 대출 이자·상환, 예금·적금 세후 이자를 계산합니다. 전부 무료, 브라우저에서만 동작합니다.">
-<meta name="keywords" content="부동산 계산기, 대출 이자 계산기, 스트레스 DSR, 주택담보대출 한도, 청약가점 계산기, 전월세 전환율, 중개수수료, 예금 적금 이자">
+<title>부동산·대출 계산기 6종 — DSR·청약가점·월세전세·대출이자 | 퀵툴즈</title>
+<meta name="description" content="2026년 기준. 스트레스 DSR 주담대 한도, 청약가점, 월세 vs 전세 총주거비, 전월세 전환율·중개수수료, 대출 이자·상환, 예금·적금 세후 이자를 계산합니다. 무료, 브라우저에서만 동작합니다.">
+<meta name="keywords" content="부동산 계산기, 대출 이자 계산기, 스트레스 DSR, 주택담보대출 한도, 청약가점 계산기, 전월세 전환율, 중개수수료, 예금 적금 이자, 월세 전세 비교, 총주거비, 손익분기 월세">
 <meta name="author" content="QuickTools">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퀵툴즈 QuickTools">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="부동산·대출 계산기 5종 — DSR·청약가점·전월세·대출이자 | 퀵툴즈">
-<meta property="og:description" content="2026년 기준. 스트레스 DSR 주택담보대출 한도, 청약가점, 전월세 전환율·중개수수료, 대출 이자·상환, 예금·적금 세후 이자를 계산합니다. 전부 무료, 브라우저에서만 동작합니다.">
+<meta property="og:title" content="부동산·대출 계산기 6종 — DSR·청약가점·월세전세·대출이자 | 퀵툴즈">
+<meta property="og:description" content="2026년 기준. 스트레스 DSR 주담대 한도, 청약가점, 월세 vs 전세 총주거비, 전월세 전환율·중개수수료, 대출 이자·상환, 예금·적금 세후 이자를 계산합니다. 무료, 브라우저에서만 동작합니다.">
 <meta property="og:url" content="https://quicktool.kr/realestate/">
 <meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   "name": "부동산·대출 — 퀵툴즈",
   "url": "https://quicktool.kr/realestate/",
   "inLanguage": "ko",
-  "description": "2026년 기준. 스트레스 DSR 주택담보대출 한도, 청약가점, 전월세 전환율·중개수수료, 대출 이자·상환, 예금·적금 세후 이자를 계산합니다. 전부 무료, 브라우저에서만 동작합니다.",
+  "description": "2026년 기준. 스트레스 DSR 주담대 한도, 청약가점, 월세 vs 전세 총주거비, 전월세 전환율·중개수수료, 대출 이자·상환, 예금·적금 세후 이자를 계산합니다. 무료, 브라우저에서만 동작합니다.",
   "isPartOf": {
     "@id": "https://quicktool.kr/#website"
   },
@@ -47,7 +47,7 @@
   "mainEntity": {
     "@id": "https://quicktool.kr/realestate/#itemlist"
   },
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-25",
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -65,8 +65,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": "https://quicktool.kr/realestate/#itemlist",
-  "name": "부동산·대출 도구 5종",
-  "numberOfItems": 5,
+  "name": "부동산·대출 도구 6종",
+  "numberOfItems": 6,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -97,6 +97,12 @@
       "position": 5,
       "name": "스트레스 DSR 계산기 · 주택담보대출 한도",
       "url": "https://quicktool.kr/34-dsr-limit-calc/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "월세 vs 전세 총주거비 비교 시뮬레이터",
+      "url": "https://quicktool.kr/38-jeonse-vs-wolse/"
     }
   ]
 }
@@ -152,10 +158,10 @@
     },
     {
       "@type": "Question",
-      "name": "대출 이자는 어떤 상환 방식으로 비교해야 하나요?",
+      "name": "월세와 전세는 어떤 기준으로 비교하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "대출 이자·상환 계산기(13호)에서 원리금균등·원금균등·만기일시 세 방식을 같은 조건으로 나란히 비교하고, 회차별 원금·이자·남은 원금 스케줄표와 중도상환수수료를 함께 보여 줍니다. 월 납입금을 일정하게 유지하려면 원리금균등, 총 이자를 줄이려면 원금균등이 유리한 경우가 많습니다."
+        "text": "월세 vs 전세 총주거비 비교 시뮬레이터(38호)로 전세대출 이자·자기자본 기회비용·보증보험료·중개보수·관리비와 월세액·보증금 기회비용·2026 월세 세액공제를 2·4·6년 누적으로 비교합니다. 손익분기 전세대출 금리와 손익분기 월세도 함께 계산하고, 금리 2.5~5.5% 변동 비교표와 기간별 비교표를 보여 줍니다."
       }
     }
   ]
@@ -194,7 +200,7 @@
   ],
   "url": "https://quicktool.kr/",
   "inLanguage": "ko",
-  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 37종 — 세금·부동산·급여·재산·이미지·PDF·문서 도구.",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 38종 — 세금·부동산·급여·재산·이미지·PDF·문서 도구.",
   "publisher": {
     "@id": "https://quicktool.kr/#org"
   }
@@ -232,14 +238,14 @@
       <a href="../">퀵툴즈</a><span>/</span>
       <span>부동산·대출</span>
     </nav>
-    <p class="kick">카테고리 02 · 부동산·대출 · 5종</p>
+    <p class="kick">카테고리 02 · 부동산·대출 · 6종</p>
     <h1 class="h1">부동산·대출,<br>내 소득으로 <em>얼마까지</em> 가능한지.</h1>
-    <p class="lede">집을 구하고 돈을 빌리고 갚는 일은 숫자가 서로 얽혀 있습니다. 전세를 월세로 바꿀 때의 전환율과 중개보수, 대출 방식별 총 이자, 스트레스 DSR 3단계를 반영한 주택담보대출 한도, 84점 만점 청약가점, 목돈을 굴릴 때의 세후 예금·적금 이자를 한곳에 모았습니다.</p>
+    <p class="lede">집을 구하고 돈을 빌리고 갚는 일은 숫자가 서로 얽혀 있습니다. 전세를 월세로 바꿀 때의 전환율과 중개보수, 월세와 전세의 총주거비 비교, 대출 방식별 총 이자, 스트레스 DSR 3단계를 반영한 주택담보대출 한도, 84점 만점 청약가점, 목돈을 굴릴 때의 세후 예금·적금 이자를 한곳에 모았습니다.</p>
     <ul class="hero__meta">
-      <li><span class="k">도구</span><span class="v">5종 · 전부 무료</span></li>
+      <li><span class="k">도구</span><span class="v">6종 · 전부 무료</span></li>
       <li><span class="k">기준</span><span class="v">2026년 금융·세제 기준</span></li>
       <li><span class="k">데이터</span><span class="v">서버 전송 없음 · 기기에서 처리</span></li>
-      <li><span class="k">갱신</span><span class="v">2026.12.24.</span></li>
+      <li><span class="k">갱신</span><span class="v">2026.12.25.</span></li>
     </ul>
     <form class="qsearch" id="qsearch" role="search">
       <div class="qsearch__box">
@@ -249,7 +255,7 @@
         <kbd class="qsearch__key" aria-hidden="true">/</kbd>
       </div>
       <div class="qsearch__meta">
-        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">부동산·대출 도구 5종에서 검색합니다.</span>
+        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">부동산·대출 도구 6종에서 검색합니다.</span>
         <span class="qsearch__hint" aria-hidden="true">/ 키로 바로 입력 · Esc 초기화</span>
       </div>
     </form>
@@ -266,7 +272,7 @@
   <section class="wrap sec" id="cat-tools" aria-labelledby="cat-tools-h" data-qt-hide-when-search>
     <div class="sec__head">
       <span class="sec__no">01</span>
-      <h2 class="h2" id="cat-tools-h">부동산·대출 도구 5종</h2>
+      <h2 class="h2" id="cat-tools-h">부동산·대출 도구 6종</h2>
       <p class="sec__note">카드를 누르면 바로 열립니다. 설치·회원가입 없이 브라우저에서만 동작합니다.</p>
     </div>
     <div class="cards cards--v2">
@@ -300,6 +306,12 @@
         <span class="card__desc">스트레스 금리와 DSR 40%로 주택담보대출 한도와 월 상환액을 계산합니다.</span>
         <span class="card__go">열기 →</span>
       </a>
+      <a class="card" href="/38-jeonse-vs-wolse/">
+        <span class="card__top"><span class="card__no">38</span></span>
+        <span class="card__name">월세 vs 전세 총주거비 비교 시뮬레이터</span>
+        <span class="card__desc">전세대출 이자·자기자본 기회비용·보증보험료·월세 세액공제까지 넣어 2·4·6년 총주거비와 손익분기 금리·월세를 계산합니다.</span>
+        <span class="card__go">열기 →</span>
+      </a>
     </div>
   </section>
 
@@ -316,7 +328,7 @@
       </article>
       <article>
         <h3>청약과 전월세, 조건을 숫자로</h3>
-        <p><a href="/32-subscription-score-calc/">청약가점 계산기</a>는 무주택기간 32점·부양가족수 35점·청약통장 가입기간 17점을 자동으로 계산하고 배우자 통장의 50% 합산(최대 3점)까지 반영합니다. 전세를 월세로 바꾸거나 복비 상한이 궁금하면 <a href="/08-realestate-calc/">전월세 전환율·중개수수료 계산기</a>를 쓰세요.</p>
+        <p><a href="/32-subscription-score-calc/">청약가점 계산기</a>는 무주택기간 32점·부양가족수 35점·청약통장 가입기간 17점을 자동으로 계산하고 배우자 통장의 50% 합산(최대 3점)까지 반영합니다. 전세를 월세로 바꾸거나 복비 상한이 궁금하면 <a href="/08-realestate-calc/">전월세 전환율·중개수수료 계산기</a>를 쓰세요. 전세와 월세 중 어느 쪽이 유리한지는 <a href="/38-jeonse-vs-wolse/">월세 vs 전세 총주거비 비교 시뮬레이터</a>로 전세대출 이자·자기자본 기회비용·보증보험료·월세 세액공제까지 넣어 2·4·6년 누적으로 비교합니다.</p>
       </article>
       <article>
         <h3>빌린 돈과 모은 돈을 같이</h3>
@@ -345,8 +357,8 @@
         <p class="faq__a">2026년 11월 24일 시행 주택공급규칙 별표 1 기준으로 무주택기간 32점, 부양가족수 35점, 청약통장 가입기간 17점을 합한 84점 만점입니다. 만 30세가 되는 날이나 혼인신고일을 기산일로 자동 계산하고, 배우자 통장은 가입기간의 50%에 해당하는 점수(최대 3점)를 합산합니다.</p>
       </details>
       <details>
-        <summary>대출 이자는 어떤 상환 방식으로 비교해야 하나요?</summary>
-        <p class="faq__a">대출 이자·상환 계산기(13호)에서 원리금균등·원금균등·만기일시 세 방식을 같은 조건으로 나란히 비교하고, 회차별 원금·이자·남은 원금 스케줄표와 중도상환수수료를 함께 보여 줍니다. 월 납입금을 일정하게 유지하려면 원리금균등, 총 이자를 줄이려면 원금균등이 유리한 경우가 많습니다.</p>
+        <summary>월세와 전세는 어떤 기준으로 비교하나요?</summary>
+        <p class="faq__a">월세 vs 전세 총주거비 비교 시뮬레이터(38호)로 전세대출 이자·자기자본 기회비용·보증보험료·중개보수·관리비와 월세액·보증금 기회비용·2026 월세 세액공제를 2·4·6년 누적으로 비교합니다. 손익분기 전세대출 금리와 손익분기 월세도 함께 계산하고, 금리 2.5~5.5% 변동 비교표와 기간별 비교표를 보여 줍니다.</p>
       </details>
     </div>
   </section>
@@ -358,7 +370,7 @@
       <p class="sec__note">목적이 다르면 다른 분류에서 찾아보세요.</p>
     </div>
     <nav class="catnext__grid" aria-label="다른 카테고리">
-    <a class="catnext__item" href="/">전체 도구 <span>37종</span></a>
+    <a class="catnext__item" href="/">전체 도구 <span>38종</span></a>
     <a class="catnext__item" href="/tax/">세금·연말정산 <span>7종</span></a>
     <a class="catnext__item" href="/salary/">직장·급여·육아 <span>6종</span></a>
     <a class="catnext__item" href="/asset-tax/">재산·증여·상속 <span>5종</span></a>
