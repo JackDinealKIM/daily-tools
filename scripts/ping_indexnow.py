@@ -19,6 +19,8 @@ IndexNow(https://api.indexnow.org/IndexNow)와 네이버 IndexNow 엔드포인�
       → 새 도구 URL만 제출 (여러 번 --url 가능)
   python3 deploy/daily-tools/scripts/ping_indexnow.py --local
       → 라이브 sitemap 대신 저장소의 sitemap.xml 사용
+  python3 deploy/daily-tools/scripts/ping_indexnow.py --sitemap-file deploy/daily-tools/local/sitemap.xml
+      → /local/ 통합 사이트처럼 다른 sitemap.xml의 URL만 제출
   python3 deploy/daily-tools/scripts/ping_indexnow.py --dry-run
       → 제출하지 않고 키·키파일·URL 목록만 확인
 
@@ -59,8 +61,10 @@ def fetch(url, timeout=30):
         return r.status, r.read()
 
 
-def sitemap_urls(local=False):
-    if local:
+def sitemap_urls(local=False, sitemap_file=""):
+    if sitemap_file:
+        xml = pathlib.Path(sitemap_file).read_text(encoding="utf-8")
+    elif local:
         xml = (REPO_ROOT / "sitemap.xml").read_text(encoding="utf-8")
     else:
         _, xml = fetch(SITE + "/sitemap.xml")
@@ -91,6 +95,7 @@ def main():
     ap = argparse.ArgumentParser(description="quicktool.kr IndexNow 핑")
     ap.add_argument("--url", action="append", default=[], help="제출할 URL (반복 가능)")
     ap.add_argument("--local", action="store_true", help="저장소 sitemap.xml 사용")
+    ap.add_argument("--sitemap-file", default="", help="제출할 URL을 읽을 sitemap.xml 경로")
     ap.add_argument("--dry-run", action="store_true", help="제출하지 않고 확인만")
     ap.add_argument("--endpoint", choices=["all", "indexnow", "naver"], default="all")
     args = ap.parse_args()
@@ -115,7 +120,7 @@ def main():
         if not args.dry_run:
             return 2
 
-    urls = args.url if args.url else sitemap_urls(args.local)
+    urls = args.url if args.url else sitemap_urls(args.local, args.sitemap_file)
     # 호스트가 quicktool.kr이 아닌 URL은 제출하지 않는다
     bad = [u for u in urls if not u.startswith(SITE + "/")]
     if bad:

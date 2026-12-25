@@ -14,3 +14,4 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://quicktool.kr/sitemap.xml
+Sitemap: https://quicktool.kr/local/sitemap.xml
