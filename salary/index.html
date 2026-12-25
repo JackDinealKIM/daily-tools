@@ -259,6 +259,20 @@
         <span class="qsearch__hint" aria-hidden="true">/ 키로 바로 입력 · Esc 초기화</span>
       </div>
     </form>
+    <div class="xfilter" id="xfilter" role="group" aria-label="속성으로 좁히기">
+      <span class="xfilter__k">속성 필터</span>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="year2026"><span>2026 기준 반영 <b data-xf-count="year2026">6</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="revsim"><span>역산·시뮬레이션 <b data-xf-count="revsim">1</b></span></label>
+      <label class="xfilter__chip is-off"><input type="checkbox" data-xf value="fileout" disabled><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">0</b></span></label>
+      <button type="button" class="xfilter__reset" id="xfilter-reset" hidden>선택 해제</button>
+    </div>
+    <section class="xnext" id="xnext" hidden aria-labelledby="xnext-h">
+      <div class="xnext__head">
+        <h3 class="xnext__h" id="xnext-h">함께 쓰는 다음 단계</h3>
+        <p class="xnext__note" id="xnext-note"></p>
+      </div>
+      <div class="xnext__grid" id="xnext-grid"></div>
+    </section>
     <div class="qresults" id="qresults" hidden>
       <ul class="rows qresults__list" id="qresults-list" aria-label="검색 결과"></ul>
       <div class="qresults__empty" id="qresults-empty" hidden>

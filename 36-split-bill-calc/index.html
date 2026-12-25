@@ -503,6 +503,43 @@ fieldset.calc__form:disabled .it, fieldset.calc__form:disabled .pchips { opacity
     <p class="static-note" style="margin-top:10px"><span><b>정산 규칙</b> — 항목 부담액(균등·비중·고정) → 사람별 합계 → 단위 반올림(올림·내림·반올림) → 자투리 = 총 결제액 − 부담 합계 → 차액 = 결제한 금액 − 최종 부담액 → 최소 이체(탐욕 매칭). <b>총 결제액 = 부담 합계 + 자투리</b>, <b>이체 후 모든 잔액 0원</b>을 화면에서 매번 검사합니다. 2026.12.23. 기준 동작 확인.</span></p>
   </section>
 
+<nav class="wrap funnel" aria-label="문서·생활·판매 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:5">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">문서·생활 허브</span>
+      <span class="funnel__links"><a href="/life-docs/">문서·생활·판매 10종</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">서류·문서 만들기</span>
+      <span class="funnel__links"><a href="/09-char-counter/">09 글자수·바이트</a>
+        <a href="/10-korean-amount/">10 한글 금액</a>
+        <a href="/11-stamp-maker/">11 전자도장·서명</a>
+        <a href="/15-text-diff-cleaner/">15 텍스트 비교</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">생활·판매 도구</span>
+      <span class="funnel__links"><a href="/04-qr-generator/">04 QR코드</a>
+        <a href="/12-unit-date-calc/">12 평수·날짜</a>
+        <a href="/17-margin-calculator/">17 마진율</a>
+        <a href="/36-split-bill-calc/" aria-current="page">36 더치페이</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">기록·공유 도구</span>
+      <span class="funnel__links"><a href="/35-url-notepad/">35 URL 메모장</a>
+        <a href="/37-focus-timer/">37 포커스 타이머</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">05</span>
+      <span class="funnel__t">제출 전 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=docs">제출 전 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
   <section class="wrap" id="tool" aria-label="모임 더치페이 · 영수증 정산기">
     <div class="workspace" id="calc">
       <div class="ws__head">

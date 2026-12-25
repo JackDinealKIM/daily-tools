@@ -5,6 +5,7 @@
 > 계산 도구는 2026년 요율·세율과 법령 조문을 근거로 쓰고, 각 페이지에 기준일과 출처를 적어 둡니다.
 > 운영: 퀵툴즈 (QuickTools) · 문의: longsnake.kr@gmail.com · 오픈채팅: https://open.kakao.com/o/sjAtvLKh
 > 전체 목록: https://quicktool.kr/ · 사이트맵: https://quicktool.kr/sitemap.xml
+> 상황별 자가점검표: https://quicktool.kr/checklist/ (연말정산 D-7·부동산 계약·이직·서류 제출, 체크 상태는 localStorage에만 저장)
 
 ## 카테고리
 
@@ -14,6 +15,10 @@
 - [재산·증여·상속](https://quicktool.kr/asset-tax/) (5종): 자동차세 연납·자동차 취득세, 부동산 취득세·양도소득세, 증여세, 상속세.
 - [이미지·PDF](https://quicktool.kr/image-pdf/) (4종): 사진 EXIF 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 포맷 변환·크롭.
 - [문서·생활·판매](https://quicktool.kr/life-docs/) (10종): QR코드, 글자수·바이트, 한글 금액, 전자도장·서명, 평수·날짜, 텍스트 비교, 판매 마진, URL 메모장, 더치페이, 포커스 타이머.
+
+## 점검표
+
+- [연말정산·부동산 계약·이직·서류 제출 상황별 자가점검표](https://quicktool.kr/checklist/): 상황 탭 4개 · 36항목을 체크하며 진행률을 브라우저(localStorage)에 저장하고, 항목마다 관련 계산기로 바로 이동합니다.
 
 ## 세금·연말정산 (7종)
 

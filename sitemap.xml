@@ -52,6 +52,14 @@
     <priority>0.9</priority>
   </url>
 
+  <!-- 점검표 허브 -->
+  <url>
+    <loc>https://quicktool.kr/checklist/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
   <!-- 세금·연말정산 도구 7종 -->
   <url>
     <loc>https://quicktool.kr/06-freelance-vat/</loc>

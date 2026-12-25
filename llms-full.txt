@@ -1724,6 +1724,18 @@
 
 ---
 
+## 점검표 (/checklist/)
+
+- 점검표 URL: https://quicktool.kr/checklist/
+- 설명: 연말정산 D-7, 부동산 전월세·매매 계약, 이직·퇴사 정산, 이미지·문서 제출 전까지 상황별 자가점검표. 체크 상태와 진행률은 브라우저 localStorage에만 저장되고, 항목마다 관련 계산기로 바로 이동합니다.
+- 탭 바로 열기: https://quicktool.kr/checklist/?tab=yearend · ?tab=housing · ?tab=career · ?tab=docs
+- **연말정산 D-7** (8항목): 연말정산, 12월 31일 전에 챙길 것 — https://quicktool.kr/checklist/?tab=yearend
+- **부동산 전월세·매매 계약** (10항목): 부동산 계약, 도장 찍기 전에 챙길 것 — https://quicktool.kr/checklist/?tab=housing
+- **이직·퇴사 정산** (9항목): 이직·퇴사, 사직서 내기 전에 챙길 것 — https://quicktool.kr/checklist/?tab=career
+- **이미지·문서 제출 전** (9항목): 서류 제출, 보내기 전에 챙길 것 — https://quicktool.kr/checklist/?tab=docs
+
+---
+
 ## 운영·검증 기준
 
 - **운영 주체**: 퀵툴즈 (QuickTools) — 문의 longsnake.kr@gmail.com · 카카오톡 오픈채팅 https://open.kakao.com/o/sjAtvLKh
