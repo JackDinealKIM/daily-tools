@@ -238,7 +238,7 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- 문서·생활·판매 도구 11종 -->
+  <!-- 문서·생활·판매 도구 12종 -->
   <url>
     <loc>https://quicktool.kr/04-qr-generator/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -301,6 +301,12 @@
   </url>
   <url>
     <loc>https://quicktool.kr/39-timer-clock-suite/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://quicktool.kr/40-3d-classroom-attendance/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

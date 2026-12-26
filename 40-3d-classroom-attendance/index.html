@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 교실 출석체크·자리배치 — 무료 3D 교실 출석·자리 도구 | 퀵툴즈</title>
+<meta name="description" content="3D 교실 화면에서 학생 명단을 끌어다 자리에 앉히고 출석 현황을 한눈에 봅니다. 책상 배치 1~5×1~6(최대 60석), 랜덤 배치·위치 초기화, 배치표 복사, 명단 일괄 붙여넣기. 설치 없이 브라우저에서만 동작합니다.">
+<meta name="keywords" content="3D 교실, 교실 자리배치, 출석체크, 자리배치, 3D 자리배치, 학급 명단, 학생 자리, 랜덤 배치, 자리 바꾸기, 배치표 복사, 학급 출석부, 담임 도구, 교사 도구, 책상 배치, 좌석 배치, 학원 자리, 유치원 자리, 초등학교 자리배치, classroom seating, attendance, 3D classroom">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/40-3d-classroom-attendance/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3D 교실 출석체크·자리배치 — 무료 3D 교실 출석·자리 도구 | 퀵툴즈">
+<meta property="og:description" content="3D 교실 화면에서 학생 명단을 끌어다 자리에 앉히고 출석 현황을 한눈에 봅니다. 책상 배치 1~5×1~6(최대 60석), 랜덤 배치·위치 초기화, 배치표 복사, 명단 일괄 붙여넣기. 100% 브라우저에서 동작합니다.">
+<meta property="og:url" content="https://quicktool.kr/40-3d-classroom-attendance/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "3D 교실 출석체크 · 자리배치",
+  "url": "https://quicktool.kr/40-3d-classroom-attendance/",
+  "description": "3D 교실 화면에서 학생 명단을 대기실 이름 칩에서 자리로 끌어다 앉히고 출석 현황을 한눈에 보는 무료 도구입니다. 뒤쪽 대기실의 이름 칩을 누르면 다음 빈 자리로 착석하고, 칩이나 앉아 있는 학생을 드래그해 원하는 자리로 옮기거나 자리를 맞바꿉니다. 2인용 책상 기준 가로 1~5 × 세로 1~6(2~60석) 배치 조정, 프리셋 3×5(30석)·5×2(20석)·2×5(20석), 명단 빠른 추가·개별 편집·일괄 붙여넣기, 기본 샘플 20명, 랜덤 배치, 명단을 유지한 위치 초기화, 날짜·인원 요약·줄별 자리·대기실 명단을 텍스트로 복사하는 배치표 복사, 전체 보기·위에서·칠판 시점 3종과 회전·확대 카메라를 제공합니다. 명단과 자리 상태는 브라우저 localStorage(classroom_3d_seating_v2)에만 저장되고 외부로 전송되지 않습니다.",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "3D 교실 출석체크·자리배치",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox (WebGL, Fullscreen API, Clipboard API 지원 브라우저)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "3D 교실 씬 — Three.js r128 WebGL, 따뜻한 교실 톤(#ede2d0), 2인용 책상·의자·칠판·시계·화분, 남·여 색상의 입체 학생과 이름표",
+    "출석 현황 HUD — 출석 / 명단 · 좌석 수 · 남·여 출석 · 대기 인원 실시간 집계",
+    "명단 관리 — 빠른 추가, 개별 편집·삭제, 성별 전환, 한 줄에 한 명씩 일괄 붙여넣기('이름 남/여'), 기본 샘플 20명 불러오기",
+    "대기실 → 착석 — 뒤쪽 대기실 이름 칩을 누르면 다음 빈 자리로 착석, 칩을 3D 책상으로 끌어다 놓으면 원하는 자리로 배치",
+    "이동·자리 바꾸기·퇴실 — 앉은 학생 선택 후 다른 자리 터치로 이동·자리 맞바꾸기, '퇴실(대기실)' 버튼 또는 뒤쪽 대기실로 드래그",
+    "책상 배치 조정 — 2인용 책상 기준 가로 1~5 × 세로 1~6(2~60석), 프리셋 3×5(30석)·5×2(20석)·2×5(20석)",
+    "랜덤 배치 · 위치 초기화 — 무작위 자리 배치, 명단은 유지한 채 전원 뒤쪽 대기실로 되돌리기",
+    "배치표 복사 — 날짜·배치·출석·남·여·대기 요약, 줄별 자리([1.이름 / 2.이름]), 대기실 명단을 텍스트로 복사",
+    "시점 3종 — 전체 보기 · 위에서 · 칠판 시점, 빈 곳 드래그 회전·휠/핀치 확대·축소",
+    "localStorage 자동 저장 — 명단·성별·배치·좌석 상태를 classroom_3d_seating_v2로 이 브라우저에만 저장, 외부 전송 없음",
+    "전체화면 · 새 창 — 3D 교실 위 전체화면 버튼(Fullscreen API)과 새 창에서 크게 열기(app.html) 지원"
+  ],
+  "dateModified": "2026-12-26",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "문서·생활·판매",
+      "item": "https://quicktool.kr/life-docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "3D 교실 출석체크·자리배치",
+      "item": "https://quicktool.kr/40-3d-classroom-attendance/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "3D 교실 출석체크·자리배치 도구는 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "위 3D 교실 화면에서 바로 씁니다. 먼저 상단 '명단' 버튼으로 학생 이름과 성별을 넣고, 화면 아래 '뒤쪽 대기실'의 이름 칩을 누르면 다음 빈 자리에 앉습니다. 칩이나 앉아 있는 학생을 끌어다 원하는 책상에 놓으면 그 자리로 이동하고, 상단 '배치표 복사'를 누르면 지금 자리 상태를 텍스트로 복사해 카톡이나 문서에 붙여넣을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "학생 명단은 어떻게 추가하거나 수정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'명단' 버튼을 누르면 명단 관리 창이 열립니다. 위쪽 빠른 추가 칸에 이름을 넣고 남·여를 고른 뒤 '+ 추가'를 누르면 바로 뒤쪽 대기실에 추가되고, '개별 편집 · 삭제' 탭에서 이름을 고치거나 성별을 바꾸고 ×로 뺄 수 있습니다. '일괄 붙여넣기' 탭에서는 한 줄에 한 명씩 '김민준 남 / 이서연 여'처럼 쓰거나 이름만 써도 되며, 이름만 쓰면 남·여가 번갈아 적용됩니다. '기본 샘플 20명 불러오기'로 처음 샘플 명단을 다시 불러올 수도 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "책상 배치와 좌석 수는 어떻게 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상단 '배치 3×5' 버튼을 누르면 책상 배치 조정 창이 열립니다. 2인용 책상을 기준으로 가로 책상 수 1~5개, 세로 줄 수 1~6줄까지 −/+ 버튼으로 조절할 수 있어 최소 2석에서 최대 60석까지 만들 수 있습니다. 프리셋은 3×5(30석), 5×2(20석), 2×5(20석) 세 가지이고, 좌석이 줄어 자리가 없어진 학생은 자동으로 뒤쪽 대기실로 이동합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "학생을 자리에 앉히거나 다른 자리로 옮기려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "화면 아래 '뒤쪽 대기실'의 이름 칩을 한 번 누르면 다음 빈 자리에 바로 착석합니다. 칩을 3D 교실의 책상 위로 끌어다 놓으면 원하는 자리로 들어가고, 이미 앉아 있는 학생을 눌러 선택한 뒤 다른 자리를 누르면 이동하거나 그 자리 학생과 자리를 맞바꿉니다. 선택된 학생은 '퇴실(대기실)' 버튼을 누르거나 뒤쪽 대기실로 끌어다 놓으면 대기실로 돌아갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "랜덤 배치와 위치 초기화는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'랜덤 배치'는 명단 전체의 순서를 무작위로 섞어 빈 자리부터 차례대로 앉히고, 좌석보다 학생이 많으면 남는 학생은 뒤쪽 대기실에 둡니다. '위치 초기화'는 이름·성별 명단은 그대로 두고 앉아 있는 학생만 모두 뒤쪽 대기실로 되돌립니다. 두 기능 모두 누르면 바로 실행되며, 위치 초기화는 확인 창에서 '확인'을 누르면 실행됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배치표 복사는 어떤 내용이 복사되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "복사 내용은 '[교실 출석 · 자리배치표] (날짜)' 머리말, 배치 크기와 출석·명단·남·여·대기 인원 요약, '칠판 앞'부터 줄마다 [1.이름 / 2.이름] 형식의 자리, 그리고 미출석 대기실 명단입니다. 복사한 뒤 카카오톡·문서·메모장에 그대로 붙여넣으면 칠판 옆 자리표나 출석 보고로 쓸 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 명단과 자리 상태는 저장되나요? 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 명단·성별·책상 배치·좌석 상태는 이 브라우저의 localStorage에 'classroom_3d_seating_v2'라는 이름으로 자동 저장됩니다. 서버나 DB로 보내지 않으므로 다른 기기나 다른 브라우저에서는 보이지 않고, 시크릿 모드나 사이트 데이터 삭제 시 함께 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "학생 이름 같은 개인정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 3D 교실 렌더링과 명단·자리 계산은 모두 지금 쓰는 브라우저 안에서만 이뤄지고, 학생 이름·성별을 외부로 보내는 요청이 없습니다. 3D 라이브러리(Three.js r128)와 Pretendard 글꼴도 이 사이트에 함께 배포해 다른 서버로 요청하지 않습니다. 기본 샘플 20명은 실제 학생이 아닌 예시 이름입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰이나 태블릿에서도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 터치로 이름 칩을 누르거나 끌어다 자리에 놓을 수 있고, 3D 교실 빈 곳을 한 손가락으로 끌면 시점이 회전하고 두 손가락으로 벌리거나 오므리면 확대·축소됩니다. 화면이 좁으면 글자와 버튼이 작아지므로 가로 화면이나 상단 '새 창에서 크게 열기'를 쓰는 편이 편합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3D 화면을 전체화면으로 크게 보려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3D 교실 위의 '전체화면으로 열기' 버튼을 누르면 이 화면이 브라우저 전체화면으로 바뀌고, Esc 키로 빠져나옵니다. 전체화면이 제한되는 브라우저나 휴대폰에서는 '새 창에서 크게 열기'로 app.html을 새 탭에 열 수 있습니다. 열려 있는 3D 교실 페이지에서 브라우저 자체의 전체화면(F11)을 써도 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "시점(카메라)은 어떻게 바꾸나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "상단의 '전체 보기', '위에서', '칠판 시점' 버튼으로 기본 시점을 바꿉니다. '전체 보기'는 교실 전체를 대각선 위에서, '위에서'는 책상 배치를 위에서 내려다보고, '칠판 시점'은 칠판 쪽에서 교실을 바라봅니다. 3D 교실 빈 곳을 드래그하면 회전, 마우스 휠이나 두 손가락 핀치로 확대·축소합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "출석 결과를 파일로 내려받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파일 다운로드 버튼은 따로 없고, '배치표 복사'로 자리표 전체를 텍스트로 복사해 카톡·메신저·문서·스프레드시트에 붙여넣는 방식입니다. 명단과 현재 자리 상태는 이 브라우저(localStorage)에 남아 다음에 열어도 그대로 이어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "학생 이름은 몇 글자까지 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이름 한 명당 최대 10글자까지 저장되며, 10글자를 넘으면 앞 10글자만 남습니다. 명단 인원 자체에는 제한이 없고, 좌석 수(2~60석)보다 학생이 많으면 자리에 앉지 못한 학생은 뒤쪽 대기실에 그대로 남습니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  .embed-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .embed-bar__hint { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .embed-frame { position: relative; width: 100%; height: min(76vh, 760px); min-height: 520px; background: #EDE2D0; }
+  .embed-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .embed-frame:fullscreen { width: 100vw; height: 100vh; }
+  .embed-frame:-webkit-full-screen { width: 100vw; height: 100vh; }
+  .embed-note { margin: 0; padding: 12px 16px; font-size: 12.5px; line-height: 1.7; color: var(--muted); border-top: 1px solid var(--line); }
+  .embed-note a { color: var(--accent); }
+  @media (max-width: 760px) {
+    .embed-frame { height: min(74vh, 620px); min-height: 460px; }
+    .embed-bar { padding: 10px 12px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 40종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/">이미지·PDF</a>
+    <a href="/life-docs/" aria-current="true">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../life-docs/">문서·생활·판매</a><span>/</span>
+      <span>40 3D 교실 출석체크·자리배치</span>
+    </nav>
+    <h1 class="h1">3D 교실에서 이름을 끌어다 앉히면,<br><em>출석과 자리</em>가 한눈에.</h1>
+    <p class="lede">책상을 3×5로 놓고 학생 20명을 3D 교실에 앉히는 <strong>출석체크·자리배치</strong> 도구입니다. 뒤쪽 대기실의 이름 칩을 누르면 빈 자리로, 끌어다 놓으면 원하는 자리로 갑니다. 앉은 학생을 눌러 다른 자리와 바꾸거나 대기실로 보내고, <strong>랜덤 배치</strong>·<strong>위치 초기화</strong>·<strong>배치표 복사</strong>로 수업 시작 자리 정리를 몇 분 안에 끝냅니다. 명단과 자리 상태는 이 브라우저(localStorage)에만 저장되고, 입력한 이름은 서버로 전송되지 않습니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>학생 이름·성별과 자리배치 상태는 브라우저 내부(localStorage)에서만 처리되며 외부로 전송되지 않습니다.</b> 계정도 서버 저장도 없습니다.</span></p>
+    <p class="static-note" style="margin-top:10px"><span><b>3D 교실</b>은 <code>Three.js r128</code>(WebGL)로 그리고, 3D 라이브러리와 Pretendard 글꼴도 이 사이트에 함께 배포해 다른 서버로 요청하지 않습니다. 2026.12.26. 기준으로 확인했습니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="문서·생활·판매 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:5">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">문서·생활 허브</span>
+      <span class="funnel__links"><a href="/life-docs/">문서·생활·판매 12종</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">서류·문서 만들기</span>
+      <span class="funnel__links"><a href="/09-char-counter/">09 글자수·바이트</a>
+        <a href="/10-korean-amount/">10 한글 금액</a>
+        <a href="/11-stamp-maker/">11 전자도장·서명</a>
+        <a href="/15-text-diff-cleaner/">15 텍스트 비교</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">생활·판매 도구</span>
+      <span class="funnel__links"><a href="/04-qr-generator/">04 QR코드</a>
+        <a href="/12-unit-date-calc/">12 평수·날짜</a>
+        <a href="/17-margin-calculator/">17 마진율</a>
+        <a href="/36-split-bill-calc/">36 더치페이</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">기록·공유 도구</span>
+      <span class="funnel__links"><a href="/35-url-notepad/">35 URL 메모장</a>
+        <a href="/37-focus-timer/">37 포커스 타이머</a>
+        <a href="/39-timer-clock-suite/">39 타이머·세계시계</a>
+        <a href="/40-3d-classroom-attendance/" aria-current="page">40 3D 교실 출석</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">05</span>
+      <span class="funnel__t">제출 전 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=docs">제출 전 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
+
+  <section class="wrap" id="tool" aria-label="3D 교실 출석체크 · 자리배치">
+    <div class="workspace" id="app">
+      <div class="ws__head">
+        <span class="ws__title">3D CLASSROOM · 40</span>
+        <span class="ws__hint">3D 교실 출석체크 · 자리배치 · 드래그·터치로 착석 · 기본 3×5(30석)</span>
+      </div>
+      <div class="embed-bar">
+        <button type="button" class="btn btn--sm" id="btn-fs">전체화면으로 열기</button>
+        <a class="btn btn--ghost btn--sm" href="app.html" target="_blank" rel="noopener">새 창에서 크게 열기 ↗</a>
+        <span class="embed-bar__hint">마우스·터치로 학생을 끌어다 자리에 놓으세요. 빈 곳 드래그로 회전, 휠·핀치로 확대합니다.</span>
+      </div>
+      <div class="embed-frame" id="embed-frame">
+        <iframe id="classroom-frame" src="app.html" title="3D 교실 출석체크 · 자리배치 앱" loading="eager" allow="fullscreen; clipboard-write"></iframe>
+      </div>
+      <noscript><p class="embed-note">3D 교실 앱을 쓰려면 브라우저에서 JavaScript를 허용해 주세요. <a href="app.html">app.html</a>을 직접 열어도 됩니다.</p></noscript>
+      <p class="embed-note">위 화면은 <b>app.html</b>을 그대로 불러온 3D 교실 앱입니다. <a href="app.html">app.html 직접 열기</a>도 가능하며, 명단·자리 상태는 이 브라우저에만 저장됩니다. 다른 기기로 옮기려면 <b>배치표 복사</b>로 텍스트를 남기세요.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">이런 일을 합니다</h2>
+      <p class="sec__note">출석 확인부터 자리 배치·자리 바꾸기·배치표 공유까지, 3D 교실 화면 하나에서 끝냅니다.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">3D 교실 씬</span><span class="formulas__f">따뜻한 톤(#ede2d0)의 3D 교실에 2인용 책상·의자·칠판·시계·화분과 남·여 색으로 구분한 입체 학생·이름표를 Three.js r128(WebGL)로 그립니다. 기본은 3×5 배치 30석입니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">출석 현황 HUD</span><span class="formulas__f">상단에 출석 / 명단 · 좌석 수 · 남·여 출석 · 대기 인원을 실시간으로 집계하고, 현재 배치 크기와 전체 보기·위에서·칠판 시점 버튼을 함께 표시합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">명단 관리</span><span class="formulas__f">'명단' 창에서 이름·성별을 빠르게 추가하거나 개별 편집·삭제하고, 한 줄에 한 명씩 일괄 붙여넣기('이름 남/여', 성별을 생략하면 남·여 번갈아 적용), 기본 샘플 20명 불러오기를 할 수 있습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">대기실 → 착석</span><span class="formulas__f">화면 아래 뒤쪽 대기실의 이름 칩을 누르면 다음 빈 자리에 바로 들어가고, 칩을 3D 책상으로 끌어다 놓으면 지정한 자리로 배치됩니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">이동 · 자리 바꾸기 · 퇴실</span><span class="formulas__f">앉은 학생을 눌러 선택하고 다른 자리를 누르면 그 자리로 이동하거나 학생끼리 자리를 맞바꿉니다. '퇴실(대기실)' 버튼을 누르거나 뒤쪽 대기실로 끌어다 놓으면 퇴실합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">책상 배치 조정</span><span class="formulas__f">2인용 책상 기준 가로 1~5 × 세로 1~6(2~60석)으로 바꾸고 3×5(30석)·5×2(20석)·2×5(20석) 프리셋을 제공합니다. 좌석이 줄면 넘친 학생은 자동으로 대기실로 이동합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">랜덤 배치 · 위치 초기화</span><span class="formulas__f">'랜덤 배치'는 순서를 섞어 빈 자리부터 앉히고, '위치 초기화'는 이름·성별 명단은 그대로 둔 채 앉아 있는 학생을 모두 뒤쪽 대기실로 되돌립니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">배치표 복사</span><span class="formulas__f">날짜, 배치 크기, 출석·명단·남·여·대기 요약, 칠판 앞부터 줄별 자리([1.이름 / 2.이름]), 미출석 대기실 명단을 텍스트로 복사해 카톡·문서에 붙여넣습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">시점 3종과 카메라</span><span class="formulas__f">'전체 보기·위에서·칠판 시점' 버튼으로 시점을 바꾸고, 3D 교실 빈 곳을 드래그하면 회전, 마우스 휠·두 손가락 핀치로 확대·축소합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">자동 저장</span><span class="formulas__f">명단·성별·책상 배치·좌석 상태를 이 브라우저의 localStorage(classroom_3d_seating_v2)에 자동 저장합니다. 서버·DB·회원가입은 없습니다.</span></li>
+    </ul>
+
+    <div class="rates" style="margin-top:26px">
+      <p class="fld__label">이 도구가 쓰는 브라우저 기능 (외부 전송 0건)</p>
+      <ul class="rates__list">
+        <li><span>3D 렌더링</span><b>Three.js r128 · WebGL (사이트에 함께 배포)</b></li>
+        <li><span>3D 글꼴</span><b>Pretendard (로컬 woff2, 외부 요청 없음)</b></li>
+        <li><span>명단·자리 저장</span><b>localStorage — classroom_3d_seating_v2</b></li>
+        <li><span>배치표 복사</span><b>Clipboard API (미지원 시 execCommand 복사)</b></li>
+        <li><span>전체화면</span><b>Fullscreen API (iframe 전체화면)</b></li>
+        <li><span>3D 선택·드래그</span><b>Raycaster + Pointer Events (마우스·터치 공통)</b></li>
+        <li><span>확인 기준일</span><b>2026.12.26.</b></li>
+      </ul>
+      <p class="fld__hint">학생 이름·성별과 좌석 상태는 브라우저 저장소(localStorage)에만 남고 어느 서버로도 보내지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">3D 교실 화면 안에서 명단을 만들고, 학생을 자리에 앉히고, 배치표를 복사하는 순서입니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>명단 준비 — 추가·수정·일괄 붙여넣기</h3>
+        <p>상단 <b>명단</b> 버튼을 눌러 학생 명단을 만듭니다. 빠른 추가 칸에 이름을 쓰고 <b>남·여</b>를 고른 뒤 <b>+ 추가</b>를 누르면 3D 뒤쪽 대기실에 바로 나타납니다. 여러 명을 한 번에 넣을 때는 <b>일괄 붙여넣기</b> 탭에서 한 줄에 한 명씩 <code>김민준 남</code>, <code>이서연 여</code>처럼 쓰고 <b>저장 적용</b>을 누릅니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>대기실에서 자리로 — 터치·드래그</h3>
+        <p>화면 아래 <b>뒤쪽 대기실</b>의 이름 칩을 누르면 다음 빈 자리로 착석합니다. 칩을 원하는 책상 위로 끌어다 놓으면 그 자리로 들어가고, 앉아 있는 학생을 누르면 선택 표시가 뜹니다. 이때 다른 자리를 누르면 이동하거나 자리를 맞바꾸고, <b>퇴실(대기실)</b> 버튼이나 뒤쪽 대기실로 끌어다 놓으면 퇴실합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>랜덤 배치 · 위치 초기화 · 배치표 복사</h3>
+        <p>자리를 한 번에 정하려면 <b>랜덤 배치</b>를 누릅니다. 명단은 그대로 두고 전원을 대기실로 되돌리려면 <b>위치 초기화</b>를 누르고 확인 창에서 <b>확인</b>을 고릅니다. <b>배치표 복사</b>를 누르면 날짜·인원 요약·줄별 자리·대기실 명단이 텍스트로 복사되어 카톡이나 문서에 바로 붙여넣을 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="guide" style="margin-top:20px;border-color:var(--line-soft)">
+      <article>
+        <h3>STEP 04 — 책상 배치와 시점, 전체화면</h3>
+        <p>상단 <b>배치 3×5</b> 버튼을 누르면 책상 배치 조정 창이 열립니다. 2인용 책상 기준으로 가로 1~5개, 세로 1~6줄까지 <b>−/+</b>로 바꿀 수 있고(2~60석), 프리셋 <b>3×5(30석)·5×2(20석)·2×5(20석)</b>을 누르면 바로 적용됩니다. 좌석이 줄어 자리가 없어진 학생은 뒤쪽 대기실로 돌아갑니다.</p><p>시점은 <b>전체 보기</b>·<b>위에서</b>·<b>칠판 시점</b> 버튼으로 바꾸고, 3D 교실 빈 곳을 드래그하면 회전, 마우스 휠·두 손가락 핀치로 확대·축소합니다. 수업 중에는 3D 교실 위의 <b>전체화면으로 열기</b> 버튼(또는 <b>새 창에서 크게 열기</b>)로 화면을 가득 채워 쓰세요.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="std-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="std-h">기준표</h2>
+      <p class="sec__note">배치와 좌석 수, 시점, 저장 항목을 한눈에 정리했습니다. 2026.12.26. 기준입니다.</p>
+    </div>
+
+    <p class="fld__label">① 책상 배치와 좌석 수 — 2인용 책상 기준</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>배치</th><th>2인용 책상</th><th class="num">좌석 수</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>3×5 (기본)</td><td>가로 3 × 세로 5</td><td class="num">30석</td><td>기본값 · 프리셋</td></tr>
+          <tr><td>5×2</td><td>가로 5 × 세로 2</td><td class="num">20석</td><td>프리셋</td></tr>
+          <tr><td>2×5</td><td>가로 2 × 세로 5</td><td class="num">20석</td><td>프리셋</td></tr>
+          <tr><td>직접 조정</td><td>가로 1~5 × 세로 1~6</td><td class="num">2~60석</td><td>− / + 버튼</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">좌석이 줄어들어 새 좌석 수를 넘어간 학생은 자동으로 뒤쪽 대기실로 이동합니다.</p>
+
+    <p class="fld__label" style="margin-top:22px">② 시점 3종</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>버튼</th><th>보는 방향</th><th>쓰기 좋은 때</th></tr></thead>
+        <tbody>
+          <tr><td>전체 보기</td><td>교실 전체를 대각선 위에서</td><td>칠판·책상·뒤쪽 대기실을 함께 확인할 때</td></tr>
+          <tr><td>위에서</td><td>책상 배치를 위에서 내려다봄</td><td>줄과 자리 번호를 빠르게 훑을 때</td></tr>
+          <tr><td>칠판 시점</td><td>칠판 쪽에서 교실을 바라봄</td><td>학생 얼굴·이름표를 앞에서 확인할 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:22px">③ 색 구분과 화면 표시</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>구분</th><th>표시</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>남학생</td><td>파랑 계열 (#3b96dc)</td><td>이름표·칩·HUD의 '남' 숫자에 같은 색</td></tr>
+          <tr><td>여학생</td><td>빨강 계열 (#ea6f66)</td><td>이름표·칩·HUD의 '여' 숫자에 같은 색</td></tr>
+          <tr><td>선택한 학생</td><td>초록 테두리 강조</td><td>자리를 옮기거나 퇴실할 학생을 고른 상태</td></tr>
+          <tr><td>놓을 자리</td><td>초록·주황 링</td><td>드래그 중 빈 자리는 초록, 학생이 있는 자리는 주황</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:22px">④ localStorage에 저장되는 항목 — classroom_3d_seating_v2</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>students</td><td>학생 목록 — id · name(최대 10글자) · gender(M/F)</td></tr>
+          <tr><td>cols · rows</td><td>책상 가로 1~5 · 세로 1~6</td></tr>
+          <tr><td>seats</td><td>좌석 순서대로 학생 id 또는 빈자리(null)</td></tr>
+          <tr><td>nextId</td><td>다음에 추가할 학생의 id 번호</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+    </div>
+    <ul class="limits">
+      <li>명단과 자리 상태는 <b>지금 쓰는 브라우저의 localStorage</b>에만 저장됩니다. 다른 기기·브라우저에서는 보이지 않고, 시크릿 모드나 사이트 데이터를 지우면 사라집니다. 기기를 바꾸기 전에는 <b>배치표 복사</b>로 텍스트라도 남겨 두세요.</li>
+      <li>좌석 수는 2인용 책상 기준 <b>2~60석</b>입니다. 학생이 좌석보다 많으면 자리에 앉지 못한 학생은 뒤쪽 대기실에 남고, 책상 배치를 줄이면 새 좌석 수를 넘어간 학생이 자동으로 대기실로 돌아갑니다.</li>
+      <li>학생 이름은 한 명당 <b>최대 10글자</b>까지 저장되며, 10글자를 넘는 부분은 잘립니다. 명단 인원 자체에는 제한이 없습니다.</li>
+      <li>3D 교실은 <b>WebGL</b>을 지원하는 최신 브라우저(Chrome·Edge·Safari·Firefox)에서 동작합니다. WebGL이 꺼져 있거나 아주 오래된 기기에서는 3D 화면이 그려지지 않을 수 있습니다.</li>
+      <li>3D 그림자와 애니메이션은 기기 성능에 따라 부드러움이 달라집니다. 휴대폰에서는 가로 화면이나 <b>새 창에서 크게 열기</b>를 권장합니다.</li>
+      <li>랜덤 배치는 현재 좌석 수만큼 무작위로 앉히고 초과 인원은 뒤쪽 대기실에 남깁니다. 결과가 마음에 들지 않으면 다시 누르면 됩니다.</li>
+      <li>기본 샘플 20명은 실제 학생이 아닌 <b>예시 이름</b>입니다. 이름·성별·좌석은 이 브라우저의 저장소에만 남습니다.</li>
+      <li><b>외부 전송 없음</b> — Three.js r128과 Pretendard 글꼴을 사이트에 함께 배포하므로 3D 화면을 그리기 위해 외부 CDN에 요청하지 않습니다. <b>전체화면으로 열기</b>는 Fullscreen API를 쓰므로 일부 모바일 브라우저에서 제한될 수 있고, 이때는 <b>새 창에서 크게 열기</b>를 쓰세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>3D 교실 출석체크·자리배치 도구는 어떻게 쓰나요?</summary>
+        <p class="faq__a">위 3D 교실 화면에서 바로 씁니다. 먼저 상단 &#x27;명단&#x27; 버튼으로 학생 이름과 성별을 넣고, 화면 아래 &#x27;뒤쪽 대기실&#x27;의 이름 칩을 누르면 다음 빈 자리에 앉습니다. 칩이나 앉아 있는 학생을 끌어다 원하는 책상에 놓으면 그 자리로 이동하고, 상단 &#x27;배치표 복사&#x27;를 누르면 지금 자리 상태를 텍스트로 복사해 카톡이나 문서에 붙여넣을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>학생 명단은 어떻게 추가하거나 수정하나요?</summary>
+        <p class="faq__a">&#x27;명단&#x27; 버튼을 누르면 명단 관리 창이 열립니다. 위쪽 빠른 추가 칸에 이름을 넣고 남·여를 고른 뒤 &#x27;+ 추가&#x27;를 누르면 바로 뒤쪽 대기실에 추가되고, &#x27;개별 편집 · 삭제&#x27; 탭에서 이름을 고치거나 성별을 바꾸고 ×로 뺄 수 있습니다. &#x27;일괄 붙여넣기&#x27; 탭에서는 한 줄에 한 명씩 &#x27;김민준 남 / 이서연 여&#x27;처럼 쓰거나 이름만 써도 되며, 이름만 쓰면 남·여가 번갈아 적용됩니다. &#x27;기본 샘플 20명 불러오기&#x27;로 처음 샘플 명단을 다시 불러올 수도 있습니다.</p>
+      </details>
+      <details>
+        <summary>책상 배치와 좌석 수는 어떻게 바꾸나요?</summary>
+        <p class="faq__a">상단 &#x27;배치 3×5&#x27; 버튼을 누르면 책상 배치 조정 창이 열립니다. 2인용 책상을 기준으로 가로 책상 수 1~5개, 세로 줄 수 1~6줄까지 −/+ 버튼으로 조절할 수 있어 최소 2석에서 최대 60석까지 만들 수 있습니다. 프리셋은 3×5(30석), 5×2(20석), 2×5(20석) 세 가지이고, 좌석이 줄어 자리가 없어진 학생은 자동으로 뒤쪽 대기실로 이동합니다.</p>
+      </details>
+      <details>
+        <summary>학생을 자리에 앉히거나 다른 자리로 옮기려면 어떻게 하나요?</summary>
+        <p class="faq__a">화면 아래 &#x27;뒤쪽 대기실&#x27;의 이름 칩을 한 번 누르면 다음 빈 자리에 바로 착석합니다. 칩을 3D 교실의 책상 위로 끌어다 놓으면 원하는 자리로 들어가고, 이미 앉아 있는 학생을 눌러 선택한 뒤 다른 자리를 누르면 이동하거나 그 자리 학생과 자리를 맞바꿉니다. 선택된 학생은 &#x27;퇴실(대기실)&#x27; 버튼을 누르거나 뒤쪽 대기실로 끌어다 놓으면 대기실로 돌아갑니다.</p>
+      </details>
+      <details>
+        <summary>랜덤 배치와 위치 초기화는 어떻게 다른가요?</summary>
+        <p class="faq__a">&#x27;랜덤 배치&#x27;는 명단 전체의 순서를 무작위로 섞어 빈 자리부터 차례대로 앉히고, 좌석보다 학생이 많으면 남는 학생은 뒤쪽 대기실에 둡니다. &#x27;위치 초기화&#x27;는 이름·성별 명단은 그대로 두고 앉아 있는 학생만 모두 뒤쪽 대기실로 되돌립니다. 두 기능 모두 누르면 바로 실행되며, 위치 초기화는 확인 창에서 &#x27;확인&#x27;을 누르면 실행됩니다.</p>
+      </details>
+      <details>
+        <summary>배치표 복사는 어떤 내용이 복사되나요?</summary>
+        <p class="faq__a">복사 내용은 &#x27;[교실 출석 · 자리배치표] (날짜)&#x27; 머리말, 배치 크기와 출석·명단·남·여·대기 인원 요약, &#x27;칠판 앞&#x27;부터 줄마다 [1.이름 / 2.이름] 형식의 자리, 그리고 미출석 대기실 명단입니다. 복사한 뒤 카카오톡·문서·메모장에 그대로 붙여넣으면 칠판 옆 자리표나 출석 보고로 쓸 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>입력한 명단과 자리 상태는 저장되나요? 어디에 저장되나요?</summary>
+        <p class="faq__a">네. 명단·성별·책상 배치·좌석 상태는 이 브라우저의 localStorage에 &#x27;classroom_3d_seating_v2&#x27;라는 이름으로 자동 저장됩니다. 서버나 DB로 보내지 않으므로 다른 기기나 다른 브라우저에서는 보이지 않고, 시크릿 모드나 사이트 데이터 삭제 시 함께 사라집니다.</p>
+      </details>
+      <details>
+        <summary>학생 이름 같은 개인정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">아니요. 3D 교실 렌더링과 명단·자리 계산은 모두 지금 쓰는 브라우저 안에서만 이뤄지고, 학생 이름·성별을 외부로 보내는 요청이 없습니다. 3D 라이브러리(Three.js r128)와 Pretendard 글꼴도 이 사이트에 함께 배포해 다른 서버로 요청하지 않습니다. 기본 샘플 20명은 실제 학생이 아닌 예시 이름입니다.</p>
+      </details>
+      <details>
+        <summary>휴대폰이나 태블릿에서도 쓸 수 있나요?</summary>
+        <p class="faq__a">네. 터치로 이름 칩을 누르거나 끌어다 자리에 놓을 수 있고, 3D 교실 빈 곳을 한 손가락으로 끌면 시점이 회전하고 두 손가락으로 벌리거나 오므리면 확대·축소됩니다. 화면이 좁으면 글자와 버튼이 작아지므로 가로 화면이나 상단 &#x27;새 창에서 크게 열기&#x27;를 쓰는 편이 편합니다.</p>
+      </details>
+      <details>
+        <summary>3D 화면을 전체화면으로 크게 보려면 어떻게 하나요?</summary>
+        <p class="faq__a">3D 교실 위의 &#x27;전체화면으로 열기&#x27; 버튼을 누르면 이 화면이 브라우저 전체화면으로 바뀌고, Esc 키로 빠져나옵니다. 전체화면이 제한되는 브라우저나 휴대폰에서는 &#x27;새 창에서 크게 열기&#x27;로 app.html을 새 탭에 열 수 있습니다. 열려 있는 3D 교실 페이지에서 브라우저 자체의 전체화면(F11)을 써도 됩니다.</p>
+      </details>
+      <details>
+        <summary>시점(카메라)은 어떻게 바꾸나요?</summary>
+        <p class="faq__a">상단의 &#x27;전체 보기&#x27;, &#x27;위에서&#x27;, &#x27;칠판 시점&#x27; 버튼으로 기본 시점을 바꿉니다. &#x27;전체 보기&#x27;는 교실 전체를 대각선 위에서, &#x27;위에서&#x27;는 책상 배치를 위에서 내려다보고, &#x27;칠판 시점&#x27;은 칠판 쪽에서 교실을 바라봅니다. 3D 교실 빈 곳을 드래그하면 회전, 마우스 휠이나 두 손가락 핀치로 확대·축소합니다.</p>
+      </details>
+      <details>
+        <summary>출석 결과를 파일로 내려받을 수 있나요?</summary>
+        <p class="faq__a">파일 다운로드 버튼은 따로 없고, &#x27;배치표 복사&#x27;로 자리표 전체를 텍스트로 복사해 카톡·메신저·문서·스프레드시트에 붙여넣는 방식입니다. 명단과 현재 자리 상태는 이 브라우저(localStorage)에 남아 다음에 열어도 그대로 이어집니다.</p>
+      </details>
+      <details>
+        <summary>학생 이름은 몇 글자까지 넣을 수 있나요?</summary>
+        <p class="faq__a">이름 한 명당 최대 10글자까지 저장되며, 10글자를 넘으면 앞 10글자만 남습니다. 명단 인원 자체에는 제한이 없고, 좌석 수(2~60석)보다 학생이 많으면 자리에 앉지 못한 학생은 뒤쪽 대기실에 그대로 남습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">문서·생활·판매</span> 수업 준비·기록·정산까지, 교실과 생활에 함께 쓰는 도구입니다. <a class="sec__more" href="/life-docs/">문서·생활·판매 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/39-timer-clock-suite/">
+        <span class="row__no">39</span>
+        <span class="row__name">타이머 · 스톱워치 · 세계시계 · D-day</span>
+        <span class="row__desc">다중 타이머·0.01초 스톱워치·랩타임 기록·도시별 세계시계·D-day를 한 화면에서.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/37-focus-timer/">
+        <span class="row__no">37</span>
+        <span class="row__name">포커스 타이머 · 백색소음 &amp; 세션 로그</span>
+        <span class="row__desc">뽀모도로·딥워크·스톱워치와 Web Audio 백색소음을 제공하고 세션 기록을 남깁니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/36-split-bill-calc/">
+        <span class="row__no">36</span>
+        <span class="row__name">모임 더치페이 · 영수증 정산기</span>
+        <span class="row__desc">차수별 차등 분담·술 분리·최소 송금을 정리해 카톡 정산표를 만들어 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/35-url-notepad/">
+        <span class="row__no">35</span>
+        <span class="row__name">URL 임시 메모장 · 주소창 압축 저장</span>
+        <span class="row__desc">제목·본문을 주소창에 압축해 담아 링크로 복원하는 서버 없는 메모장입니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script>
+(function () {
+  var btn = document.getElementById('btn-fs');
+  var frame = document.getElementById('embed-frame');
+  var iframe = document.getElementById('classroom-frame');
+  if (!btn || !frame) return;
+  function connected() {
+    return document.fullscreenElement === frame || document.fullscreenElement === iframe ||
+      document.webkitFullscreenElement === frame || document.webkitFullscreenElement === iframe;
+  }
+  function exitFs() {
+    var ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex) {
+      var r = ex.call(document);
+      if (r && r.catch) r.catch(function () {});
+    }
+  }
+  btn.addEventListener('click', function () {
+    if (connected()) { exitFs(); return; }
+    var req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (req) {
+      try {
+        var p = req.call(frame);
+        if (p && p.catch) p.catch(function () { window.open('app.html', '_blank', 'noopener'); });
+      } catch (e) { window.open('app.html', '_blank', 'noopener'); }
+    } else {
+      window.open('app.html', '_blank', 'noopener');
+    }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    btn.textContent = connected() ? '전체화면 종료 (Esc)' : '전체화면으로 열기';
+  });
+})();
+</script>
+</body>
+</html>
