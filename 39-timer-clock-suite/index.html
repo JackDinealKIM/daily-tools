@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>타이머·스톱워치·세계시계·디데이(D-day) 통합 도구 | 퀵툴즈</title>
+<meta name="description" content="다중 타이머 6개 동시, 0.01초 스톱워치·랩타임 CSV, 서울·뉴욕 등 주요 도시 세계시계와 기준 시각 변환, 디데이(D-day)·목표 시각 카운트다운. 전체화면 시계·차임 알림·#z= 공유, 서버 전송 없음.">
+<meta name="keywords" content="타이머, 다중 타이머, 온라인 타이머, 타이머 여러개, 스톱워치, 정밀 스톱워치, 랩타임, 구간 시간, 스톱워치 CSV, 세계시계, 세계 시간, 시차 계산, 시간대 변환, 서머타임, 디데이, D-day, 디데이 계산기, D-day 계산, 카운트다운, 목표 시각, 전체화면 시계, 큰 글씨 시계, 타이머 알림, 타이머 소리, 뽀모도로 대신, 요리 타이머, 회의 타이머, 시험 디데이, 여행 디데이, 마감 카운트다운, 시간 계산기, clock, world clock, timer, stopwatch, countdown">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/39-timer-clock-suite/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="타이머·스톱워치·세계시계·디데이(D-day) 통합 도구 | 퀵툴즈">
+<meta property="og:description" content="다중 타이머, 0.01초 스톱워치·랩타임 CSV, 도시별 세계시계와 기준 시각 변환, 디데이(D-day)와 목표 시각 카운트다운을 한 화면에. 전체화면 시계·차임 알림·#z= 공유, 100% 브라우저에서 동작.">
+<meta property="og:url" content="https://quicktool.kr/39-timer-clock-suite/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "타이머·스톱워치·세계시계·D-day 통합 시간 도구",
+  "url": "https://quicktool.kr/39-timer-clock-suite/",
+  "description": "한 화면에서 쓰는 무료 시간 도구 모음입니다. ① 현재 시각 — 초 단위 디지털 시계, 요일·날짜, 12/24시간 전환, Fullscreen API 전체화면 모드, 다크·라이트 테마. ② 다중 타이머 — 이름을 붙인 타이머를 최대 12개까지 동시에 돌리고, 빠른 프리셋(1·3·5·10·15·30분·1시간), 시작·일시정지·리셋·삭제, ±1분 조절, 완료 시 Web Audio API 무파일 3음 차임과 선택형 브라우저 Notification 알림. ③ 정밀 스톱워치 — performance.now() 기준 0.01초(10ms) 단위, 랩 기록과 구간·누적 시간, 최빠·최느림 랩 표시, 랩타임 CSV 다운로드와 텍스트 복사. ④ 세계시계 — 서울을 포함한 24개 도시의 실시간 시각·UTC 오프셋·서울과의 시차, IANA 시간대 기반 서머타임 자동 판별, 도시 추가·제거, 서울 기준 시각을 바꾸면 전 도시 시각을 다시 계산하는 기준 시각 변환기. ⑤ D-day — 시험일·기념일·여행일·마감일을 복수로 등록해 D-n, D-DAY, D+n 배지와 목표 시각까지 남은 시간을 초 단위로 표시하고 localStorage에 저장. D-day·세계시계 목록과 12/24시간·테마 설정은 JSON을 UTF-8로 인코딩해 deflate-raw로 압축하고 Base64url로 담는 #z= 공유 링크로 복사할 수 있습니다. 단축키 Space(활성 타이머·스톱워치 시작·정지), L(랩), F(전체화면), R(리셋)을 지원하고, 입력값은 서버로 전송되지 않습니다.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "타이머·스톱워치·세계시계·D-day",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox (전체화면은 Fullscreen API, 차임은 Web Audio API, 알림은 Notification API 지원 브라우저, 공유 링크는 CompressionStream deflate-raw 지원 브라우저·미지원 시 자동 폴백)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "현재 시각 — 초 단위 디지털 시계, 요일·날짜(Asia/Seoul 기본), 12시간/24시간 전환",
+    "전체화면 시계 — Fullscreen API로 큰 글씨 시계를 화면 전체에 표시, Esc로 종료",
+    "다중 타이머 — 이름을 붙인 타이머 최대 12개 동시 실행, 시작·일시정지·리셋·삭제·±1분",
+    "빠른 프리셋 7종 — 1분·3분·5분·10분·15분·30분·1시간",
+    "완료 알림 — Web Audio API 무파일 3음 차임(880·1,108.73·1,318.51Hz) + 선택형 브라우저 Notification",
+    "정밀 스톱워치 — performance.now() 기준 0.01초(10ms) 단위 계측, 백그라운드 탭 오차 최소화",
+    "랩타임 · 구간/누적 시간 · 최빠/최느림 랩 표시 · 랩타임 CSV 다운로드 · 텍스트 복사",
+    "세계시계 — 서울 기본 + 도쿄·베이징·싱가포르·방콕·두바이·런던·파리·뉴욕·로스앤젤레스·시드니 등 24개 도시, 서머타임 자동 반영",
+    "기준 시각 변환 시뮬레이션 — 서울 기준 날짜·시각을 바꾸면 전 세계 도시 시각을 즉시 다시 계산",
+    "D-day · 목표 시각 카운트다운 — D-n·D-DAY·D+n 배지와 일·시·분·초 남은 시간, 복수 등록·수정·삭제, localStorage 자동 저장",
+    "URL 해시 공유(#z=) — D-day·세계시계 목록·표시 설정을 JSON→UTF-8→deflate-raw→Base64url로 압축해 링크로 복사",
+    "단축키 Space·L·F·R · 다크/라이트 테마 · 다크 모드 · 100% 브라우저 로컬 처리"
+  ],
+  "dateModified": "2026-12-26",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "문서·생활·판매",
+      "item": "https://quicktool.kr/life-docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "타이머·스톱워치·세계시계·D-day 통합 도구",
+      "item": "https://quicktool.kr/39-timer-clock-suite/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "탭을 백그라운드로 두거나 화면을 끄면 타이머·스톱워치에 오차가 생기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 타이머는 시작할 때 종료 시각(endAt)을 저장하고 남은 시간을 종료 시각 − 현재 시각으로 계산하며, 스톱워치는 performance.now()로 경과 시간을 계산하므로 브라우저가 백그라운드 탭의 갱신을 늦춰도 시간 자체는 어긋나지 않습니다. 다만 화면 갱신이 느려져 남은 시간 숫자가 몇 초씩 건너뛰어 보일 수 있고, 완료 소리와 알림은 탭이 열려 있을 때 울립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "타이머가 끝나면 소리와 알림은 어떻게 알려 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Web Audio API로 그 자리에서 합성한 3음 차임(사인파 880Hz·1,108.73Hz·1,318.51Hz)을 울리고, '완료 알림 허용' 버튼을 눌러 브라우저 알림 권한을 허용한 경우 시스템 알림도 띄웁니다. 오디오 파일은 내려받지 않으며, '완료 소리 내기' 체크를 끄면 소리 없이 화면 표시만 바뀝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "브라우저 알림 권한은 어떻게 켜나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "타이머 탭의 '완료 알림 허용' 버튼을 누르면 브라우저의 알림 권한 요청 창이 뜨고, '허용'을 고르면 됩니다. 한 번 거부하면 주소 창의 사이트 설정에서 다시 허용으로 바꿔야 합니다. 일부 모바일 브라우저(iOS Safari 등)는 알림 권한 요청을 지원하지 않거나 제한하므로, 이때는 화면 표시와 차임 소리를 알림 대신 사용하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세계시계의 시차와 서머타임은 자동으로 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 각 도시는 IANA 시간대 문자열을 기준으로 현재 시각과 UTC 오프셋을 계산하고, 1월과 7월의 오프셋을 비교해 서머타임 시행 여부와 적용 중 여부를 판별합니다. 예를 들어 2026년 12월에는 뉴욕이 UTC−5(EST), 런던 UTC+0(GMT), 시드니 UTC+11(서머타임 적용 중)로 표시됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기준 시각 변환기는 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세계시계 탭에서 기준 날짜와 기준 시각(서울 KST)을 바꾸면 그 시각을 기준으로 모든 도시의 시각이 즉시 다시 계산되어 계속 흐릅니다. '지금으로'를 누르면 실제 현재 시각으로 되돌아갑니다. 해외 미팅 시간을 잡거나 항공권 도착 시각을 확인할 때 유용합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 도시를 추가하거나 뺄 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본으로 서울·도쿄·베이징·싱가포르·방콕·두바이·런던·파리·뉴욕·로스앤젤레스·시드니 11개 도시가 들어 있고, 목록에 24개 도시 중 남은 도시를 선택해 추가하거나 각 줄의 삭제 버튼으로 뺄 수 있습니다. 도시 목록은 이 브라우저(localStorage)와 공유 링크(#z=)에 저장됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D-day는 D-day와 D+day를 어떻게 나누나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "서울 날짜 기준으로 오늘과 목표 날짜의 자정 차이를 계산해, 목표일이 앞이면 D-남은일수, 당일이면 D-DAY, 지났으면 D+지난일수로 표시합니다. 시각을 함께 넣으면 그 시각까지 남은 시간을 일·시·분·초로 실시간 표시하고, 시각을 넣지 않으면 목표일 0시 기준으로 셉니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D-day와 세계시계 목록을 다른 사람에게 보내려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "D-day 목록·세계시계 도시 목록·12/24시간제·테마 설정은 자동으로 주소의 #z=…에 압축되어 담기고, '링크 복사' 버튼으로 그 주소를 복사해 보낼 수 있습니다. 타이머와 스톱워치 랩 기록은 링크에 담기지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "#z= 공유 링크에 개인정보가 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "링크에는 D-day 이름·날짜·시각, 도시 목록, 표시 설정만 들어가며 이름·전화번호를 넣는 칸은 없습니다. 다만 압축(Base64url)일 뿐 암호화는 아니므로, 링크를 아는 사람은 누구나 내용을 읽을 수 있습니다. 시험일·여행일처럼 알려도 괜찮은 일정만 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "포커스 타이머(37호)와 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "37호 포커스 타이머는 뽀모도로·딥워크 같은 집중 세션과 백색소음 믹서, 세션 로그가 중심입니다. 39호는 이름을 붙인 타이머를 여러 개 동시에 돌리는 다중 타이머, 0.01초 스톱워치와 랩타임 CSV, 도시별 세계시계와 기준 시각 변환, D-day와 목표 시각 카운트다운, 전체화면 시계에 초점을 맞췄습니다. 공부·작업 세션 기록은 37호, 요리·회의·시험·여행 일정은 39호가 편합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "타이머를 동시에 몇 개까지 돌릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최대 12개까지 등록할 수 있고, 각 타이머를 따로 시작·일시정지·리셋할 수 있어 3분 라면과 15분 오븐을 동시에 재는 식으로 쓸 수 있습니다. 타이머는 다시 열어도 유지되도록 localStorage에 저장되고, 실행 중에 페이지를 닫았다 다시 열면 종료 시각을 기준으로 남은 시간을 계산해 이어서 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스톱워치 랩타임은 CSV로 내려받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 랩을 하나 이상 기록하면 'CSV 다운로드' 버튼이 켜지고, 랩 번호·구간 시간(초)·누적 시간(초)·구간 시간·누적 시간 열로 UTF-8(BOM) CSV 파일을 내려받습니다. '텍스트 복사'로 같은 내용을 메모장·스프레드시트에 붙여넣을 수도 있고, 2랩 이상이면 가장 빠른 랩과 가장 느린 랩을 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전체화면 시계는 어떻게 켜고 끄나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "시계 탭의 '전체화면' 버튼이나 F 키를 누르면 브라우저의 Fullscreen API로 큰 글씨 시계가 화면 전체를 채우고, Esc 키나 '전체화면 종료' 버튼으로 빠져나옵니다. Fullscreen API를 지원하지 않거나 제한하는 모바일 브라우저에서는 버튼이 동작하지 않을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단축키는 어떤 것이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력 칸에 커서가 없을 때 Space는 활성 타이머 또는 스톱워치의 시작·일시정지, L은 스톱워치 랩, F는 전체화면 시계, R은 스톱워치 또는 활성 타이머 리셋입니다. 스톱워치 탭에서는 Space가 항상 스톱워치를 조작하고, 타이머 탭에서는 마지막으로 누른 타이머를 조작합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 타이머·D-day 정보는 서버로 전송되나요? 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 모든 계산과 소리 합성은 지금 쓰는 브라우저 안에서만 이뤄지고 서버·DB·회원가입이 없습니다. 타이머·세계시계 도시·D-day 목록과 테마·12/24시간 설정은 이 브라우저의 localStorage에만 저장되므로 다른 기기에서는 보이지 않고, 시크릿 모드나 사이트 데이터를 지우면 함께 사라집니다. 공유하려면 #z= 링크를 쓰세요."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 39호 전용 — 타이머 · 스톱워치 · 세계시계 · D-day 통합 시간 도구 */
+[hidden] { display: none !important; }
+:root[data-theme="dark"] {
+  --paper: #0B1220;
+  --surface: #111A2E;
+  --surface-2: #16213A;
+  --white: #0F1729;
+  --ink: #E6EDF7;
+  --ink-2: #C3D0E4;
+  --muted: #8FA1BC;
+  --faint: #64748B;
+  --line: #22304A;
+  --line-strong: #33466A;
+  --line-soft: #1B273E;
+  --accent: #7FA9FF;
+  --accent-hover: #A9C4FF;
+  --accent-soft: #16264A;
+  --ok: #4ADE80;
+  --warn: #F87171;
+}
+:root[data-theme="dark"] .bar { background: rgba(11, 18, 32, .94); }
+:root[data-theme="dark"] .btn { color: #081120; }
+:root[data-theme="dark"] .btn--ghost { color: var(--ink); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"],
+:root[data-theme="dark"] .seg--tabs button[aria-selected="true"],
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #081120; }
+:root[data-theme="dark"] ::selection { background: #1E3A8A; color: #FFFFFF; }
+:root[data-theme="dark"] .clock-stage:not(:fullscreen) { background: var(--surface); }
+:root[data-theme="dark"] .tipbox--warn { border-color: #7F1D1D; background: #2A1518; }
+
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+.tool-head .lede code, .formulas code, .guide code, .limits code, .faq__a code, .tbl code, .fld__hint code, .static-note code, .clock-note code, .tc-note code {
+  font-family: var(--mono); font-size: .88em; padding: 1px 5px; border: 1px solid var(--line-soft);
+  background: var(--surface); border-radius: 3px; color: var(--ink-2); white-space: nowrap;
+}
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .fld__hint, .tbl--text td, .tbl--text th,
+.tc-kbd, .clock-note, .tc-note, .tm-item__state, .dd-count, .wc-item__meta { word-break: keep-all; }
+kbd {
+  display: inline-block; min-width: 20px; padding: 1px 6px; margin: 0 1px; text-align: center;
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--white); font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); line-height: 1.5;
+}
+
+/* 공유 배너 */
+.share-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  padding: 12px clamp(18px, 2.4vw, 26px); border-bottom: 1px solid var(--line);
+  background: var(--accent-soft); font-size: 12.5px; line-height: 1.6; color: var(--ink-2);
+}
+.share-banner b { color: var(--ink); font-weight: 650; }
+
+/* 탭 바 */
+.tc-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 14px clamp(18px, 2.4vw, 26px); border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.seg--tabs { flex: 1 1 auto; display: flex; border-color: var(--line-strong); background: var(--white); }
+.seg--tabs button {
+  flex: 1 1 0; padding: 10px 10px; border-right: 1px solid var(--line-strong); background: transparent;
+  font-size: 13px; font-weight: 650; letter-spacing: -.01em; color: var(--ink-2); white-space: nowrap;
+  cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease);
+}
+.seg--tabs button:last-child { border-right: 0; }
+.seg--tabs button:hover { background: var(--surface-2); color: var(--ink); }
+.seg--tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.seg--tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tc-bar__right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.tc-kbd { padding: 9px clamp(18px, 2.4vw, 26px); border-bottom: 1px solid var(--line-soft); font-size: 11.5px; color: var(--muted); line-height: 1.9; }
+.tc-panel { padding: clamp(18px, 2.4vw, 26px); min-width: 0; }
+
+/* ---------- ① 현재 시각 ---------- */
+.clock-stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: clamp(22px, 4vw, 46px) 14px; border: 1px solid var(--line-soft); background: var(--surface);
+  border-radius: var(--r); text-align: center; min-height: 226px;
+}
+.clock-stage__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; color: var(--muted); }
+.clock-time { font-family: var(--mono); font-weight: 650; font-size: clamp(50px, 9.4vw, 110px); line-height: 1.02; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.clock-date { font-size: clamp(15px, 2vw, 19px); font-weight: 650; letter-spacing: -.01em; color: var(--ink); }
+.clock-sub { font-family: var(--mono); font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.clock-stage:fullscreen { width: 100vw; height: 100vh; border: 0; border-radius: 0; background: #0B1220; gap: 16px; }
+.clock-stage:fullscreen .clock-time { font-size: clamp(76px, 19vw, 300px); color: #F8FAFC; }
+.clock-stage:fullscreen .clock-date { font-size: clamp(18px, 3.4vw, 44px); color: #E2E8F0; }
+.clock-stage:fullscreen .clock-sub, .clock-stage:fullscreen .clock-stage__meta { color: #94A3B8; }
+.clock-stage:-webkit-full-screen { width: 100vw; height: 100vh; border: 0; border-radius: 0; background: #0B1220; gap: 16px; }
+.clock-stage:-webkit-full-screen .clock-time { font-size: clamp(76px, 19vw, 300px); color: #F8FAFC; }
+.clock-stage:-webkit-full-screen .clock-date { font-size: clamp(18px, 3.4vw, 44px); color: #E2E8F0; }
+.clock-stage:-webkit-full-screen .clock-sub, .clock-stage:-webkit-full-screen .clock-stage__meta { color: #94A3B8; }
+.clk-ctrl { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-top: 16px; }
+.clk-ctrl .fld { margin-top: 0; flex: 1 1 220px; min-width: 0; }
+.clk-ctrl .seg { flex: none; }
+.clock-note { margin-top: 14px; padding: 11px 13px; border: 1px solid var(--line-soft); background: var(--white); border-radius: var(--r-sm); font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+
+/* ---------- ② 다중 타이머 ---------- */
+.chips--quick { margin-top: 2px; }
+.chips--quick .chip { font-family: var(--sans); font-size: 12px; font-weight: 650; padding: 7px 12px; }
+.tm-add { display: grid; grid-template-columns: minmax(0, 1.5fr) 92px 92px auto; gap: 10px; align-items: end; margin-top: 14px; }
+.tm-add .fld { margin-top: 0; }
+.tm-add .btn { height: 43px; white-space: nowrap; }
+.tm-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.tm-opts .check { margin: 0; }
+.tm-state { font-size: 11.5px; color: var(--muted); }
+.tm-list { margin-top: 16px; border-top: 1px solid var(--line); }
+.tm-item { padding: 14px 0 13px; border-bottom: 1px solid var(--line-soft); }
+.tm-item.is-active { box-shadow: inset 3px 0 0 var(--accent); padding-left: 12px; }
+.tm-item.is-done .tm-item__time { color: var(--accent); }
+.tm-item.is-flash { animation: tmflash 1s ease 2; }
+@keyframes tmflash { 50% { background: var(--accent-soft); } }
+.tm-item__top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tm-item__name { flex: 1 1 170px; min-width: 0; padding: 6px 9px; font-weight: 650; font-size: 14px; }
+.tm-item__state { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--muted); min-width: 48px; text-align: right; }
+.tm-item.is-active .tm-item__state { color: var(--accent); }
+.tm-item__mid { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
+.tm-item__time { font-family: var(--mono); font-size: clamp(26px, 3.4vw, 36px); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.02em; min-width: 128px; line-height: 1.1; }
+.tm-item__bar { flex: 1 1 auto; height: 4px; background: var(--line-soft); overflow: hidden; min-width: 40px; }
+.tm-item__bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s linear; }
+.tm-item__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mini { border: 1px solid var(--line-strong); background: var(--white); padding: 5px 9px; font-size: 11px; color: var(--ink-2); border-radius: 4px; cursor: pointer; font-family: var(--sans); }
+.mini:hover { border-color: var(--ink); color: var(--ink); }
+.mini--go { border-color: var(--accent); color: var(--accent); font-weight: 650; min-width: 62px; }
+.mini--go[aria-pressed="true"] { background: var(--accent); color: #FFFFFF; }
+.mini--del:hover { border-color: var(--warn); color: var(--warn); }
+.tm-empty, .wc-empty, .dd-empty, .sw-empty { margin-top: 14px; padding: 16px; border: 1px dashed var(--line-strong); border-radius: var(--r-sm); font-size: 12.5px; line-height: 1.65; color: var(--muted); text-align: center; }
+.np-toast { min-height: 18px; margin-top: 10px; font-size: 12px; line-height: 1.55; color: var(--accent); word-break: keep-all; }
+
+/* ---------- ③ 스톱워치 ---------- */
+.sw-wrap { text-align: center; padding: clamp(16px, 3vw, 30px) 10px 10px; }
+.sw-time { font-family: var(--mono); font-weight: 650; font-size: clamp(54px, 10.5vw, 118px); line-height: 1.02; letter-spacing: -.045em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.sw-sub { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.sw-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.sw-controls .btn { min-width: 92px; text-align: center; }
+#btn-sw-start { min-width: 132px; }
+#btn-sw-start[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sw-controls .btn:disabled { opacity: .4; cursor: not-allowed; }
+.sw-stats { margin-top: 16px; }
+.sw-stats dd { font-size: 15px; }
+.sw-tbl th, .sw-tbl td { text-align: right; }
+.sw-tbl th:first-child, .sw-tbl td:first-child { text-align: left; }
+.sw-tbl td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.sw-tbl tr.is-fast td { background: var(--accent-soft); }
+.sw-tbl tr.is-slow td { background: var(--surface); }
+.lap-tag { display: inline-block; padding: 1px 5px; border-radius: 3px; font-family: var(--mono); font-size: 9.5px; line-height: 1.5; }
+.lap-tag--fast { background: var(--accent); color: #FFFFFF; }
+.lap-tag--slow { background: var(--line-strong); color: var(--ink-2); }
+
+/* ---------- ④ 세계시계 ---------- */
+.wc-ref { padding: 14px 16px 15px; border: 1px solid var(--line-soft); background: var(--surface); border-radius: var(--r-sm); }
+.wc-ref__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.wc-ref__row .fld { margin-top: 0; }
+.wc-ref__state { margin-top: 9px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.wc-ref__state b { font-family: var(--mono); color: var(--ink-2); font-weight: 600; }
+.wc-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 16px; }
+.wc-add .fld { margin-top: 0; flex: 1 1 220px; min-width: 0; }
+.wc-add .btn { height: 43px; white-space: nowrap; }
+.wc-list { margin-top: 14px; border-top: 1px solid var(--line); }
+.wc-item { display: grid; grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1.2fr) auto; gap: 6px 14px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+.wc-item.is-home { box-shadow: inset 3px 0 0 var(--accent); padding-left: 12px; }
+.wc-item__name { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.wc-item__zone { display: block; margin-top: 1px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.wc-item__time { font-family: var(--mono); font-size: clamp(22px, 3vw, 30px); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.02em; white-space: nowrap; }
+.wc-item__meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.wc-item__diff { font-family: var(--mono); color: var(--ink-2); }
+.wc-item__dst { font-family: var(--mono); font-size: 10.5px; }
+.wc-item__dst.is-on { color: var(--accent); font-weight: 650; }
+.wc-item .mini { justify-self: end; }
+
+/* ---------- ⑤ D-day ---------- */
+.dd-add { display: grid; grid-template-columns: minmax(0, 1.5fr) 150px 120px auto; gap: 10px; align-items: end; }
+.dd-add .fld { margin-top: 0; }
+.dd-add .btn { height: 43px; white-space: nowrap; }
+.dd-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.dd-quick .fld__label { margin: 0 6px 0 0; }
+.dd-quick .chip { font-family: var(--sans); font-size: 11.5px; font-weight: 600; }
+.dd-form-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+.dd-form-head b { font-size: 13px; font-weight: 700; color: var(--ink); }
+.dd-form-head span { font-size: 11.5px; color: var(--muted); }
+.dd-list { margin-top: 18px; border-top: 1px solid var(--line); }
+.dd-item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.dd-badge { display: flex; align-items: center; justify-content: center; height: 46px; border: 1px solid var(--line-strong); background: var(--white); font-family: var(--mono); font-size: 18px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dd-item.is-today .dd-badge { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.dd-item.is-past .dd-badge { color: var(--muted); background: var(--surface); }
+.dd-name { display: block; font-size: 15px; font-weight: 650; letter-spacing: -.02em; word-break: break-word; }
+.dd-date { display: block; margin-top: 2px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.dd-count { display: block; margin-top: 4px; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dd-acts { display: flex; gap: 6px; }
+
+/* ---------- 공유 ---------- */
+.tc-section { padding: clamp(18px, 2.4vw, 26px); border-top: 1px solid var(--line-soft); min-width: 0; }
+.ws__title--raw { text-transform: none; letter-spacing: .04em; }
+.tc-sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 12px; }
+.sb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.sb-link__url { flex: 1 1 260px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line-strong); background: var(--white); font-family: var(--mono); font-size: 11px; color: var(--ink-2); border-radius: var(--r-sm); text-overflow: ellipsis; }
+.sb-link__url:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sb-row .btn { flex: none; }
+.share-meta { margin-top: 8px; }
+.share-meta b { font-family: var(--mono); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tc-note { margin-top: 10px; font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+
+/* ---------- 본문 표 ---------- */
+.tbl--text th, .tbl--text td { white-space: normal; word-break: keep-all; vertical-align: top; text-align: left; }
+.tbl--text td:first-child, .tbl--text th:first-child { font-weight: 650; }
+.tbl--text td.num, .tbl--text th.num { text-align: right; white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.limits li { font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.tipbox { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); background: var(--white); border-radius: var(--r-sm); }
+.tipbox > b { display: block; font-size: 12px; letter-spacing: .01em; margin-bottom: 6px; color: var(--ink); }
+.tipbox--warn { border-color: #FECDCA; background: #FEF3F2; }
+.tipbox--warn > b { color: var(--warn); }
+
+@media (max-width: 900px) {
+  .tc-bar { align-items: stretch; }
+  .tc-bar__right { margin-left: 0; }
+  .wc-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .wc-item__meta { grid-column: 1 / 2; }
+  .wc-item .mini { grid-column: 2 / 3; grid-row: 1 / 2; }
+  .dd-add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .dd-add .fld:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .seg--tabs { flex-wrap: wrap; }
+  .seg--tabs button { flex: 1 1 33.333%; border-bottom: 1px solid var(--line-strong); }
+  .seg--tabs button:nth-child(n+4) { flex: 1 1 50%; border-bottom: 0; }
+  .seg--tabs button:nth-child(3n) { border-right: 0; }
+  .seg--tabs button:nth-child(4) { border-right: 1px solid var(--line-strong); }
+  .tm-add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tm-add .fld:first-child { grid-column: 1 / -1; }
+  .tm-add .btn { grid-column: 1 / -1; }
+  .tm-item__time { min-width: 104px; font-size: 28px; }
+  .wc-ref__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wc-ref__row .btn { grid-column: 1 / -1; }
+  .wc-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .wc-item__time { font-size: 22px; }
+  .dd-add { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .dd-add .btn { grid-column: 1 / -1; }
+  .dd-item { grid-template-columns: 80px minmax(0, 1fr); }
+  .dd-acts { grid-column: 2 / 3; }
+  .dd-badge { height: 42px; font-size: 15px; }
+  .sb-row .btn { flex: 1 1 auto; }
+  .sw-controls .btn { flex: 1 1 40%; }
+  #btn-sw-start { flex: 1 1 100%; }
+  .clock-stage { min-height: 190px; }
+}
+@media (max-width: 400px) {
+  .tm-item__time { font-size: 25px; min-width: 96px; }
+  .wc-item__name { font-size: 14px; }
+  .wc-item__time { font-size: 20px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 39종 — 세금·부동산·급여·재산·이미지·PDF·문서 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/">이미지·PDF</a>
+    <a href="/life-docs/" aria-current="true">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../life-docs/">문서·생활·판매</a><span>/</span>
+      <span>39 타이머·스톱워치·세계시계 · D-day</span>
+    </nav>
+    <h1 class="h1">여러 타이머도, 스톱워치도, 세계시계도.<br>시간을 재는 일을 <em>한 화면</em>에 모았습니다.</h1>
+    <p class="lede">라면 3분과 오븐 15분을 동시에 재는 <strong>다중 타이머</strong>, 0.01초 단위로 재고 랩타임을 CSV로 남기는 <strong>정밀 스톱워치</strong>, 서울·도쿄·런던·뉴욕 등 24개 도시의 시각과 시차를 서머타임까지 반영하는 <strong>세계시계</strong>, 시험일·여행일·마감일을 세는 <strong>D-day와 목표 시각 카운트다운</strong>, 큰 글씨 <strong>전체화면 시계</strong>까지 한 화면에 담았습니다. 입력한 내용은 <strong>#z=…</strong> 링크로 압축해 공유할 수 있고, 모든 동작은 브라우저 안에서만 이뤄집니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>타이머·D-day·세계시계 설정은 브라우저 내부(localStorage)에서만 처리되며 외부로 전송되지 않습니다.</b> 이름·전화번호를 넣는 칸이 없고, 계정이나 서버 저장도 없습니다.</span></p>
+    <p class="static-note" style="margin-top:10px"><span><b>표준 시간대</b>는 브라우저 내장 IANA 시간대 데이터(<code>Intl.DateTimeFormat</code>), <b>스톱워치</b>는 <code>performance.now()</code> 고해상도 타이머, <b>타이머 알림</b>은 Web Audio API 합성 차임과 Notification API, <b>전체화면</b>은 Fullscreen API를 사용합니다. 2026.12.26. 기준으로 확인했습니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="문서·생활·판매 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:5">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">문서·생활 허브</span>
+      <span class="funnel__links"><a href="/life-docs/">문서·생활·판매 11종</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">서류·문서 만들기</span>
+      <span class="funnel__links"><a href="/09-char-counter/">09 글자수·바이트</a>
+        <a href="/10-korean-amount/">10 한글 금액</a>
+        <a href="/11-stamp-maker/">11 전자도장·서명</a>
+        <a href="/15-text-diff-cleaner/">15 텍스트 비교</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">생활·판매 도구</span>
+      <span class="funnel__links"><a href="/04-qr-generator/">04 QR코드</a>
+        <a href="/12-unit-date-calc/">12 평수·날짜</a>
+        <a href="/17-margin-calculator/">17 마진율</a>
+        <a href="/36-split-bill-calc/">36 더치페이</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">기록·공유 도구</span>
+      <span class="funnel__links"><a href="/35-url-notepad/">35 URL 메모장</a>
+        <a href="/37-focus-timer/">37 포커스 타이머</a>
+        <a href="/39-timer-clock-suite/" aria-current="page">39 타이머·세계시계</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">05</span>
+      <span class="funnel__t">제출 전 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=docs">제출 전 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
+  <section class="wrap" id="tool" aria-label="타이머 · 스톱워치 · 세계시계 · D-day 통합 시간 도구">
+    <div class="workspace" id="app">
+      <div class="ws__head">
+        <span class="ws__title">TIME SUITE · 39</span>
+        <span class="ws__hint">현재 시각 · 다중 타이머 · 정밀 스톱워치 · 세계시계 · D-day · 단축키 Space L F R</span>
+      </div>
+
+      <div class="share-banner" id="share-banner" hidden>
+        <span><b>공유 링크의 D-day·세계시계 설정</b>을 불러왔습니다. 타이머와 랩 기록은 이 기기에만 남습니다.</span>
+      </div>
+
+      <div class="tc-bar">
+        <div class="seg seg--tabs" role="tablist" aria-label="시간 도구 선택">
+          <button type="button" role="tab" id="tab-clock" data-tab="clock" aria-selected="true" aria-controls="panel-clock">현재 시각</button>
+          <button type="button" role="tab" id="tab-timers" data-tab="timers" aria-selected="false" aria-controls="panel-timers" tabindex="-1">다중 타이머</button>
+          <button type="button" role="tab" id="tab-stopwatch" data-tab="stopwatch" aria-selected="false" aria-controls="panel-stopwatch" tabindex="-1">스톱워치·랩</button>
+          <button type="button" role="tab" id="tab-world" data-tab="world" aria-selected="false" aria-controls="panel-world" tabindex="-1">세계시계</button>
+          <button type="button" role="tab" id="tab-dday" data-tab="dday" aria-selected="false" aria-controls="panel-dday" tabindex="-1">D-day</button>
+        </div>
+        <div class="tc-bar__right">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-theme" aria-pressed="false">다크 모드</button>
+        </div>
+      </div>
+      <p class="tc-kbd">단축키 <kbd>Space</kbd> 활성 타이머·스톱워치 시작/정지 · <kbd>L</kbd> 랩 · <kbd>F</kbd> 전체화면 시계 · <kbd>R</kbd> 리셋 · 입력 칸에 커서가 있으면 단축키는 꺼집니다.</p>
+
+      <!-- ① 현재 시각 -->
+      <section class="tc-panel" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock">
+        <div class="clock-stage" id="clock-stage">
+          <div class="clock-stage__meta">
+            <span id="clk-zone-label">서울 · Asia/Seoul · UTC+9</span>
+            <span id="clk-fs-hint">F 전체화면 · Esc 종료</span>
+          </div>
+          <div class="clock-time" id="clk-time" role="timer">00:00:00</div>
+          <div class="clock-date" id="clk-date">—</div>
+          <div class="clock-sub" id="clk-sub">—</div>
+        </div>
+        <div class="clk-ctrl">
+          <div class="fld">
+            <label class="fld__label" for="clk-zone">시계를 표시할 도시</label>
+            <select class="sel" id="clk-zone" aria-label="시계 표시 도시"></select>
+          </div>
+          <div class="seg" id="fmt-seg" role="group" aria-label="시간 표시 형식">
+            <button type="button" data-fmt="24" aria-pressed="true">24시간</button>
+            <button type="button" data-fmt="12" aria-pressed="false">12시간</button>
+          </div>
+          <button type="button" class="btn" id="btn-fullscreen">전체화면 (F)</button>
+          <button type="button" class="btn btn--ghost" id="btn-copy-now">현재 시각 복사</button>
+        </div>
+        <p class="clock-note">시계는 1초마다 갱신됩니다. <b>전체화면</b>을 켜면 시계만 남기고 화면 전체를 채워 벽시계·회의 타이머처럼 쓸 수 있습니다. 표시 도시를 바꾸면 그 도시의 시각과 오프셋을 초 단위로 보여 줍니다.</p>
+        <p class="np-toast" id="clk-toast" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ② 다중 타이머 -->
+      <section class="tc-panel" id="panel-timers" role="tabpanel" aria-labelledby="tab-timers" hidden>
+        <span class="fld__label">빠른 프리셋 — 누르면 바로 타이머가 추가됩니다</span>
+        <div class="chips chips--quick" id="tm-presets" role="group" aria-label="빠른 타이머 프리셋">
+          <button type="button" class="chip" data-min="1">1분</button>
+          <button type="button" class="chip" data-min="3">3분</button>
+          <button type="button" class="chip" data-min="5">5분</button>
+          <button type="button" class="chip" data-min="10">10분</button>
+          <button type="button" class="chip" data-min="15">15분</button>
+          <button type="button" class="chip" data-min="30">30분</button>
+          <button type="button" class="chip" data-min="60">1시간</button>
+        </div>
+        <div class="tm-add">
+          <div class="fld">
+            <label class="fld__label" for="tm-name">타이머 이름 <span class="q">비우면 시간으로 이름을 만듭니다</span></label>
+            <input class="ipt" id="tm-name" type="text" maxlength="24" placeholder="예: 라면 3분" autocomplete="off">
+          </div>
+          <div class="fld">
+            <label class="fld__label" for="tm-min">분</label>
+            <input class="ipt ipt--num" id="tm-min" type="number" min="0" max="600" step="1" value="5" inputmode="numeric">
+          </div>
+          <div class="fld">
+            <label class="fld__label" for="tm-sec">초</label>
+            <input class="ipt ipt--num" id="tm-sec" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
+          </div>
+          <button type="button" class="btn" id="btn-tm-add">타이머 추가</button>
+        </div>
+        <div class="tm-opts">
+          <label class="check"><input type="checkbox" id="tm-sound" checked><span>완료 소리 내기</span></label>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-tm-test">소리 테스트</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-notify">완료 알림 허용</button>
+          <span class="tm-state" id="notify-state">알림 꺼짐</span>
+        </div>
+        <ul class="tm-list" id="tm-list"></ul>
+        <p class="tm-empty" id="tm-empty" hidden>타이머가 없습니다. 빠른 프리셋을 누르거나 이름과 시간을 넣어 추가하세요.</p>
+        <p class="np-toast" id="tm-toast" role="status" aria-live="polite"></p>
+        <p class="tc-note">타이머는 최대 12개까지 등록할 수 있고, 각각 따로 시작·일시정지·리셋할 수 있습니다. 시작할 때 종료 시각을 저장하므로 다른 탭을 보다 돌아와도 남은 시간이 정확하며, 이 브라우저(localStorage)에 자동 저장됩니다.</p>
+      </section>
+
+      <!-- ③ 스톱워치 -->
+      <section class="tc-panel" id="panel-stopwatch" role="tabpanel" aria-labelledby="tab-stopwatch" hidden>
+        <div class="sw-wrap">
+          <div class="sw-time" id="sw-time" role="timer">00:00.00</div>
+          <div class="sw-sub" id="sw-sub">랩 0 · 시작 전</div>
+        </div>
+        <div class="sw-controls">
+          <button type="button" class="btn" id="btn-sw-start" aria-pressed="false">시작</button>
+          <button type="button" class="btn btn--ghost" id="btn-sw-lap">랩 (L)</button>
+          <button type="button" class="btn btn--ghost" id="btn-sw-reset">리셋 (R)</button>
+        </div>
+        <dl class="counts sw-stats">
+          <div><dt>랩 수</dt><dd id="sw-lap-count">0</dd></div>
+          <div><dt>가장 빠른 랩</dt><dd id="sw-fastest">—</dd></div>
+          <div><dt>가장 느린 랩</dt><dd id="sw-slowest">—</dd></div>
+          <div><dt>평균 랩</dt><dd id="sw-avg">—</dd></div>
+        </dl>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--text sw-tbl" id="tbl-laps">
+            <thead><tr><th>랩</th><th class="num">구간 시간</th><th class="num">누적 시간</th><th>표시</th></tr></thead>
+            <tbody id="lap-body"></tbody>
+          </table>
+        </div>
+        <p class="sw-empty" id="lap-empty">아직 랩 기록이 없습니다. 스톱워치를 시작하고 <b>랩</b> 버튼이나 <kbd>L</kbd> 키를 누르면 구간 시간과 누적 시간이 쌓입니다.</p>
+        <div class="acts">
+          <button type="button" class="btn btn--sm" id="btn-lap-csv">CSV 다운로드</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-lap-copy">텍스트 복사</button>
+        </div>
+        <p class="np-toast" id="sw-toast" role="status" aria-live="polite"></p>
+        <p class="tc-note">경과 시간은 <code>performance.now()</code>의 시작 시각 차이로 계산해 0.01초(10ms) 단위로 표시합니다. 브라우저 탭을 옮겨도 시간이 어긋나지 않고, 2랩 이상이면 가장 빠른 랩과 가장 느린 랩을 표시합니다. 랩은 이 탭을 닫으면 사라지므로 필요하면 CSV로 내려받으세요.</p>
+      </section>
+
+      <!-- ④ 세계시계 -->
+      <section class="tc-panel" id="panel-world" role="tabpanel" aria-labelledby="tab-world" hidden>
+        <div class="wc-ref">
+          <span class="fld__label">기준 시각 변환기 — 서울 시각을 바꾸면 전 세계 도시 시각을 다시 계산합니다</span>
+          <div class="wc-ref__row">
+            <div class="fld">
+              <label class="fld__label" for="wc-ref-date">기준 날짜 (서울)</label>
+              <input class="ipt ipt--date" id="wc-ref-date" type="date" aria-label="기준 날짜">
+            </div>
+            <div class="fld">
+              <label class="fld__label" for="wc-ref-time">기준 시각 (서울, KST)</label>
+              <input class="ipt ipt--date" id="wc-ref-time" type="time" step="1" aria-label="기준 시각">
+            </div>
+            <button type="button" class="btn btn--ghost" id="btn-wc-now">지금으로</button>
+          </div>
+          <p class="wc-ref__state" id="wc-ref-state">지금 시각 (실시간) — 날짜나 시각을 바꾸면 그 순간을 기준으로 전 도시 시각을 다시 계산합니다.</p>
+        </div>
+        <div class="wc-add">
+          <div class="fld">
+            <label class="fld__label" for="wc-add-select">도시 추가 <span class="q">24개 도시 중 목록에 없는 도시</span></label>
+            <select class="sel" id="wc-add-select" aria-label="추가할 도시"></select>
+          </div>
+          <button type="button" class="btn" id="btn-wc-add">도시 추가</button>
+        </div>
+        <ul class="wc-list" id="wc-list"></ul>
+        <p class="wc-empty" id="wc-empty" hidden>목록이 비어 있습니다. 위에서 도시를 골라 추가하세요.</p>
+        <p class="np-toast" id="wc-toast" role="status" aria-live="polite"></p>
+        <p class="tc-note">각 도시의 시각·날짜·UTC 오프셋·서울과의 시차는 <code>Intl.DateTimeFormat</code>의 IANA 시간대 데이터로 계산합니다. 서머타임 시행 지역은 1월과 7월 오프셋을 비교해 자동으로 판별하고, 지금 적용 중이면 <b>서머타임 +1h</b>처럼 표시합니다. 도시 목록은 localStorage에 저장됩니다.</p>
+      </section>
+
+      <!-- ⑤ D-day -->
+      <section class="tc-panel" id="panel-dday" role="tabpanel" aria-labelledby="tab-dday" hidden>
+        <div class="dd-form-head">
+          <b id="dd-form-title">새 D-day 추가</b>
+          <span>날짜만 넣으면 그날 0시(서울) 기준, 시각을 함께 넣으면 목표 시각까지 남은 시간을 셉니다.</span>
+        </div>
+        <div class="dd-add">
+          <div class="fld">
+            <label class="fld__label" for="dd-name">D-day 이름</label>
+            <input class="ipt" id="dd-name" type="text" maxlength="30" placeholder="예: 수능, 제주 여행, 원고 마감" autocomplete="off">
+          </div>
+          <div class="fld">
+            <label class="fld__label" for="dd-date">목표 날짜</label>
+            <input class="ipt ipt--date" id="dd-date" type="date">
+          </div>
+          <div class="fld">
+            <label class="fld__label" for="dd-time">목표 시각 <span class="q">선택</span></label>
+            <input class="ipt ipt--date" id="dd-time" type="time">
+          </div>
+          <button type="button" class="btn" id="btn-dd-add">D-day 추가</button>
+        </div>
+        <div class="dd-quick" role="group" aria-label="빠른 날짜 채우기">
+          <span class="fld__label">빠른 날짜</span>
+          <button type="button" class="chip" data-days="0">오늘</button>
+          <button type="button" class="chip" data-days="1">내일</button>
+          <button type="button" class="chip" data-days="7">1주일 뒤</button>
+          <button type="button" class="chip" data-days="30">30일 뒤</button>
+          <button type="button" class="chip" data-days="100">100일 뒤</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-dd-cancel" hidden>수정 취소</button>
+        </div>
+        <ul class="dd-list" id="dd-list"></ul>
+        <p class="dd-empty" id="dd-empty" hidden>등록된 D-day가 없습니다. 이름과 날짜를 넣고 'D-day 추가'를 누르세요.</p>
+        <p class="np-toast" id="dd-toast" role="status" aria-live="polite"></p>
+        <p class="tc-note">D-day는 서울 날짜(자정) 기준으로 오늘과 목표 날짜의 차이를 계산해 <b>D-n · D-DAY · D+n</b> 배지를 만들고, 남은 시간을 일·시·분·초로 실시간 표시합니다. 목록은 이 브라우저(localStorage)에 저장되고, 아래 공유 링크(#z=)로 다른 사람에게 그대로 보낼 수 있습니다.</p>
+      </section>
+
+      <!-- 공유 -->
+      <div class="tc-section" id="share-sec">
+        <div class="tc-sec-head">
+          <span class="ws__title ws__title--raw">공유 링크 · <b>#z=</b></span>
+          <span class="fld__hint">D-day 목록 · 세계시계 도시 목록 · 12/24시간 · 테마 설정만 압축해 담습니다 · 타이머·랩 기록은 담기지 않습니다</span>
+        </div>
+        <div class="sb-row">
+          <input class="sb-link__url" id="url-share" type="text" readonly aria-label="공유 링크 주소" value="">
+          <button type="button" class="btn btn--sm" id="btn-make-url">주소에 반영</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-url">링크 복사</button>
+        </div>
+        <p class="fld__hint share-meta">URL <b id="url-len">0</b>자 · <span id="share-state">아직 주소에 반영하지 않았습니다</span></p>
+        <p class="tc-note">JSON을 UTF-8 → <code>deflate-raw</code> → Base64url로 압축해 주소의 <code>#z=…</code>에 담습니다(미지원 브라우저는 <code>#u=…</code>). 압축은 암호화가 아니므로 시험일·여행일처럼 알려도 괜찮은 일정만 넣으세요.</p>
+      </div>
+
+      <div class="static-note static-note--warn" style="margin:0;border-left:0;border-right:0;border-bottom:0;border-radius:0">
+        <span><b>타이머·세계시계·D-day 설정은 이 브라우저에만 남습니다.</b> 서버·DB가 없어 다른 기기에서는 보이지 않으니, 오래 보관하려면 #z= 공유 링크를 복사해 두세요. 시크릿 모드나 사이트 데이터 삭제 시 함께 사라집니다.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">동작 원리</h2>
+      <p class="sec__note">시계·타이머·스톱워치·세계시계·D-day가 실제로 시간을 계산하는 방식을 그대로 적었습니다.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">현재 시각</span><span class="formulas__f"><b>Intl.DateTimeFormat(timeZone)</b>으로 선택한 도시의 연·월·일·시·분·초를 뽑아 표시하고 1초마다 갱신합니다. 12시간제는 오전/오후를 붙여 표시하고, 보조 줄에 24시간제와 UTC를 함께 보여 줍니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">다중 타이머</span><span class="formulas__f"><b>시작할 때 종료 시각(endAt) = Date.now() + 남은 시간</b>을 저장하고, 실행 중에는 <b>남은 시간 = endAt − Date.now()</b>로 매번 다시 계산합니다. 백그라운드 탭에서 갱신이 늦어져도 시간이 밀리지 않습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">타이머 진행률</span><span class="formulas__f"><b>1 − 남은 시간 ÷ 전체 시간</b> → 막대 너비(%). 남은 시간이 0 이하가 되면 '완료'로 바꾸고 차임과 알림을 한 번만 울립니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">완료 차임</span><span class="formulas__f"><b>Web Audio API OscillatorNode 사인파 880Hz · 1,108.73Hz · 1,318.51Hz</b>를 0.16초 간격으로 겹쳐 울립니다. 오디오 파일을 내려받지 않으므로 파일 0개입니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">스톱워치</span><span class="formulas__f"><b>경과 시간 = 멈춘 누적(baseMs) + (performance.now() − 시작 시각)</b> — 0.01초(10ms) 단위로 내림 표시하고, <code>requestAnimationFrame</code>으로 화면을 갱신합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">랩 구간 시간</span><span class="formulas__f"><b>구간 시간 = 이번 랩 누적 − 직전 랩 누적</b> · 2랩 이상이면 최소 구간을 '최빠', 최대 구간을 '최느림'으로 표시하고 평균 랩은 <b>전체 ÷ 랩 수</b>입니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">세계시계 · 시차</span><span class="formulas__f"><b>UTC 오프셋(분) = 도시 시각을 UTC로 되돌린 값 − 실제 UTC</b> · 시차 = 도시 오프셋 − 서울 오프셋(+540분). IANA 시간대 데이터라 서머타임 변경이 자동 반영됩니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">서머타임 판별</span><span class="formulas__f">그해 <b>1월 1일과 7월 1일의 오프셋</b>이 다르면 서머타임 시행 지역으로 보고, 지금 오프셋이 두 값 중 작은 값(표준시)보다 크면 <b>서머타임 적용 중</b>으로 표시합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">기준 시각 변환</span><span class="formulas__f"><b>오프셋(ms) = 입력한 서울 시각 − 지금</b> → 화면에 표시할 시각 = 지금 + 오프셋. 입력한 순간부터 초가 계속 흘러가고, '지금으로'를 누르면 오프셋을 0으로 되돌립니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">D-day 배지</span><span class="formulas__f"><b>날짜 차이 = 목표 날짜 − 서울 오늘 날짜(자정 기준)</b> · 양수면 <b>D−n</b>, 0이면 <b>D-DAY</b>, 음수면 <b>D+n</b>으로 표시합니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">목표 시각 카운트다운</span><span class="formulas__f"><b>남은 시간 = 목표 시각(서울) − 지금</b>을 일·시·분·초로 나눠 1초마다 갱신합니다. 시각을 비우면 목표 날짜 0시(서울)를 목표 시각으로 씁니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">공유 링크 #z=</span><span class="formulas__f"><b>JSON → UTF-8 → deflate-raw 압축 → Base64url</b> 문자열을 주소의 <code>#z=…</code>에 넣습니다. 압축을 지원하지 않는 브라우저는 UTF-8을 그대로 Base64url로 담는 <code>#u=…</code>를 씁니다.</span></li>
+    </ul>
+
+    <div class="rates" style="margin-top:26px">
+      <p class="fld__label">이 도구가 쓰는 브라우저 기능 (외부 전송 0건)</p>
+      <ul class="rates__list">
+        <li><span>시간대 데이터</span><b>브라우저 내장 IANA tz database (Intl.DateTimeFormat)</b></li>
+        <li><span>고해상도 시계</span><b>performance.now() — 0.01초(10ms) 단위 표시</b></li>
+        <li><span>완료 소리</span><b>Web Audio API 사인파 3음 (오디오 파일 0개)</b></li>
+        <li><span>완료 알림</span><b>Notification API (사용자가 허용한 경우에만)</b></li>
+        <li><span>전체화면</span><b>Fullscreen API (지원 브라우저에서만)</b></li>
+        <li><span>저장</span><b>localStorage — 이 브라우저에만, 서버 저장 없음</b></li>
+        <li><span>공유 압축</span><b>CompressionStream('deflate-raw') → Base64url #z=</b></li>
+        <li><span>확인 기준일</span><b>2026.12.26.</b></li>
+      </ul>
+      <p class="fld__hint">시차·서머타임·도시 오프셋은 브라우저가 가진 시간대 데이터에서 실시간으로 계산하므로, 국가가 서머타임 규칙을 바꾸면 브라우저 업데이트에 따라 자동으로 따라갑니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">위 탭에서 다섯 가지 도구를 오가며 씁니다. 상태는 탭을 옮겨도 유지됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>현재 시각 — 큰 글씨 전체화면 시계</h3>
+        <p>첫 화면의 <b>현재 시각</b> 탭은 서울(Asia/Seoul) 기준 초 단위 시계를 보여 줍니다. 표시 도시를 다른 도시로 바꾸면 그 도시 시각과 UTC 오프셋을 보여 주고, <b>12시간 / 24시간</b> 버튼으로 표기를 바꿉니다. <b>전체화면 (F)</b> 버튼이나 <kbd>F</kbd> 키를 누르면 시계가 화면 전체를 채우고 <kbd>Esc</kbd>로 빠져나옵니다. 오른쪽 위 <b>다크 모드</b>로 밤에도 눈부시지 않게 바꿀 수 있습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>다중 타이머 — 이름 붙여 여러 개 동시에</h3>
+        <p><b>다중 타이머</b> 탭에서 빠른 프리셋(1·3·5·10·15·30분·1시간)을 누르거나 이름·분·초를 넣어 <b>타이머 추가</b>를 누릅니다. 이름을 먼저 적고 프리셋을 누르면 그 이름으로 추가됩니다. 각 타이머의 <b>시작/일시정지 · +1분 · 리셋 · 삭제</b>를 따로 누를 수 있어 '라면 3분'과 '오븐 15분'을 동시에 돌릴 수 있습니다. 끝나면 차임이 울리고, <b>완료 알림 허용</b>을 누른 경우 브라우저 알림도 함께 뜹니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>스톱워치 — 0.01초와 랩타임 CSV</h3>
+        <p><b>스톱워치·랩</b> 탭에서 <b>시작</b>(<kbd>Space</kbd>)을 누르면 0.01초 단위로 시간이 흐릅니다. 구간을 잴 때마다 <b>랩 (L)</b> 버튼이나 <kbd>L</kbd> 키를 누르면 구간 시간·누적 시간이 표에 쌓이고, 2랩 이상이면 가장 빠른 랩과 가장 느린 랩을 표시합니다. <b>CSV 다운로드</b>로 랩타임을 저장하거나 <b>텍스트 복사</b>로 메모장에 붙여넣을 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="guide" style="margin-top:20px;border-color:var(--line-soft)">
+      <article>
+        <h3>STEP 04 — 세계시계와 D-day로 일정까지</h3>
+        <p><b>세계시계</b> 탭에는 서울·도쿄·베이징·싱가포르·방콕·두바이·런던·파리·뉴욕·로스앤젤레스·시드니 11개 도시가 기본으로 들어 있습니다. 위 <b>도시 추가</b>에서 24개 도시 중 남은 도시를 골라 넣거나 각 줄의 <b>삭제</b>로 뺍니다. <b>기준 시각 변환기</b>의 날짜·시각(서울 KST)을 바꾸면 그 순간을 기준으로 모든 도시 시각이 즉시 다시 계산되어 계속 흐르고, <b>지금으로</b>를 누르면 실제 현재 시각으로 돌아옵니다. 해외 미팅 시간을 잡거나 항공권 도착 시각을 확인할 때 씁니다.</p>
+        <p><b>D-day</b> 탭에서는 이름·목표 날짜(·시각)를 넣고 <b>D-day 추가</b>를 누르면 <b>D-n · D-DAY · D+n</b> 배지와 남은 시간이 실시간으로 표시됩니다. 목록의 <b>수정</b>으로 날짜·이름을 고치고 <b>삭제</b>로 뺍니다. D-day와 세계시계 목록·표시 설정은 주소의 <b>#z=…</b>에 자동으로 압축되어 담기므로, <b>링크 복사</b>를 눌러 그 주소를 보내면 같은 목록이 그대로 복원됩니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="std-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="std-h">기준표</h2>
+      <p class="sec__note">시계 없이 대조할 때 쓰는 표입니다. 도시 오프셋은 2026.12.26. 기준입니다.</p>
+    </div>
+
+    <p class="fld__label">① 빠른 타이머 프리셋 7종</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>프리셋</th><th class="num">시간</th><th>쓰기 좋은 예</th></tr></thead>
+        <tbody>
+          <tr><td>1분</td><td class="num">60초</td><td>스트레칭, 계란 반숙, 짧은 휴식</td></tr>
+          <tr><td>3분</td><td class="num">180초</td><td>커피 드립, 3분 라면, 환기</td></tr>
+          <tr><td>5분</td><td class="num">300초</td><td>환기, 짧은 낮잠, 회의 준비</td></tr>
+          <tr><td>10분</td><td class="num">600초</td><td>회의 정리, 글쓰기 스프린트</td></tr>
+          <tr><td>15분</td><td class="num">900초</td><td>오븐 예열, 낮잠, 반죽 휴지</td></tr>
+          <tr><td>30분</td><td class="num">1,800초</td><td>빵 굽기, 홈트, 빨래 삶기</td></tr>
+          <tr><td>1시간</td><td class="num">3,600초</td><td>장시간 요리, 모의고사, 회의 진행</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:22px">② 기본 세계시계 도시 11곳 — 2026년 12월 기준 오프셋</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>도시</th><th>IANA 시간대</th><th class="num">UTC 오프셋</th><th class="num">서울과 시차</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>서울</td><td>Asia/Seoul</td><td class="num">+9</td><td class="num">0</td><td>기준</td></tr>
+          <tr><td>도쿄</td><td>Asia/Tokyo</td><td class="num">+9</td><td class="num">0</td><td>—</td></tr>
+          <tr><td>베이징</td><td>Asia/Shanghai</td><td class="num">+8</td><td class="num">−1시간</td><td>—</td></tr>
+          <tr><td>싱가포르</td><td>Asia/Singapore</td><td class="num">+8</td><td class="num">−1시간</td><td>—</td></tr>
+          <tr><td>방콕</td><td>Asia/Bangkok</td><td class="num">+7</td><td class="num">−2시간</td><td>—</td></tr>
+          <tr><td>두바이</td><td>Asia/Dubai</td><td class="num">+4</td><td class="num">−5시간</td><td>—</td></tr>
+          <tr><td>런던</td><td>Europe/London</td><td class="num">+0</td><td class="num">−9시간</td><td>7월 서머타임 +1h</td></tr>
+          <tr><td>파리</td><td>Europe/Paris</td><td class="num">+1</td><td class="num">−8시간</td><td>7월 서머타임 +1h</td></tr>
+          <tr><td>뉴욕</td><td>America/New_York</td><td class="num">−5</td><td class="num">−14시간</td><td>7월 서머타임 +1h</td></tr>
+          <tr><td>로스앤젤레스</td><td>America/Los_Angeles</td><td class="num">−8</td><td class="num">−17시간</td><td>7월 서머타임 +1h</td></tr>
+          <tr><td>시드니</td><td>Australia/Sydney</td><td class="num">+11</td><td class="num">+2시간</td><td>12월 서머타임 적용 중</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">추가할 수 있는 도시는 모두 24곳입니다 — 베를린, 시카고, 호놀룰루, 오클랜드, 상파울루, 밴쿠버, 모스크바, 이스탄불, 하노이, 자카르타, 뭄바이, 카이로, 케이프타운. 서머타임 오프셋은 브라우저의 시간대 데이터로 계산하므로 화면에 표시되는 값이 항상 우선합니다.</p>
+
+    <p class="fld__label" style="margin-top:22px">③ 단축키</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>키</th><th>동작</th><th>조건</th></tr></thead>
+        <tbody>
+          <tr><td>Space</td><td>활성 타이머 또는 스톱워치 시작 · 일시정지</td><td>입력 칸에 커서가 없을 때. 스톱워치 탭은 스톱워치, 타이머 탭은 마지막으로 누른 타이머</td></tr>
+          <tr><td>L</td><td>랩 기록</td><td>스톱워치가 기록 중일 때</td></tr>
+          <tr><td>F</td><td>전체화면 시계 켜기 · 끄기</td><td>Fullscreen API를 지원하는 브라우저</td></tr>
+          <tr><td>R</td><td>리셋</td><td>스톱워치 탭은 스톱워치, 타이머 탭은 활성 타이머</td></tr>
+          <tr><td>Esc</td><td>전체화면 종료</td><td>전체화면 상태일 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:22px">④ D-day 배지 표기 규칙</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>상황</th><th>배지</th><th>남은 시간 표시</th></tr></thead>
+        <tbody>
+          <tr><td>목표일이 미래</td><td>D-n (오늘부터 목표일까지 날짜 차이)</td><td>남은 시간 n일 HH:MM:SS</td></tr>
+          <tr><td>목표일 당일</td><td>D-DAY</td><td>오늘 · 남은 시간 HH:MM:SS (목표 시각을 지나면 경과 시간)</td></tr>
+          <tr><td>목표일이 과거</td><td>D+n (지난 날짜 수)</td><td>지난 n일 · HH:MM:SS 경과</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">날짜 경계는 기기 시간대와 관계없이 서울(Asia/Seoul) 자정 기준으로 계산합니다. 시각을 함께 넣은 D-day는 목표 시각까지의 남은 시간을 초 단위로 보여 줍니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+    </div>
+    <ul class="limits">
+      <li>타이머 완료 소리와 알림은 <b>탭이 열려 있을 때</b> 울립니다. 브라우저 탭을 닫거나 기기를 꺼 두면 알림이 오지 않고, 다시 열면 종료 시각을 기준으로 남은 시간을 계산해 보여 줍니다.</li>
+      <li>브라우저 알림은 <b>완료 알림 허용</b> 버튼을 눌러 권한을 허용한 경우에만 뜹니다. 한 번 거부하면 주소 창의 사이트 설정에서 다시 허용으로 바꿔야 하고, 일부 모바일 브라우저(iOS Safari 등)는 알림 권한 요청을 지원하지 않거나 제한합니다.</li>
+      <li>Web Audio 차임은 사용자가 화면을 누른 뒤에만 소리가 나도록 브라우저가 막을 수 있습니다. 소리가 안 들리면 <b>소리 테스트</b>를 한 번 눌러 주세요.</li>
+      <li>전체화면(Fullscreen API)은 일부 모바일 브라우저에서 지원이 제한될 수 있습니다. 버튼이 동작하지 않으면 기기 화면 회전이나 브라우저 화면 확대를 대신 쓰세요.</li>
+      <li>세계시계의 시차·서머타임은 <b>브라우저 내장 IANA 시간대 데이터</b> 기준입니다. 국가가 서머타임 규칙을 바꾼 직후에는 브라우저를 업데이트해야 최신 규칙이 반영됩니다.</li>
+      <li>스톱워치 랩 기록은 페이지를 새로고침하거나 닫으면 사라집니다. 남기려면 <b>CSV 다운로드</b>나 <b>텍스트 복사</b>를 먼저 하세요. 반면 타이머·세계시계 도시·D-day 목록과 테마·12/24시간 설정은 localStorage에 저장되어 다시 열어도 유지됩니다.</li>
+      <li>localStorage는 <b>지금 쓰는 브라우저에만</b> 저장됩니다. 다른 기기나 브라우저에서는 보이지 않고, 시크릿 모드나 사이트 데이터 삭제 시 사라집니다.</li>
+      <li>공유 링크 <b>#z=</b>는 압축이지 암호화가 아닙니다. 링크를 아는 사람은 누구나 D-day 이름·날짜와 도시 목록을 읽을 수 있으니 민감한 일정은 넣지 마세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>탭을 백그라운드로 두거나 화면을 끄면 타이머·스톱워치에 오차가 생기나요?</summary>
+        <p class="faq__a">아닙니다. 타이머는 시작할 때 종료 시각(endAt)을 저장하고 남은 시간을 종료 시각 − 현재 시각으로 계산하며, 스톱워치는 performance.now()로 경과 시간을 계산하므로 브라우저가 백그라운드 탭의 갱신을 늦춰도 시간 자체는 어긋나지 않습니다. 다만 화면 갱신이 느려져 남은 시간 숫자가 몇 초씩 건너뛰어 보일 수 있고, 완료 소리와 알림은 탭이 열려 있을 때 울립니다.</p>
+      </details>
+      <details>
+        <summary>타이머가 끝나면 소리와 알림은 어떻게 알려 주나요?</summary>
+        <p class="faq__a">Web Audio API로 그 자리에서 합성한 3음 차임(사인파 880Hz·1,108.73Hz·1,318.51Hz)을 울리고, '완료 알림 허용' 버튼을 눌러 브라우저 알림 권한을 허용한 경우 시스템 알림도 띄웁니다. 오디오 파일은 내려받지 않으며, '완료 소리 내기' 체크를 끄면 소리 없이 화면 표시만 바뀝니다.</p>
+      </details>
+      <details>
+        <summary>브라우저 알림 권한은 어떻게 켜나요?</summary>
+        <p class="faq__a">타이머 탭의 '완료 알림 허용' 버튼을 누르면 브라우저의 알림 권한 요청 창이 뜨고, '허용'을 고르면 됩니다. 한 번 거부하면 주소 창의 사이트 설정에서 다시 허용으로 바꿔야 합니다. 일부 모바일 브라우저(iOS Safari 등)는 알림 권한 요청을 지원하지 않거나 제한하므로, 이때는 화면 표시와 차임 소리를 알림 대신 사용하세요.</p>
+      </details>
+      <details>
+        <summary>세계시계의 시차와 서머타임은 자동으로 반영되나요?</summary>
+        <p class="faq__a">네. 각 도시는 IANA 시간대 문자열을 기준으로 현재 시각과 UTC 오프셋을 계산하고, 1월과 7월의 오프셋을 비교해 서머타임 시행 여부와 적용 중 여부를 판별합니다. 예를 들어 2026년 12월에는 뉴욕이 UTC−5(EST), 런던 UTC+0(GMT), 시드니 UTC+11(서머타임 적용 중)로 표시됩니다.</p>
+      </details>
+      <details>
+        <summary>기준 시각 변환기는 어떻게 쓰나요?</summary>
+        <p class="faq__a">세계시계 탭에서 기준 날짜와 기준 시각(서울 KST)을 바꾸면 그 시각을 기준으로 모든 도시의 시각이 즉시 다시 계산되어 계속 흐릅니다. '지금으로'를 누르면 실제 현재 시각으로 되돌아갑니다. 해외 미팅 시간을 잡거나 항공권 도착 시각을 확인할 때 유용합니다.</p>
+      </details>
+      <details>
+        <summary>어떤 도시를 추가하거나 뺄 수 있나요?</summary>
+        <p class="faq__a">기본으로 서울·도쿄·베이징·싱가포르·방콕·두바이·런던·파리·뉴욕·로스앤젤레스·시드니 11개 도시가 들어 있고, 목록에 24개 도시 중 남은 도시를 선택해 추가하거나 각 줄의 삭제 버튼으로 뺄 수 있습니다. 도시 목록은 이 브라우저(localStorage)와 공유 링크(#z=)에 저장됩니다.</p>
+      </details>
+      <details>
+        <summary>D-day는 D-day와 D+day를 어떻게 나누나요?</summary>
+        <p class="faq__a">서울 날짜 기준으로 오늘과 목표 날짜의 자정 차이를 계산해, 목표일이 앞이면 D-남은일수, 당일이면 D-DAY, 지났으면 D+지난일수로 표시합니다. 시각을 함께 넣으면 그 시각까지 남은 시간을 일·시·분·초로 실시간 표시하고, 시각을 넣지 않으면 목표일 0시 기준으로 셉니다.</p>
+      </details>
+      <details>
+        <summary>D-day와 세계시계 목록을 다른 사람에게 보내려면 어떻게 하나요?</summary>
+        <p class="faq__a">D-day 목록·세계시계 도시 목록·12/24시간제·테마 설정은 자동으로 주소의 #z=…에 압축되어 담기고, '링크 복사' 버튼으로 그 주소를 복사해 보낼 수 있습니다. 타이머와 스톱워치 랩 기록은 링크에 담기지 않습니다.</p>
+      </details>
+      <details>
+        <summary>#z= 공유 링크에 개인정보가 들어가나요?</summary>
+        <p class="faq__a">링크에는 D-day 이름·날짜·시각, 도시 목록, 표시 설정만 들어가며 이름·전화번호를 넣는 칸은 없습니다. 다만 압축(Base64url)일 뿐 암호화는 아니므로, 링크를 아는 사람은 누구나 내용을 읽을 수 있습니다. 시험일·여행일처럼 알려도 괜찮은 일정만 넣으세요.</p>
+      </details>
+      <details>
+        <summary>포커스 타이머(37호)와 무엇이 다른가요?</summary>
+        <p class="faq__a">37호 포커스 타이머는 뽀모도로·딥워크 같은 집중 세션과 백색소음 믹서, 세션 로그가 중심입니다. 39호는 이름을 붙인 타이머를 여러 개 동시에 돌리는 다중 타이머, 0.01초 스톱워치와 랩타임 CSV, 도시별 세계시계와 기준 시각 변환, D-day와 목표 시각 카운트다운, 전체화면 시계에 초점을 맞췄습니다. 공부·작업 세션 기록은 37호, 요리·회의·시험·여행 일정은 39호가 편합니다.</p>
+      </details>
+      <details>
+        <summary>타이머를 동시에 몇 개까지 돌릴 수 있나요?</summary>
+        <p class="faq__a">최대 12개까지 등록할 수 있고, 각 타이머를 따로 시작·일시정지·리셋할 수 있어 3분 라면과 15분 오븐을 동시에 재는 식으로 쓸 수 있습니다. 타이머는 다시 열어도 유지되도록 localStorage에 저장되고, 실행 중에 페이지를 닫았다 다시 열면 종료 시각을 기준으로 남은 시간을 계산해 이어서 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>스톱워치 랩타임은 CSV로 내려받을 수 있나요?</summary>
+        <p class="faq__a">네. 랩을 하나 이상 기록하면 'CSV 다운로드' 버튼이 켜지고, 랩 번호·구간 시간(초)·누적 시간(초)·구간 시간·누적 시간 열로 UTF-8(BOM) CSV 파일을 내려받습니다. '텍스트 복사'로 같은 내용을 메모장·스프레드시트에 붙여넣을 수도 있고, 2랩 이상이면 가장 빠른 랩과 가장 느린 랩을 표시합니다.</p>
+      </details>
+      <details>
+        <summary>전체화면 시계는 어떻게 켜고 끄나요?</summary>
+        <p class="faq__a">시계 탭의 '전체화면' 버튼이나 F 키를 누르면 브라우저의 Fullscreen API로 큰 글씨 시계가 화면 전체를 채우고, Esc 키나 '전체화면 종료' 버튼으로 빠져나옵니다. Fullscreen API를 지원하지 않거나 제한하는 모바일 브라우저에서는 버튼이 동작하지 않을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>단축키는 어떤 것이 있나요?</summary>
+        <p class="faq__a">입력 칸에 커서가 없을 때 Space는 활성 타이머 또는 스톱워치의 시작·일시정지, L은 스톱워치 랩, F는 전체화면 시계, R은 스톱워치 또는 활성 타이머 리셋입니다. 스톱워치 탭에서는 Space가 항상 스톱워치를 조작하고, 타이머 탭에서는 마지막으로 누른 타이머를 조작합니다.</p>
+      </details>
+      <details>
+        <summary>입력한 타이머·D-day 정보는 서버로 전송되나요? 어디에 저장되나요?</summary>
+        <p class="faq__a">아니요. 모든 계산과 소리 합성은 지금 쓰는 브라우저 안에서만 이뤄지고 서버·DB·회원가입이 없습니다. 타이머·세계시계 도시·D-day 목록과 테마·12/24시간 설정은 이 브라우저의 localStorage에만 저장되므로 다른 기기에서는 보이지 않고, 시크릿 모드나 사이트 데이터를 지우면 함께 사라집니다. 공유하려면 #z= 링크를 쓰세요.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">문서·생활·판매</span> 집중 세션·날짜 계산·임시 메모·정산까지, 시간과 생활에 함께 쓰는 도구입니다. <a class="sec__more" href="/life-docs/">문서·생활·판매 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/37-focus-timer/">
+        <span class="row__no">37</span>
+        <span class="row__name">포커스 타이머 · 백색소음 &amp; 세션 로그</span>
+        <span class="row__desc">뽀모도로·딥워크·스톱워치, Web Audio 백색소음, 세션 기록</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/12-unit-date-calc/">
+        <span class="row__no">12</span>
+        <span class="row__name">평수↔㎡ · 퍼센트 · 만 나이 계산기</span>
+        <span class="row__desc">평↔㎡, 할인율·비율, 2026 공휴일 제외 영업일, 만 나이·D-day</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/35-url-notepad/">
+        <span class="row__no">35</span>
+        <span class="row__name">URL 임시 메모장 · 주소창 압축 저장</span>
+        <span class="row__desc">제목·본문을 압축해 주소창(#z=…)에 담는 서버 없는 메모장</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/36-split-bill-calc/">
+        <span class="row__no">36</span>
+        <span class="row__name">모임 더치페이 · 영수증 정산기</span>
+        <span class="row__desc">차수별 차등 분담·술 분리·최소 송금, 카톡 정산표</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

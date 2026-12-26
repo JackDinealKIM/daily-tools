@@ -1,7 +1,7 @@
 {
   "schema": "qt-partners-v1",
   "enabled": false,
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "Revenue extension point. While enabled is false nothing is rendered anywhere. When enabled, render only verified real partners, attach rel=\"sponsored nofollow\", and show a clear disclosure line.",
   "items": []
 }

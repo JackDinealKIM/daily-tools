@@ -6,7 +6,7 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 25 Dec 2026 14:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 14:00:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
     <item>
       <title>상황별 자가점검표 — 연말정산 D-7·부동산 계약·이직·서류 제출</title>
@@ -15,6 +15,14 @@
       <pubDate>Fri, 25 Dec 2026 15:30:00 +0900</pubDate>
       <description>연말정산 D-7, 부동산 전월세·매매 계약, 이직·퇴사 정산, 이미지·문서 제출 전 4개 탭 체크리스트. 체크 상태와 진행률을 브라우저(localStorage)에만 저장하고, 항목마다 관련 퀵툴즈 계산기로 바로 이동합니다.</description>
       <category>점검표</category>
+    </item>
+    <item>
+      <title>타이머 · 스톱워치 · 세계시계 · D-day 통합 도구 — 다중 타이머·랩타임 CSV·시차 변환</title>
+      <link>https://quicktool.kr/39-timer-clock-suite/</link>
+      <guid isPermaLink="true">https://quicktool.kr/39-timer-clock-suite/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:00:00 +0900</pubDate>
+      <description>이름을 붙인 다중 타이머(최대 12개·프리셋 7종·Web Audio 차임), 0.01초 스톱워치와 랩타임 CSV, 24개 도시 세계시계와 서울 기준 시각 변환기(서머타임 자동), D-day·목표 시각 카운트다운, 전체화면 시계까지 한 화면에. 공유 링크(#z=)와 단축키 Space·L·F·R, 100% 브라우저에서.</description>
+      <category>문서·생활·판매</category>
     </item>
     <item>
       <title>월세 vs 전세 총주거비 비교 시뮬레이터 — 2026 전세대출 이자·월세 세액공제 포함</title>
