@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 사다리타기 게임 — 무료 3D 사다리 추첨 도구 | 퀵툴즈</title>
+<meta name="description" content="참가자 2~16명의 이름과 결과를 넣고 3D 사다리로 한 명씩 또는 동시에 출발시켜 당첨·벌칙을 정합니다. 카메라 추적·당첨 컨페티·결과표 복사·CSV·#z= 공유, WebGL이 없으면 2D로 자동 전환. 설치 없이 브라우저에서만 동작합니다.">
+<meta name="keywords" content="사다리타기, 3D 사다리타기, 사다리타기 게임, 사다리 게임, 온라인 사다리타기, 사다리 뽑기, 제비뽑기, 추첨, 랜덤 추첨, 벌칙 정하기, 점심 내기, 팀 회식 벌칙, 경품 추첨, 당첨, 꽝, 모임 게임, 사다리타기 공유, 3D ladder game, ladder game, amidakuji">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/41-3d-ladder-game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="3D 사다리타기 게임 — 무료 3D 사다리 추첨 도구 | 퀵툴즈">
+<meta property="og:description" content="참가자 2~16명의 이름과 결과를 넣고 3D 사다리로 한 명씩 또는 동시에 출발시켜 당첨·벌칙을 정합니다. 카메라 추적·당첨 컨페티·결과표 복사·CSV·#z= 공유, WebGL이 없으면 2D로 자동 전환. 브라우저에서만 동작합니다.">
+<meta property="og:url" content="https://quicktool.kr/41-3d-ladder-game/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "3D 사다리타기 게임 — 사다리 추첨 도구",
+  "url": "https://quicktool.kr/41-3d-ladder-game/",
+  "description": "점심 내기·팀 회식 벌칙·경품 추첨 같은 상황에서 한 명의 당첨자를 가리는 무료 3D 사다리타기 게임입니다. 참가자 2~16명의 이름과 결과(당첨·벌칙·꽝·자유 입력)를 넣고, 프리셋(점심 내기 4명·팀 회식 벌칙 6명·경품 추첨 8명·커스텀), 한 줄씩 일괄 붙여넣기(줄바꿈·쉼표), 결과 순서 섞기, 사다리 다시 생성을 지원합니다. 위에서 아래로 내려가는 사다리의 이동 규칙을 그대로 계산해 출발지 N명과 도착지 N칸이 1:1로 대응하며, 교차하거나 연속으로 붙는 가로대는 만들지 않습니다. Three.js r128 WebGL로 그린 입체 레일·가로대 위를 구슬이 곡선으로 갈아타며 내려가고, WebGL을 지원하지 않거나 오류가 나면 2D Canvas로 자동 전환합니다. 카메라 전체 보기/참가자 추적(클로즈업) 전환, 드래그 회전·휠/핀치 확대, 한 명씩 출발·전체 동시 출발·결과 즉시 보기, 속도 1x·2x·3x, 결과표 복사와 CSV 다운로드, 당첨 시 컨페티와 Web Audio API 합성음(음소거 토글), JSON→UTF-8→deflate-raw→Base64url #z= 공유 링크, localStorage 자동 저장, 단축키 Space·R·M을 제공합니다. 입력값은 서버로 전송되지 않습니다.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "3D 사다리타기 · 추첨 게임",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox (3D는 WebGL·Three.js r128, 미지원 시 2D Canvas 자동 전환. 효과음은 Web Audio API, 공유 링크는 CompressionStream deflate-raw 지원 브라우저·미지원 시 #u= 폴백)",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "3D 사다리 씬 — Three.js r128 WebGL 입체 레일·가로대 위를 구슬이 내려가는 애니메이션, WebGL 미지원·오류 시 2D Canvas 자동 전환",
+    "참가자 2~16명 — 이름·결과 편집, 추가·삭제, 한 줄씩 일괄 붙여넣기(줄바꿈·쉼표), 프리셋 4종(점심 내기 4명·팀 회식 벌칙 6명·경품 추첨 8명·커스텀)",
+    "결과 순서 섞기 · 사다리 다시 생성 — 가로대 무작위 배치, 같은 행 교차 금지·윗행 연속 금지 규칙으로 N명→N칸 1:1 도착 보장",
+    "암호학적 난수 — crypto.getRandomValues로 가로대 배치 결정",
+    "카메라 모드 — 전체 보기 ↔ 선택 참가자 자동 추적(클로즈업) 토글, 드래그/터치 회전, 휠·핀치·버튼 확대 축소, 시점 초기화",
+    "실행 컨트롤 — 한 명씩 출발 · 전체 동시 출발 · 결과 즉시 보기(스킵) · 속도 1x/2x/3x · 일시정지",
+    "결과 요약표 — 도착한 참가자부터 결과와 도착 칸 공개, 결과 복사(카톡 공유용 텍스트), CSV 다운로드(UTF-8 BOM)",
+    "당첨 연출 — 당첨·특별 항목 도착 시 3D/캔버스 컨페티와 Web Audio API 합성 화음, 꽝은 낮은 2음, 음소거 토글(기본 켜짐·사용자 클릭 이후 재생)",
+    "상태 저장·공유 — JSON → UTF-8 → CompressionStream('deflate-raw') → Base64url #z=… 링크 복사, 미지원 시 #u=, localStorage 자동 저장(주소 해시 우선)",
+    "단축키 — Space 전체 출발·일시정지, R 사다리 다시 생성, M 음소거 토글",
+    "100% 브라우저 로컬 처리 — 서버·DB·회원가입 없음, 외부 CDN 없이 로컬 three.min.js·Pretendard 글꼴 사용"
+  ],
+  "dateModified": "2026-12-27",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "문서·생활·판매",
+      "item": "https://quicktool.kr/life-docs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "3D 사다리타기 게임",
+      "item": "https://quicktool.kr/41-3d-ladder-game/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "3D 사다리타기 게임은 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "위 프리셋(점심 내기 4명·팀 회식 벌칙 6명·경품 추첨 8명·커스텀)을 고르거나 '참가자·결과 편집'에서 이름과 결과를 바꿉니다. '전체 출발'을 누르면 모든 구슬이 위에서 아래로 내려가며 가로대를 만날 때마다 옆 레일로 갈아타고, 바닥에 닿으면 결과표에 결과와 도착 칸이 공개됩니다. 한 사람씩 보고 싶으면 '한 명씩 출발'이나 편집 행의 ▶ 버튼을, 애니메이션 없이 한 번에 보고 싶으면 '결과 즉시 보기'를 누르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "참가자를 몇 명까지 넣을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최소 2명, 최대 16명입니다. '+ 참가자 추가'로 한 명씩 늘리거나 줄일 수 있고, '일괄 붙여넣기'에 한 줄에 '이름, 결과' 또는 이름만 줄바꿈·쉼표로 이어 붙여 한 번에 넣을 수도 있습니다. 이름은 16자, 결과는 20자까지 들어가며, 인원이 바뀌면 사다리가 자동으로 다시 만들어집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사다리와 결과는 정말 무작위인가요? 공정한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가로대는 행마다 crypto.getRandomValues로 뽑은 암호학적 난수로 생성하며, 같은 행의 이웃한 가로대(교차)와 바로 윗행 같은 자리의 가로대(연속)를 막아 모든 참가자가 정확히 한 곳에 도착하는 1:1 구조를 유지합니다. 다만 사다리 구조상 칸마다 도착 확률이 수학적으로 완전히 같지는 않으므로, 결과 쪽이 더 중요하면 '결과 순서 섞기'로 결과 배치까지 무작위로 돌린 뒤 사다리를 다시 만드는 것이 가장 공정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'결과 순서 섞기'와 '사다리 다시'는 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'결과 순서 섞기'는 참가자 이름은 그대로 두고 아래쪽 결과 칸의 순서만 피셔-예이츠 방식으로 무작위로 섞습니다. '사다리 다시'(R 키)는 가로대 배치를 새로 뽑아 경로 자체를 바꿉니다. 두 버튼을 함께 쓰면 결과 배치와 사다리 모양이 모두 새로워집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'한 명씩 출발'과 '전체 출발'은 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전체 출발은 모든 참가자의 구슬을 동시에 떨어뜨려 한 번에 결과를 보여 줍니다. 한 명씩 출발은 아직 출발하지 않은 참가자 한 명만 출발시키고, 다시 누르면 다음 참가자가 출발합니다. 편집 행의 ▶ 버튼을 누르면 그 참가자만 바로 출발시키고, 카메라 모드가 '참가자 추적'이면 그 구슬을 자동으로 따라갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "카메라 추적(클로즈업)은 어떻게 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'전체 보기'는 모든 레일이 화면에 들어오도록 카메라 거리를 자동으로 맞춥니다. '참가자 추적'을 누르면 옆의 선택 상자에서 고른 참가자의 구슬을 카메라가 부드럽게 따라가며 가깝게 비춥니다. 화면을 드래그하면 좌우·상하로 회전하고, 휠이나 +·− 버튼, 모바일 핀치로 확대·축소하며, '시점 초기화'를 누르면 처음 각도와 배율로 돌아갑니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3D 화면이 보이지 않으면 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저가 WebGL을 지원하지 않거나 3D 초기화에 실패하면 같은 사다리를 2D Canvas로 자동 전환해 그립니다. 그래도 출발·결과·공유 기능은 똑같이 동작합니다. 화면 왼쪽 위 3D/2D 버튼으로 직접 바꿀 수도 있고, 2D에서는 드래그로 이동하고 휠·핀치로 확대·축소합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "당첨 컨페티와 소리는 어떻게 끄나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "오른쪽 위 '소리 켜짐' 버튼이나 M 키를 누르면 소리를 끄고 켤 수 있고, 컨페티와 소리는 결과가 '꽝'이 아닌 당첨·벌칙 같은 특별 항목에 도착했을 때만 터집니다. 브라우저는 사용자가 화면을 누르기 전에는 소리를 내지 못하므로, 출발 버튼을 누른 뒤부터 소리가 납니다. 모든 소리는 Web Audio API로 합성하며 오디오 파일은 내려받지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과를 카톡으로 공유하거나 파일로 저장하려면?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'결과 복사'를 누르면 '🎲 3D 사다리타기 결과' 머리말과 '1. 이름 → 결과' 목록이 클립보드에 복사되어 단톡방에 그대로 붙여넣을 수 있습니다. 'CSV 다운로드'는 순번·참가자·결과·도착 칸 열로 UTF-8(BOM) CSV 파일을 만들어 엑셀에서도 한글이 깨지지 않습니다. 두 버튼은 도착한 결과가 하나 이상 있을 때 켜집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "#z= 공유 링크에는 무엇이 담기나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "참가자 이름·결과, 가로대 배치, 사다리 행 수, 속도, 테마 설정이 담깁니다. JSON을 UTF-8로 바꿔 deflate-raw로 압축한 뒤 Base64url로 주소의 #z=…에 넣으며, 압축을 지원하지 않는 브라우저는 #u=…를 씁니다. 링크를 연 사람은 같은 사다리와 결과를 그대로 보게 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "공유 링크에 개인정보가 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "링크에는 참가자 이름·결과와 사다리 설정만 들어가며 이름·전화번호를 따로 요구하는 칸은 없습니다. 다만 압축일 뿐 암호화는 아니므로 링크를 아는 사람은 누구나 내용을 읽을 수 있습니다. 알려도 괜찮은 이름과 결과만 넣으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 내용은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "모든 계산·그리기·소리 합성은 지금 쓰는 브라우저 안에서만 이뤄지고 서버·DB·회원가입이 없습니다. 참가자·결과·사다리는 이 브라우저의 localStorage와 주소의 #z= 해시에 자동 저장되며, 주소에 해시가 있으면 해시를 먼저 읽습니다. 다른 기기에서는 보이지 않고 시크릿 모드나 사이트 데이터를 지우면 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단축키는 무엇이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "입력 칸에 커서가 없을 때 Space는 전체 출발·일시정지(다시 누르면 계속), R은 사다리 다시 만들기, M은 음소거 토글입니다. 결과 즉시 보기와 한 명씩 출발은 화면의 버튼으로 실행합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모바일에서도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 같은 페이지가 휴대폰 브라우저에서도 그대로 동작하며 화면을 손가락으로 끌어 회전(2D는 이동)하고 두 손가락으로 벌려 확대·축소합니다. 한 손으로는 '전체 출발'과 '결과 즉시 보기'가 가장 빠르고, 결과표와 공유 링크도 모바일 화면에 맞춰 표시됩니다."
+      }
+    }
+  ]
+}
+</script>
+<style>
+/* 41호 전용 — 3D 사다리타기 게임 */
+[hidden] { display: none !important; }
+:root[data-theme="dark"] {
+  --paper: #0B1220;
+  --surface: #111A2E;
+  --surface-2: #16213A;
+  --white: #0F1729;
+  --ink: #E6EDF7;
+  --ink-2: #C3D0E4;
+  --muted: #8FA1BC;
+  --faint: #64748B;
+  --line: #22304A;
+  --line-strong: #33466A;
+  --line-soft: #1B273E;
+  --accent: #7FA9FF;
+  --accent-hover: #A9C4FF;
+  --accent-soft: #16264A;
+  --ok: #4ADE80;
+  --warn: #F87171;
+}
+:root[data-theme="dark"] .bar { background: rgba(11, 18, 32, .94); }
+:root[data-theme="dark"] .btn { color: #081120; }
+:root[data-theme="dark"] .btn--ghost { color: var(--ink); }
+:root[data-theme="dark"] .seg button[aria-pressed="true"],
+:root[data-theme="dark"] .chip[aria-pressed="true"] { color: #081120; }
+:root[data-theme="dark"] ::selection { background: #1E3A8A; color: #FFFFFF; }
+:root[data-theme="dark"] .tipbox--warn { border-color: #7F1D1D; background: #2A1518; }
+
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+.tool-head .lede code, .formulas code, .guide code, .limits code, .faq__a code, .tbl code, .fld__hint code, .static-note code, .ld-panel__sub code {
+  font-family: var(--mono); font-size: .88em; padding: 1px 5px; border: 1px solid var(--line-soft);
+  background: var(--surface); border-radius: 3px; color: var(--ink-2); white-space: nowrap;
+}
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .fld__hint, .tbl--text td, .tbl--text th,
+.ld-panel__sub, .ld-stagebar, .ld-ctrl, .ld-bulk__row { word-break: keep-all; }
+kbd {
+  display: inline-block; min-width: 20px; padding: 1px 6px; margin: 0 1px; text-align: center;
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px;
+  background: var(--white); font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); line-height: 1.5;
+}
+
+/* 공유 배너 */
+.share-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+  padding: 12px clamp(18px, 2.4vw, 26px); border-bottom: 1px solid var(--line);
+  background: var(--accent-soft); font-size: 12.5px; line-height: 1.6; color: var(--ink-2);
+}
+.share-banner b { color: var(--ink); font-weight: 650; }
+
+/* 상단 프리셋 바 */
+.ld-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 12px clamp(16px, 2.2vw, 24px); border-bottom: 1px solid var(--line); background: var(--surface);
+}
+.ld-bar__presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.ld-bar__k { font-family: var(--mono); font-size: 10px; letter-spacing: .13em; color: var(--muted); text-transform: uppercase; margin-right: 4px; }
+.ld-bar__presets .chip { font-family: var(--sans); font-size: 12px; font-weight: 650; padding: 7px 12px; }
+.ld-bar__right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+
+/* 스테이지 컨트롤 바 */
+.ld-stagebar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 12px clamp(16px, 2.2vw, 24px); border-bottom: 1px solid var(--line-soft); background: var(--white);
+}
+.ld-stagebar__l, .ld-stagebar__r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-width: 0; }
+.ld-badge {
+  display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px;
+  border: 1px solid var(--line-strong); background: var(--surface); font-family: var(--mono);
+  font-size: 10.5px; letter-spacing: .04em; color: var(--ink-2); white-space: nowrap;
+}
+.ld-badge::before { content: ""; width: 6px; height: 6px; background: var(--ok); }
+.ld-badge--ghost::before { background: var(--faint); }
+.ld-badge[data-state="running"]::before { background: var(--accent); }
+.ld-badge[data-state="paused"]::before { background: #f59e0b; }
+.ld-badge[data-state="done"]::before { background: var(--ok); }
+.seg--sm button { padding: 5px 9px; font-size: 11.5px; }
+.sel--sm { width: auto; min-width: 108px; max-width: 168px; padding: 6px 28px 6px 9px; font-size: 12px; height: 30px; }
+.ld-zoom { display: inline-flex; gap: 4px; }
+.ld-zoom .mini { min-width: 30px; height: 30px; padding: 0 7px; font-family: var(--sans); font-size: 12px; }
+.mini { border: 1px solid var(--line-strong); background: var(--white); padding: 5px 9px; font-size: 11px; color: var(--ink-2); border-radius: 4px; cursor: pointer; font-family: var(--sans); }
+.mini:hover { border-color: var(--ink); color: var(--ink); }
+.mini:disabled { opacity: .4; cursor: not-allowed; }
+.mini--go { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+.mini--del:hover { border-color: var(--warn); color: var(--warn); }
+
+/* 3D/2D 무대 */
+.ld-stage {
+  position: relative; overflow: hidden; background: #0b1220;
+  height: clamp(380px, 58vh, 580px); touch-action: none; cursor: grab;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ld-stage.is-dragging { cursor: grabbing; }
+.ld-canvas, .ld-fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ld-canvas { z-index: 1; }
+.ld-fx { z-index: 3; pointer-events: none; }
+.ld-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.ld-lb {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 4px;
+  max-width: 92px; padding: 2px 7px; border: 1px solid rgba(148, 163, 184, .46); border-radius: 4px;
+  background: rgba(11, 18, 32, .82); color: #e8eefb; font-size: 11.5px; font-weight: 650; line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; will-change: transform;
+}
+.ld-lb > span { overflow: hidden; text-overflow: ellipsis; }
+.ld-lb__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.ld-lb--top.is-done { opacity: .5; }
+.ld-lb--bot { color: #fde68a; border-color: rgba(251, 191, 36, .42); font-weight: 600; }
+.ld-lb--bot.is-hit { background: #f59e0b; border-color: #fde68a; color: #0b1220; }
+.ld-lb--bot.is-hit.is-special { background: #fbbf24; box-shadow: 0 0 0 2px rgba(251, 191, 36, .35); }
+.ld-stage__hint {
+  position: absolute; right: 10px; bottom: 8px; z-index: 4; pointer-events: none;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: rgba(203, 213, 225, .8);
+  background: rgba(11, 18, 32, .55); padding: 2px 7px; border-radius: 3px;
+}
+.ld-stage__note {
+  margin: 0; padding: 9px clamp(16px, 2.2vw, 24px); border-bottom: 1px solid var(--line-soft);
+  background: var(--accent-soft); font-size: 12px; line-height: 1.6; color: var(--ink-2);
+}
+
+/* 실행 컨트롤 */
+.ld-ctrl { padding: 14px clamp(16px, 2.2vw, 24px); border-bottom: 1px solid var(--line-soft); background: var(--surface); }
+.ld-ctrl__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ld-ctrl__row + .ld-ctrl__row { margin-top: 10px; }
+.ld-ctrl__row .btn { white-space: nowrap; }
+.ld-ctrl__row--sub { gap: 8px 12px; }
+.ld-k { font-family: var(--mono); font-size: 10px; letter-spacing: .13em; color: var(--muted); text-transform: uppercase; }
+.ld-k--status { margin-left: auto; font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+#btn-all { min-width: 148px; text-align: center; }
+#btn-all[data-state="running"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* 편집 · 결과 패널 */
+.ld-panel { padding: clamp(16px, 2.2vw, 24px); border-bottom: 1px solid var(--line-soft); min-width: 0; }
+.ld-panel__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.ld-panel__head > b { font-size: 14px; font-weight: 700; letter-spacing: -.01em; }
+.ld-panel__sub { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.ld-panel__sub b { font-family: var(--mono); color: var(--ink-2); }
+.ld-panel__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.ld-plist { display: grid; gap: 6px; }
+.ld-prow {
+  display: grid; grid-template-columns: 24px 10px minmax(0, 1fr) 16px minmax(0, 1fr) 34px 30px;
+  gap: 6px; align-items: center;
+}
+.ld-prow__no { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.ld-prow .ld-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ld-prow .ipt { padding: 7px 9px; font-size: 13px; min-width: 0; }
+.ld-prow__name { font-weight: 650; }
+.ld-prow__arrow { font-family: var(--mono); font-size: 11px; color: var(--faint); text-align: center; }
+.ld-prow .mini { height: 31px; padding: 0 6px; }
+.ld-prow__run { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+.ld-prow__run:hover { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+.ld-bulk { margin-top: 12px; border: 1px solid var(--line-soft); background: var(--white); }
+.ld-bulk summary {
+  cursor: pointer; list-style: none; padding: 10px 12px; font-size: 12.5px; font-weight: 650; color: var(--ink-2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ld-bulk summary::-webkit-details-marker { display: none; }
+.ld-bulk summary::after { content: "+"; font-family: var(--mono); color: var(--muted); }
+.ld-bulk[open] summary::after { content: "−"; }
+.ld-bulk textarea.ipt { min-height: 104px; border: 0; border-top: 1px solid var(--line-soft); font-size: 13px; }
+.ld-bulk__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-top: 1px solid var(--line-soft); }
+.ld-bulk__row .fld__hint { margin-top: 0; flex: 1 1 220px; min-width: 0; }
+
+/* 결과표 */
+.ld-tbl th:nth-child(2), .ld-tbl td:nth-child(2) { text-align: left; }
+.ld-tbl td { white-space: normal; word-break: keep-all; }
+.ld-tbl .ld-name { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.ld-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.ld-tbl td.ld-res { font-family: var(--sans); font-weight: 600; color: var(--muted); }
+.ld-tbl tr.is-done td.ld-res { color: var(--ink); }
+.ld-tbl tr.is-special td.ld-res { color: var(--accent); font-weight: 700; }
+.ld-tbl tr.is-special td { background: var(--accent-soft); }
+.ld-tbl td.ld-dest { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ld-tbl tr.is-done td.ld-dest { color: var(--ink-2); }
+
+/* 공유 */
+.ld-share .sb-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.sb-link__url {
+  flex: 1 1 240px; min-width: 0; padding: 9px 11px; border: 1px solid var(--line-strong);
+  background: var(--white); font-family: var(--mono); font-size: 11px; color: var(--ink-2); border-radius: var(--r-sm);
+  text-overflow: ellipsis;
+}
+.sb-link__url:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.sb-row .btn { flex: none; }
+.ld-toast { min-height: 18px; margin: 0; padding: 8px clamp(16px, 2.2vw, 24px) 12px; font-size: 12px; line-height: 1.55; color: var(--accent); word-break: keep-all; }
+.ld-toast:empty { padding-top: 0; min-height: 0; }
+
+/* 본문 표 · 박스 */
+.tbl--text th, .tbl--text td { white-space: normal; word-break: keep-all; vertical-align: top; text-align: left; }
+.tbl--text td:first-child, .tbl--text th:first-child { font-weight: 650; }
+.tbl--text td.num, .tbl--text th.num { text-align: right; white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.limits li { font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.tipbox { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); background: var(--white); border-radius: var(--r-sm); }
+.tipbox > b { display: block; font-size: 12px; letter-spacing: .01em; margin-bottom: 6px; color: var(--ink); }
+.tipbox--warn { border-color: #FECDCA; background: #FEF3F2; }
+.tipbox--warn > b { color: var(--warn); }
+
+@media (max-width: 900px) {
+  .ld-bar__right { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .ld-stage { height: clamp(340px, 60vh, 520px); }
+  .ld-stage__hint { display: none; }
+  .ld-bar__right { width: 100%; }
+  .ld-bar__right .btn { flex: 1 1 auto; }
+  .ld-stagebar__l, .ld-stagebar__r { width: 100%; }
+  .sel--sm { flex: 1 1 110px; max-width: none; }
+  .ld-panel__acts { margin-left: 0; width: 100%; }
+  .ld-panel__acts .btn { flex: 1 1 auto; }
+  .ld-prow { grid-template-columns: 20px 8px minmax(0, 1fr) 12px minmax(0, 1fr) 30px 26px; gap: 5px; }
+  .ld-prow .ipt { padding: 7px 7px; font-size: 12.5px; }
+  .ld-lb { max-width: 72px; font-size: 10.5px; padding: 1px 5px; }
+  .ld-k--status { margin-left: 0; flex: 1 1 100%; }
+  #btn-all { flex: 1 1 100%; }
+  .ld-ctrl__row .btn { flex: 1 1 auto; }
+}
+@media (max-width: 400px) {
+  .ld-prow { grid-template-columns: 18px 8px minmax(0, 1fr) 10px minmax(0, 1fr) 28px 24px; gap: 4px; }
+  .ld-lb { max-width: 62px; font-size: 10px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 41종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/">이미지·PDF</a>
+    <a href="/life-docs/" aria-current="true">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../life-docs/">문서·생활·판매</a><span>/</span>
+      <span>41 3D 사다리타기 게임</span>
+    </nav>
+    <h1 class="h1">사다리를 <em>3D</em>로 내려가는<br>한 명의 당첨자를 가립니다.</h1>
+    <p class="lede">점심 내기, 팀 회식 벌칙, 경품 추첨처럼 <strong>누가 걸릴지 정해야 할 때</strong> 쓰는 3D 사다리타기 게임입니다. 참가자 2~16명의 이름과 결과를 넣고 사다리를 만들면, 입체 레일을 따라 <strong>구슬이 굴러 내려가며</strong> 가로대마다 옆 레일로 갈아탑니다. 한 명씩 출발시키거나 전원을 동시에 출발시키고, <strong>카메라 추적</strong>으로 한 사람의 구슬을 클로즈업해 따라가며, 당첨 순간에는 <strong>컨페티와 소리</strong>가 터집니다. 결과는 표로 복사하거나 CSV로 내려받고, <strong>#z=…</strong> 링크 하나로 같은 사다리를 친구에게 건넵니다. 입력한 이름과 결과는 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>참가자 이름·결과·사다리 배치는 이 브라우저(localStorage)와 주소의 #z= 링크에만 담기며 외부로 전송되지 않습니다.</b> 회원가입·서버 저장이 없습니다.</span></p>
+    <p class="static-note" style="margin-top:10px"><span><b>3D 렌더링</b>은 사이트에 함께 배포한 Three.js r128(WebGL)을 쓰고, WebGL을 지원하지 않거나 오류가 나면 <b>2D Canvas</b>로 자동 전환합니다. <b>난수</b>는 브라우저 암호학 난수(<code>crypto.getRandomValues</code>), <b>효과음</b>은 Web Audio API로 그 자리에서 합성합니다(오디오 파일 0개). 2026.12.27. 기준으로 확인했습니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="문서·생활·판매 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:5">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">문서·생활 허브</span>
+      <span class="funnel__links"><a href="/life-docs/">문서·생활·판매 13종</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">서류·문서 만들기</span>
+      <span class="funnel__links"><a href="/09-char-counter/">09 글자수·바이트</a>
+        <a href="/10-korean-amount/">10 한글 금액</a>
+        <a href="/11-stamp-maker/">11 전자도장·서명</a>
+        <a href="/15-text-diff-cleaner/">15 텍스트 비교</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">생활·판매 도구</span>
+      <span class="funnel__links"><a href="/04-qr-generator/">04 QR코드</a>
+        <a href="/12-unit-date-calc/">12 평수·날짜</a>
+        <a href="/17-margin-calculator/">17 마진율</a>
+        <a href="/36-split-bill-calc/">36 더치페이</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">기록·공유 도구</span>
+      <span class="funnel__links"><a href="/35-url-notepad/">35 URL 메모장</a>
+        <a href="/37-focus-timer/">37 포커스 타이머</a>
+        <a href="/39-timer-clock-suite/">39 타이머·세계시계</a>
+        <a href="/40-3d-classroom-attendance/">40 3D 교실 출석</a>
+        <a href="/41-3d-ladder-game/" aria-current="page">41 3D 사다리타기</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">05</span>
+      <span class="funnel__t">제출 전 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=docs">제출 전 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
+
+  <section class="wrap" id="tool" aria-label="3D 사다리타기 게임">
+    <div class="workspace" id="app">
+      <div class="ws__head">
+        <span class="ws__title">3D LADDER GAME · 41</span>
+        <span class="ws__hint">참가자 2~16명 · 한 명씩/전체 출발 · <kbd>Space</kbd> 출발·일시정지 · <kbd>R</kbd> 사다리 다시 · <kbd>M</kbd> 음소거</span>
+      </div>
+
+      <div class="share-banner" id="share-banner" hidden><span><b>공유 링크의 참가자·사다리 배치</b>를 불러왔습니다. 출발시키면 같은 결과가 나옵니다.</span></div>
+
+      <div class="ld-bar">
+        <div class="ld-bar__presets" id="preset-chips" role="group" aria-label="프리셋">
+          <span class="ld-bar__k">프리셋</span>
+          <button type="button" class="chip" data-preset="lunch" aria-pressed="true">점심 내기 4명</button>
+          <button type="button" class="chip" data-preset="team" aria-pressed="false">팀 회식 벌칙 6명</button>
+          <button type="button" class="chip" data-preset="prize" aria-pressed="false">경품 추첨 8명</button>
+          <button type="button" class="chip" data-preset="custom" aria-pressed="false">커스텀</button>
+        </div>
+        <div class="ld-bar__right">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-edit" aria-expanded="true" aria-controls="editor">참가자·결과 편집</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-mute" aria-pressed="false">소리 켜짐</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-theme" aria-pressed="false">다크 모드</button>
+        </div>
+      </div>
+
+      <div class="ld-stagebar">
+        <div class="ld-stagebar__l">
+          <span class="ld-badge" id="render-mode">3D · WebGL</span>
+          <div class="seg seg--sm" id="view-seg" role="group" aria-label="렌더링 방식">
+            <button type="button" data-view="3d" aria-pressed="true">3D</button>
+            <button type="button" data-view="2d" aria-pressed="false">2D</button>
+          </div>
+          <span class="ld-badge ld-badge--ghost" id="run-badge" data-state="idle">출발 전</span>
+        </div>
+        <div class="ld-stagebar__r">
+          <div class="seg seg--sm" id="cam-seg" role="group" aria-label="카메라 모드">
+            <button type="button" data-cam="overview" aria-pressed="true">전체 보기</button>
+            <button type="button" data-cam="follow" aria-pressed="false">참가자 추적</button>
+          </div>
+          <select class="sel sel--sm" id="cam-follow" aria-label="추적할 참가자"></select>
+          <div class="ld-zoom">
+            <button type="button" class="mini" id="btn-zoom-out" aria-label="축소">−</button>
+            <button type="button" class="mini" id="btn-zoom-in" aria-label="확대">+</button>
+            <button type="button" class="mini" id="btn-cam-reset">시점 초기화</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ld-stage" id="stage">
+        <canvas class="ld-canvas" id="gl" aria-label="3D 사다리타기 화면" role="img"></canvas>
+        <canvas class="ld-canvas" id="cv2d" aria-label="2D 사다리타기 화면" role="img" hidden></canvas>
+        <div class="ld-labels" id="labels" aria-hidden="true"></div>
+        <canvas class="ld-fx" id="fx" aria-hidden="true"></canvas>
+        <div class="ld-stage__hint" aria-hidden="true">드래그 회전 · 휠·핀치 확대</div>
+      </div>
+      <p class="ld-stage__note" id="stage-note" hidden></p>
+
+      <div class="ld-ctrl">
+        <div class="ld-ctrl__row">
+          <button type="button" class="btn" id="btn-all" data-state="idle">전체 출발 (Space)</button>
+          <button type="button" class="btn btn--ghost" id="btn-one">한 명씩 출발</button>
+          <button type="button" class="btn btn--ghost" id="btn-skip">결과 즉시 보기</button>
+          <button type="button" class="btn btn--ghost" id="btn-regen">사다리 다시 (R)</button>
+        </div>
+        <div class="ld-ctrl__row ld-ctrl__row--sub">
+          <span class="ld-k" id="speed-k">속도</span>
+          <div class="seg" id="speed-seg" role="group" aria-labelledby="speed-k">
+            <button type="button" data-speed="1" aria-pressed="true">1x</button>
+            <button type="button" data-speed="2" aria-pressed="false">2x</button>
+            <button type="button" data-speed="3" aria-pressed="false">3x</button>
+          </div>
+          <span class="ld-k--status" id="run-status" role="status" aria-live="polite">아직 출발하지 않았습니다.</span>
+        </div>
+      </div>
+
+      <section class="ld-panel" id="editor" aria-label="참가자·결과 편집">
+        <div class="ld-panel__head">
+          <b>참가자 · 결과</b>
+          <span class="ld-panel__sub"><b id="pcount">4</b>명 · 최대 16명 · 이름은 위쪽 레일, 결과는 아래쪽 칸에 놓입니다</span>
+          <div class="ld-panel__acts">
+            <button type="button" class="mini mini--go" id="btn-add">+ 참가자 추가</button>
+            <button type="button" class="mini" id="btn-shuffle">결과 순서 섞기</button>
+          </div>
+        </div>
+        <div class="ld-plist" id="plist"></div>
+        <details class="ld-bulk">
+          <summary>일괄 붙여넣기 (줄바꿈 · 쉼표)</summary>
+          <textarea class="ipt" id="bulk-text" rows="4" aria-label="참가자·결과 일괄 붙여넣기" placeholder="민수, 한턱쏘기&#10;지영, 꽝&#10;도윤, 꽝&#10;서아, 꽝"></textarea>
+          <div class="ld-bulk__row">
+            <button type="button" class="btn btn--sm" id="btn-bulk-apply">명단 적용</button>
+            <span class="fld__hint">한 줄에 <code>이름, 결과</code> 또는 <code>이름</code>만 쉼표·줄바꿈으로 이어 붙이세요. 결과가 없는 이름은 기존 결과를 유지하고, 없으면 '결과 n'으로 채웁니다.</span>
+          </div>
+        </details>
+      </section>
+
+      <section class="ld-panel" id="result" aria-label="결과 요약">
+        <div class="ld-panel__head">
+          <b>결과 요약</b>
+          <span class="ld-panel__sub" id="res-status">도착한 참가자부터 결과가 공개됩니다.</span>
+          <div class="ld-panel__acts">
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-res" disabled>결과 복사</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-csv" disabled>CSV 다운로드</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl ld-tbl" id="res-tbl">
+            <thead><tr><th>순번</th><th>참가자</th><th>결과</th><th>도착 칸</th></tr></thead>
+            <tbody id="res-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ld-panel ld-share" aria-label="공유 링크">
+        <p class="fld__label" style="margin-bottom:7px">공유 링크 — 같은 사다리·참가자·결과를 그대로 전달</p>
+        <div class="sb-row">
+          <input class="sb-link__url" id="share-url" type="text" readonly aria-label="공유 링크">
+          <button type="button" class="btn btn--sm" id="btn-copy-link">링크 복사</button>
+        </div>
+        <p class="fld__hint" id="share-meta">참가자·결과·사다리 배치를 JSON → UTF-8 → deflate-raw → Base64url로 압축해 주소의 #z=…에 담습니다.</p>
+      </section>
+
+      <p class="ld-toast" id="ld-toast" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">동작 원리</h2>
+      <p class="sec__note">사다리 생성부터 구슬 이동·카메라·공유 링크까지 실제로 계산하는 방식을 그대로 적었습니다.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">레일과 가로대</span><span class="formulas__f">세로 <b>레일 N개</b>(위→아래)와, 이웃한 두 레일을 잇는 <b>가로대</b>로 사다리를 만듭니다. 가로대 행 수는 참가자 수에 따라 <b>8~24행</b>(2.2×인원+4, 반올림)이고 세로 간격은 <b>전체 높이 ÷ (행 수+1)</b>입니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">이동 규칙</span><span class="formulas__f">구슬은 맨 위 자기 레일에서 출발해 <b>한 행씩 아래로</b> 내려가며, 그 행에 내 레일과 왼쪽·오른쪽 이웃 레일을 잇는 가로대가 있으면 <b>그 가로대로 갈아타고</b>, 없으면 그대로 내려갑니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">1:1 도착 (전단사)</span><span class="formulas__f">위 규칙을 N명 모두에 적용하면 도착지 N칸이 <b>중복·누락 없이 한 번씩</b> 채워집니다. 가로대는 두 레일을 맞바꾸는 역할만 하므로 어떤 배치에서도 1:1 대응이 깨지지 않습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">가로대 규칙</span><span class="formulas__f"><b>같은 행에 이웃한 가로대 금지</b>(교차 방지) · <b>바로 윗행과 같은 자리의 가로대 금지</b>(연속 방지). 이 두 규칙으로 선이 겹치거나 같은 곳을 왕복하는 모양이 나오지 않습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">난수 생성</span><span class="formulas__f">행마다 왼쪽 칸부터 <b>crypto.getRandomValues</b>의 난수(0~99)를 뽑아 <b>56 미만</b>이면 가로대를 놓고 오른쪽으로 두 칸 건너뜁니다. 모든 레일이 최소 한 번은 가로대에 연결되도록 보정하고, 참가자가 제자리에 남는 배치(항등 순열)는 다시 뽑습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">구슬 경로 보간</span><span class="formulas__f">경로를 <b>세로 구간과 가로 구간</b>으로 나눠 길이를 누적하고, 진행률 <b>u</b>에 해당하는 위치를 찾아 보간합니다. 가로 구간은 <b>부드러운 곡선(스무스스텝)</b>과 살짝 솟는 호(사인)로 그려 가로대를 넘어가는 모습을 만듭니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">속도 1x · 2x · 3x</span><span class="formulas__f">기본 소요 시간 <b>4.2초(1x)</b>에 배율을 곱해 나눕니다(<b>u += dt × 배율 ÷ 4.2</b>). 화면 갱신 간격(dt)은 최대 0.06초로 제한해 탭이 잠깐 멈춰도 구슬이 튀지 않습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">카메라 · 전체 보기</span><span class="formulas__f">화각 40° 기준으로 높이 <b>(높이÷2) ÷ tan(20°)</b>와 너비 <b>(너비÷2) ÷ (tan(20°) × 화면비)</b> 중 큰 거리를 골라 ×1.06을 더해, 모든 레일과 위·아래 이름표가 화면에 들어오게 맞춥니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">카메라 · 참가자 추적</span><span class="formulas__f">선택한 참가자의 구슬 좌표를 목표로 삼아 <b>지수 감쇠 보간</b>으로 부드럽게 따라가고, 거리는 전체 보기의 약 <b>46%</b>로 줄여 클로즈업합니다. 드래그는 좌우 <b>θ(방위각)</b>·상하 <b>φ(고도각)</b>를 바꾸고, 휠·핀치·버튼은 배율(0.45~2.0배)을 바꿉니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">당첨 판정</span><span class="formulas__f">결과 글자에 <b>'꽝'이 없으면 당첨·특별</b>로 보고 컨페티(약 90개 입자)와 <b>4음 화음(523.25→659.25→783.99→1046.5Hz)</b>을, '꽝'이면 낮은 2음(392→329.63Hz)을 Web Audio API로 합성해 울립니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">공유 링크 #z=</span><span class="formulas__f">참가자·결과·가로대·속도 설정을 <b>JSON → UTF-8 → deflate-raw 압축 → Base64url</b>로 주소의 <code>#z=…</code>에 담습니다. 압축을 지원하지 않는 브라우저는 UTF-8을 그대로 담는 <code>#u=…</code>를 쓰고, 주소에 해시가 있으면 localStorage보다 <b>해시를 먼저</b> 읽습니다.</span></li>
+      <li class="formulas__row"><span class="formulas__k">WebGL 폴백</span><span class="formulas__f">WebGL2·WebGL 컨텍스트와 Three.js 로드 여부를 먼저 확인해, 실패·초기화 오류·<b>컨텍스트 손실(webglcontextlost)</b> 시 같은 사다리를 <b>2D Canvas</b>로 자동 전환합니다. 2D에서도 출발·결과·공유 기능은 똑같이 동작합니다.</span></li>
+    </ul>
+
+    <div class="rates" style="margin-top:26px">
+      <p class="fld__label">이 도구가 쓰는 브라우저 기능 (외부 전송 0건)</p>
+      <ul class="rates__list">
+        <li><span>3D 렌더링</span><b>Three.js r128 (WebGL) — 사이트에 함께 배포, 외부 CDN 0</b></li>
+        <li><span>2D 폴백</span><b>Canvas 2D API — WebGL 미지원·오류 시 자동 전환</b></li>
+        <li><span>난수</span><b>crypto.getRandomValues (암호학적 난수)</b></li>
+        <li><span>효과음</span><b>Web Audio API 합성 (오디오 파일 0개)</b></li>
+        <li><span>컨페티</span><b>Canvas 2D 파티클 — 당첨·특별 결과에만</b></li>
+        <li><span>저장</span><b>localStorage — 이 브라우저에만, 서버 저장 없음</b></li>
+        <li><span>공유 압축</span><b>CompressionStream('deflate-raw') → Base64url #z=</b></li>
+        <li><span>확인 기준일</span><b>2026.12.27.</b></li>
+      </ul>
+      <p class="fld__hint">입력한 이름·결과는 브라우저 밖으로 나가지 않습니다. 3D 라이브러리(three.min.js)와 글꼴(Pretendard)도 사이트에서 함께 내려받아 쓰므로 외부 요청이 0건입니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">위 화면에서 프리셋 고르기 → 출발 → 결과 공유 순서로 쓰면 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>프리셋 고르고 참가자·결과 편집</h3>
+        <p>맨 위 <b>프리셋</b>에서 <b>점심 내기 4명 · 팀 회식 벌칙 6명 · 경품 추첨 8명 · 커스텀</b> 중 하나를 누르면 이름과 결과가 바로 채워집니다. '참가자·결과 편집' 표에서 각 행의 이름(위쪽 레일)과 결과(아래쪽 칸)를 고치고, <b>+ 참가자 추가</b>로 최대 16명까지 늘리거나 ✕로 뺍니다. 명단이 길면 <b>일괄 붙여넣기</b>를 펼쳐 한 줄에 <code>이름, 결과</code>씩 넣고 <b>명단 적용</b>을 누르세요. <b>결과 순서 섞기</b>는 이름은 그대로 두고 결과 칸의 순서만 무작위로 바꿉니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>사다리 만들고 출발</h3>
+        <p><b>사다리 다시 (R)</b>를 누르면 가로대 배치가 새로 만들어집니다. <b>전체 출발 (Space)</b>은 모든 구슬을 동시에 떨어뜨리고, <b>한 명씩 출발</b>은 아직 출발하지 않은 다음 참가자 한 명만 출발시킵니다(편집 행의 <b>▶</b>는 그 참가자만 출발). 애니메이션을 건너뛰려면 <b>결과 즉시 보기</b>를 누르세요. <b>속도 1x · 2x · 3x</b>로 구슬이 내려가는 빠르기를 바꾸고, 출발 중에는 <kbd>Space</kbd>로 일시정지·계속할 수 있습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>카메라로 따라가고 결과 확인</h3>
+        <p>화면 위 <b>전체 보기</b>는 모든 레일이 들어오도록 자동으로 거리를 맞추고, <b>참가자 추적</b>은 옆 선택 상자에서 고른 참가자의 구슬을 클로즈업해 따라갑니다. 무대를 <b>드래그</b>하면 회전(2D는 이동), <b>휠·핀치·+ −</b>로 확대·축소, <b>시점 초기화</b>로 처음 각도로 돌아갑니다. 도착하면 결과표에 결과와 도착 칸이 열리고, <b>결과 복사</b>로 카톡에 붙여넣을 텍스트를, <b>CSV 다운로드</b>로 파일을 받습니다.</p>
+      </div>
+    </div>
+    <div class="guide" style="margin-top:20px;border-color:var(--line-soft)">
+      <article>
+        <h3>STEP 04 — 같은 사다리를 링크로 건네기 (#z= 공유)</h3>
+        <p>참가자·결과·가로대 배치는 바뀔 때마다 주소의 <b>#z=…</b>에 자동으로 압축되어 담기고, 아래 <b>공유 링크</b> 칸에 표시됩니다. <b>링크 복사</b>를 눌러 그 주소를 단톡방에 보내면, 받은 사람은 같은 참가자와 같은 사다리를 그대로 열어 볼 수 있습니다. 링크에는 압축된 설정만 들어가며 서버에는 아무것도 저장되지 않습니다.</p>
+        <p>소리는 오른쪽 위 <b>소리 켜짐</b> 버튼이나 <kbd>M</kbd> 키로 끄고 켤며, 화면 색은 <b>다크 모드</b> 버튼으로 바꿉니다. 입력 칸에 커서가 없을 때 <kbd>Space</kbd> 전체 출발·일시정지, <kbd>R</kbd> 사다리 다시, <kbd>M</kbd> 음소거가 동작합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="std-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="std-h">기준표</h2>
+      <p class="sec__note">처음 쓰는 분이 바로 고를 수 있게 프리셋·조작·카메라·사다리 규칙을 표로 정리했습니다.</p>
+    </div>
+
+    <p class="fld__label">① 프리셋 4종</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>프리셋</th><th class="num">참가자</th><th>기본 결과 구성</th><th>쓰기 좋은 상황</th></tr></thead>
+        <tbody>
+          <tr><td>점심 내기 4명</td><td class="num">4명</td><td>한턱쏘기 1 · 꽝 3</td><td>동료·친구끼리 오늘 점심 누가 쏠지 정할 때</td></tr>
+          <tr><td>팀 회식 벌칙 6명</td><td class="num">6명</td><td>노래 1곡 · 원샷 · 안주 사기 · 꽝 3</td><td>회식·모임에서 가벼운 벌칙 순서를 정할 때</td></tr>
+          <tr><td>경품 추첨 8명</td><td class="num">8명</td><td>1등 경품 · 2등 경품 · 3등 경품 · 꽝 5</td><td>사내 이벤트·모임에서 경품 당첨자를 뽑을 때</td></tr>
+          <tr><td>커스텀</td><td class="num">4명</td><td>당첨 1 · 꽝 3</td><td>이름과 결과를 직접 넣어 원하는 대로 쓸 때</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">프리셋을 누르면 참가자·결과가 채워지고 사다리가 새로 만들어집니다. 결과가 '꽝'이 아닌 항목은 당첨·특별로 보고 컨페티와 화음을 터뜨립니다.</p>
+
+    <p class="fld__label" style="margin-top:22px">② 조작 · 단축키</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>동작</th><th>방법</th><th>단축키</th></tr></thead>
+        <tbody>
+          <tr><td>전체 출발 · 일시정지</td><td>모든 참가자의 구슬을 동시에 출발시키고, 진행 중 누르면 멈추거나 계속합니다</td><td>Space</td></tr>
+          <tr><td>한 명씩 출발</td><td>아직 출발하지 않은 참가자 한 명만 출발 · 편집 행의 ▶는 그 참가자만 출발</td><td>—</td></tr>
+          <tr><td>결과 즉시 보기</td><td>애니메이션 없이 모든 참가자의 결과를 바로 공개합니다</td><td>—</td></tr>
+          <tr><td>사다리 다시</td><td>가로대 배치를 새로 뽑고 출발 상태를 초기화합니다</td><td>R</td></tr>
+          <tr><td>속도 1x · 2x · 3x</td><td>구슬이 내려가는 시간을 4.2초 기준으로 1배·2배·3배 빠르게 바꿉니다</td><td>—</td></tr>
+          <tr><td>음소거</td><td>컨페티는 그대로, 소리만 끄거나 켭니다(기본 켜짐)</td><td>M</td></tr>
+          <tr><td>결과 순서 섞기</td><td>이름은 두고 아래쪽 결과 칸의 순서만 무작위로 섞습니다</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:22px">③ 카메라 · 보기</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>모드</th><th>화면</th><th>조작</th></tr></thead>
+        <tbody>
+          <tr><td>전체 보기</td><td>모든 레일과 위·아래 이름표가 들어오도록 거리를 자동으로 맞춘 시점</td><td>드래그(회전) · 휠/핀치(확대) · + − 버튼</td></tr>
+          <tr><td>참가자 추적</td><td>선택 상자에서 고른 참가자의 구슬을 따라가며 클로즈업(전체 보기의 약 46% 거리)</td><td>드래그(회전) · 휠/핀치 · 선택 상자로 대상 변경</td></tr>
+          <tr><td>2D 뷰</td><td>WebGL을 쓸 수 없을 때 자동 전환되는 평면 사다리. 3D/2D 버튼으로 직접 바꿀 수 있음</td><td>드래그(화면 이동) · 휠/핀치(확대) · 시점 초기화</td></tr>
+          <tr><td>시점 초기화</td><td>회전 각도와 확대 배율을 처음 상태로 되돌립니다</td><td>시점 초기화 버튼</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="fld__label" style="margin-top:22px">④ 사다리 규칙</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit tbl--text">
+        <thead><tr><th>규칙</th><th>내용</th><th>이유</th></tr></thead>
+        <tbody>
+          <tr><td>같은 행 이웃 가로대 금지</td><td>행 r의 가로대가 레일 c–c+1을 이으면 레일 c+1–c+2의 가로대는 같은 행에 놓지 않습니다</td><td>선이 교차하거나 겹치는 모양을 막습니다</td></tr>
+          <tr><td>윗행 연속 가로대 금지</td><td>행 r에 놓인 자리(열 c)와 같은 자리의 가로대를 행 r+1에 놓지 않습니다</td><td>두 레일을 왕복하는 쓸모없는 가로대를 막습니다</td></tr>
+          <tr><td>모든 레일 최소 1회 연결</td><td>가로대가 한 번도 닿지 않은 레일이 있으면 가능한 자리에 가로대를 하나 보정합니다</td><td>혼자서 곧장 내려가는 레일이 생기지 않게 합니다</td></tr>
+          <tr><td>항등 배치 다시 뽑기</td><td>모든 참가자가 제자리에 도착하는 배치는 최대 25번까지 다시 뽑습니다</td><td>"아무도 안 바뀐" 사다리를 피합니다</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">규칙은 모두 화면에 보이는 사다리 모양에만 적용되며, 같은 규칙으로 만든 어떤 배치도 도착지 N칸이 중복·누락 없이 1:1로 채워집니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+    </div>
+    <ul class="limits">
+      <li>사다리 구조상 참가자마다 칸별 도착 확률이 <b>수학적으로 완전히 같지는 않습니다</b>. 공정성을 더하려면 <b>결과 순서 섞기</b>로 결과 배치까지 무작위로 돌린 뒤 사다리를 다시 만드세요.</li>
+      <li>3D 화면은 WebGL이 필요합니다. WebGL을 지원하지 않거나 초기화 오류·컨텍스트 손실이 나면 <b>2D Canvas 뷰로 자동 전환</b>되며, 3D/2D 버튼으로 직접 바꿀 수도 있습니다.</li>
+      <li>소리와 컨페티는 <b>당첨·특별 항목('꽝'이 아닌 결과)</b>에 도착했을 때만 터집니다. 브라우저 자동재생 정책 때문에 소리는 <b>출발 버튼을 누른 뒤</b>부터 나며, <b>M</b> 키나 소리 버튼으로 끌 수 있습니다.</li>
+      <li>구슬 애니메이션은 화면 갱신(requestAnimationFrame) 기준이라, 탭을 다른 창으로 옮기면 갱신이 잠시 멈췄다 이어질 수 있습니다. <b>결과 즉시 보기</b>로 언제든 바로 확인할 수 있습니다.</li>
+      <li>결과표의 결과·도착 칸과 <b>결과 복사·CSV 다운로드</b>는 도착한 참가자부터 차례로 공개됩니다. 전부 보려면 전체 출발·한 명씩 출발·결과 즉시 보기를 쓰세요.</li>
+      <li>localStorage는 <b>지금 쓰는 브라우저에만</b> 저장됩니다. 다른 기기·브라우저에서는 보이지 않고, 시크릿 모드나 사이트 데이터를 지우면 함께 사라집니다. 주소에 <b>#z=</b> 해시가 있으면 해시를 먼저 읽습니다.</li>
+      <li>공유 링크 <b>#z=</b>는 압축이지 암호화가 아닙니다. 링크를 아는 사람은 누구나 참가자 이름과 결과를 읽을 수 있으니 알려도 괜찮은 내용만 넣으세요.</li>
+      <li>CSV는 <b>UTF-8(BOM)</b>로 저장해 엑셀에서도 한글이 깨지지 않습니다. 참가자 이름은 16자, 결과는 20자까지 들어가고 참가자는 최소 2명, 최대 16명입니다.</li>
+    </ul>
+    <div class="tipbox tipbox--warn">
+      <b>링크를 받은 사람에게</b>
+      공유 링크를 연 사람도 같은 사다리로 출발을 돌려 볼 수 있습니다. 서로 다른 결과를 원하면 각자 <b>사다리 다시 (R)</b>나 <b>결과 순서 섞기</b>를 누르세요.
+    </div>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>3D 사다리타기 게임은 어떻게 쓰나요?</summary>
+        <p class="faq__a">위 프리셋(점심 내기 4명·팀 회식 벌칙 6명·경품 추첨 8명·커스텀)을 고르거나 '참가자·결과 편집'에서 이름과 결과를 바꿉니다. '전체 출발'을 누르면 모든 구슬이 위에서 아래로 내려가며 가로대를 만날 때마다 옆 레일로 갈아타고, 바닥에 닿으면 결과표에 결과와 도착 칸이 공개됩니다. 한 사람씩 보고 싶으면 '한 명씩 출발'이나 편집 행의 ▶ 버튼을, 애니메이션 없이 한 번에 보고 싶으면 '결과 즉시 보기'를 누르세요.</p>
+      </details>
+      <details>
+        <summary>참가자를 몇 명까지 넣을 수 있나요?</summary>
+        <p class="faq__a">최소 2명, 최대 16명입니다. '+ 참가자 추가'로 한 명씩 늘리거나 줄일 수 있고, '일괄 붙여넣기'에 한 줄에 '이름, 결과' 또는 이름만 줄바꿈·쉼표로 이어 붙여 한 번에 넣을 수도 있습니다. 이름은 16자, 결과는 20자까지 들어가며, 인원이 바뀌면 사다리가 자동으로 다시 만들어집니다.</p>
+      </details>
+      <details>
+        <summary>사다리와 결과는 정말 무작위인가요? 공정한가요?</summary>
+        <p class="faq__a">가로대는 행마다 crypto.getRandomValues로 뽑은 암호학적 난수로 생성하며, 같은 행의 이웃한 가로대(교차)와 바로 윗행 같은 자리의 가로대(연속)를 막아 모든 참가자가 정확히 한 곳에 도착하는 1:1 구조를 유지합니다. 다만 사다리 구조상 칸마다 도착 확률이 수학적으로 완전히 같지는 않으므로, 결과 쪽이 더 중요하면 '결과 순서 섞기'로 결과 배치까지 무작위로 돌린 뒤 사다리를 다시 만드는 것이 가장 공정합니다.</p>
+      </details>
+      <details>
+        <summary>'결과 순서 섞기'와 '사다리 다시'는 무엇이 다른가요?</summary>
+        <p class="faq__a">'결과 순서 섞기'는 참가자 이름은 그대로 두고 아래쪽 결과 칸의 순서만 피셔-예이츠 방식으로 무작위로 섞습니다. '사다리 다시'(R 키)는 가로대 배치를 새로 뽑아 경로 자체를 바꿉니다. 두 버튼을 함께 쓰면 결과 배치와 사다리 모양이 모두 새로워집니다.</p>
+      </details>
+      <details>
+        <summary>'한 명씩 출발'과 '전체 출발'은 어떻게 다른가요?</summary>
+        <p class="faq__a">전체 출발은 모든 참가자의 구슬을 동시에 떨어뜨려 한 번에 결과를 보여 줍니다. 한 명씩 출발은 아직 출발하지 않은 참가자 한 명만 출발시키고, 다시 누르면 다음 참가자가 출발합니다. 편집 행의 ▶ 버튼을 누르면 그 참가자만 바로 출발시키고, 카메라 모드가 '참가자 추적'이면 그 구슬을 자동으로 따라갑니다.</p>
+      </details>
+      <details>
+        <summary>카메라 추적(클로즈업)은 어떻게 쓰나요?</summary>
+        <p class="faq__a">'전체 보기'는 모든 레일이 화면에 들어오도록 카메라 거리를 자동으로 맞춥니다. '참가자 추적'을 누르면 옆의 선택 상자에서 고른 참가자의 구슬을 카메라가 부드럽게 따라가며 가깝게 비춥니다. 화면을 드래그하면 좌우·상하로 회전하고, 휠이나 +·− 버튼, 모바일 핀치로 확대·축소하며, '시점 초기화'를 누르면 처음 각도와 배율로 돌아갑니다.</p>
+      </details>
+      <details>
+        <summary>3D 화면이 보이지 않으면 어떻게 되나요?</summary>
+        <p class="faq__a">브라우저가 WebGL을 지원하지 않거나 3D 초기화에 실패하면 같은 사다리를 2D Canvas로 자동 전환해 그립니다. 그래도 출발·결과·공유 기능은 똑같이 동작합니다. 화면 왼쪽 위 3D/2D 버튼으로 직접 바꿀 수도 있고, 2D에서는 드래그로 이동하고 휠·핀치로 확대·축소합니다.</p>
+      </details>
+      <details>
+        <summary>당첨 컨페티와 소리는 어떻게 끄나요?</summary>
+        <p class="faq__a">오른쪽 위 '소리 켜짐' 버튼이나 M 키를 누르면 소리를 끄고 켤 수 있고, 컨페티와 소리는 결과가 '꽝'이 아닌 당첨·벌칙 같은 특별 항목에 도착했을 때만 터집니다. 브라우저는 사용자가 화면을 누르기 전에는 소리를 내지 못하므로, 출발 버튼을 누른 뒤부터 소리가 납니다. 모든 소리는 Web Audio API로 합성하며 오디오 파일은 내려받지 않습니다.</p>
+      </details>
+      <details>
+        <summary>결과를 카톡으로 공유하거나 파일로 저장하려면?</summary>
+        <p class="faq__a">'결과 복사'를 누르면 '🎲 3D 사다리타기 결과' 머리말과 '1. 이름 → 결과' 목록이 클립보드에 복사되어 단톡방에 그대로 붙여넣을 수 있습니다. 'CSV 다운로드'는 순번·참가자·결과·도착 칸 열로 UTF-8(BOM) CSV 파일을 만들어 엑셀에서도 한글이 깨지지 않습니다. 두 버튼은 도착한 결과가 하나 이상 있을 때 켜집니다.</p>
+      </details>
+      <details>
+        <summary>#z= 공유 링크에는 무엇이 담기나요?</summary>
+        <p class="faq__a">참가자 이름·결과, 가로대 배치, 사다리 행 수, 속도, 테마 설정이 담깁니다. JSON을 UTF-8로 바꿔 deflate-raw로 압축한 뒤 Base64url로 주소의 #z=…에 넣으며, 압축을 지원하지 않는 브라우저는 #u=…를 씁니다. 링크를 연 사람은 같은 사다리와 결과를 그대로 보게 됩니다.</p>
+      </details>
+      <details>
+        <summary>공유 링크에 개인정보가 들어가나요?</summary>
+        <p class="faq__a">링크에는 참가자 이름·결과와 사다리 설정만 들어가며 이름·전화번호를 따로 요구하는 칸은 없습니다. 다만 압축일 뿐 암호화는 아니므로 링크를 아는 사람은 누구나 내용을 읽을 수 있습니다. 알려도 괜찮은 이름과 결과만 넣으세요.</p>
+      </details>
+      <details>
+        <summary>입력한 내용은 어디에 저장되나요?</summary>
+        <p class="faq__a">모든 계산·그리기·소리 합성은 지금 쓰는 브라우저 안에서만 이뤄지고 서버·DB·회원가입이 없습니다. 참가자·결과·사다리는 이 브라우저의 localStorage와 주소의 #z= 해시에 자동 저장되며, 주소에 해시가 있으면 해시를 먼저 읽습니다. 다른 기기에서는 보이지 않고 시크릿 모드나 사이트 데이터를 지우면 사라집니다.</p>
+      </details>
+      <details>
+        <summary>단축키는 무엇이 있나요?</summary>
+        <p class="faq__a">입력 칸에 커서가 없을 때 Space는 전체 출발·일시정지(다시 누르면 계속), R은 사다리 다시 만들기, M은 음소거 토글입니다. 결과 즉시 보기와 한 명씩 출발은 화면의 버튼으로 실행합니다.</p>
+      </details>
+      <details>
+        <summary>모바일에서도 쓸 수 있나요?</summary>
+        <p class="faq__a">네. 같은 페이지가 휴대폰 브라우저에서도 그대로 동작하며 화면을 손가락으로 끌어 회전(2D는 이동)하고 두 손가락으로 벌려 확대·축소합니다. 한 손으로는 '전체 출발'과 '결과 즉시 보기'가 가장 빠르고, 결과표와 공유 링크도 모바일 화면에 맞춰 표시됩니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">문서·생활·판매</span> 모임 정산·시간 재기·집중·3D 교실까지, 놀이와 생활에 함께 쓰는 도구입니다. <a class="sec__more" href="/life-docs/">문서·생활·판매 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/36-split-bill-calc/">
+        <span class="row__no">36</span>
+        <span class="row__name">모임 더치페이 · 영수증 정산기</span>
+        <span class="row__desc">차수별 차등 분담·술 분리·최소 송금을 정리해 카톡 정산표를 만들어 줍니다.</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/39-timer-clock-suite/">
+        <span class="row__no">39</span>
+        <span class="row__name">타이머 · 스톱워치 · 세계시계 · D-day</span>
+        <span class="row__desc">다중 타이머·0.01초 스톱워치·랩타임 CSV·도시별 세계시계·D-day</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/37-focus-timer/">
+        <span class="row__no">37</span>
+        <span class="row__name">포커스 타이머 · 백색소음 &amp; 세션 로그</span>
+        <span class="row__desc">뽀모도로·딥워크·스톱워치, Web Audio 백색소음, 세션 기록</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/40-3d-classroom-attendance/">
+        <span class="row__no">40</span>
+        <span class="row__name">3D 교실 출석체크 · 자리배치</span>
+        <span class="row__desc">3D 교실에서 학생을 끌어다 앉히는 출석체크·자리배치·배치표 복사</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="../assets/vendor/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
