@@ -20,7 +20,7 @@
 
 - [허브(홈) · 전체 가맹점 검색](https://quicktool.kr/local/): 31개 시·군 가맹점 388,161곳의 업종별 통계, 권역 타일, 최신 소식, 자주 묻는 질문
 - [전체 지역 허브 /regions/](https://quicktool.kr/local/regions/): 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색
-- [새 소식 /news/](https://quicktool.kr/local/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 12건(2026-12-27 기준), 소식마다 상세 페이지·출처 링크·확인일
+- [새 소식 /news/](https://quicktool.kr/local/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 13건(2026-12-27 기준), 소식마다 상세 페이지·출처 링크·확인일
 - [절약 계산기 /calculator/](https://quicktool.kr/local/calculator/): 31개 시·군 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산
 - [개인정보 처리방침 /privacy/](https://quicktool.kr/local/privacy/): 브라우저 저장·위치 미전송·공공데이터 출처·오류 제보 안내
 - [사이트맵](https://quicktool.kr/local/sitemap.xml) · [새 소식 RSS](https://quicktool.kr/local/rss.xml) · [llms.txt](https://quicktool.kr/local/llms.txt) · [llms-full.txt](https://quicktool.kr/local/llms-full.txt)
@@ -363,7 +363,7 @@
 - 공식 안내: [연천군청 연천사랑상품권 안내](https://www.yeoncheon.go.kr/www/contents.do?key=3517)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/yeoncheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/yeoncheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/yeoncheon/night-clinic/) · [도서관](https://quicktool.kr/local/yeoncheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/yeoncheon/waste/) · [지역 축제](https://quicktool.kr/local/yeoncheon/festivals/)
 
-## 최신 소식 요약 (2026-12-27 기준, 12건)
+## 최신 소식 요약 (2026-12-27 기준, 13건)
 
 모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, 카드마다 출처 링크와 확인일을 붙였습니다. 혜택·일정은 바뀔 수 있으니 이용 전에 공식 안내를 다시 확인하세요.
 
@@ -417,6 +417,13 @@
 - 기간: 2027-01-04 09:00 ~ 2027-01-31 (예산 소진 시 자동 종료)
 - 출처: [하남시청 하머니 알림판 (2026-12-23)](https://www.hanam.go.kr/www/selectBbsNttView.do?key=3782&bbsNo=964&nttNo=505138&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=&selectPageUnit=) · 확인일 2026-12-24
 - 상세 페이지: https://quicktool.kr/local/hanam/news/hanam-hamoney-jan-2027/
+
+### 2026-12-18 · 구리 · 환경 — 구리 생활폐기물 수거 대행 2곳→3곳…2027년 1월 1일부터 구역 변경
+
+- 요약: 구리시가 2027년 1월 1일부터 생활폐기물 수거 대행업체를 기존 2곳에서 3곳으로 늘리고 수거 구역을 1~3구역으로 나눈다. 1구역 갈매동·동구동·인창동은 미래산업(주), 2구역 교문1동·수택1동은 구지환경산업(주), 3구역 교문2동·수택2동·수택3동은 새로 참여한 남일환경이 맡는다. 20여 년 만의 개편으로 수거 인력은 6명, 수거 차량은 3대 늘어 수거원 1인당 작업 시간과 수거량이 줄어든다. 세 업체는 담당 구역의 일반폐기물(종량제)·음식물류 폐기물·재활용품·대형생활폐기물을 수거한다. 문의는 구리시 자원순환과(031-550-2757).
+- 기간: 2027-01-01부터 시행
+- 출처: [구리시청 공지사항 (2026-12-18)](https://www.guri.go.kr/www/selectBbsNttView.do?key=380&bbsNo=36&nttNo=151326&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1) · [기호일보 (2026-12-26)](https://www.kihoilbo.co.kr/news/articleView.html?idxno=3045200) · 확인일 2026-12-27
+- 상세 페이지: https://quicktool.kr/local/guri/news/guri-waste-collection-zones-2027/
 
 ### 2026-12-07 · 남양주 · 지역화폐 — 남양주시, 2027년 국비 1조 6603억 원 확보…상품권 국비 49.5억·적립금 환급 신설
 

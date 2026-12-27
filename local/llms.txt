@@ -18,7 +18,7 @@
 
 - [허브 · 전체 가맹점 검색](https://quicktool.kr/local/): 31개 시·군 가맹점 388,161곳의 업종별 통계와 자주 묻는 질문
 - [전체 지역 허브](https://quicktool.kr/local/regions/): 경기 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색하는 페이지
-- [퀵툴즈 로컬 새 소식](https://quicktool.kr/local/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 12건(2026-12-27 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일
+- [퀵툴즈 로컬 새 소식](https://quicktool.kr/local/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 13건(2026-12-27 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일
 - [지역화폐 인센티브 절약 계산기](https://quicktool.kr/local/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산
 - [개인정보 처리방침](https://quicktool.kr/local/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내
 - [착한가격업소](https://quicktool.kr/local/good-price/): 경기 31개 시·군 착한가격업소 1,906곳 — 대표 메뉴·가격, 지역화폐 사용 가능 표시, 지도 (행정안전부 3045247 · 2026-09-30 기준)
@@ -52,6 +52,7 @@
 - [구리 · 구리시, 행안부 '우리동네 새단장' 우수 지방정부 선정…특별교부세 5천만 원](https://quicktool.kr/local/news/guri/guri-saedanjang-award/): 2026-12-24 · 출처 구리시 보도자료 · 치안경찰신문 (2026-12-24) · 확인일 2026-12-24
 - [구리 · 구리 시내버스 75·75-1·79번, 2027년 1월 1일 첫차부터 운행경로 바뀐다](https://quicktool.kr/local/news/guri/guri-bus-routes-2027/): 2026-12-24 · 출처 구리시청 공지사항 (2026-12-24) · 확인일 2026-12-24
 - [하남 · 2027년 1월 하머니 할인 8%·충전 한도 20만 원…1월 4일 오전 9시 시작](https://quicktool.kr/local/news/hanam/hanam-hamoney-jan-2027/): 2026-12-23 · 출처 하남시청 하머니 알림판 (2026-12-23) · 확인일 2026-12-24
+- [구리 · 구리 생활폐기물 수거 대행 2곳→3곳…2027년 1월 1일부터 구역 변경](https://quicktool.kr/local/news/guri/guri-waste-collection-zones-2027/): 2026-12-18 · 출처 구리시청 공지사항 (2026-12-18) · 확인일 2026-12-27
 - [남양주 · 남양주시, 2027년 국비 1조 6603억 원 확보…상품권 국비 49.5억·적립금 환급 신설](https://quicktool.kr/local/news/namyangju/namyangju-budget-2027/): 2026-12-07 · 출처 뉴데일리 (2026-12-07) · 확인일 2026-12-24
 - [하남 · 하남 하머니 12월 할인 예산 소진…12월 6일부로 할인 조기 종료](https://quicktool.kr/local/news/hanam/hanam-hamoney-dec-end/): 2026-12-07 · 출처 하남시청 하머니 알림판 (2026-12-07) · 확인일 2026-12-24
 - [남양주 · 남양주사랑상품권 12월 인센티브 10%…월 30만 원까지 최대 3만 원](https://quicktool.kr/local/news/namyangju/namyangju-card-dec/): 2026-12-01 · 출처 남양주시청 남양주사랑상품권 소개 · 확인일 2026-12-24
@@ -63,7 +64,7 @@
 
 - [구리시 구리사랑카드 안내](https://quicktool.kr/local/guri/): 가맹점 6,080곳, 동네 9곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [구리 가맹점 지도·검색](https://quicktool.kr/local/guri/gift-card/): 6,080곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [구리 새 소식](https://quicktool.kr/local/guri/news/): 구리시 최신 소식 4건 — 출처 링크와 확인일
+- [구리 새 소식](https://quicktool.kr/local/guri/news/): 구리시 최신 소식 5건 — 출처 링크와 확인일
 - [구리 새 소식 RSS](https://quicktool.kr/local/guri/rss.xml): 구리시 소식만 담은 RSS 2.0 피드
 - [구리 이번 주 행사·공연·전시](https://quicktool.kr/local/guri/events/): 공식 누리집에서 확인한 이번 주 일정과 출처 링크
 - [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615): 구리시 공식 안내
