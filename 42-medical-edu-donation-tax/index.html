@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 의료비·교육비·기부금 세액공제 계산기 | 퀵툴즈</title>
+<meta name="description" content="2026년 귀속 연말정산 의료비·교육비·기부금·보장성보험료 세액공제 계산기. 총급여 3% 문턱, 700만 원 한도, 15~30% 공제율, 고향사랑기부금 40% 구간, 1인당 교육비 한도를 반영해 소득세·지방소득세를 나눠 보여 줍니다.">
+<meta name="keywords" content="연말정산 의료비 세액공제, 의료비 3% 문턱, 의료비 700만원 한도, 난임시술비 30%, 미숙아 20%, 안경 50만원, 산후조리원 200만원, 교육비 세액공제, 교육비 300만원 900만원, 초등 1~2학년 예체능 학원비, 대학생 소득요건 폐지, 기부금 세액공제, 고향사랑기부금 40%, 고향사랑기부금 세액공제, 정치자금기부금 15%, 특례기부금, 일반기부금 종교단체 한도, 기부금 10년 이월, 보장성보험료 세액공제 12%, 장애인전용 보장성보험 15%, 표준세액공제 13만원, 2026 연말정산 특별세액공제">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/42-medical-edu-donation-tax/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2026 연말정산 의료비·교육비·기부금 세액공제 계산기 | 퀵툴즈">
+<meta property="og:description" content="의료비 3% 문턱·700만 원 한도, 1인당 교육비 한도(300만·900만), 고향사랑기부금 40% 구간, 기부금 10년 이월, 보장성보험료까지 한 번에. 소득세와 지방소득세를 나눠 보여 줍니다.">
+<meta property="og:url" content="https://quicktool.kr/42-medical-edu-donation-tax/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 42호 — 의료비·교육비·기부금·보장성보험료 세액공제 계산기 */
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+#calc .workspace { margin-top: 0; }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .cmp-verdict__v, .cmp-verdict__n, .fld__hint, .tbl td, .tbl th { word-break: keep-all; }
+.form-sep { display: flex; align-items: baseline; gap: 8px; margin: 24px 0 2px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.form-sep:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-sep b { font-size: 12px; font-weight: 680; letter-spacing: -.01em; color: var(--ink); }
+.form-sep span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--faint); }
+.form-sep + .fld, .form-sep + .fld2, .form-sep + .fld3 { margin-top: 8px; }
+.fld2, .fld3 { margin-top: 12px; }
+.fld2 > .fld, .fld3 > .fld { margin-top: 0; }
+.chips--presets .chip { text-align: left; line-height: 1.35; padding: 8px 10px; font-size: 11.5px; }
+.preset-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 13px 18px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.preset-strip .fld__label { margin-bottom: 0; }
+.edu-row { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) 36px; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+.edu-row .unit-row { min-width: 0; }
+.edu-row .edu-row__del { padding: 8px 10px; }
+.edu-acts { margin-top: 4px; }
+.share-box { margin-top: 16px; padding: 13px 16px 14px; border: 1px solid var(--line); background: var(--white); border-radius: var(--r-sm); }
+.share-box .fld__label { margin-bottom: 7px; }
+.share-row { display: flex; gap: 8px; align-items: stretch; }
+.share-row .ipt { flex: 1; font-family: var(--mono); font-size: 11.5px; padding: 8px 10px; min-width: 0; }
+.share-row .btn { flex: none; white-space: nowrap; }
+.share-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 7px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.share-meta b { font-family: var(--mono); font-weight: 600; color: var(--ink-2); }
+#share-banner { margin-top: 10px; }
+#share-banner[hidden] { display: none; }
+.cmp-now { display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 3px; background: var(--accent); color: #FFFFFF; font-family: var(--mono); font-size: 9px; font-weight: 600; vertical-align: middle; }
+#sum-table th, #med-table th, #edu-table th, #don-table th, #ins-table th, #thr-table th { white-space: normal; }
+#med-table td:first-child, #med-table th:first-child { min-width: 150px; }
+#edu-table td:first-child, #edu-table th:first-child { min-width: 120px; }
+#don-table td:first-child, #don-table th:first-child { min-width: 140px; }
+#thr-table td:first-child, #thr-table th:first-child { min-width: 110px; }
+.tbl tr.is-off td { color: var(--muted); }
+.tbl td.has-rate { white-space: normal; text-align: left; font-size: 11.5px; line-height: 1.45; }
+.table-note { padding: 0 20px 16px; }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+  .calc__form { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+}
+@media (max-width: 720px) {
+  #med-table th, #med-table td, #edu-table th, #edu-table td, #don-table th, #don-table td,
+  #sum-table th, #sum-table td, #ins-table th, #ins-table td, #thr-table th, #thr-table td { padding: 8px 6px; font-size: 11px; }
+  #med-table td:first-child, #med-table th:first-child { min-width: 118px; }
+  #edu-table td:first-child, #edu-table th:first-child { min-width: 92px; }
+  #don-table td:first-child, #don-table th:first-child { min-width: 104px; }
+  #thr-table td:first-child, #thr-table th:first-child { min-width: 88px; }
+  .preset-strip { padding: 12px 18px; }
+  .share-row { flex-wrap: wrap; }
+  .share-row .ipt { flex: 1 1 100%; }
+  .edu-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px; gap: 6px; }
+  .edu-row .sel { font-size: 12px; padding-left: 8px; padding-right: 22px; }
+  .edu-row input { font-size: 12px; padding-left: 8px; }
+  .edu-row .suffix { font-size: 11px; padding: 0 7px; }
+}
+@media (max-width: 420px) {
+  .edu-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; }
+  #med-table th, #med-table td, #edu-table th, #edu-table td, #don-table th, #don-table td,
+  #sum-table th, #sum-table td, #ins-table th, #ins-table td, #thr-table th, #thr-table td { padding: 7px 4px; font-size: 10.2px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2026 연말정산 의료비·교육비·기부금 세액공제 계산기",
+  "url": "https://quicktool.kr/42-medical-edu-donation-tax/",
+  "description": "2026년 귀속 연말정산 특별세액공제 통합 계산기입니다. 총급여와 지출액을 넣으면 의료비(총급여 3% 문턱, 일반 700만 원 한도·15%, 본인·65세 이상·6세 이하·장애인·중증질환 한도 없음 15%, 미숙아·선천성이상아 20%, 난임시술비 30%), 교육비(1인당 취학 전·초등 1~2학년·초·중·고 300만 원, 대학생 900만 원, 본인·장애인 특수교육비 한도 없음, 15%), 기부금(고향사랑기부금 10만 원 이하 100/110·10만~20만 원 40%·20만 원 초과 15% 연 2,000만 원 한도, 정치자금기부금 100/110·15%·25%, 특례·일반기부금 근로소득금액 한도와 1,000만 원 이하 15%·초과 30%·10년 이월), 보장성보험료(일반 12%·장애인전용 15%, 각 100만 원 한도) 세액공제를 계산하고 소득세와 지방소득세(10%)를 나눠 보여 줍니다. 총급여별 의료비 3% 문턱 비교표, 표준세액공제 13만 원과의 비교 판정, 프리셋 4종, 결과 복사, CSV 다운로드(UTF-8 BOM), deflate-raw+Base64url 압축 공유 링크(#z=, 미지원 시 #u=), localStorage 자동 저장(주소 해시 우선)을 제공하며 100% 브라우저에서만 동작합니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "연말정산·세액공제 계산",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "총급여 입력 → 근로소득금액·의료비 3% 문턱 자동 계산",
+    "의료비 4구분(일반 700만 원 한도·본인 등 15%·미숙아 20%·난임 30%)과 3% 문턱 차감 순서 반영",
+    "교육비 1인별 입력(본인·취학 전 아동·초등 1~2학년·초·중·고·대학생·장애인 특수교육비)과 1인 한도(300만·900만 원) 적용",
+    "고향사랑기부금 2026년 구간(10만 원 이하 100/110, 10~20만 원 40%, 20만 원 초과 15%)과 연 2,000만 원 한도",
+    "정치자금기부금(100/110·15%·25%)과 특례·일반기부금 한도(근로소득금액 30%·종교단체 10%+20%)·10년 이월 안내",
+    "보장성보험료(일반 12%·장애인전용 15%, 각 100만 원 한도) 세액공제",
+    "소득세와 지방소득세(10%)를 분리한 공제 항목별 결과표와 표준세액공제(13만 원) 비교 판정",
+    "총급여별 의료비 3% 문턱 비교표",
+    "프리셋 4종(1인 직장인·신혼 난임 출산·초등 저학년 자녀·부모님 부양 4인 가구)",
+    "결과 요약 복사, CSV 다운로드(UTF-8 BOM), #z= 압축 공유 링크(deflate-raw+Base64url, 미지원 시 #u=)",
+    "localStorage 자동 저장(주소 해시 우선), 100% 브라우저 로컬 처리"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "세금·연말정산",
+      "item": "https://quicktool.kr/tax/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "의료비·교육비·기부금 세액공제 계산기",
+      "item": "https://quicktool.kr/42-medical-edu-donation-tax/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "의료비 세액공제는 병원비 전액을 돌려주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 한 해 동안 기본공제대상자를 위해 지급한 의료비 중 총급여액의 3%를 넘는 금액에만 공제율을 곱합니다. 일반 부양가족 의료비는 연 700만 원 한도로 15%를 적용해 최대 105만 원(지방소득세 포함 115만 5,000원)이고, 본인·65세 이상·6세 이하·장애인·중증질환자는 한도 없이 15%, 미숙아·선천성이상아는 20%, 난임시술비는 30%입니다. 또 실손보험금으로 이미 보전받은 금액은 빼고 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "총급여 3% 문턱은 어떤 의료비에서 먼저 차감되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반 부양가족 의료비에서 먼저 차감하고, 거기서 다 채우지 못하면 본인·65세 이상·6세 이하·장애인·중증질환 의료비, 그다음 미숙아·선천성이상아, 마지막으로 난임시술비에서 차감합니다. 예를 들어 총급여 5,000만 원(문턱 150만 원)에 배우자 병원비 100만 원과 난임시술비 300만 원이 있으면, 배우자 100만 원은 문턱에 흡수되고 부족한 50만 원을 난임시술비에서 빼서 난임 250만 원의 30%인 75만 원이 공제됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "실손보험금을 받은 의료비는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "실손의료보험금으로 보전받은 금액은 의료비 세액공제 대상에서 빠집니다. 병원비 300만 원 중 실손보험금 200만 원을 받았다면 실제 본인이 부담한 100만 원만 의료비에 넣습니다. 국민건강보험공단이 부담한 요양급여도 병원비 총액에 넣지 말고, 진료비 영수증의 '본인부담금'이나 국세청 간소화 자료의 의료비 금액을 그대로 적으세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "안경·콘택트렌즈, 산후조리원 비용도 공제되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "됩니다. 시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원까지, 산후조리원 비용은 출산 1회당 200만 원까지 의료비에 넣을 수 있습니다. 안경은 국세청 간소화 서비스에 자주 뜨지 않으므로 착용자 성명과 시력교정용이라는 안경사 확인이 담긴 영수증을 챙겨 두세요. 미용 목적 콘택트렌즈와 도수 없는 선글라스, 미용·성형수술비, 건강증진 목적의 의약품 구입비는 공제 대상이 아닙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "교육비 세액공제 한도는 사람마다 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 지출한 사람 1명마다 한도를 따로 적용합니다. 근로자 본인 교육비와 장애인 특수교육비는 한도가 없고, 취학 전 아동·초등 1~2학년·초·중·고등학생은 1인당 연 300만 원, 대학생은 1인당 연 900만 원입니다. 공제율은 모두 15%이고, 교복비는 1인 50만 원, 체험학습비는 1인 30만 원까지 그 300만 원 한도 안에서 인정됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2026년부터 달라진 초등 1~2학년 예체능 학원비 공제는 어떻게 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 1월 1일 이후 지출분부터 2026년 12월 31일 기준 9세 미만이거나 초등학교 2학년 이하인 자녀의 예능 학원(음악·미술·무용)과 체육시설(태권도장 등) 수강료가 교육비 세액공제 대상에 들어갑니다. 월 단위로 주 1회 이상 실시하는 교습과정이어야 하고, 300만 원 한도 안에서 15%를 공제합니다. 국어·영어·수학 같은 교과 학원비와 차량비·입소료는 제외되며, 간소화 서비스에 뜨지 않으면 학원에서 교육비납입증명서를 받아 회사에 내면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "대학생 자녀가 아르바이트 소득이 있어도 등록금을 공제받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 1월 1일 이후 지출분부터 대학생 자녀 등 직계비속의 교육비 세액공제에서 소득요건이 폐지됐습니다. 아르바이트로 총급여 500만 원을 넘게 벌었어도 부모가 낸 등록금은 1인당 연 900만 원 한도에서 15%를 공제받습니다. 다만 자녀를 기본공제대상자로 올릴 수 있는지는 여전히 소득요건(연 소득금액 100만 원 이하)을 따로 따지며, 교육비 공제와 인적공제는 별개입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고향사랑기부금은 얼마나 돌려받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026년 기부분 기준으로 10만 원 이하 금액은 110분의 100, 10만 원 초과 20만 원 이하 구간은 40%, 20만 원 초과 2,000만 원 이하 구간은 15%를 소득세에서 세액공제합니다. 10만 원 이하는 지방소득세까지 합치면 기부액 전액(100%)이 돌아오고, 20만 원을 내면 소득세 130,909원에 지방소득세 13,090원을 더해 143,999원을 돌려받습니다. 연 2,000만 원 한도이고, 지자체에서 기부액의 30% 이내로 답례품을 제공합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고향사랑기부금 40% 구간은 언제부터 적용되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2025년 12월 23일 개정된 조세특례제한법 제58조가 2026년 1월 1일 이후 기부분부터 적용됩니다. 2025년 기부분까지는 10만 원을 넘는 금액 전체가 15%였지만, 2026년 기부분은 10만 원 초과 20만 원 이하 구간이 40%로 올랐습니다. 2027년 1월 1일부터는 기부받는 지역의 지방우대권역에 따라 10만 원 초과 20만 원 이하가 40% 또는 50%, 20만 원 초과분이 15% 또는 25%로 달라질 예정이므로 해가 바뀌면 그해 기준을 다시 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정치자금기부금 세액공제율은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10만 원 이하 금액은 110분의 100, 10만 원 초과 3,000만 원 이하 금액은 15%, 3,000만 원 초과분은 25%를 소득세에서 공제합니다. 본인이 낸 정치자금기부금만 대상이고 한도는 근로소득금액 전액이며, 한도를 넘은 금액은 이월되지 않습니다. 10만 원을 내면 소득세 90,909원에 지방소득세 9,090원까지 99,999원이 돌아옵니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "종교단체 기부금은 왜 한도가 낮나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "일반기부금 한도는 근로소득금액의 30%인데, 종교단체에 기부한 금액이 있으면 그 한도가 근로소득금액의 10%에 '근로소득금액의 20%와 종교단체 외 기부금 중 적은 금액'을 더한 금액으로 계산됩니다. 근로소득금액 4,000만 원에 종교단체 기부금만 1,000만 원이면 한도가 400만 원이라 400만 원만 공제되고 600만 원은 다음 연도부터 10년간 이월됩니다. 같은 금액을 종교단체 외 단체에 냈다면 한도 1,200만 원 안에서 전액 공제 대상이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "특례기부금과 일반기부금의 공제율과 한도는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "국가·지방자치단체 기부금, 국방헌금 같은 특례기부금은 근로소득금액의 100%까지 공제 대상이고, 일반기부금은 종교단체 외 단체 30%, 종교단체 10%(종교 외 기부금에 따라 최대 30%)까지입니다. 공제율은 특례·일반기부금을 합친 금액이 1,000만 원 이하이면 15%, 1,000만 원을 넘으면 초과분에 30%를 적용합니다. 한도를 넘은 특례·일반기부금은 다음 과세기간부터 10년간 이월해 공제받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보장성보험료 세액공제는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본공제대상자를 피보험자로 하는 일반 보장성보험료는 연 100만 원 한도로 12%(최대 12만 원), 장애인을 피보험자·수익자로 하는 장애인전용 보장성보험료는 별도로 연 100만 원 한도로 15%(최대 15만 원)를 공제합니다. 둘을 다 채우면 소득세 27만 원, 지방소득세를 더해 29만 7,000원이 줄어듭니다. 피보험자가 기본공제대상자여야 하고(나이·소득 요건 확인), 낸 사람이 공제를 받으므로 맞벌이 부부는 계약자와 피보험자를 맞춰야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "표준세액공제 13만 원과 특별세액공제 중 어느 쪽이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 도구는 특별세액공제(보험료·의료비·교육비·기부금)의 소득세 공제 합계와 표준세액공제 13만 원을 비교해 참고 판정만 보여 줍니다. 표준세액공제를 고르면 특별세액공제뿐 아니라 건강보험료·고용보험료·주택자금 같은 특별소득공제와 월세 세액공제까지 함께 포기하게 되므로, 단순히 13만 원과 비교하는 것보다 실제로는 항목별 신청이 유리한 경우가 많습니다. 최종 선택은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "세액공제를 다 받지 못하는 경우가 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "세액공제는 결정세액(내야 할 세금)을 0원 아래로 내리지 못합니다. 공제 합계가 결정세액보다 크면 초과분은 사라지고 다음 해로 넘어가지 않습니다. 이 도구는 결정세액을 입력받지 않으므로 소득 대비 세액공제가 큰 경우(소득이 적거나 공제가 아주 많은 해)에는 실제 환급액이 계산보다 적을 수 있습니다. 홈택스 연말정산 미리보기에서 결정세액과 함께 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 급여·의료비·기부금 정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 총급여, 의료비, 교육비, 기부금, 보험료는 브라우저 안에서만 계산하고 서버·DB로 보내지 않습니다. 조건은 이 브라우저의 localStorage에 자동 저장되고 주소의 #z= 부분에 압축되어 들어가며, 공유 링크를 받은 사람은 누구나 그 조건을 볼 수 있습니다. 이름·주민등록번호·계좌번호를 넣는 칸은 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "지방소득세도 함께 줄어드나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 소득세 세액공제액의 10%만큼 개인지방소득세도 함께 줄어듭니다. 예를 들어 소득세 세액공제가 100만 원이면 지방소득세 10만 원이 줄어 총 110만 원이 됩니다. 이 도구는 모든 공제 항목에서 소득세와 지방소득세를 나눠 보여 주고, 지방소득세는 소득세 세액공제 합계의 10%를 원 미만 버려 계산합니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 42종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/" aria-current="true">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/">이미지·PDF</a>
+    <a href="/life-docs/">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../tax/">세금·연말정산</a><span>/</span>
+      <span>42 의료비·교육비·기부금</span>
+    </nav>
+    <h1 class="h1">병원비·학원비·기부금,<br>올해 <em>얼마 돌려받을까</em>.</h1>
+    <p class="lede">2026년 귀속 연말정산입니다. 총급여 5,000만 원 직장인이 본인 병원비 300만 원을 썼다면, 총급여의 3%인 <strong>150만 원 문턱</strong>을 넘긴 150만 원에 15%를 적용해 <strong>225,000원</strong>이 돌아옵니다. 교육비는 사람마다 한도가 다르고(취학 전·초·중·고 300만 원, 대학생 900만 원), 기부금은 어디에 냈느냐로 한도가 갈리며(고향사랑 40% 구간·종교단체 10%), 보장성보험료는 100만 원까지 12%가 붙습니다. 총급여와 지출 내역을 넣으면 의료비·교육비·기부금·보장성보험료를 하나로 모아 <strong>소득세와 지방소득세(10%)</strong>를 나눠 보여 줍니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>총급여·의료비·교육비·기부금은 브라우저 안에서만.</b> 서버로 전송되지 않고, 조건은 이 기기(브라우저)에만 저장됩니다. 이름과 주민등록번호, 계좌번호를 넣는 칸도 없습니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="세금·연말정산 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:4">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">세금 허브</span>
+      <span class="funnel__links"><a href="/tax/">세금·연말정산 8종</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">연말정산·절세</span>
+      <span class="funnel__links"><a href="/20-card-deduction-calc/">20 카드 소득공제</a>
+        <a href="/24-pension-irp-tax-credit/">24 연금저축·IRP</a>
+        <a href="/42-medical-edu-donation-tax/" aria-current="page">42 의료비·교육비·기부금</a>
+        <a href="/22-rent-tax-credit/">22 월세 세액공제</a>
+        <a href="/23-dual-income-tax/">23 맞벌이 절세</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">소득세·양도세</span>
+      <span class="funnel__links"><a href="/06-freelance-vat/">06 프리랜서 3.3%</a>
+        <a href="/31-comprehensive-income-tax/">31 종합소득세</a>
+        <a href="/18-overseas-stock-tax/">18 해외주식 양도세</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">결과 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=yearend">연말정산 D-7 점검</a></span>
+    </li>
+  </ol>
+</nav>
+
+
+  <section class="wrap" id="calc" aria-label="2026 연말정산 의료비·교육비·기부금 세액공제 계산기">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">2026년 귀속 · 특별세액공제 통합 계산</span>
+        <span class="ws__hint">총급여와 지출 내역을 넣으면 항목별 세액공제와 총 환급 예상액이 나옵니다.</span>
+      </div>
+      <div class="preset-strip">
+        <span class="fld__label">예시 <span class="q">누르면 입력값이 통째로 바뀝니다</span></span>
+        <div class="chips chips--presets">
+          <button type="button" class="chip" data-preset="p1" aria-pressed="false">① 1인 직장인</button>
+          <button type="button" class="chip" data-preset="p2" aria-pressed="false">② 신혼·난임·출산</button>
+          <button type="button" class="chip" data-preset="p3" aria-pressed="false">③ 초등 1~2 자녀 맞벌이 참고</button>
+          <button type="button" class="chip" data-preset="p4" aria-pressed="false">④ 부모님 부양 4인 가구</button>
+        </div>
+      </div>
+      <div class="calc">
+        <div class="calc__form">
+          <div class="form-sep"><b>01 · 소득</b><span>INCOME</span></div>
+          <div class="fld">
+            <label class="fld__label" for="gross">총급여 <span class="q">2026년 연간 · 비과세 제외 · 만 원</span></label>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="gross" type="text" inputmode="numeric" value="5,000" aria-label="총급여 (만 원)">
+              <span class="suffix">만 원</span>
+            </div>
+            <div class="chips" style="margin-top:7px">
+              <button type="button" class="chip" data-gross="3000">3,000</button>
+              <button type="button" class="chip" data-gross="4000">4,000</button>
+              <button type="button" class="chip" data-gross="5000">5,000</button>
+              <button type="button" class="chip" data-gross="6000">6,000</button>
+              <button type="button" class="chip" data-gross="7000">7,000</button>
+              <button type="button" class="chip" data-gross="8000">8,000</button>
+              <button type="button" class="chip" data-gross="10000">10,000</button>
+            </div>
+            <p class="fld__hint">원천징수영수증의 총급여(급여 − 비과세)입니다. 의료비 3% 문턱과 기부금 한도인 근로소득금액(총급여 − 근로소득공제)이 여기서 나옵니다.</p>
+          </div>
+
+          <div class="form-sep"><b>02 · 의료비</b><span>MEDICAL</span></div>
+          <div class="fld2">
+            <div class="fld">
+              <span class="fld__label">일반 부양가족 <span class="q">700만 한도</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="med-general" type="text" inputmode="numeric" aria-label="일반 부양가족 의료비 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-med="#med-general" data-amt="1000000">100만</button>
+                <button type="button" class="chip" data-med="#med-general" data-amt="3000000">300만</button>
+                <button type="button" class="chip" data-med="#med-general" data-amt="7000000">700만</button>
+              </div>
+              <p class="fld__hint">배우자·자녀·65세 미만 부모님. 3% 문턱 차감 후 연 700만 원까지 15%.</p>
+            </div>
+            <div class="fld">
+              <span class="fld__label">본인·65세 이상·6세 이하·장애인·중증 <span class="q">한도 없음</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="med-special" type="text" inputmode="numeric" aria-label="본인·65세 이상·6세 이하·장애인·중증질환 의료비 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-med="#med-special" data-amt="1000000">100만</button>
+                <button type="button" class="chip" data-med="#med-special" data-amt="3000000">300만</button>
+              </div>
+              <p class="fld__hint">본인, 65세 이상 부모님, 6세 이하 자녀, 장애인, 건강보험 산정특례자. 한도 없이 15%.</p>
+            </div>
+          </div>
+          <div class="fld2">
+            <div class="fld">
+              <span class="fld__label">미숙아·선천성이상아 <span class="q">한도 없음 · 20%</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="med-premature" type="text" inputmode="numeric" aria-label="미숙아·선천성이상아 의료비 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-med="#med-premature" data-amt="2000000">200만</button>
+              </div>
+              <p class="fld__hint">미숙아·선천성이상 질환 치료비만. 20%.</p>
+            </div>
+            <div class="fld">
+              <span class="fld__label">난임시술비 <span class="q">한도 없음 · 30%</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="med-infertility" type="text" inputmode="numeric" aria-label="난임시술비 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-med="#med-infertility" data-amt="3000000">300만</button>
+              </div>
+              <p class="fld__hint">보조생식술·관련 처방 의약품. 30%.</p>
+            </div>
+          </div>
+          <p class="fld__hint"><b>실손보험금을 뺀 본인 부담액</b>을 넣으세요. 시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원, 산후조리원은 출산 1회당 200만 원까지 의료비에 포함할 수 있습니다.</p>
+
+          <div class="form-sep"><b>03 · 교육비</b><span>EDUCATION</span></div>
+          <div id="edu-list"></div>
+          <div class="chips edu-acts">
+            <button type="button" class="chip" data-edu data-type="elem12" data-amt="3000000">초등 1~2학년 300만</button>
+            <button type="button" class="chip" data-edu data-type="preschool" data-amt="2000000">취학 전 200만</button>
+            <button type="button" class="chip" data-edu data-type="school" data-amt="2000000">초·중·고 200만</button>
+            <button type="button" class="chip" data-edu data-type="college" data-amt="5000000">대학생 500만</button>
+            <button type="button" class="chip" data-edu data-type="self" data-amt="3000000">본인 300만</button>
+            <button type="button" class="chip" data-edu data-type="disability" data-amt="2000000">장애인 특수교육비</button>
+          </div>
+          <div class="rowbtns" style="margin-top:8px">
+            <button type="button" class="btn btn--ghost btn--sm" id="edu-add">+ 교육비 줄 추가</button>
+          </div>
+          <p class="fld__hint">한 줄이 한 사람입니다. 취학 전 아동·초등 1~2학년(9세 미만)·초·중·고는 1인 300만 원, 대학생은 1인 900만 원, 본인·장애인 특수교육비는 한도가 없습니다(모두 15%). 2026년 지출분부터 초등 1~2학년은 예능 학원·체육시설 수강료도 포함되고, 대학생은 소득요건이 폐지됐습니다.</p>
+
+          <div class="form-sep"><b>04 · 기부금</b><span>DONATION</span></div>
+          <div class="fld2">
+            <div class="fld">
+              <span class="fld__label">고향사랑기부금 <span class="q">연 2,000만 한도</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="hometown" type="text" inputmode="numeric" aria-label="고향사랑기부금 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-don="#hometown" data-amt="100000">10만</button>
+                <button type="button" class="chip" data-don="#hometown" data-amt="200000">20만</button>
+                <button type="button" class="chip" data-don="#hometown" data-amt="300000">30만</button>
+                <button type="button" class="chip" data-don="#hometown" data-amt="1000000">100만</button>
+              </div>
+              <p class="fld__hint">10만 원 이하 100/110 → 10만~20만 원 40% → 20만 원 초과 15%.</p>
+            </div>
+            <div class="fld">
+              <span class="fld__label">정치자금기부금 <span class="q">근로소득금액 한도</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="political" type="text" inputmode="numeric" aria-label="정치자금기부금 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-don="#political" data-amt="100000">10만</button>
+                <button type="button" class="chip" data-don="#political" data-amt="1000000">100만</button>
+              </div>
+              <p class="fld__hint">10만 원 이하 100/110 · 3,000만 원 이하 15% · 초과 25%.</p>
+            </div>
+          </div>
+          <div class="fld2">
+            <div class="fld">
+              <span class="fld__label">특례기부금 <span class="q">국가·지자체·국방헌금 등</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="tukrye" type="text" inputmode="numeric" aria-label="특례기부금 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-don="#tukrye" data-amt="1000000">100만</button>
+              </div>
+              <p class="fld__hint">근로소득금액 100%까지 한도.</p>
+            </div>
+            <div class="fld">
+              <span class="fld__label">일반기부금 — 종교단체 외 <span class="q">사회복지·문화·교육 등</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="gen-other" type="text" inputmode="numeric" aria-label="일반기부금 — 종교단체 외 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-don="#gen-other" data-amt="1000000">100만</button>
+              </div>
+              <p class="fld__hint">근로소득금액 30%까지 한도.</p>
+            </div>
+          </div>
+          <div class="fld">
+            <span class="fld__label">일반기부금 — 종교단체 <span class="q">교회·성당·사찰 등</span></span>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="gen-religious" type="text" inputmode="numeric" aria-label="일반기부금 — 종교단체 (원)">
+              <span class="suffix">원</span>
+            </div>
+            <div class="chips" style="margin-top:7px">
+              <button type="button" class="chip" data-don="#gen-religious" data-amt="1000000">100만</button>
+            </div>
+            <p class="fld__hint">근로소득금액 10% + min(근로소득금액 20%, 종교 외 기부금). 특례·일반기부금(합계) 1,000만 원 이하 15%, 초과분 30%, 한도 초과분은 10년 이월.</p>
+          </div>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="disaster"><span>특별재난지역 선포 3개월 내 고향사랑기부금 <span class="q">20만 원 초과분 30%</span></span></label>
+
+          <div class="form-sep"><b>05 · 보장성보험료</b><span>INSURANCE · 선택</span></div>
+          <div class="fld2">
+            <div class="fld">
+              <span class="fld__label">일반 보장성보험료 <span class="q">12% · 100만 한도</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="ins-general" type="text" inputmode="numeric" aria-label="일반 보장성보험료 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-ins="#ins-general" data-amt="600000">60만</button>
+                <button type="button" class="chip" data-ins="#ins-general" data-amt="1000000">100만</button>
+              </div>
+              <p class="fld__hint">생명·상해·화재·전세보증금 반환보증 등. 12%.</p>
+            </div>
+            <div class="fld">
+              <span class="fld__label">장애인전용 보장성보험료 <span class="q">15% · 100만 한도</span></span>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="ins-disabled" type="text" inputmode="numeric" aria-label="장애인전용 보장성보험료 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-ins="#ins-disabled" data-amt="1000000">100만</button>
+              </div>
+              <p class="fld__hint">기본공제대상자 중 장애인을 피보험자·수익자로 한 전용 보험. 15%.</p>
+            </div>
+          </div>
+
+          <div class="rowbtns" style="margin-top:18px">
+            <button type="button" class="btn btn--ghost btn--sm" id="sample">예시값으로</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="reset">초기화</button>
+          </div>
+
+          <div class="static-note static-note--warn" id="rwarn" style="display:none;margin-top:18px"></div>
+        </div>
+
+        <div class="calc__out">
+          <div class="out-lead">
+            <span class="out-k">2026년 귀속 환급 예상 (소득세 + 지방소득세)</span>
+            <span class="out-big" id="rbig">—<small>원</small></span>
+            <p class="out-sub" id="rsub">—</p>
+          </div>
+          <div class="kv" id="rkv"></div>
+          <div class="acts">
+            <button type="button" class="btn btn--sm" id="copy-btn">결과 요약 복사</button>
+            <span id="copy-note" style="font-size:12px;color:var(--muted)"></span>
+          </div>
+          <p class="calc__note" id="rnote">세액공제는 결정세액(내야 할 세금)을 0원 아래로 내리지 못합니다. 이 도구는 결정세액을 입력받지 않으므로, 소득 대비 공제가 큰 해에는 실제 환급액이 계산보다 적을 수 있습니다. 공제율은 소득세 기준이며 지방소득세 10%를 따로 더했습니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>계산 기준.</b> 2026년 귀속(2026. 1. 1.~12. 31. 지급분, 2027년 1~2월 연말정산) · 소득세법 제47조(근로소득공제)·제59조의4(특별세액공제: 보험료·의료비·교육비·기부금), 같은 법 시행령 제118조의4·제118조의5·제118조의6, 조세특례제한법 제58조(고향사랑기부금)·제76조(정치자금기부금). 지방소득세는 소득세 세액공제액의 10%로 계산했습니다.</span></p>
+  </section>
+
+  <section class="wrap sec" aria-label="계산 결과" style="border-top:0;padding-top:8px">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">표준세액공제 비교</span>
+        <span class="ws__hint">항목별 특별세액공제와 표준세액공제 13만 원을 견줍니다(참고용).</span>
+      </div>
+      <div class="cmp-verdict">
+        <span class="cmp-verdict__k">판정</span>
+        <p class="cmp-verdict__v" id="verdict">—</p>
+        <p class="cmp-verdict__n" id="verdict-n">—</p>
+      </div>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">공제 항목별 합계</span>
+        <span class="ws__hint">소득세와 지방소득세(10%)를 나눠 보여 줍니다. 단위는 원.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="sum-table">
+          <thead>
+            <tr><th>항목</th><th class="num">공제 대상</th><th class="num">소득세</th><th class="num">지방소득세</th><th class="num">합계</th></tr>
+          </thead>
+          <tbody id="sum-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note">지방소득세는 소득세 세액공제 합계의 10%를 원 미만 버려 계산하고, 항목별 금액은 소득세 비율대로 배분했습니다.</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">의료비 구분별 계산</span>
+        <span class="ws__hint">총급여 3% 문턱을 뺀 뒤 한도와 공제율을 적용합니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="med-table">
+          <thead>
+            <tr><th>구분</th><th class="num">입력 의료비</th><th class="num">3% 차감 후</th><th class="num">공제 대상</th><th class="num">공제율</th><th class="num">소득세</th></tr>
+          </thead>
+          <tbody id="med-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="med-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">교육비 1인별 한도</span>
+        <span class="ws__hint">한 줄이 한 사람입니다. 1인 한도를 적용한 뒤 15%를 곱합니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="edu-table">
+          <thead>
+            <tr><th>유형</th><th class="num">지출액</th><th class="num">1인 한도</th><th class="num">공제 대상</th><th class="num">소득세(15%)</th></tr>
+          </thead>
+          <tbody id="edu-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="edu-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">기부금 종류별 공제</span>
+        <span class="ws__hint">근로소득금액 기준 한도와 공제율을 적용합니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="don-table">
+          <thead>
+            <tr><th>종류</th><th class="num">기부액</th><th class="num">공제 대상</th><th>공제율</th><th class="num">소득세</th></tr>
+          </thead>
+          <tbody id="don-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="don-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">보장성보험료</span>
+        <span class="ws__hint">일반과 장애인전용은 한도가 각각 100만 원입니다.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="ins-table">
+          <thead>
+            <tr><th>구분</th><th class="num">납입액</th><th class="num">공제 대상</th><th class="num">공제율</th><th class="num">소득세</th></tr>
+          </thead>
+          <tbody id="ins-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note">피보험자가 기본공제대상자(나이·소득 요건 확인)이고 실제로 보험료를 낸 사람이 공제받습니다. 만기에 납입보험료를 초과해 돌려주는 저축성보험은 해당되지 않습니다.</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">총급여별 의료비 3% 문턱 비교표</span>
+        <span class="ws__hint">내 총급여와 가까운 행을 강조했습니다. 단위는 원.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="thr-table">
+          <thead>
+            <tr><th>총급여</th><th class="num">3% 문턱</th><th class="num">700만 원 한도까지 의료비</th><th class="num">700만 원 공제 시 절세액</th></tr>
+          </thead>
+          <tbody id="thr-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="thr-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">링크 공유 · 저장 · 내려받기</span>
+        <span class="ws__hint">이 조건 그대로 다시 열거나 표로 내려받습니다.</span>
+      </div>
+      <div style="padding:0 20px 18px">
+        <div class="share-box">
+          <label class="fld__label" for="url-share">이 조건의 공유 링크 <span class="q">#z=… 압축</span></label>
+          <div class="share-row">
+            <input class="ipt" id="url-share" type="text" readonly aria-label="조건이 담긴 공유 링크">
+            <button type="button" class="btn btn--ghost btn--sm" id="copy-url">링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="dl-csv">CSV 다운로드</button>
+          </div>
+          <div class="share-meta"><span id="share-state">주소창에 반영됨 — 이 주소를 북마크하거나 공유하세요.</span><span>길이 <b id="url-len">0</b>자</span></div>
+          <p class="static-note static-note--warn" id="share-banner" hidden><span>공유 링크에서 입력한 조건을 불러왔습니다. 링크를 아는 사람은 누구나 조건을 볼 수 있으니 민감한 정보는 넣지 마세요.</span></p>
+          <p class="calc__note">총급여·의료비·교육비·기부금·보험료를 JSON으로 묶어 deflate-raw로 압축하고 Base64url로 <code>#z=…</code>에 넣습니다(미지원 브라우저는 <code>#u=…</code>). 조건은 이 브라우저 localStorage에도 자동 저장되며, 주소에 해시가 있으면 주소가 우선입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">원천징수영수증과 국세청 간소화 자료만 있으면 3분입니다. 모르는 칸은 비워 두어도 됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>총급여를 넣습니다</h3>
+        <p>원천징수영수증의 총급여(급여 − 비과세)를 만 원 단위로 넣습니다. 의료비 3% 문턱과 기부금 한도 기준인 근로소득금액(총급여 − 근로소득공제)이 자동으로 계산됩니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>의료비를 구분해 넣습니다</h3>
+        <p>일반 부양가족, 본인·65세 이상·6세 이하·장애인·중증질환, 미숙아·선천성이상아, 난임시술비 네 칸에 실손보험금을 뺀 본인 부담액을 넣습니다. 안경·콘택트렌즈(1명당 연 50만 원)와 산후조리원(출산 1회당 200만 원)은 한도 안에서 포함된 금액으로 적습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>교육비를 사람별로 추가합니다</h3>
+        <p>‘+ 교육비 줄 추가’나 유형 칩을 눌러 한 사람당 한 줄을 만듭니다. 취학 전 아동·초등 1~2학년·초·중·고는 1인 300만 원, 대학생은 1인 900만 원, 본인·장애인 특수교육비는 한도가 없습니다. 2026년부터 초등 1~2학년 예능 학원·체육시설 수강료와 대학생 소득요건 폐지가 반영됐습니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>기부금을 종류별로 넣습니다</h3>
+        <p>고향사랑기부금, 정치자금기부금, 특례기부금, 일반기부금(종교단체 외·종교단체)을 나눠 적습니다. 근로소득금액 기준 한도와 1,000만 원 초과 30% 구간, 한도 초과분의 10년 이월액까지 계산합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>보장성보험료(선택)</h3>
+        <p>일반 보장성보험료(12%)와 장애인전용 보장성보험료(15%)는 각각 연 100만 원까지 공제됩니다. 낸 금액이 없으면 비워 두세요.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>결과를 확인하고 보관합니다</h3>
+        <p>공제 항목별로 소득세와 지방소득세(10%)를 나눠 보고, 표준세액공제 13만 원과의 비교 판정을 확인합니다. ‘결과 요약 복사’, CSV 다운로드, 공유 링크로 남겨 두세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">계산식과 기준</h2>
+      <p class="sec__note">도구가 쓰는 식을 그대로 적어 둡니다. 숫자가 이상하면 여기서 확인하세요.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">근로소득금액</span><span class="formulas__f">총급여 − 근로소득공제 <span style="color:var(--muted)">500만 원 이하 70% · 500~1,500만 350만＋40% · 1,500~4,500만 750만＋15% · 4,500만~1억 1,200만＋5% · 1억 초과 1,475만＋2%, 한도 2,000만 원</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">의료비 3% 문턱</span><span class="formulas__f">총급여 × 3% <span style="color:var(--muted)">일반 → 본인·65세 이상·6세 이하·장애인·중증 → 미숙아 → 난임 순서로 차감</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">의료비 공제 대상</span><span class="formulas__f">일반 <b>min(차감 후, 700만 원)</b> · 본인 등·미숙아·난임 <b>한도 없음</b></span></li>
+      <li class="formulas__row"><span class="formulas__k">의료비 세액공제</span><span class="formulas__f">일반 15% · 본인 등 15% · 미숙아 20% · 난임 30% <span style="color:var(--muted)">원 미만 버림</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">교육비</span><span class="formulas__f">유형별 1인 한도(본인·장애인 한도 없음 · 취학 전·초1~2·초중고 300만 원 · 대학생 900만 원) 적용 후 × 15% <span style="color:var(--muted)">1인 단위 원 미만 버림</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">고향사랑기부금</span><span class="formulas__f">10만 원 이하 × 100/110 · 10만~20만 원 40% · 20만 원 초과 15%(특별재난지역 30%) <span style="color:var(--muted)">합계 연 2,000만 원 한도</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">정치자금기부금</span><span class="formulas__f">10만 원 이하 × 100/110 · 10만~3,000만 원 15% · 3,000만 원 초과 25% <span style="color:var(--muted)">근로소득금액 한도</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">특례·일반기부금 한도</span><span class="formulas__f">특례: 근로소득금액 100% · 일반(종교단체 외): 근로소득금액 × 30% · 종교단체: 근로소득금액 × 10% ＋ min(근로소득금액 × 20%, 종교 외 기부금)</span></li>
+      <li class="formulas__row"><span class="formulas__k">특례·일반기부금 세액공제</span><span class="formulas__f">공제 대상 합계 1,000만 원 이하 × 15% ＋ 1,000만 원 초과분 × 30% <span style="color:var(--muted)">한도 초과분은 10년 이월</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">보장성보험료</span><span class="formulas__f">min(일반, 100만 원) × 12% ＋ min(장애인전용, 100만 원) × 15%</span></li>
+      <li class="formulas__row"><span class="formulas__k">지방소득세</span><span class="formulas__f">소득세 세액공제 합계 × 10% <span style="color:var(--muted)">원 미만 버림</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">표준세액공제 비교</span><span class="formulas__f">특별세액공제 소득세 합계 vs 130,000원 <span style="color:var(--muted)">참고용</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">공유 링크</span><span class="formulas__f">JSON → UTF-8 → CompressionStream('deflate-raw') → Base64url → <code>#z=…</code> · 미지원 시 <code>#u=…</code></span></li>
+      <li class="formulas__row"><span class="formulas__k">자동 저장</span><span class="formulas__f">localStorage <code>quicktools.med-edu-donation.v1</code> — 주소 해시가 있으면 주소가 우선</span></li>
+    </ul>
+    <p class="fld__hint" style="margin-top:12px">세액공제는 소득공제와 달리 산출세액에서 직접 빠집니다. 그래서 같은 100만 원을 써도 의료비(일반)는 15만 원, 난임시술비는 30만 원이 줄어드는 식으로 공제율이 금액을 가릅니다. 반대로 결정세액이 공제액보다 적으면 남는 공제는 사라지므로, 낼 세금을 함께 확인하는 것이 순서입니다.</p>
+
+    <div class="rates">
+      <p class="fld__label">계산에 넣은 기준 (2026년 귀속)</p>
+      <ul class="rates__list">
+        <li><span>의료비 문턱</span><b>총급여 3%</b></li>
+        <li><span>일반 부양가족 의료비 한도</span><b>연 700만 원</b></li>
+        <li><span>의료비 공제율</span><b>15% · 미숙아 20% · 난임 30%</b></li>
+        <li><span>안경·콘택트렌즈</span><b>1명당 연 50만 원</b></li>
+        <li><span>산후조리원</span><b>출산 1회당 200만 원</b></li>
+        <li><span>교육비 공제율</span><b>15%</b></li>
+        <li><span>교육비 1인 한도</span><b>취학 전·초1~2·초중고 300만 · 대학생 900만</b></li>
+        <li><span>고향사랑기부금 한도</span><b>연 2,000만 원</b></li>
+        <li><span>고향사랑 10만~20만 원</span><b>40%</b></li>
+        <li><span>정치자금 3,000만 원 초과</span><b>25%</b></li>
+        <li><span>특례·일반기부금 1,000만 원 초과</span><b>30%</b></li>
+        <li><span>일반기부금 한도 (종교단체 외)</span><b>근로소득금액 30%</b></li>
+        <li><span>보장성보험료</span><b>일반 12% · 장애인전용 15% (각 100만)</b></li>
+        <li><span>표준세액공제</span><b>13만 원</b></li>
+        <li><span>지방소득세</span><b>소득세 세액공제의 10%</b></li>
+        <li><span>기부금 한도 초과 이월</span><b>10년 (특례·일반만)</b></li>
+      </ul>
+      <p class="fld__hint">한도와 공제율은 2026년 귀속 기준입니다. 고향사랑기부금은 2027년 1월 1일부터 지역별 지방우대권역에 따라 공제율이 달라질 예정이니, 다음 해 계산은 그해 기준으로 다시 확인하세요.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="table-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="table-h">2026년 기준표</h2>
+      <p class="sec__note">계산기 없이 대조할 때 쓰는 표입니다.</p>
+    </div>
+
+    <p class="fld__label">의료비 구분별 한도·공제율</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>구분</th><th>공제 대상 한도</th><th>공제율</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>일반 부양가족</td><td>연 700만 원</td><td>15%</td><td class="has-rate">배우자·자녀·65세 미만 부모님. 최대 105만 원(지방세 포함 115만 5,000원)</td></tr>
+          <tr><td>본인·65세 이상·6세 이하·장애인·중증질환</td><td>한도 없음</td><td>15%</td><td class="has-rate">건강보험 산정특례자 포함. 3% 문턱 차감 후 전액</td></tr>
+          <tr><td>미숙아·선천성이상아</td><td>한도 없음</td><td>20%</td><td class="has-rate">미숙아·선천성이상 질환 치료비</td></tr>
+          <tr><td>난임시술비</td><td>한도 없음</td><td>30%</td><td class="has-rate">보조생식술과 관련 처방 의약품</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원, 산후조리원은 출산 1회당 200만 원까지 의료비에 포함합니다. 미용·성형수술비, 건강증진 목적의 의약품 구입비, 실손보험금으로 보전받은 금액은 공제 대상이 아닙니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">교육비 유형별 1인 한도</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>대상</th><th>1인당 연 한도</th><th>공제율</th><th>2026년 달라진 점 · 주요 지출</th></tr></thead>
+        <tbody>
+          <tr><td>본인</td><td>한도 없음</td><td>15%</td><td class="has-rate">대학·대학원 등록금, 직업능력개발훈련비, 학자금 대출 원리금 상환</td></tr>
+          <tr><td>취학 전 아동</td><td>300만 원</td><td>15%</td><td class="has-rate">유치원·어린이집, 학원·체육시설 수강료(월 단위·주 1회 이상)</td></tr>
+          <tr><td>초등 1~2학년(9세 미만)</td><td>300만 원</td><td>15%</td><td class="has-rate">2026년 지출분부터 예능 학원(음악·미술·무용)·체육시설 수강료 포함</td></tr>
+          <tr><td>초·중·고</td><td>300만 원</td><td>15%</td><td class="has-rate">수업료·급식비·방과후 수업료, 교복 50만 원·체험학습비 30만 원 한도</td></tr>
+          <tr><td>대학생</td><td>900만 원</td><td>15%</td><td class="has-rate">2026년 지출분부터 소득요건 폐지(대학원은 본인만)</td></tr>
+          <tr><td>장애인 특수교육비</td><td>한도 없음</td><td>15%</td><td class="has-rate">직계존속 포함, 특수교육비만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">교복 50만 원·체험학습비 30만 원은 별도 한도가 아니라 그 학생의 300만 원 한도 안에서 인정되는 상한입니다. 초등 1~2학년 예체능 학원비는 예능 학원·체육시설의 월 단위·주 1회 이상 수강료만 대상이고 교과 학원비·차량비·입소료는 빠집니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">기부금 종류별 공제율·한도</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>종류</th><th>공제율(소득세)</th><th>공제 대상 한도</th><th>이월</th></tr></thead>
+        <tbody>
+          <tr><td>고향사랑기부금</td><td class="has-rate">10만 원 이하 100/110 · 10~20만 원 40% · 20만 원 초과 15%(특별재난지역 30%)</td><td>연 2,000만 원</td><td>안 됨</td></tr>
+          <tr><td>정치자금기부금</td><td class="has-rate">10만 원 이하 100/110 · 10~3,000만 원 15% · 3,000만 원 초과 25%</td><td>근로소득금액</td><td>안 됨</td></tr>
+          <tr><td>특례기부금</td><td class="has-rate">1,000만 원 이하 15% · 초과분 30%(일반기부금과 합산)</td><td>근로소득금액 100%</td><td>10년</td></tr>
+          <tr><td>일반기부금 — 종교단체 외</td><td class="has-rate">1,000만 원 이하 15% · 초과분 30%</td><td>근로소득금액 30%</td><td>10년</td></tr>
+          <tr><td>일반기부금 — 종교단체</td><td class="has-rate">1,000만 원 이하 15% · 초과분 30%</td><td>근로소득금액 10% ＋ min(20%, 종교 외 기부금)</td><td>10년</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">한도는 연봉이 아니라 근로소득금액(총급여 − 근로소득공제) 기준입니다. 근로소득금액 4,000만 원이면 일반기부금(종교단체 외) 한도는 1,200만 원이고, 종교단체에만 냈다면 400만 원입니다. 한도를 넘은 특례·일반기부금은 다음 과세기간부터 10년간 이월해 공제받을 수 있습니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">보장성보험료 세액공제</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>구분</th><th>연 한도</th><th>공제율</th><th>최대 공제(소득세)</th></tr></thead>
+        <tbody>
+          <tr><td>일반 보장성보험료</td><td>100만 원</td><td>12%</td><td>120,000 원</td></tr>
+          <tr><td>장애인전용 보장성보험료</td><td>100만 원</td><td>15%</td><td>150,000 원</td></tr>
+          <tr><td>둘 다 채우면</td><td>각각 100만 원</td><td>—</td><td>270,000 원(지방세 포함 297,000원)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">생명보험, 상해보험, 화재·도난 같은 가계 손해보험, 수협·신협·새마을금고 공제, 전세보증금 반환보증(보증금 3억 원 이하) 등이 보장성보험료에 해당합니다. 만기에 납입보험료를 넘겨 돌려주는 저축성보험은 빠집니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">숫자로 보는 예시</h2>
+      <p class="sec__note">모두 이 도구에 그대로 넣으면 같은 값이 나옵니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>1인 직장인 — 총급여 5,000만 원, 본인 병원비 300만 원, 보장성보험료 60만 원</h3>
+        <p>총급여 5,000만 원이면 의료비 3% 문턱은 1,500,000원입니다. 본인 의료비는 한도가 없이 15%이므로 문턱을 넘긴 1,500,000원의 15%인 <strong>225,000원</strong>이 공제됩니다. 보장성보험료 600,000원은 12%인 72,000원입니다.</p>
+        <p>소득세 세액공제 합계는 297,000원, 지방소득세 29,700원을 더해 <strong>326,700원</strong>이 돌아옵니다. 표준세액공제 13만 원보다 167,000원 많으니 항목별 신청이 유리합니다.</p>
+      </article>
+      <article>
+        <h3>신혼·난임·출산 — 문턱 차감 순서가 결과를 바꿉니다</h3>
+        <p>총급여 6,000만 원(문턱 1,800,000원), 본인 의료비 1,000,000원, 미숙아 의료비 2,000,000원, 난임시술비 3,000,000원, 보장성보험료 800,000원, 고향사랑기부금 200,000원입니다.</p>
+        <p>문턱은 일반 → 본인 등 → 미숙아 → 난임 순서로 차감하므로, 먼저 본인 의료비 1,000,000원이 문턱에 흡수되고 남은 문턱 800,000원이 미숙아 의료비에서 빠집니다. 그래서 미숙아 공제 대상은 1,200,000원(20% → 240,000원), 난임시술비는 3,000,000원 전액(30% → 900,000원)입니다. 여기에 보장성보험료 96,000원, 고향사랑기부금 200,000원→소득세 130,909원을 더하면 소득세 1,366,909원, 지방소득세 136,690원, 합계 <strong>1,503,599원</strong>입니다.</p>
+      </article>
+      <article>
+        <h3>초등 1~2 자녀 맞벌이 참고 — 총급여 6,500만 원, 교육비 500만 원</h3>
+        <p>총급여 6,500만 원(문턱 1,950,000원), 일반 부양가족 의료비 3,000,000원, 초등 1~2학년 3,000,000원과 취학 전 2,000,000원, 종교단체 기부금 1,000,000원, 보장성보험료 1,000,000원입니다.</p>
+        <p>의료비는 (3,000,000 − 1,950,000) × 15% = 157,500원, 교육비는 3,000,000 × 15% = 450,000원과 2,000,000 × 15% = 300,000원, 기부금은 근로소득금액 5,200만 원의 한도(10% = 520만 원) 안이라 150,000원, 보장성보험료 120,000원입니다. 소득세 1,177,500원 + 지방소득세 117,750원 = <strong>1,295,250원</strong>입니다.</p>
+        <p>맞벌이라면 소득이 낮은 배우자 명의로 의료비·교육비를 올리는 쪽이 문턱이 낮아 유리합니다. 이 예시는 한 사람 기준으로 계산한 참고값이며, 배우자와 나눠 올릴 때는 <a href="/23-dual-income-tax/">23 맞벌이 절세 시뮬레이터</a>로 비교해 보세요.</p>
+      </article>
+      <article>
+        <h3>부모님 부양 4인 가구 — 총급여 5,500만 원, 대학생 등록금 500만 원</h3>
+        <p>총급여 5,500만 원(문턱 1,650,000원), 일반 부양가족 의료비 2,000,000원, 65세 이상 부모님 의료비 2,500,000원, 대학생 등록금 5,000,000원, 일반기부금(종교단체 외) 1,000,000원, 보장성보험료 1,000,000원입니다.</p>
+        <p>문턱은 일반 의료비 2,000,000원에서 먼저 1,650,000원을 빼고 350,000원만 남깁니다. 65세 이상 부모님 의료비는 한도 없이 15% → 375,000원, 일반 의료비 350,000원 → 52,500원입니다. 대학생 등록금은 900만 원 한도 안이므로 5,000,000원 × 15% = 750,000원, 기부금 150,000원, 보장성보험료 120,000원을 더하면 소득세 1,447,500원 + 지방소득세 144,750원 = <strong>1,592,250원</strong>입니다.</p>
+      </article>
+      <article>
+        <h3>고향사랑기부금 20만 원 → 143,999원, 종교단체 1,000만 원의 한도</h3>
+        <p>고향사랑기부금 200,000원은 2026년부터 10만 원 초과 20만 원 이하 구간에 40%가 적용됩니다. 소득세 130,909원(10만 원분 90,909원 + 10만 원 × 40% = 40,000원)에 지방소득세 13,090원을 더해 <strong>143,999원</strong>을 돌려받습니다. 같은 돈을 10만 원만 냈다면 99,999원, 30만 원을 냈다면 145,909원(소득세)입니다.</p>
+        <p>근로소득금액이 4,000만 원인 직장인이 종교단체에 1,000만 원을 냈다면 한도는 400만 원(10%)이라 600,000원만 공제되고 600만 원은 10년간 이월됩니다. 같은 1,000만 원을 종교단체 외 단체에 냈다면 한도가 1,200만 원(30%)이라 전액인 1,000만 원에 15%인 1,500,000원을 공제받습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 부분과, 놓치기 쉬운 조건을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>2026년 1월 1일~12월 31일 지급분</b>이 2026년 귀속입니다. 진료일이 아니라 결제일(지급일) 기준이므로, 12월 31일 이후 결제한 금액은 2027년 귀속이 됩니다.</li>
+      <li><b>실손보험금·건강보험공단 부담분</b>은 의료비 세액공제 대상에서 빠집니다. 영수증의 '본인부담금'이나 간소화 자료 금액을 적으세요.</li>
+      <li><b>의료비는 기본공제대상자</b>(나이·소득 제한 없음)를 위해 근로자가 실제로 지급한 금액이 대상입니다. 배우자에게 소득이 있어 기본공제를 못 받아도, 근로자가 결제한 배우자의료비는 공제받을 수 있습니다.</li>
+      <li><b>안경·콘택트렌즈는 1명당 연 50만 원, 산후조리원은 출산 1회당 200만 원</b>까지입니다. 미용 목적 렌즈·도수 없는 선글라스, 미용·성형수술비, 건강증진 목적의 의약품 구입비는 공제 대상이 아닙니다.</li>
+      <li><b>초등 1~2학년 예체능 학원비</b>는 2026년 1월 1일 이후 지출분부터, 2026년 12월 31일 기준 9세 미만이거나 초등학교 2학년 이하인 자녀가 예능 학원(음악·미술·무용)이나 체육시설에서 월 단위·주 1회 이상 받은 교습과정만 대상입니다. 교과 학원비·차량비·입소료는 빠집니다.</li>
+      <li><b>대학생 등 직계비속 교육비의 소득요건은 2026년 지출분부터 폐지</b>됐습니다. 다만 자녀를 기본공제대상자로 올릴 수 있는지는 여전히 소득요건(연 소득금액 100만 원 이하)을 봅니다.</li>
+      <li><b>고향사랑기부금 40% 구간은 2026년 기부분부터</b>입니다. 2027년 1월 1일부터는 기부 지역의 지방우대권역에 따라 공제율이 달라질 예정(10만~20만 원 40% 또는 50%, 20만 원 초과분 15% 또는 25%)이므로 해가 바뀌면 그해 기준을 확인하세요.</li>
+      <li><b>기부금 한도 초과분은 10년 이월</b>됩니다. 특례·일반기부금만 이월되고 정치자금·고향사랑·우리사주조합 기부금은 이월되지 않습니다.</li>
+      <li><b>표준세액공제 13만 원 비교는 참고값</b>입니다. 표준세액공제를 고르면 특별세액공제뿐 아니라 건강보험료·고용보험료·주택자금 특별소득공제와 월세 세액공제까지 함께 포기하게 되어, 실제로는 항목별 신청이 유리한 경우가 많습니다.</li>
+      <li><b>세액공제는 결정세액 한도 내</b>에서만 받을 수 있고, 초과분은 사라집니다. 이 도구는 결정세액을 입력받지 않으므로, 소득 대비 공제가 큰 해에는 실제 환급액이 계산보다 적을 수 있습니다.</li>
+      <li><b>이 도구는 추정치</b>입니다. 다른 소득·세액공제, 회사 원천징수 방식, 부양가족 변동에 따라 실제 환급액은 달라집니다. 최종 신고 전에 홈택스 연말정산 간소화 서비스와 연말정산 미리보기로 확인하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>의료비 세액공제는 병원비 전액을 돌려주나요?</summary>
+        <p class="faq__a">아닙니다. 한 해 동안 기본공제대상자를 위해 지급한 의료비 중 총급여액의 3%를 넘는 금액에만 공제율을 곱합니다. 일반 부양가족 의료비는 연 700만 원 한도로 15%를 적용해 최대 105만 원(지방소득세 포함 115만 5,000원)이고, 본인·65세 이상·6세 이하·장애인·중증질환자는 한도 없이 15%, 미숙아·선천성이상아는 20%, 난임시술비는 30%입니다. 또 실손보험금으로 이미 보전받은 금액은 빼고 계산합니다.</p>
+      </details>
+      <details>
+        <summary>총급여 3% 문턱은 어떤 의료비에서 먼저 차감되나요?</summary>
+        <p class="faq__a">일반 부양가족 의료비에서 먼저 차감하고, 거기서 다 채우지 못하면 본인·65세 이상·6세 이하·장애인·중증질환 의료비, 그다음 미숙아·선천성이상아, 마지막으로 난임시술비에서 차감합니다. 예를 들어 총급여 5,000만 원(문턱 150만 원)에 배우자 병원비 100만 원과 난임시술비 300만 원이 있으면, 배우자 100만 원은 문턱에 흡수되고 부족한 50만 원을 난임시술비에서 빼서 난임 250만 원의 30%인 75만 원이 공제됩니다.</p>
+      </details>
+      <details>
+        <summary>실손보험금을 받은 의료비는 어떻게 계산하나요?</summary>
+        <p class="faq__a">실손의료보험금으로 보전받은 금액은 의료비 세액공제 대상에서 빠집니다. 병원비 300만 원 중 실손보험금 200만 원을 받았다면 실제 본인이 부담한 100만 원만 의료비에 넣습니다. 국민건강보험공단이 부담한 요양급여도 병원비 총액에 넣지 말고, 진료비 영수증의 '본인부담금'이나 국세청 간소화 자료의 의료비 금액을 그대로 적으세요.</p>
+      </details>
+      <details>
+        <summary>안경·콘택트렌즈, 산후조리원 비용도 공제되나요?</summary>
+        <p class="faq__a">됩니다. 시력보정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원까지, 산후조리원 비용은 출산 1회당 200만 원까지 의료비에 넣을 수 있습니다. 안경은 국세청 간소화 서비스에 자주 뜨지 않으므로 착용자 성명과 시력교정용이라는 안경사 확인이 담긴 영수증을 챙겨 두세요. 미용 목적 콘택트렌즈와 도수 없는 선글라스, 미용·성형수술비, 건강증진 목적의 의약품 구입비는 공제 대상이 아닙니다.</p>
+      </details>
+      <details>
+        <summary>교육비 세액공제 한도는 사람마다 다른가요?</summary>
+        <p class="faq__a">네. 지출한 사람 1명마다 한도를 따로 적용합니다. 근로자 본인 교육비와 장애인 특수교육비는 한도가 없고, 취학 전 아동·초등 1~2학년·초·중·고등학생은 1인당 연 300만 원, 대학생은 1인당 연 900만 원입니다. 공제율은 모두 15%이고, 교복비는 1인 50만 원, 체험학습비는 1인 30만 원까지 그 300만 원 한도 안에서 인정됩니다.</p>
+      </details>
+      <details>
+        <summary>2026년부터 달라진 초등 1~2학년 예체능 학원비 공제는 어떻게 받나요?</summary>
+        <p class="faq__a">2026년 1월 1일 이후 지출분부터 2026년 12월 31일 기준 9세 미만이거나 초등학교 2학년 이하인 자녀의 예능 학원(음악·미술·무용)과 체육시설(태권도장 등) 수강료가 교육비 세액공제 대상에 들어갑니다. 월 단위로 주 1회 이상 실시하는 교습과정이어야 하고, 300만 원 한도 안에서 15%를 공제합니다. 국어·영어·수학 같은 교과 학원비와 차량비·입소료는 제외되며, 간소화 서비스에 뜨지 않으면 학원에서 교육비납입증명서를 받아 회사에 내면 됩니다.</p>
+      </details>
+      <details>
+        <summary>대학생 자녀가 아르바이트 소득이 있어도 등록금을 공제받을 수 있나요?</summary>
+        <p class="faq__a">2026년 1월 1일 이후 지출분부터 대학생 자녀 등 직계비속의 교육비 세액공제에서 소득요건이 폐지됐습니다. 아르바이트로 총급여 500만 원을 넘게 벌었어도 부모가 낸 등록금은 1인당 연 900만 원 한도에서 15%를 공제받습니다. 다만 자녀를 기본공제대상자로 올릴 수 있는지는 여전히 소득요건(연 소득금액 100만 원 이하)을 따로 따지며, 교육비 공제와 인적공제는 별개입니다.</p>
+      </details>
+      <details>
+        <summary>고향사랑기부금은 얼마나 돌려받나요?</summary>
+        <p class="faq__a">2026년 기부분 기준으로 10만 원 이하 금액은 110분의 100, 10만 원 초과 20만 원 이하 구간은 40%, 20만 원 초과 2,000만 원 이하 구간은 15%를 소득세에서 세액공제합니다. 10만 원 이하는 지방소득세까지 합치면 기부액 전액(100%)이 돌아오고, 20만 원을 내면 소득세 130,909원에 지방소득세 13,090원을 더해 143,999원을 돌려받습니다. 연 2,000만 원 한도이고, 지자체에서 기부액의 30% 이내로 답례품을 제공합니다.</p>
+      </details>
+      <details>
+        <summary>고향사랑기부금 40% 구간은 언제부터 적용되나요?</summary>
+        <p class="faq__a">2025년 12월 23일 개정된 조세특례제한법 제58조가 2026년 1월 1일 이후 기부분부터 적용됩니다. 2025년 기부분까지는 10만 원을 넘는 금액 전체가 15%였지만, 2026년 기부분은 10만 원 초과 20만 원 이하 구간이 40%로 올랐습니다. 2027년 1월 1일부터는 기부받는 지역의 지방우대권역에 따라 10만 원 초과 20만 원 이하가 40% 또는 50%, 20만 원 초과분이 15% 또는 25%로 달라질 예정이므로 해가 바뀌면 그해 기준을 다시 확인하세요.</p>
+      </details>
+      <details>
+        <summary>정치자금기부금 세액공제율은 얼마인가요?</summary>
+        <p class="faq__a">10만 원 이하 금액은 110분의 100, 10만 원 초과 3,000만 원 이하 금액은 15%, 3,000만 원 초과분은 25%를 소득세에서 공제합니다. 본인이 낸 정치자금기부금만 대상이고 한도는 근로소득금액 전액이며, 한도를 넘은 금액은 이월되지 않습니다. 10만 원을 내면 소득세 90,909원에 지방소득세 9,090원까지 99,999원이 돌아옵니다.</p>
+      </details>
+      <details>
+        <summary>종교단체 기부금은 왜 한도가 낮나요?</summary>
+        <p class="faq__a">일반기부금 한도는 근로소득금액의 30%인데, 종교단체에 기부한 금액이 있으면 그 한도가 근로소득금액의 10%에 '근로소득금액의 20%와 종교단체 외 기부금 중 적은 금액'을 더한 금액으로 계산됩니다. 근로소득금액 4,000만 원에 종교단체 기부금만 1,000만 원이면 한도가 400만 원이라 400만 원만 공제되고 600만 원은 다음 연도부터 10년간 이월됩니다. 같은 금액을 종교단체 외 단체에 냈다면 한도 1,200만 원 안에서 전액 공제 대상이 됩니다.</p>
+      </details>
+      <details>
+        <summary>특례기부금과 일반기부금의 공제율과 한도는 어떻게 되나요?</summary>
+        <p class="faq__a">국가·지방자치단체 기부금, 국방헌금 같은 특례기부금은 근로소득금액의 100%까지 공제 대상이고, 일반기부금은 종교단체 외 단체 30%, 종교단체 10%(종교 외 기부금에 따라 최대 30%)까지입니다. 공제율은 특례·일반기부금을 합친 금액이 1,000만 원 이하이면 15%, 1,000만 원을 넘으면 초과분에 30%를 적용합니다. 한도를 넘은 특례·일반기부금은 다음 과세기간부터 10년간 이월해 공제받을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>보장성보험료 세액공제는 얼마인가요?</summary>
+        <p class="faq__a">기본공제대상자를 피보험자로 하는 일반 보장성보험료는 연 100만 원 한도로 12%(최대 12만 원), 장애인을 피보험자·수익자로 하는 장애인전용 보장성보험료는 별도로 연 100만 원 한도로 15%(최대 15만 원)를 공제합니다. 둘을 다 채우면 소득세 27만 원, 지방소득세를 더해 29만 7,000원이 줄어듭니다. 피보험자가 기본공제대상자여야 하고(나이·소득 요건 확인), 낸 사람이 공제를 받으므로 맞벌이 부부는 계약자와 피보험자를 맞춰야 합니다.</p>
+      </details>
+      <details>
+        <summary>표준세액공제 13만 원과 특별세액공제 중 어느 쪽이 유리한가요?</summary>
+        <p class="faq__a">이 도구는 특별세액공제(보험료·의료비·교육비·기부금)의 소득세 공제 합계와 표준세액공제 13만 원을 비교해 참고 판정만 보여 줍니다. 표준세액공제를 고르면 특별세액공제뿐 아니라 건강보험료·고용보험료·주택자금 같은 특별소득공제와 월세 세액공제까지 함께 포기하게 되므로, 단순히 13만 원과 비교하는 것보다 실제로는 항목별 신청이 유리한 경우가 많습니다. 최종 선택은 홈택스 연말정산 미리보기나 회사 정산 결과로 확인하세요.</p>
+      </details>
+      <details>
+        <summary>세액공제를 다 받지 못하는 경우가 있나요?</summary>
+        <p class="faq__a">세액공제는 결정세액(내야 할 세금)을 0원 아래로 내리지 못합니다. 공제 합계가 결정세액보다 크면 초과분은 사라지고 다음 해로 넘어가지 않습니다. 이 도구는 결정세액을 입력받지 않으므로 소득 대비 세액공제가 큰 경우(소득이 적거나 공제가 아주 많은 해)에는 실제 환급액이 계산보다 적을 수 있습니다. 홈택스 연말정산 미리보기에서 결정세액과 함께 확인하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 급여·의료비·기부금 정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 총급여, 의료비, 교육비, 기부금, 보험료는 브라우저 안에서만 계산하고 서버·DB로 보내지 않습니다. 조건은 이 브라우저의 localStorage에 자동 저장되고 주소의 #z= 부분에 압축되어 들어가며, 공유 링크를 받은 사람은 누구나 그 조건을 볼 수 있습니다. 이름·주민등록번호·계좌번호를 넣는 칸은 없습니다.</p>
+      </details>
+      <details>
+        <summary>지방소득세도 함께 줄어드나요?</summary>
+        <p class="faq__a">네. 소득세 세액공제액의 10%만큼 개인지방소득세도 함께 줄어듭니다. 예를 들어 소득세 세액공제가 100만 원이면 지방소득세 10만 원이 줄어 총 110만 원이 됩니다. 이 도구는 모든 공제 항목에서 소득세와 지방소득세를 나눠 보여 주고, 지방소득세는 소득세 세액공제 합계의 10%를 원 미만 버려 계산합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">세금·연말정산</span> 연말정산·소득세·절세 계산을 이어서 확인하세요. <a class="sec__more" href="/tax/">세금·연말정산 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/24-pension-irp-tax-credit/">
+        <span class="row__no">24</span>
+        <span class="row__name">연금저축·IRP 세액공제 계산기</span>
+        <span class="row__desc">900만 원 한도, 16.5%·13.2% 공제율, 12월 추가납입 순서</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/23-dual-income-tax/">
+        <span class="row__no">23</span>
+        <span class="row__name">맞벌이 부부 절세 시뮬레이터</span>
+        <span class="row__desc">부양가족·의료비·카드 배분별 부부 합산 세금 비교</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/20-card-deduction-calc/">
+        <span class="row__no">20</span>
+        <span class="row__name">2026 연말정산 카드 소득공제 계산기</span>
+        <span class="row__desc">총급여 25% 문턱, 자녀 수별 한도, 12월 결제 전략</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/22-rent-tax-credit/">
+        <span class="row__no">22</span>
+        <span class="row__name">2026 월세 세액공제 계산기</span>
+        <span class="row__desc">월세 17%·15%, 연 1,000만 원 한도와 요건 진단</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

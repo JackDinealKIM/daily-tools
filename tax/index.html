@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>세금·연말정산 계산기 7종 — 카드공제·월세·IRP·종합소득세 | 퀵툴즈</title>
-<meta name="description" content="2026년 세율·공제 기준. 카드 소득공제, 월세 세액공제, 연금저축·IRP, 맞벌이 절세, 프리랜서 3.3%·종합소득세 환급, 해외주식 양도소득세를 계산합니다. 입력값은 서버로 전송되지 않습니다.">
-<meta name="keywords" content="세금 계산기, 연말정산 계산기, 카드 소득공제, 월세 세액공제, 연금저축 IRP, 맞벌이 절세, 프리랜서 3.3%, 종합소득세 환급, 해외주식 양도소득세">
+<title>세금·연말정산 계산기 8종 — 카드공제·월세·IRP·의료비 | 퀵툴즈</title>
+<meta name="description" content="2026년 세율·공제 기준. 카드 소득공제, 월세 세액공제, 의료비·교육비·기부금 세액공제, 연금저축·IRP, 맞벌이 절세, 프리랜서 3.3%·종합소득세 환급, 해외주식 양도소득세를 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="세금 계산기, 연말정산 계산기, 카드 소득공제, 월세 세액공제, 의료비 세액공제, 교육비 세액공제, 기부금 세액공제, 연금저축 IRP, 맞벌이 절세, 프리랜서 3.3%, 종합소득세 환급, 해외주식 양도소득세">
 <meta name="author" content="QuickTools">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퀵툴즈 QuickTools">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="세금·연말정산 계산기 7종 — 카드공제·월세·IRP·종합소득세 | 퀵툴즈">
-<meta property="og:description" content="2026년 세율·공제 기준. 카드 소득공제, 월세 세액공제, 연금저축·IRP, 맞벌이 절세, 프리랜서 3.3%·종합소득세 환급, 해외주식 양도소득세를 계산합니다. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:title" content="세금·연말정산 계산기 8종 — 카드공제·월세·IRP·의료비 | 퀵툴즈">
+<meta property="og:description" content="2026년 세율·공제 기준. 카드 소득공제, 월세 세액공제, 의료비·교육비·기부금 세액공제, 연금저축·IRP, 맞벌이 절세, 프리랜서 3.3%·종합소득세 환급, 해외주식 양도소득세를 계산합니다. 입력값은 서버로 전송되지 않습니다.">
 <meta property="og:url" content="https://quicktool.kr/tax/">
 <meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   "name": "세금·연말정산 — 퀵툴즈",
   "url": "https://quicktool.kr/tax/",
   "inLanguage": "ko",
-  "description": "2026년 세율·공제 기준. 카드 소득공제, 월세 세액공제, 연금저축·IRP, 맞벌이 절세, 프리랜서 3.3%·종합소득세 환급, 해외주식 양도소득세를 계산합니다. 입력값은 서버로 전송되지 않습니다.",
+  "description": "2026년 세율·공제 기준. 카드 소득공제, 월세 세액공제, 의료비·교육비·기부금 세액공제, 연금저축·IRP, 맞벌이 절세, 프리랜서 3.3%·종합소득세 환급, 해외주식 양도소득세를 계산합니다. 입력값은 서버로 전송되지 않습니다.",
   "isPartOf": {
     "@id": "https://quicktool.kr/#website"
   },
@@ -47,7 +47,7 @@
   "mainEntity": {
     "@id": "https://quicktool.kr/tax/#itemlist"
   },
-  "dateModified": "2026-12-27",
+  "dateModified": "2026-12-28",
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -65,8 +65,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": "https://quicktool.kr/tax/#itemlist",
-  "name": "세금·연말정산 도구 7종",
-  "numberOfItems": 7,
+  "name": "세금·연말정산 도구 8종",
+  "numberOfItems": 8,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -109,6 +109,12 @@
       "position": 7,
       "name": "종합소득세 계산기 · 환급·추가납부",
       "url": "https://quicktool.kr/31-comprehensive-income-tax/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "2026 연말정산 의료비·교육비·기부금 세액공제 계산기",
+      "url": "https://quicktool.kr/42-medical-edu-donation-tax/"
     }
   ]
 }
@@ -143,7 +149,7 @@
       "name": "연말정산 때 어떤 도구부터 쓰면 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "카드 소득공제 계산기(20호)로 지금까지 쓴 금액의 공제액을 확인하고, 월세 세액공제 계산기(22호)와 연금저축·IRP 세액공제 계산기(24호)로 남은 12월에 채울 금액을 계산한 뒤, 맞벌이라면 절세 시뮬레이터(23호)로 부양가족·의료비를 누구 이름으로 올릴지 비교하면 됩니다."
+        "text": "카드 소득공제 계산기(20호)로 지금까지 쓴 금액의 공제액을 확인하고, 월세 세액공제 계산기(22호)와 연금저축·IRP 세액공제 계산기(24호)로 남은 12월에 채울 금액을 계산한 뒤, 의료비·교육비·기부금 세액공제 계산기(42호)로 병원비·학원비·기부금·보장성보험료 공제를 확인합니다. 맞벌이라면 절세 시뮬레이터(23호)로 부양가족·의료비를 누구 이름으로 올릴지 비교하면 됩니다."
       }
     },
     {
@@ -206,7 +212,7 @@
   ],
   "url": "https://quicktool.kr/",
   "inLanguage": "ko",
-  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 41종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 42종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
   "publisher": {
     "@id": "https://quicktool.kr/#org"
   }
@@ -244,11 +250,11 @@
       <a href="../">퀵툴즈</a><span>/</span>
       <span>세금·연말정산</span>
     </nav>
-    <p class="kick">카테고리 01 · 세금·연말정산 · 7종</p>
+    <p class="kick">카테고리 01 · 세금·연말정산 · 8종</p>
     <h1 class="h1">세금·연말정산,<br>내 조건으로 <em>환급액</em>까지.</h1>
-    <p class="lede">연말정산은 서류를 내는 순간이 아니라 12월에 카드를 쓰고 연금을 넣는 순간에 갈립니다. 카드·월세·연금저축·IRP 공제부터 맞벌이 부부의 몰아주기, 프리랜서 3.3% 원천징수와 5월 종합소득세 환급, 해외주식 22% 양도소득세까지 2026년 기준으로 계산합니다.</p>
+    <p class="lede">연말정산은 서류를 내는 순간이 아니라 12월에 카드를 쓰고 연금을 넣고 병원비를 결제하는 순간에 갈립니다. 카드·월세·연금저축·IRP 공제부터 의료비·교육비·기부금·보장성보험료 세액공제, 맞벌이 부부의 몰아주기, 프리랜서 3.3% 원천징수와 5월 종합소득세 환급, 해외주식 22% 양도소득세까지 2026년 기준으로 계산합니다.</p>
     <ul class="hero__meta">
-      <li><span class="k">도구</span><span class="v">7종 · 전부 무료</span></li>
+      <li><span class="k">도구</span><span class="v">8종 · 전부 무료</span></li>
       <li><span class="k">기준</span><span class="v">2026년 세법·요율 반영</span></li>
       <li><span class="k">데이터</span><span class="v">서버 전송 없음 · 기기에서 처리</span></li>
       <li><span class="k">갱신</span><span class="v">2026.12.25.</span></li>
@@ -261,15 +267,15 @@
         <kbd class="qsearch__key" aria-hidden="true">/</kbd>
       </div>
       <div class="qsearch__meta">
-        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">세금·연말정산 도구 7종에서 검색합니다.</span>
+        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">세금·연말정산 도구 8종에서 검색합니다.</span>
         <span class="qsearch__hint" aria-hidden="true">/ 키로 바로 입력 · Esc 초기화</span>
       </div>
     </form>
     <div class="xfilter" id="xfilter" role="group" aria-label="속성으로 좁히기">
       <span class="xfilter__k">속성 필터</span>
-      <label class="xfilter__chip"><input type="checkbox" data-xf value="year2026"><span>2026 기준 반영 <b data-xf-count="year2026">7</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="year2026"><span>2026 기준 반영 <b data-xf-count="year2026">8</b></span></label>
       <label class="xfilter__chip"><input type="checkbox" data-xf value="revsim"><span>역산·시뮬레이션 <b data-xf-count="revsim">5</b></span></label>
-      <label class="xfilter__chip is-off"><input type="checkbox" data-xf value="fileout" disabled><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">0</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="fileout"><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">1</b></span></label>
       <button type="button" class="xfilter__reset" id="xfilter-reset" hidden>선택 해제</button>
     </div>
     <section class="xnext" id="xnext" hidden aria-labelledby="xnext-h">
@@ -292,7 +298,7 @@
   <section class="wrap sec" id="cat-tools" aria-labelledby="cat-tools-h" data-qt-hide-when-search>
     <div class="sec__head">
       <span class="sec__no">01</span>
-      <h2 class="h2" id="cat-tools-h">세금·연말정산 도구 7종</h2>
+      <h2 class="h2" id="cat-tools-h">세금·연말정산 도구 8종</h2>
       <p class="sec__note">카드를 누르면 바로 열립니다. 설치·회원가입 없이 브라우저에서만 동작합니다.</p>
     </div>
     <div class="cards cards--v2">
@@ -338,6 +344,12 @@
         <span class="card__desc">프리랜서 3.3%·단순경비율과 8단계 세율로 5월 환급·추가납부액과 투잡 한계세율을 계산합니다.</span>
         <span class="card__go">열기 →</span>
       </a>
+      <a class="card" href="/42-medical-edu-donation-tax/">
+        <span class="card__top"><span class="card__no">42</span></span>
+        <span class="card__name">2026 연말정산 의료비·교육비·기부금 세액공제 계산기</span>
+        <span class="card__desc">총급여 3% 문턱과 700만 원 한도로 의료비·교육비·기부금·보장성보험료 세액공제를 계산하고 소득세·지방소득세를 나눠 보여 줍니다.</span>
+        <span class="card__go">열기 →</span>
+      </a>
     </div>
   </section>
 
@@ -350,7 +362,7 @@
     <div class="guide guide--cat">
       <article>
         <h3>연말정산, 이 순서로 계산하세요</h3>
-        <p>먼저 <a href="/20-card-deduction-calc/">카드 소득공제 계산기</a>로 지금까지 쓴 신용카드·체크카드·현금영수증의 공제액과 남은 한도를 확인합니다. 이어서 <a href="/22-rent-tax-credit/">월세 세액공제 계산기</a>와 <a href="/24-pension-irp-tax-credit/">연금저축·IRP 세액공제 계산기</a>로 12월 31일 전에 채울 금액을 계산하고, 맞벌이라면 <a href="/23-dual-income-tax/">맞벌이 부부 절세 시뮬레이터</a>로 부양가족·의료비를 누구 이름으로 올릴지 비교합니다.</p>
+        <p>먼저 <a href="/20-card-deduction-calc/">카드 소득공제 계산기</a>로 지금까지 쓴 신용카드·체크카드·현금영수증의 공제액과 남은 한도를 확인합니다. 이어서 <a href="/22-rent-tax-credit/">월세 세액공제 계산기</a>와 <a href="/24-pension-irp-tax-credit/">연금저축·IRP 세액공제 계산기</a>로 12월 31일 전에 채울 금액을 계산하고, <a href="/42-medical-edu-donation-tax/">의료비·교육비·기부금 세액공제 계산기</a>로 병원비·학원비·기부금·보장성보험료를 하나로 모아 확인합니다. 맞벌이라면 <a href="/23-dual-income-tax/">맞벌이 부부 절세 시뮬레이터</a>로 부양가족·의료비를 누구 이름으로 올릴지 비교합니다.</p>
       </article>
       <article>
         <h3>프리랜서·N잡러의 5월 정산</h3>
@@ -372,7 +384,7 @@
     <div class="faq">
       <details>
         <summary>연말정산 때 어떤 도구부터 쓰면 되나요?</summary>
-        <p class="faq__a">카드 소득공제 계산기(20호)로 지금까지 쓴 금액의 공제액을 확인하고, 월세 세액공제 계산기(22호)와 연금저축·IRP 세액공제 계산기(24호)로 남은 12월에 채울 금액을 계산한 뒤, 맞벌이라면 절세 시뮬레이터(23호)로 부양가족·의료비를 누구 이름으로 올릴지 비교하면 됩니다.</p>
+        <p class="faq__a">카드 소득공제 계산기(20호)로 지금까지 쓴 금액의 공제액을 확인하고, 월세 세액공제 계산기(22호)와 연금저축·IRP 세액공제 계산기(24호)로 남은 12월에 채울 금액을 계산한 뒤, 의료비·교육비·기부금 세액공제 계산기(42호)로 병원비·학원비·기부금·보장성보험료 공제를 확인합니다. 맞벌이라면 절세 시뮬레이터(23호)로 부양가족·의료비를 누구 이름으로 올릴지 비교하면 됩니다.</p>
       </details>
       <details>
         <summary>프리랜서 3.3%와 종합소득세는 어떻게 다른가요?</summary>
@@ -396,7 +408,7 @@
       <p class="sec__note">목적이 다르면 다른 분류에서 찾아보세요.</p>
     </div>
     <nav class="catnext__grid" aria-label="다른 카테고리">
-    <a class="catnext__item" href="/">전체 도구 <span>41종</span></a>
+    <a class="catnext__item" href="/">전체 도구 <span>42종</span></a>
     <a class="catnext__item" href="/realestate/">부동산·대출 <span>6종</span></a>
     <a class="catnext__item" href="/salary/">직장·급여·육아 <span>6종</span></a>
     <a class="catnext__item" href="/asset-tax/">재산·증여·상속 <span>5종</span></a>
