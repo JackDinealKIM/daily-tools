@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이미지 세탁기 — 사진 위치정보(GPS)·촬영정보 삭제 &amp; 용량 압축 | 퀵툴즈</title>
-<meta name="description" content="사진을 올리면 EXIF의 GPS 위치·카메라 기종·촬영일시를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄입니다. 결과 파일의 메타데이터를 다시 검사해 0건임을 보여 주고, ZIP으로 한 번에 내려받습니다. JPG·PNG·WebP 지원, 파일은 서버로 전송되지 않습니다.">
-<meta name="keywords" content="사진 위치정보 삭제, EXIF 제거, 메타데이터 삭제, 이미지 용량 줄이기, 사진 압축, 이미지 리사이즈, WebP 변환">
+<title>이미지 세탁기 — EXIF 제거·재인코딩·해시 비교 | 퀵툴즈</title>
+<meta name="description" content="사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고 새로 인코딩해 용량을 줄입니다. 미세 노이즈·크롭·밝기·회전으로 파일을 새로 만들고 전·후 SHA-256 해시와 dHash 차이를 보여 줍니다. 결과 메타데이터 0건 재검사, JPG·PNG·WebP, ZIP 일괄 다운로드.">
+<meta name="keywords" content="사진 위치정보 삭제, EXIF 제거, 메타데이터 삭제, 이미지 용량 줄이기, 사진 압축, 이미지 리사이즈, WebP 변환, 이미지 해시 변경, SHA-256, dHash, 지각 해시, 미세 노이즈, 미세 크롭, 재인코딩">
 <meta name="author" content="QuickTools">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퀵툴즈 QuickTools">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="이미지 세탁기 — 사진 위치 추적 정보 지우고 용량 줄이기 | 퀵툴즈">
-<meta property="og:description" content="GPS 좌표·기기 기종·촬영일시까지 지우고, 가로 폭과 품질로 용량을 다시 잡습니다. 결과에서 메타데이터 0건을 다시 검사해 보여 줍니다.">
+<meta property="og:title" content="이미지 세탁기 — EXIF 제거·재인코딩·해시 비교 | 퀵툴즈">
+<meta property="og:description" content="GPS·기기·촬영일시를 지우고 미세 노이즈·크롭·회전으로 다시 저장합니다. 전·후 SHA-256 해시와 dHash 차이를 바로 확인하세요.">
 <meta property="og:url" content="https://quicktool.kr/01-image-cleaner/">
 <meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
 <meta property="og:image:width" content="1200">
@@ -29,13 +29,48 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/css/tools.css">
 <link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* 01 이미지 세탁기 — 세탁 강도·전후 지문(hash) 비교 */
+  .field--wash { grid-column: 1 / -1; }
+  .seg--wash button { padding: 8px 13px; }
+  .seg--wash .seg__hint { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; color: var(--muted); margin-top: 1px; }
+  .seg--wash button[aria-pressed="true"] .seg__hint { color: #CBD5E1; }
+  .wash { margin-top: 10px; border: 1px solid var(--line-soft); background: var(--white); }
+  .wash summary { padding: 10px 12px; cursor: pointer; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); list-style: none; display: flex; gap: 8px; align-items: baseline; }
+  .wash summary::-webkit-details-marker { display: none; }
+  .wash summary::before { content: "+"; font-family: var(--mono); color: var(--accent); flex: none; }
+  .wash[open] summary::before { content: "−"; }
+  .wash__grid { display: grid; gap: 12px; padding: 4px 12px 12px; border-top: 1px solid var(--line-soft); }
+  .wash__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .wash__k { flex: none; width: 118px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .wash__check { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.6; color: var(--ink-2); cursor: pointer; }
+  .wash__check input { margin-top: 3px; accent-color: var(--accent); }
+  .wash .field__note { padding: 0 12px 12px; }
+  .fp { margin-top: 10px; border: 1px solid var(--line-soft); background: var(--white); }
+  .fp__row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 7px 12px; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+  .fp__k { flex: none; min-width: 62px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+  .fp__hash { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .fp__arrow { color: var(--faint); font-family: var(--mono); }
+  .fp__copy { border: 0; border-bottom: 1px dotted var(--line-strong); background: transparent; padding: 1px 3px; cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .fp__copy:hover, .fp__copy.is-copied { background: var(--accent-soft); color: var(--accent); border-bottom-color: var(--accent); }
+  .fp__wait { font-size: 11.5px; color: var(--faint); }
+  .fp__badge { margin-left: auto; padding: 2px 7px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--mono); font-size: 10px; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+  .fp__badge--changed { border-color: #BBF7D0; background: #F0FDF4; color: var(--ok); font-weight: 600; }
+  .fp__badge--diff { border-color: #FDE68A; background: #FFFBEB; color: #92400E; }
+  .fp__badge--wait { color: var(--faint); }
+  .fp__apply { padding: 6px 12px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  @media (max-width: 720px) {
+    .wash__k { width: 100%; }
+    .fp__badge { margin-left: 0; }
+  }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "이미지 세탁기 · 압축기",
   "url": "https://quicktool.kr/01-image-cleaner/",
-  "description": "JPG·PNG·WebP 사진의 EXIF 메타데이터(GPS 위치·카메라 기종·촬영일시)를 제거하고, 가로 최대 폭과 품질을 다시 잡아 용량을 줄이는 브라우저 도구. 결과 파일의 메타데이터를 다시 검사해 보여 준다.",
+  "description": "JPG·PNG·WebP 사진의 EXIF 메타데이터(GPS 위치·카메라 기종·촬영일시)를 제거하고, 가로 최대 폭과 품질을 다시 잡아 용량을 줄이는 브라우저 도구. 미세 노이즈·미세 크롭·밝기·회전으로 파일을 새로 만들고, 결과 파일의 메타데이터 0건 재검사와 전·후 SHA-256 해시·dHash 차이를 보여 준다.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
   "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
@@ -48,6 +83,12 @@
   },
   "featureList": [
     "EXIF·GPS·촬영정보 메타데이터 완전 제거",
+    "세탁 강도 프리셋 — 기본 세탁 / 가볍게(권장) / 강하게 / 직접 설정",
+    "미세 노이즈 RGB 각 채널 ±1~±3",
+    "미세 크롭 사방 1px·2px·4px·1%·2% (작은 이미지 자동 제한)",
+    "미세 밝기·대비 +0.8~1.5%와 회전 0.1~0.5°(모서리 빈틈 방지 미세 확대)",
+    "전·후 SHA-256 해시와 dHash(지각 해시) 비트 차이 비교 표시",
+    "파일명 랜덤화(img_랜덤6자) 선택",
     "가로 최대 폭 리사이즈 (1920 / 1200 / 800 / 직접 입력)",
     "WebP·JPEG·PNG 출력과 품질 조절",
     "장당·전체 용량 절감률 표시",
@@ -106,27 +147,98 @@
     {
       "@type": "Question",
       "name": "사진의 위치 정보가 정말 지워지나요?",
-      "acceptedAnswer": {"@type": "Answer", "text": "네. 사진을 브라우저에서 다시 그려 새 파일로 저장하기 때문에 원본에 붙어 있던 EXIF·GPS·XMP 블록이 결과 파일에 남지 않습니다. 이 페이지는 결과 파일의 바이트를 다시 읽어 메타데이터가 0건인지 확인한 뒤 표시합니다."}
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 사진을 브라우저에서 다시 그려 새 파일로 저장하기 때문에 원본에 붙어 있던 EXIF·GPS·XMP 블록이 결과 파일에 남지 않습니다. 이 페이지는 결과 파일의 바이트를 다시 읽어 메타데이터가 0건인지 확인한 뒤 표시합니다."
+      }
     },
     {
       "@type": "Question",
       "name": "파일이 서버로 올라가나요?",
-      "acceptedAnswer": {"@type": "Answer", "text": "아니요. 업로드 없이 브라우저 안에서만 변환합니다. 사진은 기기를 떠나지 않고, 인터넷을 끊어도 이미 열어 둔 페이지에서는 변환이 됩니다."}
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 업로드 없이 브라우저 안에서만 변환합니다. 사진은 기기를 떠나지 않고, 인터넷을 끊어도 이미 열어 둔 페이지에서는 변환이 됩니다."
+      }
     },
     {
       "@type": "Question",
       "name": "원본 사진이 바뀌거나 지워지나요?",
-      "acceptedAnswer": {"@type": "Answer", "text": "아니요. 원본 파일은 그대로 두고, 변환 결과를 새 파일(이름 뒤에 -clean)로 내려받습니다."}
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 원본 파일은 그대로 두고, 변환 결과를 새 파일로 내려받습니다. 기본 이름은 원본 이름 뒤에 -clean이 붙고, 세부 설정의 ‘파일명 랜덤화’를 켜면 img_랜덤6자.확장자로 저장합니다."
+      }
     },
     {
       "@type": "Question",
       "name": "용량이 오히려 커질 수 있나요?",
-      "acceptedAnswer": {"@type": "Answer", "text": "있습니다. 이미 많이 압축된 사진을 PNG로 저장하거나 품질을 100%로 두면 원본보다 커질 수 있습니다. 표시되는 절감률이 마이너스면 원본을 그대로 쓰시는 편이 낫습니다."}
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "있습니다. 이미 많이 압축된 사진을 PNG로 저장하거나 품질을 100%로 두면 원본보다 커질 수 있습니다. 표시되는 절감률이 마이너스면 원본을 그대로 쓰시는 편이 낫습니다."
+      }
     },
     {
       "@type": "Question",
       "name": "HEIC 사진도 되나요?",
-      "acceptedAnswer": {"@type": "Answer", "text": "지원하지 않습니다. JPG·PNG·WebP만 처리합니다. 아이폰 HEIC는 설정에서 '높은 호환성'으로 바꿔 저장하거나 JPG로 변환한 뒤 사용해 주세요."}
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지원하지 않습니다. JPG·PNG·WebP만 처리합니다. 아이폰 HEIC는 설정에서 '높은 호환성'으로 바꿔 저장하거나 JPG로 변환한 뒤 사용해 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "여러 장을 한 번에 처리할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 번에 30장까지 넣을 수 있습니다. 장당 결과와 절감률을 따로 보여 주고, 전체를 ZIP 한 파일로 묶어 내려받을 수 있습니다. 선택한 세탁 강도·세부 설정은 모든 사진에 똑같이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "화질은 얼마나 떨어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기본값 82%에서 육안으로 구분하기 어려운 수준입니다. 품질을 낮출수록 가벼워지지만 글자와 세밀한 무늬에서 흐려짐이 보입니다. 도표·스크린샷은 PNG를 권합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결과 파일에 워터마크가 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "없습니다. 결과 파일은 다시 그린 이미지 자체이며, 서명·워터마크·추적용 데이터를 넣지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SHA-256 해시와 dHash는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SHA-256은 파일 바이트 전체의 지문이라 파일이 새로 저장되면 값이 바뀝니다. dHash(지각 해시)는 그림을 9×8 밝기로 줄여 만든 64비트 지문이라 노이즈나 재압축 같은 작은 변화로는 거의 바뀌지 않습니다. 카드에서 원본→결과 SHA-256이 다르면 ‘변경됨’ 배지가 붙고, dHash는 ‘비트 차이 N/64’와 유사도가 표시됩니다. 비트 차이가 작을수록 사람 눈에는 원본과 같은 그림입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미세 노이즈·미세 크롭·회전은 얼마나 바뀌나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가볍게(권장)는 RGB 각 채널에 ±1 노이즈, 사방 1px 크롭, 밝기·대비 +0.8%를 적용하고 회전은 넣지 않습니다. 강하게는 ±3 노이즈, 사방 1% 크롭, 밝기·대비 +1.5%, 0.3° 회전까지 넣습니다. 회전할 때는 모서리 빈틈이 생기지 않도록 아주 조금 확대해 채웁니다. 직접 설정에서 노이즈(끄기·±1·±2·±3), 크롭(끄기·1px·2px·4px·1%·2%), 밝기·대비, 회전(0.1°·0.3°·0.5°)을 하나씩 고를 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파일명을 랜덤으로 바꿀 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 세부 설정의 ‘파일명 랜덤화’를 켜면 결과 파일이 img_랜덤6자.확장자(예: img_k7m2qx.webp)로 저장됩니다. 기본은 원본 이름 뒤에 -clean을 붙입니다. ZIP 일괄 다운로드에도 같은 이름이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해시를 바꾸면 저작권이나 플랫폼 정책에서 자유로워지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 해시를 새로 만드는 것은 파일이 새로 저장된다는 뜻일 뿐, 사진의 사용 권한이나 플랫폼 정책과는 별개입니다. 내가 찍었거나 사용 권한이 있는 사진의 정보 정리·재인코딩·중복 확인 용도로만 쓰고, 타인의 사진을 무단으로 쓰거나 플랫폼 운영 정책에 어긋나는 용도로는 쓰지 마세요."
+      }
     }
   ]
 }
@@ -206,7 +318,7 @@
       <span>01 이미지 세탁기</span>
     </nav>
     <h1 class="h1">사진에서 위치 정보를 지우고,<br><em>용량도 줄입니다.</em></h1>
-    <p class="lede">사진을 끌어다 놓으면 브라우저가 그림을 다시 그려 새 파일로 저장합니다. 그 과정에서 촬영 위치(GPS), 카메라 기종, 촬영 일시 같은 EXIF 정보가 사라지고, 가로 폭과 품질을 조절해 용량도 줄어듭니다. <strong>결과 파일에서 메타데이터가 정말 0건인지 다시 읽어 확인해 표시합니다.</strong></p>
+    <p class="lede">사진을 끌어다 놓으면 브라우저가 그림을 다시 그려 새 파일로 저장합니다. 그 과정에서 촬영 위치(GPS), 카메라 기종, 촬영 일시 같은 EXIF 정보가 사라지고, 가로 폭과 품질을 조절해 용량도 줄어듭니다. <strong>세탁 강도 프리셋(기본·가볍게·강하게)으로 미세 노이즈·미세 크롭·밝기·회전을 더해 바이트를 새로 만들고, 카드마다 전·후 SHA-256 해시와 dHash 차이를 바로 보여 드립니다. 결과 파일에서 메타데이터가 정말 0건인지도 다시 읽어 확인합니다.</strong></p>
     <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>100% 브라우저 로컬 처리.</b> 사진은 서버로 전송되지 않습니다. 변환은 지금 쓰는 기기 안에서 끝나고, 페이지를 닫으면 남는 사본이 없습니다.</span></p>
   </section>
 
@@ -220,7 +332,7 @@
     <li class="funnel__step" aria-current="step">
       <span class="funnel__no">02</span>
       <span class="funnel__t">올리기 전 가리기</span>
-      <span class="funnel__links"><a href="/01-image-cleaner/" aria-current="page">01 EXIF 삭제·압축</a>
+      <span class="funnel__links"><a href="/01-image-cleaner/" aria-current="page">01 EXIF 삭제·해시 변경</a>
         <a href="/02-image-blur/">02 모자이크·블러</a>
         <a href="/43-pdf-privacy-watermark/">43 PDF 개인정보 가리기</a></span>
     </li>
@@ -254,6 +366,64 @@
       </div>
 
       <div class="settings">
+        <div class="field field--wash">
+          <span class="field__label" id="lbl-preset">세탁 강도 · 해시 변경</span>
+          <div class="seg seg--wash" role="group" aria-labelledby="lbl-preset" id="seg-preset">
+            <button type="button" data-preset="base" aria-pressed="false">기본 세탁<span class="seg__hint">메타데이터만</span></button>
+            <button type="button" data-preset="light" aria-pressed="true">가볍게<span class="seg__hint">권장</span></button>
+            <button type="button" data-preset="strong" aria-pressed="false">강하게<span class="seg__hint">노이즈±3·1%</span></button>
+            <button type="button" data-preset="custom" aria-pressed="false">직접 설정<span class="seg__hint">세부 조절</span></button>
+          </div>
+          <p class="field__note" id="preset-note">노이즈 ±1 · 사방 1px 크롭 · 밝기·대비 +0.8% — 눈으로는 구분되지 않는 수준으로 픽셀과 바이트를 새로 만듭니다.</p>
+          <details class="wash" id="wash-details">
+            <summary id="wash-summary">세부 설정 · 노이즈 ±1 · 크롭 사방 1px · 밝기·대비 +0.8% · 회전 없음</summary>
+            <div class="wash__grid">
+              <div class="wash__row">
+                <span class="wash__k">미세 노이즈</span>
+                <div class="seg" role="group" aria-label="미세 노이즈" id="seg-noise">
+                  <button type="button" data-noise="0" aria-pressed="false">끄기</button>
+                  <button type="button" data-noise="1" aria-pressed="true">±1</button>
+                  <button type="button" data-noise="2" aria-pressed="false">±2</button>
+                  <button type="button" data-noise="3" aria-pressed="false">±3</button>
+                </div>
+              </div>
+              <div class="wash__row">
+                <span class="wash__k">미세 크롭 (사방)</span>
+                <div class="seg" role="group" aria-label="미세 크롭 (사방)" id="seg-crop">
+                  <button type="button" data-crop="0" aria-pressed="false">끄기</button>
+                  <button type="button" data-crop="px1" aria-pressed="true">1px</button>
+                  <button type="button" data-crop="px2" aria-pressed="false">2px</button>
+                  <button type="button" data-crop="px4" aria-pressed="false">4px</button>
+                  <button type="button" data-crop="p1" aria-pressed="false">1%</button>
+                  <button type="button" data-crop="p2" aria-pressed="false">2%</button>
+                </div>
+              </div>
+              <div class="wash__row">
+                <span class="wash__k">미세 밝기·대비</span>
+                <div class="seg" role="group" aria-label="미세 밝기·대비" id="seg-tone">
+                  <button type="button" data-tone="0" aria-pressed="false">끄기</button>
+                  <button type="button" data-tone="1" aria-pressed="true">미세 +0.8%</button>
+                  <button type="button" data-tone="2" aria-pressed="false">조금 +1.5%</button>
+                </div>
+              </div>
+              <div class="wash__row">
+                <span class="wash__k">미세 회전</span>
+                <div class="seg" role="group" aria-label="미세 회전" id="seg-rotate">
+                  <button type="button" data-rotate="0" aria-pressed="true">끄기</button>
+                  <button type="button" data-rotate="0.1" aria-pressed="false">0.1°</button>
+                  <button type="button" data-rotate="0.3" aria-pressed="false">0.3°</button>
+                  <button type="button" data-rotate="0.5" aria-pressed="false">0.5°</button>
+                </div>
+              </div>
+              <label class="wash__check">
+                <input type="checkbox" id="chk-randname">
+                <span>파일명 랜덤화 — 결과 파일을 <span class="mono">img_랜덤6자.확장자</span>로 저장합니다. 기본은 원본 이름 + <span class="mono">-clean</span>.</span>
+              </label>
+            </div>
+            <p class="field__note">노이즈는 RGB 각 채널에 픽셀 단위로 ±값만큼 랜덤하게 더합니다. 크롭은 결과 이미지의 사방에서 같은 값만큼 잘라내고, 너무 작은 사진은 짧은 쪽 16px 이상이 남도록 자동으로 줄입니다. 회전은 빈 모서리가 생기지 않게 아주 조금 확대해 채웁니다.</p>
+          </details>
+        </div>
+
         <div class="field">
           <span class="field__label" id="lbl-width">가로 최대 폭</span>
           <div class="seg" role="group" aria-labelledby="lbl-width" id="seg-width">
@@ -319,17 +489,17 @@
       <div class="step3">
         <span class="step3__no">STEP 01</span>
         <h3>사진을 끌어다 놓기</h3>
-        <p>여러 장을 한 번에 넣어도 됩니다. 넣는 즉시 원본의 크기·EXIF 항목을 읽어 표시합니다.</p>
+        <p>여러 장을 한 번에 넣어도 됩니다. 넣는 즉시 원본의 크기·EXIF 항목과 SHA-256 해시를 읽어 표시합니다.</p>
       </div>
       <div class="step3">
         <span class="step3__no">STEP 02</span>
-        <h3>폭과 품질 정하기</h3>
-        <p>블로그·상세페이지는 1200px, 첨부·메신저는 800px이면 충분합니다. 값이 바뀌면 바로 다시 변환합니다.</p>
+        <h3>세탁 강도·폭·품질 정하기</h3>
+        <p>기본은 가볍게(권장) — 노이즈 ±1·사방 1px 크롭·밝기·대비 +0.8%가 들어갑니다. 기본 세탁은 메타데이터만 지우고, 직접 설정에서 하나씩 바꿀 수 있습니다. 폭과 품질도 값이 바뀌면 바로 다시 변환합니다.</p>
       </div>
       <div class="step3">
         <span class="step3__no">STEP 03</span>
-        <h3>내려받기</h3>
-        <p>장당으로 받거나 ZIP으로 한 번에 받습니다. 원본 파일은 그대로 남아 있습니다.</p>
+        <h3>해시 확인 후 내려받기</h3>
+        <p>카드마다 전·후 SHA-256 해시(변경됨 배지)와 dHash 비트 차이, 메타데이터 0건·해상도·용량을 보여 줍니다. 장당 또는 ZIP으로 한 번에 받습니다. 원본 파일은 그대로 남아 있습니다.</p>
       </div>
     </div>
   </section>
@@ -338,7 +508,7 @@
     <div class="sec__head">
       <span class="sec__no">02</span>
       <h2 class="h2" id="removed-h">무엇이 지워지나</h2>
-      <p class="sec__note">원본 파일에서 실제로 읽어 낸 항목과, 결과 파일을 다시 읽어 확인한 상태를 나란히 보여 드립니다.</p>
+      <p class="sec__note">원본 파일에서 실제로 읽어 낸 항목과, 결과 파일을 다시 읽어 확인한 상태를 나란히 보여 드립니다. 카드 아래 지문 비교에서는 전·후 SHA-256 해시와 dHash(지각 해시) 비트 차이도 함께 보여 줍니다.</p>
     </div>
     <div class="rows">
       <div class="row row--spec">
@@ -377,6 +547,18 @@
         <span class="row__desc">원본에 남아 있음</span>
         <span class="row__state row__state--live">결과 삭제</span>
       </div>
+      <div class="row row--spec">
+        <span class="row__no">07</span>
+        <span class="row__name">파일 해시 (SHA-256)</span>
+        <span class="row__desc">원본과 다른 새 바이트로 다시 저장</span>
+        <span class="row__state row__state--live">결과 변경됨</span>
+      </div>
+      <div class="row row--spec">
+        <span class="row__no">08</span>
+        <span class="row__name">그림 지문 (dHash)</span>
+        <span class="row__desc">9×8 밝기 배열 64비트</span>
+        <span class="row__state row__state--live">비트 차이 표시</span>
+      </div>
     </div>
   </section>
 
@@ -384,7 +566,7 @@
     <div class="sec__head">
       <span class="sec__no">03</span>
       <h2 class="h2" id="guide-h">가이드 — 사진 한 장에 담긴 것</h2>
-      <p class="sec__note">어떤 정보가 남는지, 언제 지워야 하는지, 어디에 어떤 크기로 올리면 되는지 정리했습니다.</p>
+      <p class="sec__note">어떤 정보가 남는지, 해시(SHA-256·dHash)가 어떻게 바뀌는지, 어디에 어떤 크기로 올리면 되는지 정리했습니다.</p>
     </div>
     <div class="guide">
       <article>
@@ -418,6 +600,12 @@
         <p>품질 100%는 원본에 가깝지만 용량이 거의 줄지 않습니다. 75~85% 구간은 화면에서 차이를 알아보기 어려우면서 용량이 가장 많이 줄어드는 구간입니다. 글자·도표가 많은 이미지는 흐려짐이 눈에 띄므로 PNG나 90% 이상을 권합니다.</p>
         <p>이미 압축된 사진(메신저로 받은 사진, 쇼핑몰에서 내려받은 상품 이미지)은 다시 압축해도 줄지 않고 오히려 커질 수 있습니다. 결과의 절감률이 마이너스라면 원본을 쓰세요.</p>
       </article>
+      <article>
+        <h3>파일 해시(SHA-256)와 그림 지문(dHash) 읽는 법</h3>
+        <p>SHA-256은 파일 바이트 전체로 계산하는 256비트 지문입니다. 픽셀이 하나도 안 바뀌어도 저장 방식이 달라지면 파일 바이트가 달라지므로 해시도 새로 바뀝니다. 결과 카드에는 원본과 결과의 SHA-256 앞 8자리를 나란히 보여 주고, 다르면 '변경됨' 배지를 붙입니다. 해시 버튼을 누르면 전체 값을 복사할 수 있습니다.</p>
+        <p>dHash(지각 해시)는 그림을 9×8 흑백 밝기로 줄여, 이웃한 칸보다 밝으면 1·어두우면 0으로 적은 64비트 지문입니다. 노이즈나 재압축처럼 눈에 띄지 않는 변화로는 거의 바뀌지 않아, 두 그림이 사람 눈에 같은 사진인지 비교할 때 씁니다. '비트 차이 N/64'가 작을수록 원본과 같은 그림, 클수록 다른 그림입니다.</p>
+        <p>세탁 강도 프리셋은 이 두 지문을 함께 움직입니다. 기본 세탁은 메타데이터만 지우고 다시 저장해 SHA-256만 바뀌고, 가볍게(권장)는 노이즈 ±1·사방 1px 크롭·밝기·대비 +0.8%로 픽셀을 아주 조금 바꾸며, 강하게는 노이즈 ±3·사방 1% 크롭·밝기·대비 +1.5%·회전 0.3°까지 더합니다. 셋 다 결과 파일에서 메타데이터 0건을 다시 검사하고, 카드마다 바뀐 픽셀·크기·용량·해시를 함께 보여 줍니다.</p>
+      </article>
     </div>
   </section>
 
@@ -433,7 +621,12 @@
       <li><b>이미 압축된 사진은 커질 수 있습니다.</b> 절감률이 마이너스로 나오면 원본을 쓰는 편이 낫습니다.</li>
       <li><b>HEIC·RAW·GIF는 지원하지 않습니다.</b> JPG·PNG·WebP만 처리합니다.</li>
       <li><b>회전 정보는 픽셀에 반영됩니다.</b> 세로로 찍은 사진이 결과에서 눕지 않습니다.</li>
-      <li><b>파일 이름은 바뀝니다.</b> 결과 파일에는 원본 이름 뒤에 <span class="mono">-clean</span>이 붙습니다.</li>
+      <li><b>파일 이름은 바뀝니다.</b> 기본은 원본 이름 뒤에 <span class="mono">-clean</span>이 붙고, ‘파일명 랜덤화’를 켜면 <span class="mono">img_랜덤6자.확장자</span>로 저장합니다.</li>
+      <li><b>미세 크롭은 결과 이미지의 사방에서 잘라냅니다.</b> 짧은 쪽이 16px 이상 남도록 자동으로 제한하고, 제한되면 카드에 ‘작은 이미지라 크롭 자동 축소’로 표시합니다.</li>
+      <li><b>미세 회전은 살짝 확대해 채웁니다.</b> 0.1~0.5° 돌리면 모서리에 빈틈이 생기지 않도록 0.5~1% 안팎 확대되며, 그만큼 화각이 아주 조금 좁아집니다.</li>
+      <li><b>미세 노이즈는 ±1~±3만큼만 더합니다.</b> PNG는 노이즈까지 그대로 보존하고, JPEG·WebP는 저장 품질에 따라 일부 완화됩니다.</li>
+      <li><b>전·후 해시는 비교용으로만 보여 줍니다.</b> SHA-256·dHash 계산은 브라우저 안에서만 하고, 해시 값을 결과 파일에 기록하지는 않습니다.</li>
+      <li><b>내 사진·권한 있는 사진에만 쓰세요.</b> 이 도구는 내가 찍었거나 사용 권한이 있는 사진의 정보 정리·재인코딩·중복 확인용입니다. 타인의 사진을 무단으로 쓰거나 플랫폼 운영 정책에 어긋나는 용도로는 사용하지 마세요.</li>
     </ul>
   </section>
 
@@ -453,7 +646,7 @@
       </details>
       <details>
         <summary>원본 사진이 바뀌거나 지워지나요?</summary>
-        <p class="faq__a">아니요. 원본 파일은 그대로 두고, 변환 결과를 새 파일(이름 뒤에 -clean)로 내려받습니다.</p>
+        <p class="faq__a">아니요. 원본 파일은 그대로 두고, 변환 결과를 새 파일로 내려받습니다. 기본 이름은 원본 이름 뒤에 -clean이 붙고, 세부 설정의 ‘파일명 랜덤화’를 켜면 img_랜덤6자.확장자로 저장합니다.</p>
       </details>
       <details>
         <summary>용량이 오히려 커질 수 있나요?</summary>
@@ -465,7 +658,7 @@
       </details>
       <details>
         <summary>여러 장을 한 번에 처리할 수 있나요?</summary>
-        <p class="faq__a">한 번에 30장까지 넣을 수 있습니다. 장당 결과와 절감률을 따로 보여 주고, 전체를 ZIP 한 파일로 묶어 내려받을 수 있습니다.</p>
+        <p class="faq__a">한 번에 30장까지 넣을 수 있습니다. 장당 결과와 절감률을 따로 보여 주고, 전체를 ZIP 한 파일로 묶어 내려받을 수 있습니다. 선택한 세탁 강도·세부 설정은 모든 사진에 똑같이 적용됩니다.</p>
       </details>
       <details>
         <summary>화질은 얼마나 떨어지나요?</summary>
@@ -474,6 +667,22 @@
       <details>
         <summary>결과 파일에 워터마크가 들어가나요?</summary>
         <p class="faq__a">없습니다. 결과 파일은 다시 그린 이미지 자체이며, 서명·워터마크·추적용 데이터를 넣지 않습니다.</p>
+      </details>
+      <details>
+        <summary>SHA-256 해시와 dHash는 어떻게 다른가요?</summary>
+        <p class="faq__a">SHA-256은 파일 바이트 전체의 지문이라 파일이 새로 저장되면 값이 바뀝니다. dHash(지각 해시)는 그림을 9×8 밝기로 줄여 만든 64비트 지문이라 노이즈나 재압축 같은 작은 변화로는 거의 바뀌지 않습니다. 카드에서 원본→결과 SHA-256이 다르면 ‘변경됨’ 배지가 붙고, dHash는 ‘비트 차이 N/64’와 유사도가 표시됩니다. 비트 차이가 작을수록 사람 눈에는 원본과 같은 그림입니다.</p>
+      </details>
+      <details>
+        <summary>미세 노이즈·미세 크롭·회전은 얼마나 바뀌나요?</summary>
+        <p class="faq__a">가볍게(권장)는 RGB 각 채널에 ±1 노이즈, 사방 1px 크롭, 밝기·대비 +0.8%를 적용하고 회전은 넣지 않습니다. 강하게는 ±3 노이즈, 사방 1% 크롭, 밝기·대비 +1.5%, 0.3° 회전까지 넣습니다. 회전할 때는 모서리 빈틈이 생기지 않도록 아주 조금 확대해 채웁니다. 직접 설정에서 노이즈(끄기·±1·±2·±3), 크롭(끄기·1px·2px·4px·1%·2%), 밝기·대비, 회전(0.1°·0.3°·0.5°)을 하나씩 고를 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>파일명을 랜덤으로 바꿀 수 있나요?</summary>
+        <p class="faq__a">네. 세부 설정의 ‘파일명 랜덤화’를 켜면 결과 파일이 img_랜덤6자.확장자(예: img_k7m2qx.webp)로 저장됩니다. 기본은 원본 이름 뒤에 -clean을 붙입니다. ZIP 일괄 다운로드에도 같은 이름이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>해시를 바꾸면 저작권이나 플랫폼 정책에서 자유로워지나요?</summary>
+        <p class="faq__a">아니요. 해시를 새로 만드는 것은 파일이 새로 저장된다는 뜻일 뿐, 사진의 사용 권한이나 플랫폼 정책과는 별개입니다. 내가 찍었거나 사용 권한이 있는 사진의 정보 정리·재인코딩·중복 확인 용도로만 쓰고, 타인의 사진을 무단으로 쓰거나 플랫폼 운영 정책에 어긋나는 용도로는 쓰지 마세요.</p>
       </details>
     </div>
   </section>

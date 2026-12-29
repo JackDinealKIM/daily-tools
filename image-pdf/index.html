@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이미지·PDF 도구 5종 — EXIF 삭제·모자이크·PDF 개인정보 가리기 | 퀵툴즈</title>
-<meta name="description" content="브라우저에서 사진 EXIF(GPS) 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.">
+<meta name="description" content="브라우저에서 사진 EXIF(GPS) 삭제·재인코딩·용량 압축과 SHA-256·dHash 해시 비교, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.">
 <meta name="keywords" content="이미지 용량 줄이기, EXIF 삭제, 사진 위치정보 제거, 사진 모자이크, PDF 합치기, PDF 분할, 이미지 변환, WebP PNG JPG, 증명사진 크롭, PDF 개인정보 가리기, PDF 워터마크, PDF 쪽번호">
 <meta name="author" content="QuickTools">
 <meta name="theme-color" content="#FFFFFF">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="퀵툴즈 QuickTools">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="이미지·PDF 도구 5종 — EXIF 삭제·모자이크·PDF 개인정보 가리기 | 퀵툴즈">
-<meta property="og:description" content="브라우저에서 사진 EXIF(GPS) 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.">
+<meta property="og:description" content="브라우저에서 사진 EXIF(GPS) 삭제·재인코딩·용량 압축과 SHA-256·dHash 해시 비교, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.">
 <meta property="og:url" content="https://quicktool.kr/image-pdf/">
 <meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   "name": "이미지·PDF — 퀵툴즈",
   "url": "https://quicktool.kr/image-pdf/",
   "inLanguage": "ko",
-  "description": "브라우저에서 사진 EXIF(GPS) 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.",
+  "description": "브라우저에서 사진 EXIF(GPS) 삭제·재인코딩·용량 압축과 SHA-256·dHash 해시 비교, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.",
   "isPartOf": {
     "@id": "https://quicktool.kr/#website"
   },
@@ -139,7 +139,7 @@
       "name": "EXIF를 지우면 사진에서 무엇이 사라지나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "촬영 장소를 알려 주는 GPS 좌표, 카메라 기종, 촬영 일시 같은 메타데이터가 지워집니다. 이미지 세탁기(01호)는 결과 파일을 다시 검사해 메타데이터가 0건인지 보여 주고, 가로 폭과 품질을 다시 잡아 용량도 줄입니다."
+        "text": "촬영 장소를 알려 주는 GPS 좌표, 카메라 기종, 촬영 일시 같은 메타데이터가 지워집니다. 이미지 세탁기(01호)는 미세 노이즈·미세 크롭·밝기·회전으로 다시 저장해 파일 해시(SHA-256)를 새로 만들고, 결과 파일을 다시 검사해 메타데이터가 0건인지 보여 주며, 전·후 dHash 차이와 가로 폭·품질에 따른 용량 변화도 함께 보여 줍니다."
       }
     },
     {
@@ -287,7 +287,7 @@
       <a class="card" href="/01-image-cleaner/">
         <span class="card__top"><span class="card__no">01</span></span>
         <span class="card__name">이미지 세탁기 · 압축기</span>
-        <span class="card__desc">사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄입니다.</span>
+        <span class="card__desc">사진의 EXIF(GPS 위치·기기·촬영일시)를 지우고 미세 노이즈·미세 크롭·재인코딩으로 파일을 새로 만들어 용량을 줄이며, 전·후 SHA-256 해시와 dHash 차이를 보여 줍니다.</span>
         <span class="card__go">열기 →</span>
       </a>
       <a class="card" href="/02-image-blur/">
@@ -326,7 +326,7 @@
     <div class="guide guide--cat">
       <article>
         <h3>올리기 전에 위치 정보부터</h3>
-        <p><a href="/01-image-cleaner/">이미지 세탁기·압축기</a>는 EXIF의 GPS 위치·카메라 기종·촬영일시를 지우고 가로 폭과 품질을 다시 잡아 용량을 줄인 뒤, 결과 파일의 메타데이터가 0건인지 다시 검사해 보여 줍니다. 얼굴·번호판·주소를 가려야 하면 <a href="/02-image-blur/">사진 모자이크·블러 처리기</a>로 모자이크·가우시안 블러·단색 가림을 덮습니다.</p>
+        <p><a href="/01-image-cleaner/">이미지 세탁기·압축기</a>는 EXIF의 GPS 위치·카메라 기종·촬영일시를 지우고, 미세 노이즈·미세 크롭·밝기·회전으로 다시 저장해 파일 해시(SHA-256)를 새로 만들며, 결과 파일의 메타데이터가 0건인지 다시 검사하고 전·후 dHash 차이까지 보여 줍니다. 얼굴·번호판·주소를 가려야 하면 <a href="/02-image-blur/">사진 모자이크·블러 처리기</a>로 모자이크·가우시안 블러·단색 가림을 덮습니다.</p>
       </article>
       <article>
         <h3>PDF를 묶고 자르고</h3>
@@ -356,7 +356,7 @@
       </details>
       <details>
         <summary>EXIF를 지우면 사진에서 무엇이 사라지나요?</summary>
-        <p class="faq__a">촬영 장소를 알려 주는 GPS 좌표, 카메라 기종, 촬영 일시 같은 메타데이터가 지워집니다. 이미지 세탁기(01호)는 결과 파일을 다시 검사해 메타데이터가 0건인지 보여 주고, 가로 폭과 품질을 다시 잡아 용량도 줄입니다.</p>
+        <p class="faq__a">촬영 장소를 알려 주는 GPS 좌표, 카메라 기종, 촬영 일시 같은 메타데이터가 지워집니다. 이미지 세탁기(01호)는 미세 노이즈·미세 크롭·밝기·회전으로 다시 저장해 파일 해시(SHA-256)를 새로 만들고, 결과 파일을 다시 검사해 메타데이터가 0건인지 보여 주며, 전·후 dHash 차이와 가로 폭·품질에 따른 용량 변화도 함께 보여 줍니다.</p>
       </details>
       <details>
         <summary>PDF 합치기와 분할은 휴대폰에서도 되나요?</summary>

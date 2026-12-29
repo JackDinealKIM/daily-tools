@@ -9,7 +9,23 @@
     items: [],
     seq: 0,
     run: 0,
-    settings: { width: 0, custom: 1600, format: "webp", quality: 82 }
+    settings: {
+      width: 0, custom: 1600, format: "webp", quality: 82,
+      preset: "light", noise: 1, crop: "px1", tone: 1, rotate: 0, randomName: false
+    }
+  };
+
+  /* 세탁 강도 프리셋 — 노이즈·크롭·밝기/대비·회전 값을 한 벌로 지정 */
+  var PRESETS = {
+    base:   { noise: 0, crop: "0",   tone: 0, rotate: 0 },
+    light:  { noise: 1, crop: "px1", tone: 1, rotate: 0 },
+    strong: { noise: 3, crop: "p1",  tone: 2, rotate: 0.3 }
+  };
+  var PRESET_NOTE = {
+    base: "메타데이터만 지우고 다시 저장합니다. 화면에 보이는 그림은 그대로이고 파일 해시(SHA-256)만 새로 바뀝니다.",
+    light: "노이즈 ±1 · 사방 1px 크롭 · 밝기·대비 +0.8% — 눈으로는 구분되지 않는 수준으로 픽셀과 바이트를 새로 만듭니다.",
+    strong: "노이즈 ±3 · 사방 1% 크롭 · 밝기·대비 +1.5% · 회전 0.3° — 자세히 보면 조금 달라 보일 수 있습니다.",
+    custom: "아래 세부 설정 값을 그대로 적용합니다. 세부 값을 바꾸면 이 프리셋으로 바뀝니다."
   };
 
   var el = {
@@ -31,7 +47,16 @@
     segWidth: $("#seg-width"),
     segFormat: $("#seg-format"),
     customWrap: $("#custom-wrap"),
-    customWidth: $("#custom-width")
+    customWidth: $("#custom-width"),
+    segPreset: $("#seg-preset"),
+    presetNote: $("#preset-note"),
+    washDetails: $("#wash-details"),
+    washSummary: $("#wash-summary"),
+    segNoise: $("#seg-noise"),
+    segCrop: $("#seg-crop"),
+    segTone: $("#seg-tone"),
+    segRotate: $("#seg-rotate"),
+    chkRand: $("#chk-randname")
   };
 
   /* ---------------------------------------------------------------- utils */
@@ -49,7 +74,179 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() { return new Promise(function (r) { setTimeout(r, 16); }); }
   function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
-  function keyOf(s) { return s.width + "|" + s.format + "|" + s.quality; }
+  function keyOf(s) {
+    return [s.width, s.format, s.quality, s.noise, s.crop, s.tone, s.rotate].join("|");
+  }
+
+  /* ------------------------------------------------- 지문(해시) · 크롭 값 도우미 */
+  function parseCrop(code) {
+    if (code === "px1") return { kind: "px", v: 1 };
+    if (code === "px2") return { kind: "px", v: 2 };
+    if (code === "px4") return { kind: "px", v: 4 };
+    if (code === "p1") return { kind: "pct", v: 1 };
+    if (code === "p2") return { kind: "pct", v: 2 };
+    return null;
+  }
+  function cropLabel(code) {
+    if (code === "px1") return "사방 1px";
+    if (code === "px2") return "사방 2px";
+    if (code === "px4") return "사방 4px";
+    if (code === "p1") return "사방 1%";
+    if (code === "p2") return "사방 2%";
+    return "없음";
+  }
+  function tonePct(tone) { return tone === 1 ? 0.8 : tone === 2 ? 1.5 : 0; }
+  function appliedList(snap) {
+    return [
+      snap.noise > 0 ? "노이즈 ±" + snap.noise : "노이즈 끄기",
+      snap.crop !== "0" ? "크롭 " + cropLabel(snap.crop) : "크롭 끄기",
+      snap.tone > 0 ? "밝기·대비 +" + tonePct(snap.tone) + "%" : "밝기·대비 끄기",
+      snap.rotate > 0 ? "회전 " + snap.rotate + "°" : "회전 끄기"
+    ];
+  }
+  function washText(s) {
+    var bits = [
+      s.noise > 0 ? "노이즈 ±" + s.noise : "노이즈 끄기",
+      s.crop !== "0" ? "크롭 " + cropLabel(s.crop) : "크롭 끄기",
+      s.tone > 0 ? "밝기·대비 +" + tonePct(s.tone) + "%" : "밝기·대비 끄기",
+      s.rotate > 0 ? "회전 " + s.rotate + "°" : "회전 없음"
+    ];
+    if (s.randomName) bits.push("파일명 랜덤");
+    return bits.join(" · ");
+  }
+
+  /* ------------------------------------------------------------ SHA-256 */
+  var K256 = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ]);
+  function sha256Pure(bytes) {
+    var len = bytes.length;
+    var total = ((len + 9 + 63) >> 6) << 6;
+    var m = new Uint8Array(total);
+    m.set(bytes);
+    m[len] = 0x80;
+    var hi = Math.floor(len / 0x20000000);
+    var lo = (len << 3) >>> 0;
+    m[total - 8] = (hi >>> 24) & 255; m[total - 7] = (hi >>> 16) & 255;
+    m[total - 6] = (hi >>> 8) & 255; m[total - 5] = hi & 255;
+    m[total - 4] = (lo >>> 24) & 255; m[total - 3] = (lo >>> 16) & 255;
+    m[total - 2] = (lo >>> 8) & 255; m[total - 1] = lo & 255;
+    var h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+    var w = new Uint32Array(64);
+    for (var off = 0; off < total; off += 64) {
+      var i, x, y;
+      for (i = 0; i < 16; i++) {
+        w[i] = (m[off + i * 4] << 24) | (m[off + i * 4 + 1] << 16) | (m[off + i * 4 + 2] << 8) | m[off + i * 4 + 3];
+      }
+      for (i = 16; i < 64; i++) {
+        x = w[i - 15]; y = w[i - 2];
+        var s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+        var s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (hh + S1 + ch + K256[i] + w[i]) >>> 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        hh = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0; h[3] = (h[3] + d) >>> 0;
+      h[4] = (h[4] + e) >>> 0; h[5] = (h[5] + f) >>> 0; h[6] = (h[6] + g) >>> 0; h[7] = (h[7] + hh) >>> 0;
+    }
+    var out = "";
+    for (var j = 0; j < 8; j++) out += ("00000000" + h[j].toString(16)).slice(-8);
+    return out;
+  }
+  function sha256Hex(bytes) {
+    if (typeof crypto !== "undefined" && crypto.subtle && crypto.subtle.digest) {
+      return crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
+        var u = new Uint8Array(buf), s = "";
+        for (var i = 0; i < u.length; i++) s += (u[i] < 16 ? "0" : "") + u[i].toString(16);
+        return s;
+      }).catch(function () { return sha256Pure(bytes); });
+    }
+    return Promise.resolve(sha256Pure(bytes));
+  }
+
+  /* ------------------------------------------- dHash (64비트 지각 해시) */
+  function dhashOfDrawable(drawable) {
+    var c = document.createElement("canvas");
+    c.width = 9; c.height = 8;
+    var x = c.getContext("2d", { willReadFrequently: true });
+    if (!x) return "";
+    x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, 9, 8);
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+    x.drawImage(drawable, 0, 0, 9, 8);
+    var d = x.getImageData(0, 0, 9, 8).data;
+    var g = [];
+    for (var i = 0; i < 72; i++) {
+      var o = i * 4;
+      g[i] = 0.299 * d[o] + 0.587 * d[o + 1] + 0.114 * d[o + 2];
+    }
+    var hex = "";
+    for (var r = 0; r < 8; r++) {
+      var byte = 0;
+      for (var col = 0; col < 8; col++) if (g[r * 9 + col] > g[r * 9 + col + 1]) byte |= (1 << (7 - col));
+      hex += (byte < 16 ? "0" : "") + byte.toString(16);
+    }
+    return hex;
+  }
+  function dhashOfBlob(blob) {
+    return createImageBitmap(blob).then(function (bmp) {
+      var h = dhashOfDrawable(bmp);
+      if (bmp.close) bmp.close();
+      return h;
+    }).catch(function () { return ""; });
+  }
+  function hamHex(a, b) {
+    if (!a || !b || a.length !== b.length) return -1;
+    var pop = [0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4];
+    var dist = 0;
+    for (var i = 0; i < a.length; i++) {
+      dist += pop[(parseInt(a.charAt(i), 16) ^ parseInt(b.charAt(i), 16)) & 15];
+    }
+    return dist;
+  }
+  function randName() {
+    var chars = "abcdefghjkmnpqrstuvwxyz23456789";
+    var out = "";
+    var buf = new Uint8Array(6);
+    if (typeof crypto !== "undefined" && crypto.getRandomValues) crypto.getRandomValues(buf);
+    else for (var k = 0; k < 6; k++) buf[k] = Math.floor(Math.random() * 256);
+    for (var i = 0; i < 6; i++) out += chars.charAt(buf[i] % chars.length);
+    return out;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
 
   /* ------------------------------------------------------- metadata parse */
   var TYPE_SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8, 11: 4, 12: 8 };
@@ -308,7 +505,11 @@
     return s.width;
   }
   function snapshot() {
-    return { width: getWidth(), format: state.settings.format, quality: state.settings.quality };
+    var s = state.settings;
+    return {
+      width: getWidth(), format: s.format, quality: s.quality,
+      noise: s.noise, crop: s.crop, tone: s.tone, rotate: s.rotate
+    };
   }
 
   function outExt(format) {
@@ -317,15 +518,23 @@
 
   function assignNames() {
     var used = {};
+    var rnd = !!state.settings.randomName;
     state.items.forEach(function (it) {
       if (!it.out) return;
-      var base = (it.file.name || "image").replace(/\.[^.]+$/, "") || "image";
       var ext = outExt(it.out.format);
-      var name = base + "-clean." + ext;
-      if (used[name]) {
-        var n = 2;
-        while (used[base + "-clean-" + n + "." + ext]) n++;
-        name = base + "-clean-" + n + "." + ext;
+      var name;
+      if (rnd) {
+        if (!it.out.rnd) it.out.rnd = randName();
+        name = "img_" + it.out.rnd + "." + ext;
+        while (used[name]) { it.out.rnd = randName(); name = "img_" + it.out.rnd + "." + ext; }
+      } else {
+        var base = (it.file.name || "image").replace(/\.[^.]+$/, "") || "image";
+        name = base + "-clean." + ext;
+        if (used[name]) {
+          var n = 2;
+          while (used[base + "-clean-" + n + "." + ext]) n++;
+          name = base + "-clean-" + n + "." + ext;
+        }
       }
       used[name] = 1;
       it.out.name = name;
@@ -339,9 +548,34 @@
     } catch (e) {
       throw new Error("이 브라우저가 이 사진을 읽지 못했습니다 (HEIC·RAW는 지원하지 않습니다)");
     }
-    var scale = snap.width > 0 && bitmap.width > snap.width ? snap.width / bitmap.width : 1;
-    var w = Math.max(1, Math.round(bitmap.width * scale));
-    var h = Math.max(1, Math.round(bitmap.height * scale));
+    var bw = bitmap.width, bh = bitmap.height;
+    var scale = snap.width > 0 && bw > snap.width ? snap.width / bw : 1;
+    var w0 = Math.max(1, Math.round(bw * scale));
+    var h0 = Math.max(1, Math.round(bh * scale));
+
+    /* 미세 크롭 — 사방에서 같은 값만큼 잘라낸다. 짧은 쪽이 16px 이상 남도록 자동 제한 */
+    var crop = parseCrop(snap.crop);
+    var cx = 0, cy = 0, limited = false;
+    if (crop) {
+      if (crop.kind === "px") { cx = crop.v; cy = crop.v; }
+      else { cx = Math.round(w0 * crop.v / 100); cy = Math.round(h0 * crop.v / 100); }
+      var maxCx = Math.max(0, Math.floor((w0 - 16) / 2));
+      var maxCy = Math.max(0, Math.floor((h0 - 16) / 2));
+      if (cx > maxCx || cy > maxCy) {
+        limited = true;
+        if (crop.kind === "px") {
+          cx = Math.min(crop.v, maxCx, maxCy); cy = cx;
+        } else {
+          var f = 1;
+          if (cx > maxCx) f = Math.min(f, maxCx / cx);
+          if (cy > maxCy) f = Math.min(f, maxCy / cy);
+          cx = Math.floor(cx * f); cy = Math.floor(cy * f);
+        }
+      }
+    }
+    var w = Math.max(1, w0 - cx * 2);
+    var h = Math.max(1, h0 - cy * 2);
+
     var canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
@@ -357,8 +591,52 @@
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, w, h);
     }
-    ctx.drawImage(bitmap, 0, 0, w, h);
+    /* 리사이즈 격자(w0×h0) 기준으로 원본 비트맵의 잘라낼 영역을 역산 */
+    var sx = cx * bw / w0, sy = cy * bh / h0;
+    var sw = w * bw / w0, sh = h * bh / h0;
+    var rad = (snap.rotate || 0) * Math.PI / 180;
+    if (rad !== 0) {
+      /* 회전해도 모서리에 빈틈이 생기지 않도록 미세 확대(코사인+사인 보정) */
+      var s2 = (Math.cos(rad) + Math.abs(Math.sin(rad)) * Math.max(w / h, h / w)) * 1.004;
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(rad);
+      ctx.drawImage(bitmap, sx, sy, sw, sh, -w * s2 / 2, -h * s2 / 2, w * s2, h * s2);
+      ctx.restore();
+    } else {
+      ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, w, h);
+    }
     if (bitmap.close) bitmap.close();
+
+    /* 미세 밝기·대비 + 미세 노이즈 — 픽셀 RGB 각 채널에 적용 */
+    if (snap.tone > 0 || snap.noise > 0) {
+      var imgData = ctx.getImageData(0, 0, w, h);
+      var d = imgData.data;
+      var p;
+      if (snap.tone > 0) {
+        var k = 1 + tonePct(snap.tone) / 100;
+        var lut = new Uint8ClampedArray(256);
+        for (var li = 0; li < 256; li++) lut[li] = ((li - 128) * k + 128) * k;
+        for (p = 0; p < d.length; p += 4) {
+          d[p] = lut[d[p]];
+          d[p + 1] = lut[d[p + 1]];
+          d[p + 2] = lut[d[p + 2]];
+        }
+      }
+      if (snap.noise > 0) {
+        var n = snap.noise, span = n * 2 + 1;
+        var seed = ((Math.random() * 0xFFFFFFFF) >>> 0) || 0x9E3779B9;
+        for (p = 0; p < d.length; p += 4) {
+          seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0;
+          d[p] += (seed % span) - n;
+          seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0;
+          d[p + 1] += (seed % span) - n;
+          seed ^= seed << 13; seed >>>= 0; seed ^= seed >>> 17; seed ^= seed << 5; seed >>>= 0;
+          d[p + 2] += (seed % span) - n;
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
 
     var blob = await new Promise(function (res) {
       canvas.toBlob(res, mime, snap.quality / 100);
@@ -367,6 +645,8 @@
     var buf = await blob.arrayBuffer();
     var bytes = new Uint8Array(buf);
     var check = parseMetadata(bytes);
+    var sha = await sha256Hex(bytes);
+    var dh = await dhashOfBlob(blob);
     var actual = blob.type === "image/png" ? "png"
       : blob.type === "image/jpeg" ? "jpeg"
       : blob.type === "image/webp" ? "webp" : snap.format;
@@ -380,7 +660,12 @@
       format: actual,
       wanted: snap.format,
       key: keyOf(snap),
-      name: ""
+      name: "",
+      sha: sha,
+      dhash: dh,
+      applied: appliedList(snap),
+      cropLimited: limited,
+      rnd: ""
     };
   }
 
@@ -437,10 +722,16 @@
     return Promise.all([file.arrayBuffer(), dims]).then(function (r) {
       var bytes = new Uint8Array(r[0]);
       var meta = parseMetadata(bytes);
-      item.src = { size: file.size, type: file.type, w: r[1] ? r[1].w : 0, h: r[1] ? r[1].h : 0, meta: meta };
+      item.src = { size: file.size, type: file.type, w: r[1] ? r[1].w : 0, h: r[1] ? r[1].h : 0, meta: meta, sha: "", dhash: "" };
       renderList();
+      sha256Hex(bytes).then(function (hex) {
+        if (item.src) { item.src.sha = hex; renderList(); }
+      }).catch(function () {});
+      dhashOfBlob(file).then(function (dh) {
+        if (item.src) { item.src.dhash = dh; renderList(); }
+      }).catch(function () {});
     }).catch(function () {
-      item.src = { size: file.size, type: file.type, w: 0, h: 0, meta: blankMeta("") };
+      item.src = { size: file.size, type: file.type, w: 0, h: 0, meta: blankMeta(""), sha: "", dhash: "" };
       renderList();
     });
   }
@@ -501,6 +792,52 @@
     if (m.date) out.push(esc(m.date.replace(/^(\d{4}):(\d{2}):(\d{2})/, "$1-$2-$3")));
     if (m.gps) out.push("GPS " + m.gps.lat.toFixed(5) + ", " + m.gps.lng.toFixed(5));
     return out.join(" · ");
+  }
+
+  function copyChip(it, which, full, long) {
+    if (!full) return '<span class="fp__wait">계산 중…</span>';
+    var label = long ? full : full.slice(0, 8) + "…";
+    return '<button type="button" class="fp__copy" data-act="copyhash" data-id="' + it.id
+      + '" data-full="' + esc(full) + '" title="클릭하면 전체 값 복사 · ' + esc(full) + '">' + esc(label) + "</button>";
+  }
+  function fpBlock(it) {
+    var src = it.src;
+    if (!src) return "";
+    var out = it.out;
+    var shaSrc = src.sha || "", shaOut = out ? out.sha || "" : "";
+    var dSrc = src.dhash || "", dOut = out ? out.dhash || "" : "";
+    var shaRow = '<span class="fp__hash">' + copyChip(it, "sha-src", shaSrc, false)
+      + '<span class="fp__arrow" aria-hidden="true">→</span>' + copyChip(it, "sha-out", shaOut, false) + "</span>";
+    var shaBadge;
+    if (shaSrc && shaOut) {
+      shaBadge = shaSrc !== shaOut
+        ? '<span class="fp__badge fp__badge--changed">변경됨</span>'
+        : '<span class="fp__badge">같음</span>';
+    } else {
+      shaBadge = '<span class="fp__badge fp__badge--wait">' + (it.status === "error" ? "—" : "비교 중") + "</span>";
+    }
+    var dRow = '<span class="fp__hash">' + copyChip(it, "dh-src", dSrc, true)
+      + '<span class="fp__arrow" aria-hidden="true">→</span>' + copyChip(it, "dh-out", dOut, true) + "</span>";
+    var dBadge;
+    if (dSrc && dOut) {
+      var dist = hamHex(dSrc, dOut);
+      if (dist === 0) dBadge = '<span class="fp__badge">비트 차이 0/64 · 같은 그림</span>';
+      else if (dist < 0) dBadge = '<span class="fp__badge fp__badge--wait">비교할 수 없음</span>';
+      else dBadge = '<span class="fp__badge fp__badge--diff">비트 차이 ' + dist + "/64 · 유사도 "
+        + (Math.round((1 - dist / 64) * 1000) / 10) + "%</span>";
+    } else {
+      dBadge = '<span class="fp__badge fp__badge--wait">' + (it.status === "error" ? "—" : "비교 중") + "</span>";
+    }
+    var apply = out && out.applied
+      ? '<div class="fp__apply">적용 · ' + esc(out.applied.join(" · "))
+        + (out.cropLimited ? " (작은 이미지라 크롭 자동 축소)" : "")
+        + " · 저장 이름 " + esc(out.name) + "</div>"
+      : "";
+    return '<div class="fp" aria-label="전·후 지문 비교">'
+      + '<div class="fp__row"><span class="fp__k">SHA-256</span>' + shaRow + shaBadge + "</div>"
+      + '<div class="fp__row"><span class="fp__k">dHash</span>' + dRow + dBadge + "</div>"
+      + apply
+      + "</div>";
   }
 
   function renderList() {
@@ -565,6 +902,7 @@
         + (it.status === "working" ? "변환 중…"
           : it.status === "error" ? esc(it.error)
           : out ? "완료 · " + out.format.toUpperCase() + " · " + (out.meta.count === 0 ? "메타데이터 0건 확인" : "메타데이터 " + out.meta.count + "건")
+            + (out.sha && src && src.sha ? (out.sha !== src.sha ? " · 해시 변경됨" : " · 해시 같음") : "")
           : "대기 중") + "</div>"
         + "</div>"
         + '<button type="button" class="item__x" data-act="remove" data-id="' + it.id + '" aria-label="' + esc(it.file.name) + ' 목록에서 빼기">빼기</button>'
@@ -578,8 +916,9 @@
         + "</div>"
         + '<div class="cell cell--out"><span class="cell__k">결과 · ' + (out ? out.format.toUpperCase() : it.status === "working" ? "변환 중" : "대기") + "</span>"
         + outCell + "</div>"
-        + "</div>"
+        + '</div>'
         + bar
+        + fpBlock(it)
         + '<div class="item__foot"><span class="saving">' + (saving || "&nbsp;") + "</span>" + dl + "</div>"
         + (notes.length ? '<p class="field__note">' + esc(notes.join(" ")) + "</p>" : "")
         + "</article>";
@@ -697,6 +1036,40 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
   }
 
+  /* ------------------------------------------------------------ 세탁 옵션 UI */
+  function setSegPressed(seg, attr, val) {
+    if (!seg) return;
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === val ? "true" : "false");
+    });
+  }
+  function syncWash() {
+    var s = state.settings;
+    setSegPressed(el.segPreset, "data-preset", s.preset);
+    setSegPressed(el.segNoise, "data-noise", String(s.noise));
+    setSegPressed(el.segCrop, "data-crop", s.crop);
+    setSegPressed(el.segTone, "data-tone", String(s.tone));
+    setSegPressed(el.segRotate, "data-rotate", String(s.rotate));
+    if (el.chkRand) el.chkRand.checked = !!s.randomName;
+    if (el.presetNote) el.presetNote.textContent = PRESET_NOTE[s.preset] || "";
+    if (el.washSummary) el.washSummary.textContent = "세부 설정 · " + washText(s);
+  }
+  function applyPreset(name) {
+    var s = state.settings;
+    if (PRESETS[name]) {
+      var p = PRESETS[name];
+      s.noise = p.noise; s.crop = p.crop; s.tone = p.tone; s.rotate = p.rotate;
+    }
+    s.preset = name;
+    syncWash();
+    schedule();
+  }
+  function markCustom() {
+    state.settings.preset = "custom";
+    syncWash();
+    schedule();
+  }
+
   /* --------------------------------------------------------------- events */
   el.drop.addEventListener("click", function (e) {
     if (e.target === el.input) return;
@@ -778,6 +1151,52 @@
     schedule();
   });
 
+  el.segPreset.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-preset]");
+    if (!btn) return;
+    var name = btn.getAttribute("data-preset");
+    if (name === "custom") {
+      state.settings.preset = "custom";
+      syncWash();
+      if (el.washDetails) el.washDetails.open = true;
+      schedule();
+      return;
+    }
+    applyPreset(name);
+  });
+  el.segNoise.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-noise]");
+    if (!btn) return;
+    state.settings.noise = parseInt(btn.getAttribute("data-noise"), 10) || 0;
+    markCustom();
+  });
+  el.segCrop.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-crop]");
+    if (!btn) return;
+    state.settings.crop = btn.getAttribute("data-crop");
+    markCustom();
+  });
+  el.segTone.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-tone]");
+    if (!btn) return;
+    state.settings.tone = parseInt(btn.getAttribute("data-tone"), 10) || 0;
+    markCustom();
+  });
+  el.segRotate.addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-rotate]");
+    if (!btn) return;
+    state.settings.rotate = parseFloat(btn.getAttribute("data-rotate")) || 0;
+    markCustom();
+  });
+  if (el.chkRand) {
+    el.chkRand.addEventListener("change", function () {
+      state.settings.randomName = el.chkRand.checked;
+      syncWash();
+      assignNames();
+      renderList();
+    });
+  }
+
   el.list.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-act]");
     if (!btn) return;
@@ -793,6 +1212,15 @@
     } else if (act === "meta") {
       item.metaOpen = !item.metaOpen;
       renderList();
+    } else if (act === "copyhash") {
+      var full = btn.getAttribute("data-full") || "";
+      if (!full) return;
+      copyText(full).then(function (ok) {
+        var old = btn.textContent;
+        btn.textContent = ok ? "복사됨" : "복사 실패";
+        btn.classList.add("is-copied");
+        setTimeout(function () { btn.textContent = old; btn.classList.remove("is-copied"); }, 1200);
+      });
     } else if (act === "download" && item.out) {
       assignNames();
       saveBlob(item.out.blob, item.out.name);
@@ -818,6 +1246,7 @@
     saveBlob(buildZip(entries), zipName);
   });
 
+  syncWash();
   renderList();
   renderSummary();
 })();
