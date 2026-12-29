@@ -218,7 +218,7 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- 이미지·PDF 도구 4종 -->
+  <!-- 이미지·PDF 도구 5종 -->
   <url>
     <loc>https://quicktool.kr/01-image-cleaner/</loc>
     <lastmod>2026-12-27</lastmod>
@@ -239,6 +239,12 @@
   </url>
   <url>
     <loc>https://quicktool.kr/14-image-crop-convert/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://quicktool.kr/43-pdf-privacy-watermark/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

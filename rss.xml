@@ -6,7 +6,7 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 14:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 14:00:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
     <item>
       <title>상황별 자가점검표 — 연말정산 D-7·부동산 계약·이직·서류 제출</title>
@@ -15,6 +15,14 @@
       <pubDate>Fri, 25 Dec 2026 15:30:00 +0900</pubDate>
       <description>연말정산 D-7, 부동산 전월세·매매 계약, 이직·퇴사 정산, 이미지·문서 제출 전 4개 탭 체크리스트. 체크 상태와 진행률을 브라우저(localStorage)에만 저장하고, 항목마다 관련 퀵툴즈 계산기로 바로 이동합니다.</description>
       <category>점검표</category>
+    </item>
+    <item>
+      <title>PDF 개인정보 가리기 · 워터마크 · 쪽 번호 — 주민등록번호·전화번호를 찾아 가리고 이미지로 굳히는 무료 PDF 도구</title>
+      <link>https://quicktool.kr/43-pdf-privacy-watermark/</link>
+      <guid isPermaLink="true">https://quicktool.kr/43-pdf-privacy-watermark/</guid>
+      <pubDate>Tue, 29 Dec 2026 14:00:00 +0900</pubDate>
+      <description>PDF 텍스트 레이어에서 주민등록번호·전화번호·카드번호·계좌번호·이메일을 자동으로 찾아 가림 후보로 표시하고, 끌어서 그린 박스로 가립니다. 가림 박스가 있는 쪽을 150/200/300 DPI 이미지로 굳히는 ‘완전히 지우기’로 숨은 텍스트까지 제거하고, 한글 워터마크(프리셋 4종·대각선·바둑판 반복·하단)와 쪽 번호(위치 6곳·형식 4종)를 한 번에 넣어 새 PDF로 저장합니다. 100% 브라우저에서.</description>
+      <category>이미지·PDF</category>
     </item>
     <item>
       <title>2026 연말정산 의료비·교육비·기부금 세액공제 계산기 — 의료비 3% 문턱·교육비 한도·고향사랑 40%</title>

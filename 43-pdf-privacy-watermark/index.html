@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 개인정보 가리기 · 워터마크 · 쪽 번호 — 무료 | 퀵툴즈</title>
+<meta name="description" content="PDF의 주민등록번호·전화번호·계좌번호·이메일을 자동으로 찾아 가리고, 한글 워터마크와 쪽 번호를 한 번에 넣어 새 PDF로 저장합니다. 이미지로 굳히면 숨은 텍스트까지 지워집니다. 파일은 서버에 올리지 않고 브라우저에서만 처리합니다.">
+<meta name="keywords" content="PDF 개인정보 가리기, PDF 주민등록번호 가리기, PDF 마스킹, PDF 블랙박스, PDF 워터마크, PDF 워터마크 넣기, PDF 쪽번호 넣기, PDF 페이지 번호, PDF 개인정보 삭제, PDF 전화번호 가리기, PDF 계좌번호 가리기, PDF 이메일 가리기, PDF 모자이크, PDF 텍스트 삭제, 개인정보 마스킹, 제출용 PDF 워터마크, PDF 사본 워터마크, 대외비 워터마크, 무료 PDF 편집, 브라우저 PDF">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/43-pdf-privacy-watermark/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="PDF 개인정보 가리기 · 워터마크 · 쪽 번호 — 무료 | 퀵툴즈">
+<meta property="og:description" content="주민등록번호·전화번호·계좌번호·이메일을 자동으로 찾아 가리고, 한글 워터마크와 쪽 번호를 한 번에. 이미지로 굳히면 숨은 텍스트까지 지워집니다. 파일은 서버로 가지 않습니다.">
+<meta property="og:url" content="https://quicktool.kr/43-pdf-privacy-watermark/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+/* 43호 — PDF 개인정보 가리기 · 워터마크 · 쪽 번호 */
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+#tool [hidden], #drop[hidden], .pj-demo[hidden] { display: none !important; }
+#notice { border-top: 1px solid var(--line-soft); }
+.pj-cand--static { cursor: default; }
+.pj-cand--static:hover { border-color: var(--line-strong); }
+.pj-cand--static .pj-cand__txt { font-family: var(--mono); text-decoration: none; }
+.pj-cand__x { border: 0; background: transparent; cursor: pointer; padding: 2px 4px; }
+.pj-cand__x:hover { color: var(--ink); text-decoration: underline; }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .fld__hint, .field__note, .tbl td, .tbl th { word-break: keep-all; }
+.pj-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 20px; border-top: 1px solid var(--line-soft); background: var(--surface); }
+.pj-demo span { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.pj-filebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-soft); background: var(--surface); }
+.pj-filebar__name { font-size: 13px; font-weight: 650; letter-spacing: -.01em; word-break: break-all; max-width: 100%; }
+.pj-filebar__meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.pj-filebar__state { font-size: 11.5px; color: var(--accent); }
+.pj-filebar #reset-btn { margin-left: auto; }
+.pj-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 388px); }
+.pj-view { min-width: 0; padding: 16px 20px 18px; border-right: 1px solid var(--line-soft); }
+.pj-canvas-wrap { position: relative; line-height: 0; max-width: 660px; margin: 0 auto; border: 1px solid var(--line); background: var(--surface-2); }
+.pj-canvas-wrap canvas { display: block; width: 100%; height: auto; }
+.pj-canvas-wrap #mask-canvas { position: absolute; left: 0; top: 0; cursor: crosshair; touch-action: none; }
+.pj-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
+.pj-pager__label { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.pj-pager__label b { color: var(--ink); font-weight: 650; }
+.pj-pager__tip { font-size: 11.5px; color: var(--muted); }
+.pj-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 8px; margin-top: 12px; border-top: 1px solid var(--line-soft); }
+.pj-thumbs:empty { display: none; }
+.pj-thumb { position: relative; flex: 0 0 auto; width: 78px; padding: 4px; border: 1px solid var(--line); background: var(--white); cursor: pointer; }
+.pj-thumb[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pj-thumb canvas { display: block; width: 100%; height: auto; background: var(--surface-2); }
+.pj-thumb__no { display: block; margin-top: 3px; font-family: var(--mono); font-size: 10px; text-align: center; color: var(--muted); }
+.pj-thumb__cb { position: absolute; top: 5px; left: 5px; width: 15px; height: 15px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.pj-thumb__badge { position: absolute; top: 5px; right: 5px; padding: 0 4px; border-radius: 3px; background: var(--accent); color: #fff; font-family: var(--mono); font-size: 9.5px; line-height: 15px; }
+.pj-panels { min-width: 0; }
+.pj-panel { padding: 14px 18px 16px; border-bottom: 1px solid var(--line); }
+.pj-panel:last-child { border-bottom: 0; }
+.pj-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pj-panel__h { font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; }
+.pj-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.pj-switch input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+.pj-switch--sm { font-size: 11px; color: var(--muted); }
+.pj-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+.pj-block__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.pj-block__t { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+.pj-block__head .pj-block__t { margin-bottom: 0; }
+.pj-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.pj-inline .field__label { margin: 0; }
+.pj-inline .sel { width: auto; flex: 1 1 170px; min-width: 0; padding: 6px 30px 6px 9px; font-size: 12px; }
+.pj-cands { display: flex; flex-direction: column; gap: 5px; margin: 6px 0 8px; }
+.pj-cands:empty { display: none; }
+.pj-cand { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: 1px solid var(--line-strong); background: var(--white); font-size: 12px; text-align: left; cursor: pointer; }
+.pj-cand:hover { border-color: var(--ink); }
+.pj-cand[aria-pressed="false"] { color: var(--faint); border-style: dashed; background: var(--surface); text-decoration: line-through; }
+.pj-cand__tag { flex: none; padding: 1px 5px; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font-size: 10.5px; font-weight: 650; text-decoration: none; }
+.pj-cand__txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 11px; text-decoration: none; }
+.pj-cand__state { flex: none; font-size: 10.5px; color: var(--muted); text-decoration: none; }
+.pj-cand__x { flex: none; font-family: var(--mono); font-size: 10.5px; color: var(--warn); text-decoration: none; }
+.pj-empty { padding: 8px 0; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.pj-panel .field { margin-top: 10px; }
+.pj-panel .field:first-child { margin-top: 0; }
+.pj-panel .field__label { margin-bottom: 5px; }
+.pj-panel .field__note { margin-top: 6px; }
+.pj-panel .seg { width: 100%; }
+.pj-panel .seg button { flex: 1 1 auto; padding: 6px 8px; font-size: 11.5px; white-space: nowrap; }
+.pj-panel .seg--wide button { flex: 1 1 50%; }
+.pj-panel .range-row { gap: 8px; }
+.pj-panel .range-val { min-width: 40px; font-size: 11.5px; }
+.pj-check { display: flex; align-items: center; gap: 7px; margin-top: 8px; font-size: 12px; color: var(--ink-2); cursor: pointer; }
+.pj-check input { width: 15px; height: 15px; margin: 0; accent-color: var(--accent); }
+.pj-panel .ipt { font-size: 13px; padding: 8px 10px; }
+.pj-presets { margin-top: 6px; }
+.pj-presets .chip { font-family: var(--sans); font-size: 11.5px; }
+.pj-hue { background: linear-gradient(90deg, #ef4444, #eab308, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444) !important; }
+.pj-posgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.pj-posgrid button { padding: 5px 4px; border: 1px solid var(--line-strong); background: var(--white); font-size: 11px; color: var(--ink-2); cursor: pointer; }
+.pj-posgrid button:hover { border-color: var(--ink); }
+.pj-posgrid button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pj-pnrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.pj-pnrow .field { margin-top: 0; }
+.pj-pnrow .ipt { width: 100%; }
+.pj-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--surface); }
+.pj-action__text { flex: 1 1 260px; min-width: 0; }
+.pj-action__text b { display: block; font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+.pj-action__text span { font-size: 12px; line-height: 1.55; color: var(--muted); }
+.pj-action .btn { white-space: nowrap; }
+.pj-result { padding: 14px 20px 16px; border-top: 1px solid var(--line-soft); background: var(--accent-soft); }
+.pj-result[hidden] { display: none; }
+.pj-result__top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.pj-result__top b { font-size: 13.5px; }
+.pj-result__stats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 12px; color: var(--ink-2); }
+.pj-result__stats b { font-family: var(--mono); font-weight: 600; }
+.pj-result a.btn { margin-left: auto; }
+.pj-note { margin: 0 20px 18px; }
+.pj-status-bad { color: var(--warn); }
+@media (max-width: 960px) {
+  .pj-grid { grid-template-columns: minmax(0, 1fr); }
+  .pj-view { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+}
+@media (max-width: 720px) {
+  .pj-panel { padding: 13px 15px 15px; }
+  .pj-view { padding: 13px 14px 14px; }
+  .pj-filebar, .pj-demo, .pj-action, .pj-result { padding-left: 14px; padding-right: 14px; }
+  .pj-thumb { width: 62px; }
+  .pj-pager .btn { font-size: 11.5px; padding: 6px 8px; }
+  .pj-pnrow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pj-note { margin-left: 14px; margin-right: 14px; }
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF 개인정보 가리기 · 워터마크 · 쪽 번호",
+  "url": "https://quicktool.kr/43-pdf-privacy-watermark/",
+  "description": "PDF의 텍스트 레이어에서 주민등록번호·전화번호·계좌번호·카드번호·이메일을 자동으로 찾아 가림 후보로 표시하고, 직접 끌어 그린 박스로 가리는 브라우저 도구입니다. 가린 쪽을 150/200/300 DPI 이미지로 굳혀 숨은 텍스트까지 지우는 '완전히 지우기'와 원본 텍스트를 남기는 '겉에만 덮기'를 고를 수 있으며, 한글 프리셋이 있는 워터마크(대각선·바둑판 반복·하단, 투명도·크기·각도·색상)와 쪽 번호(위치 6곳·형식 4종)를 한 번에 적용해 새 PDF로 저장합니다. pdf.js와 pdf-lib로 100% 브라우저에서만 처리하고 파일을 서버로 보내지 않습니다.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "PDF 개인정보 가리기·워터마크",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "PDF 불러오기·페이지 썸네일 미리보기 (드래그&드롭, 암호화 PDF 안내, 결과 용량 표시)",
+    "자동 탐지: 주민등록번호(뒷자리만/전체)·휴대폰·일반전화·카드번호·계좌번호·이메일을 텍스트 레이어에서 찾아 후보로 표시",
+    "직접 영역 지정: 캔버스에서 마우스·터치 드래그로 검은 박스·흰 박스·흐림을 추가·삭제·초기화, 이 쪽/모든 쪽 같은 위치 적용",
+    "완전히 지우기(이미지로 굳히기): 가림 박스가 있는 쪽을 150/200/300 DPI로 다시 그려 숨은 텍스트까지 제거",
+    "겉에만 덮기: 원본 텍스트·화질을 유지하고 제출용 주의 문구를 표시",
+    "워터마크: 문구 직접 입력·한국어 프리셋 4종(본인 확인용, 사본 · 제출용, 대외비, 복제 금지)·날짜 자동 추가",
+    "워터마크 배치 3종(대각선 중앙·바둑판 반복·하단)과 투명도·글자 크기·각도·색상 조절, 전체/선택 페이지 적용",
+    "한글 워터마크를 캔버스에 그려 PNG 이미지로 합성해 한글 깨짐 0건",
+    "쪽 번호: 위치 6곳(상단·하단 × 좌·중·우), 형식 4종(1 / 10, 1, - 1 -, Page 1 of 10), 시작 번호, 글자 크기, 첫 쪽 제외",
+    "가리기+워터마크+쪽 번호를 한 번에 조합해 원본명_보안처리.pdf로 저장",
+    "가짜 주민등록번호·전화번호·이름이 든 2쪽 샘플 PDF 즉시 생성 버튼",
+    "100% 브라우저 로컬 처리, 서버 전송 0바이트"
+  ],
+  "softwareVersion": "1.0",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "이미지·PDF",
+      "item": "https://quicktool.kr/image-pdf/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PDF 개인정보 가리기 · 워터마크 · 쪽 번호",
+      "item": "https://quicktool.kr/43-pdf-privacy-watermark/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "PDF 파일이 서버로 업로드되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. PDF를 읽어 화면에 그리는 pdf.js와 새 PDF를 만드는 pdf-lib를 페이지에 함께 내려받아 브라우저 탭 안에서만 처리합니다. 파일과 페이지 이미지, 가림 영역은 어디에도 전송되지 않으며 브라우저의 개발자 도구 네트워크 탭에서도 파일 업로드 요청을 볼 수 없습니다. 페이지를 새로고침하거나 닫으면 작업 중이던 내용은 사라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "‘완전히 지우기’와 ‘겉에만 덮기’는 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "겉에만 덮기는 원본 PDF 페이지 위에 검은(흰) 사각형이나 흐림 이미지를 얹는 방식이라, 화면에서는 가려져도 원본 글자 데이터가 그대로 남아 텍스트 복사·검색으로 읽을 수 있습니다. 완전히 지우기(이미지로 굳히기)는 가림 박스가 있는 쪽을 지정한 DPI(150·200·300)의 캔버스에 다시 그려 그 이미지만으로 새 쪽을 만듭니다. 그 쪽의 텍스트 레이어와 숨은 글자는 사라지고 남는 것은 픽셀뿐이라, 개인정보가 든 문서를 제출·공개할 때는 완전히 지우기를 권장합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "정말 지워졌는지 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "완전히 지우기로 저장한 PDF를 열어 주민등록번호나 전화번호를 드래그해 복사해 보거나 Ctrl+F로 검색해 보세요. 이미지로 굳힌 쪽에서는 글자가 잡히지 않습니다. 이 도구는 PDF에 암호를 걸지 않으므로, 민감한 문서는 완전히 지우기로 저장한 뒤 꼭 필요한 상대에게만 전달하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동 탐지는 어떤 개인정보를 찾나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "텍스트 레이어에서 ① 주민등록번호(생년월일 6자리-뒤 7자리), ② 휴대폰번호(010·011·016·017·018·019), ③ 일반 전화번호(02·031 등 지역번호), ④ 카드번호(4자리 숫자 4묶음), ⑤ 계좌번호(하이픈으로 나뉜 세 마디 숫자), ⑥ 이메일 주소를 정규식 패턴으로 찾습니다. 찾은 곳은 미리보기 위에 점선 박스와 이름표로 표시되고, 목록에서 눌러 하나씩 포함·제외할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "자동 탐지가 못 찾거나 잘못 찾으면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "자동 탐지는 텍스트 레이어의 글자만 읽는 패턴 검사라서, 스캔한 이미지로만 된 PDF나 글자가 그림으로 들어 있는 문서에서는 아무것도 찾지 못합니다. 이때는 미리보기 위를 마우스나 손가락으로 끌어 검은 박스를 직접 그리세요. 반대로 날짜나 사업자번호처럼 개인정보가 아닌 숫자가 후보로 잡히면 목록이나 박스를 눌러 제외하면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주민등록번호 뒷자리만 가리려면 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘개인정보 가리기’의 주민등록번호 가리기 방식을 ‘뒷자리만’으로 두면 앞 6자리는 그대로 두고 하이픈 뒤 7자리만 덮습니다. 신분 확인이 필요한 서류에서 생년월일은 남기고 뒷자리만 지우는 방식입니다. 전체를 가리려면 ‘전체 가리기’를 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "한글 워터마크가 네모(□)로 깨지지 않나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "깨지지 않습니다. pdf-lib의 기본 글꼴은 한글을 그릴 수 없기 때문에, 이 도구는 워터마크 문구를 캔버스에 Pretendard 한글 글꼴로 그린 뒤 이미지(PNG)로 만들어 페이지에 합성합니다. ‘본인 확인용’, ‘사본 · 제출용’, ‘대외비’, ‘복제 금지’ 프리셋과 직접 입력한 한글 모두 그대로 나옵니다. 완전히 지우기에서는 페이지 캔버스에 바로 그려 넣습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "워터마크 문구와 배치는 어떻게 정하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "문구를 직접 입력하거나 프리셋 4종(본인 확인용, 사본 · 제출용, 대외비, 복제 금지)을 누르고, 원하면 날짜를 자동으로 덧붙입니다. 배치는 대각선 중앙, 바둑판 반복, 하단 가운데 3가지이며 투명도·글자 크기·각도·색상 슬라이더로 조절합니다. 적용 범위는 전체 페이지 또는 쪽 목록에서 체크한 페이지만 고를 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "워터마크를 넣으면 원본 글자를 복사할 수 없게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아닙니다. 워터마크는 페이지 위에 얹은 그림일 뿐이라 ‘겉에만 덮기’에서는 원본 텍스트가 그대로 남습니다. 글자 복사까지 막으려면 개인정보 가리기에서 ‘완전히 지우기(이미지로 굳히기)’를 고르세요. 가림 박스가 있는 쪽은 통째로 이미지가 되어 글자를 선택·검색할 수 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "쪽 번호는 어떻게 넣나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "위치 6곳(상단·하단 × 왼쪽·가운데·오른쪽) 중에서 고르고, 형식은 ‘1 / 10’, ‘1’, ‘- 1 -’, ‘Page 1 of 10’ 중 하나를 고릅니다. 시작 번호와 글자 크기를 정하고, 첫 쪽에는 번호를 빼는 옵션도 있습니다. 표지에는 번호를 붙이지 않고 2쪽부터 2번으로 시작할 때 쓰세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "모든 쪽에 같은 위치로 가리기 박스를 넣고 싶어요.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "직접 영역 지정에서 ‘적용 범위’를 ‘모든 쪽 같은 위치’로 두고 끌어 그리면 같은 좌표에 모든 페이지를 덮는 박스가 들어갑니다. 머리글·바닥글·로고처럼 모든 쪽 같은 자리에 있는 개인정보를 한 번에 가릴 때 쓰세요. 특정 쪽만 가리려면 ‘이 쪽만’을 고르고 그리면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비밀번호가 걸린 PDF도 열 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "비밀번호로 암호화된 PDF는 열지 못하고 안내 문구를 보여 줍니다. 먼저 PDF 뷰어나 편집기에서 암호를 풀거나 인쇄→PDF로 새로 저장한 사본을 준비한 뒤 다시 올려 주세요. 암호를 푸는 기능은 이 도구에 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "스캔한 PDF(이미지 PDF)도 가릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 스캔본은 글자가 아니라 그림이라 자동 탐지는 되지 않지만 미리보기 위를 끌어 직접 박스를 그리면 가려집니다. 완전히 지우기를 고르면 그 쪽은 지정한 DPI로 다시 그려져 박스 아래의 그림까지 완전히 덮입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이미지로 굳히면 화질과 용량은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가림 박스가 있는 쪽만 이미지로 다시 그리므로 글자는 DPI에 따라 조금 부드러워질 수 있습니다. 150 DPI면 화면 확인과 일반 제출용으로 충분하고 인쇄해서 낼 때는 200~300 DPI를 고르세요. 이미지로 바꾸면 파일 용량은 원본보다 커질 수 있으며, 저장 후 결과 용량을 원본과 함께 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가린 부분을 나중에 되살릴 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "완전히 지우기로 저장한 파일에서는 되살릴 수 없습니다. 결과 파일은 픽셀만 남은 새 PDF이기 때문입니다. 원본 파일은 수정되지 않으니 마음에 들지 않으면 원본으로 다시 작업하세요. 겉에만 덮기로 만든 파일은 문서 편집기에서 사각형을 지우면 원래 글자가 드러납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회전된 페이지나 가로 페이지도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "가로 페이지는 그대로 지원합니다. 90도나 270도로 회전된 페이지는 ‘완전히 지우기’를 고르면 보이는 방향 그대로 저장되어 박스와 워터마크·쪽 번호 위치가 맞습니다. ‘겉에만 덮기’에서는 회전된 페이지의 박스·쪽 번호가 어긋날 수 있으니 완전히 지우기를 권장합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가림 박스가 없는 다른 쪽도 텍스트가 없어지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 완전히 지우기는 가림 박스가 하나라도 있는 쪽만 이미지로 다시 그리고 나머지 쪽은 원본을 그대로 둡니다. 모든 쪽을 이미지로 만들고 싶다면 각 쪽에 작은 박스라도 하나 넣어 주세요. 워터마크와 쪽 번호는 텍스트가 남은 쪽에도 그림·글자로 얹힙니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴대폰에서도 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 같은 페이지가 휴대폰 브라우저에서도 동작하며 손가락으로 끌어 영역을 가리고 쪽을 넘길 수 있습니다. 페이지가 아주 많거나 300 DPI로 저장하는 경우에는 기기 성능에 따라 시간이 걸릴 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 파일은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "결과는 브라우저의 다운로드 폴더에 ‘원본이름_보안처리.pdf’라는 이름으로 바로 저장됩니다. 이 도구는 서버도 데이터베이스도 쓰지 않으며 입력한 워터마크 문구와 설정도 어디로도 전송되지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료인가요? 만든 PDF를 상업적으로 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "무료이며 회원가입·설치·결과물에 로고를 강제로 넣는 조건이 없습니다. 결과 PDF는 개인·업무 용도로 자유롭게 쓸 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 43종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/" aria-current="true">이미지·PDF</a>
+    <a href="/life-docs/">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../image-pdf/">이미지·PDF</a><span>/</span>
+      <span>43 PDF 개인정보 가리기·워터마크</span>
+    </nav>
+    <h1 class="h1">PDF 속 개인정보,<br>가리고 <em>워터마크·쪽 번호</em>까지.</h1>
+    <p class="lede">주민등록번호·전화번호·계좌번호·이메일을 PDF의 텍스트 레이어에서 자동으로 찾아 점선 박스로 보여 줍니다. 빠진 곳은 페이지 위를 끌어 검은 박스로 덮고, 필요하면 <strong>‘본인 확인용’ 같은 한글 워터마크</strong>와 쪽 번호를 얹어 새 PDF로 내려받습니다. <strong>완전히 지우기(이미지로 굳히기)</strong>를 고르면 가린 쪽을 이미지로 다시 그려 밑에 숨은 글자까지 사라집니다. 파일은 서버에 올리지 않고 지금 쓰는 브라우저 탭 안에서만 처리합니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>파일은 이 브라우저 탭 안에서만 처리되며 어디에도 업로드되지 않습니다.</b> PDF는 페이지에 함께 내려받은 pdf.js·pdf-lib가 읽고 쓰며, 서버 요청은 0바이트입니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="이미지·PDF 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:4">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">이미지·PDF 허브</span>
+      <span class="funnel__links"><a href="/image-pdf/">이미지·PDF 5종</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">올리기 전 가리기</span>
+      <span class="funnel__links"><a href="/01-image-cleaner/">01 EXIF 삭제·압축</a>
+        <a href="/02-image-blur/">02 모자이크·블러</a>
+        <a href="/43-pdf-privacy-watermark/" aria-current="page">43 PDF 개인정보 가리기</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">형식·PDF 정리</span>
+      <span class="funnel__links"><a href="/14-image-crop-convert/">14 포맷 변환·크롭</a>
+        <a href="/03-pdf-tools/">03 PDF 합치기·분할</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">제출 전 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=docs">제출 전 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
+  <section class="wrap" id="tool" aria-label="PDF 개인정보 가리기·워터마크 도구">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">PDF Privacy · Watermark</span>
+        <span class="ws__hint">PDF 1개 · 서버 업로드 0바이트 · 100% 브라우저 처리</span>
+      </div>
+
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 끌어다 놓기">
+        <span class="drop__plus" aria-hidden="true">+</span>
+        <span class="drop__main">PDF를 끌어다 놓거나, 눌러서 선택</span>
+        <span class="drop__sub">올리면 페이지 미리보기와 자동으로 찾은 개인정보 후보가 나옵니다</span>
+        <span class="drop__formats">PDF</span>
+        <input type="file" id="file-input" accept="application/pdf,.pdf">
+      </div>
+
+      <div class="pj-demo">
+        <button type="button" class="btn btn--ghost btn--sm" id="demo-btn">샘플 PDF로 바로 체험</button>
+        <span>가짜 주민등록번호·전화번호·이름이 든 2쪽 데모 PDF를 이 브라우저에서 즉시 만들어 엽니다.</span>
+      </div>
+
+      <p class="notice" id="notice" hidden></p>
+
+      <div id="work" hidden>
+        <div class="pj-filebar">
+          <span class="pj-filebar__name" id="file-name">—</span>
+          <span class="pj-filebar__meta" id="file-meta">—</span>
+          <span class="pj-filebar__state" id="scan-state" aria-live="polite"></span>
+          <button type="button" class="btn btn--ghost btn--sm" id="reset-btn">다른 파일 열기</button>
+        </div>
+
+        <div class="pj-grid">
+          <div class="pj-view">
+            <div class="pj-canvas-wrap" id="pj-canvas-wrap">
+              <canvas id="page-canvas" aria-label="현재 쪽 PDF 미리보기"></canvas>
+              <canvas id="mask-canvas" aria-label="가림 영역 지정 레이어 — 끌어서 박스를 그립니다"></canvas>
+            </div>
+            <div class="pj-pager">
+              <button type="button" class="btn btn--ghost btn--sm" id="prev-page">← 이전 쪽</button>
+              <span class="pj-pager__label"><b id="page-cur">1</b> / <span id="page-total">1</span>쪽</span>
+              <button type="button" class="btn btn--ghost btn--sm" id="next-page">다음 쪽 →</button>
+              <span class="pj-pager__tip">페이지 위를 마우스나 손가락으로 끌면 가림 박스가 생깁니다.</span>
+            </div>
+            <ol class="pj-thumbs" id="thumb-list" aria-label="쪽 목록 — 누르면 이동, 체크하면 워터마크 대상"></ol>
+            <p class="field__note">쪽 번호를 누르면 그 쪽으로 이동합니다. 왼쪽 체크는 워터마크 적용 범위를 ‘선택한 쪽’으로 골랐을 때 그 쪽에 워터마크를 넣는다는 뜻입니다.</p>
+          </div>
+
+          <div class="pj-panels">
+            <section class="pj-panel" aria-labelledby="p1-h">
+              <div class="pj-panel__head">
+                <h3 class="pj-panel__h" id="p1-h">모드 1 · 개인정보 가리기</h3>
+                <label class="pj-switch"><input type="checkbox" id="mask-on" checked><span>켜기</span></label>
+              </div>
+
+              <div class="pj-block" id="mask-body">
+                <div class="pj-block__head">
+                  <span class="pj-block__t">자동 탐지</span>
+                  <label class="pj-switch pj-switch--sm"><input type="checkbox" id="auto-on" checked><span>후보 가리기</span></label>
+                </div>
+                <div class="pj-inline">
+                  <label class="field__label" for="rrn-mode">주민등록번호 가리기</label>
+                  <select class="sel" id="rrn-mode">
+                    <option value="tail" selected>뒷자리만 (앞 6자리 유지)</option>
+                    <option value="full">전체 가리기</option>
+                  </select>
+                </div>
+                <div class="pj-cands" id="cand-list" aria-live="polite"></div>
+                <p class="field__note">텍스트 레이어에서 정규식으로 찾은 후보입니다. 오탐·미탐이 있을 수 있으니 저장 전에 미리보기에서 확인하세요. 후보를 누르면 포함/제외가 바뀝니다.</p>
+              </div>
+
+              <div class="pj-block">
+                <span class="pj-block__t">직접 영역 지정</span>
+                <div class="field">
+                  <span class="field__label" id="lbl-kind">박스 종류</span>
+                  <div class="seg" id="seg-kind" role="group" aria-labelledby="lbl-kind">
+                    <button type="button" data-kind="black" aria-pressed="true">검은 박스</button>
+                    <button type="button" data-kind="white" aria-pressed="false">흰 박스</button>
+                    <button type="button" data-kind="blur" aria-pressed="false">흐림</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__label" id="lbl-scope">적용 범위</span>
+                  <div class="seg" id="seg-scope" role="group" aria-labelledby="lbl-scope">
+                    <button type="button" data-scope="page" aria-pressed="true">이 쪽만</button>
+                    <button type="button" data-scope="all" aria-pressed="false">모든 쪽 같은 위치</button>
+                  </div>
+                </div>
+                <div class="pj-cands" id="manual-list"></div>
+                <button type="button" class="btn btn--ghost btn--sm" id="clear-masks">이 쪽 직접 박스 모두 지우기</button>
+              </div>
+
+              <div class="pj-block">
+                <span class="pj-block__t">가리기 강도</span>
+                <div class="seg seg--wide" id="seg-flatten" role="group" aria-label="가리기 강도">
+                  <button type="button" data-flatten="raster" aria-pressed="true">완전히 지우기 (권장)</button>
+                  <button type="button" data-flatten="overlay" aria-pressed="false">겉에만 덮기</button>
+                </div>
+                <p class="field__note" id="flatten-note">가림 박스가 있는 쪽을 캔버스에 다시 그려 이미지로 굳힙니다. 밑에 숨은 텍스트까지 사라져 복사·검색이 안 됩니다. 가림 박스가 없는 쪽은 원본 텍스트를 그대로 둡니다.</p>
+                <div class="field" id="dpi-field">
+                  <span class="field__label" id="lbl-dpi">이미지 해상도</span>
+                  <div class="seg" id="seg-dpi" role="group" aria-labelledby="lbl-dpi">
+                    <button type="button" data-dpi="150" aria-pressed="true">150 DPI</button>
+                    <button type="button" data-dpi="200" aria-pressed="false">200 DPI</button>
+                    <button type="button" data-dpi="300" aria-pressed="false">300 DPI</button>
+                  </div>
+                  <p class="field__note">150이면 화면 확인과 일반 제출용으로 충분하고, 인쇄 제출은 200~300을 고르세요. 해상도가 높을수록 용량이 커집니다.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="pj-panel" aria-labelledby="p2-h">
+              <div class="pj-panel__head">
+                <h3 class="pj-panel__h" id="p2-h">모드 2 · 제출용 워터마크</h3>
+                <label class="pj-switch"><input type="checkbox" id="wm-on"><span>켜기</span></label>
+              </div>
+              <div class="pj-block" id="wm-body">
+                <div class="field">
+                  <label class="field__label" for="wm-text">워터마크 문구</label>
+                  <input class="ipt" id="wm-text" type="text" value="본인 확인용" maxlength="40" autocomplete="off">
+                  <div class="chips pj-presets" id="wm-presets">
+                    <button type="button" class="chip" data-wm="본인 확인용">본인 확인용</button>
+                    <button type="button" class="chip" data-wm="사본 · 제출용">사본 · 제출용</button>
+                    <button type="button" class="chip" data-wm="대외비">대외비</button>
+                    <button type="button" class="chip" data-wm="복제 금지">복제 금지</button>
+                  </div>
+                  <label class="pj-check"><input type="checkbox" id="wm-date" checked> 오늘 날짜 자동 추가</label>
+                </div>
+                <div class="field">
+                  <span class="field__label" id="lbl-wm-layout">배치</span>
+                  <div class="seg" id="seg-wm-layout" role="group" aria-labelledby="lbl-wm-layout">
+                    <button type="button" data-layout="diag" aria-pressed="true">대각선 중앙</button>
+                    <button type="button" data-layout="tile" aria-pressed="false">바둑판 반복</button>
+                    <button type="button" data-layout="bottom" aria-pressed="false">하단</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wm-opacity">투명도 <span class="q">%</span></label>
+                  <div class="range-row">
+                    <input type="range" class="range" id="wm-opacity" min="5" max="60" step="1" value="18">
+                    <output class="range-val" id="wm-opacity-val" for="wm-opacity">18%</output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wm-size">글자 크기 <span class="q">pt</span></label>
+                  <div class="range-row">
+                    <input type="range" class="range" id="wm-size" min="10" max="90" step="1" value="30">
+                    <output class="range-val" id="wm-size-val" for="wm-size">30</output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wm-angle">각도 <span class="q">도</span></label>
+                  <div class="range-row">
+                    <input type="range" class="range" id="wm-angle" min="0" max="90" step="1" value="30">
+                    <output class="range-val" id="wm-angle-val" for="wm-angle">30°</output>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="wm-hue">색상</label>
+                  <div class="range-row">
+                    <input type="range" class="range pj-hue" id="wm-hue" min="0" max="360" step="1" value="220">
+                    <output class="range-val" id="wm-hue-val" for="wm-hue">파랑</output>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field__label" id="lbl-wm-scope">적용 범위</span>
+                  <div class="seg" id="seg-wm-scope" role="group" aria-labelledby="lbl-wm-scope">
+                    <button type="button" data-wmscope="all" aria-pressed="true">전체 페이지</button>
+                    <button type="button" data-wmscope="selected" aria-pressed="false">선택한 쪽만</button>
+                  </div>
+                </div>
+                <p class="field__note">워터마크는 캔버스에 한글 글꼴로 그려 PNG 이미지로 페이지에 합성하므로 ‘본인 확인용’ 같은 한글이 깨지지 않습니다.</p>
+              </div>
+            </section>
+
+            <section class="pj-panel" aria-labelledby="p3-h">
+              <div class="pj-panel__head">
+                <h3 class="pj-panel__h" id="p3-h">모드 3 · 쪽 번호</h3>
+                <label class="pj-switch"><input type="checkbox" id="pn-on"><span>켜기</span></label>
+              </div>
+              <div class="pj-block" id="pn-body">
+                <div class="field">
+                  <span class="field__label" id="lbl-pn-pos">위치</span>
+                  <div class="pj-posgrid" id="seg-pn-pos" role="group" aria-labelledby="lbl-pn-pos">
+                    <button type="button" data-pos="tl" aria-pressed="false">상단 왼쪽</button>
+                    <button type="button" data-pos="tc" aria-pressed="false">상단 가운데</button>
+                    <button type="button" data-pos="tr" aria-pressed="false">상단 오른쪽</button>
+                    <button type="button" data-pos="bl" aria-pressed="false">하단 왼쪽</button>
+                    <button type="button" data-pos="bc" aria-pressed="true">하단 가운데</button>
+                    <button type="button" data-pos="br" aria-pressed="false">하단 오른쪽</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="pn-fmt">형식</label>
+                  <select class="sel" id="pn-fmt">
+                    <option value="n/N" selected>1 / 10</option>
+                    <option value="n">1</option>
+                    <option value="dash">- 1 -</option>
+                    <option value="en">Page 1 of 10</option>
+                  </select>
+                </div>
+                <div class="pj-pnrow">
+                  <div class="field">
+                    <label class="field__label" for="pn-start">시작 번호</label>
+                    <input class="ipt" id="pn-start" type="number" min="0" max="9999" step="1" value="1">
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="pn-size">글자 크기(pt)</label>
+                    <input class="ipt" id="pn-size" type="number" min="6" max="24" step="1" value="10">
+                  </div>
+                </div>
+                <label class="pj-check"><input type="checkbox" id="pn-skip"> 첫 쪽에는 넣지 않기</label>
+                <p class="field__note">‘첫 쪽 제외’를 켜면 표지에는 번호가 찍히지 않고 2쪽부터 시작 번호 다음 숫자가 붙습니다.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="pj-action">
+          <div class="pj-action__text">
+            <b>보안 처리한 PDF 저장</b>
+            <span>가리기 + 워터마크 + 쪽 번호를 한 번에 적용해 <span class="mono">원본이름_보안처리.pdf</span>로 내려받습니다.</span>
+          </div>
+          <button type="button" class="btn" id="save-btn">보안 처리한 PDF 저장 <span class="btn__arw" aria-hidden="true">↓</span></button>
+        </div>
+
+        <div class="pj-result" id="result" hidden aria-live="polite">
+          <div class="pj-result__top">
+            <b>보안 처리 완료</b>
+            <span class="pj-filebar__meta" id="result-name"></span>
+            <a class="btn btn--ghost btn--sm" id="dl-again" href="#" download>다시 내려받기</a>
+          </div>
+          <div class="pj-result__stats" id="result-stats"></div>
+        </div>
+
+        <p class="static-note pj-note"><span><b>안내.</b> PDF는 페이지에 함께 내려받은 <span class="mono">pdf.js</span>로 읽어 그리고 <span class="mono">pdf-lib</span>로 새 파일을 씁니다. 작업 중인 파일과 설정은 어디에도 저장되지 않으며, 새로고침하면 사라집니다.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">PDF를 올리면 자동으로 개인정보 후보를 찾아 보여 줍니다. 여섯 단계면 끝납니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>PDF를 엽니다</h3>
+        <p>PDF를 끌어다 놓거나 눌러서 고릅니다. 본인 파일이 없으면 ‘샘플 PDF로 바로 체험’을 누르세요. 가짜 주민등록번호·전화번호·이름이 든 2쪽 PDF를 이 브라우저에서 바로 만들어 엽니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>자동 탐지 후보를 확인합니다</h3>
+        <p>미리보기 위에 점선 박스와 이름표(주민번호·휴대폰·전화·카드·계좌·이메일)로 후보가 표시됩니다. 가리지 않을 후보는 목록이나 박스를 눌러 제외합니다. 주민등록번호는 ‘뒷자리만/전체’를 고릅니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>빠진 곳은 직접 끌어 가립니다</h3>
+        <p>미리보기 위를 마우스나 손가락으로 끌면 가림 박스가 생깁니다. 검은 박스·흰 박스·흐림 중에서 고르고, ‘모든 쪽 같은 위치’를 고르면 같은 자리에 모든 쪽 박스가 들어갑니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>가리기 강도를 고릅니다</h3>
+        <p>개인정보가 든 문서라면 ‘완전히 지우기(이미지로 굳히기)’와 150·200·300 DPI를 고르세요. 가림 박스가 있는 쪽이 이미지로 다시 그려져 밑에 숨은 글자까지 사라집니다. 화면에서만 가리면 될 때는 ‘겉에만 덮기’를 씁니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>워터마크·쪽 번호를 켭니다</h3>
+        <p>워터마크는 프리셋 4종(본인 확인용·사본 · 제출용·대외비·복제 금지)이나 직접 입력한 문구로 넣고, 배치·투명도·크기·각도·색상·날짜를 조절합니다. 쪽 번호는 위치 6곳과 형식 4종, 시작 번호, 첫 쪽 제외를 고릅니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>보안 처리한 PDF 저장</h3>
+        <p>‘보안 처리한 PDF 저장’을 누르면 가리기·워터마크·쪽 번호를 한 번에 적용한 <span class="mono">원본이름_보안처리.pdf</span>가 내려받아지고, 결과 용량과 적용 내역을 아래에 보여 줍니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="method-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="method-h">‘겉에만 덮기’와 ‘완전히 지우기’는 무엇이 다른가</h2>
+      <p class="sec__note">PDF는 ‘보이는 것’과 ‘들어 있는 글자’가 다릅니다. 이 차이가 두 가지 가리기 모드를 만듭니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>겉에만 덮기 — 빠르지만 원본 글자는 남습니다</h3>
+        <p>원본 페이지 위에 검은 사각형(또는 흰 사각형·흐림 이미지)을 얹는 방식입니다. 화면에서는 가려지지만 PDF 안의 텍스트 데이터는 그대로 있어, 다른 PDF 뷰어에서 드래그해 복사하거나 검색하면 가린 번호가 읽힙니다. 서식·화질·텍스트 검색을 유지하고 싶을 때나, 겉으로만 가리면 되는 내부 확인용에 쓰세요.</p>
+        <p>겉에만 덮기로 만든 파일의 워터마크와 박스는 문서 편집기로 지울 수 있습니다. 민감한 개인정보가 들어 있다면 완전히 지우기를 쓰세요.</p>
+      </article>
+      <article>
+        <h3>완전히 지우기 — 가린 쪽을 이미지로 굳힙니다</h3>
+        <p>가림 박스가 있는 쪽을 150·200·300 DPI 캔버스에 PDF를 다시 그린 뒤, 가림 박스·워터마크·쪽 번호를 그 캔버스에 그려 넣고 그 이미지만으로 새 쪽을 만듭니다. 그 쪽의 원본 텍스트 레이어와 밑에 숨은 글자는 사라지고 남는 것은 픽셀뿐이라 복사·검색이 되지 않습니다. 가림 박스가 없는 쪽은 원본을 그대로 둡니다.</p>
+        <p>대신 이미지가 된 쪽은 글자를 선택할 수 없고, 파일 용량이 원본보다 커질 수 있습니다. 인쇄 제출은 200~300 DPI, 화면 확인은 150 DPI면 충분합니다.</p>
+      </article>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>비교 항목</th><th>겉에만 덮기</th><th>완전히 지우기 (권장)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>원본 텍스트 복사·검색</td><td>남아 있음 (주의)</td><td>불가 — 이미지로 굳힘</td></tr>
+          <tr><td>화질</td><td>원본 벡터 그대로</td><td>선택한 DPI에 맞춰 다시 그림</td></tr>
+          <tr><td>파일 용량</td><td>거의 그대로</td><td>커질 수 있음 (이미지)</td></tr>
+          <tr><td>적용 범위</td><td>가린 쪽에 사각형을 얹음</td><td>가림 박스가 있는 쪽만 이미지로</td></tr>
+          <tr><td>쓰는 곳</td><td>내부 확인용, 인쇄용 사본</td><td>개인정보가 든 제출·공개용 PDF</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="pattern-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="pattern-h">자동 탐지 패턴 6가지</h2>
+      <p class="sec__note">텍스트 레이어를 줄 단위로 합쳐 정규식으로 찾습니다. 항목이 겹치면 앞의 항목을 우선합니다.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>항목</th><th>찾는 모양</th><th>예시</th><th>옵션</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>주민등록번호</td><td>숫자 6자리 + 하이픈(또는 공백) + 숫자 7자리</td><td class="num">900101-1234567</td><td>뒷자리만 / 전체</td></tr>
+          <tr><td>휴대폰번호</td><td>01[016789] + 3~4자리 + 4자리</td><td class="num">010-1234-5678</td><td>—</td></tr>
+          <tr><td>일반 전화번호</td><td>지역번호(02·031~099) + 3~4자리 + 4자리</td><td class="num">02-1234-5678</td><td>—</td></tr>
+          <tr><td>카드번호</td><td>4자리 숫자 4묶음 (16자리)</td><td class="num">4111-1111-1111-1111</td><td>—</td></tr>
+          <tr><td>계좌번호</td><td>하이픈으로 나뉜 세 마디 숫자 (날짜 모양은 제외)</td><td class="num">110-123-456789</td><td>—</td></tr>
+          <tr><td>이메일</td><td>@가 있는 주소</td><td class="num">hong.gildong@example.com</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="limits" style="margin-top:18px">
+      <li><b>텍스트 레이어가 있어야 찾습니다.</b> 스캔한 이미지 PDF나 글자를 그림으로 바꾼 문서는 자동 탐지가 되지 않으니, 직접 끌어 영역을 지정하세요.</li>
+      <li><b>오탐과 미탐은 있을 수 있습니다.</b> 정규식 패턴은 모양만 보므로 사업자등록번호·날짜·전화와 비슷한 숫자가 후보로 잡히기도 하고, 줄이 바뀌어 들어 있는 번호는 놓치기도 합니다. 저장 전에 미리보기에서 확인하세요.</li>
+      <li><b>글자가 두 줄로 나뉘거나 표 칸이 따로 떨어진 번호는 못 찾습니다.</b> 이런 곳은 직접 박스를 그리세요.</li>
+      <li><b>탐지 결과는 이 브라우저 밖으로 나가지 않습니다.</b> 후보 목록과 미리보기도 메모리 안에서만 만들어집니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">이럴 때 이렇게 씁니다</h2>
+      <p class="sec__note">자주 있는 네 가지 상황에 맞춘 설정입니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>은행·기관 제출용 거래내역서</h3>
+        <p>계좌번호와 잔액·메모를 가립니다. 계좌번호는 자동 탐지 후보로 잡히니 확인만 하고, 이름·메모처럼 패턴이 없는 부분은 직접 검은 박스로 덮습니다. 가리기 강도는 ‘완전히 지우기’ 150 DPI, 워터마크는 ‘본인 확인용’ + 날짜, 쪽 번호는 하단 가운데 ‘1 / 10’으로 두면 좋습니다.</p>
+      </article>
+      <article>
+        <h3>계약서 사본을 상대에게 보낼 때</h3>
+        <p>상대방의 주민등록번호·연락처를 ‘전체 가리기’로 지우고, 워터마크는 ‘사본 · 제출용’에 날짜를 붙여 대각선 중앙에 얹습니다. 페이지마다 같은 자리의 도장·서명을 가려야 하면 적용 범위를 ‘모든 쪽 같은 위치’로 두고 한 번만 그리면 됩니다.</p>
+      </article>
+      <article>
+        <h3>이력서·경력증명서 첨부</h3>
+        <p>주민등록번호는 뒷자리만, 휴대폰·이메일은 자동 탐지 후보로 가리고 워터마크는 ‘대외비’, 배치는 바둑판 반복, 투명도 15% 정도가 읽기에 방해되지 않습니다. 글자 복사까지 막아야 하므로 ‘완전히 지우기’ 200 DPI를 고르세요.</p>
+      </article>
+      <article>
+        <h3>도면·견적서에 ‘복제 금지’ 얹기</h3>
+        <p>가리지 않고 워터마크만 켜서 ‘복제 금지’를 바둑판 반복·투명도 12%로 넣습니다. 가림 박스가 없으면 원본 텍스트가 유지되므로, 원본 품질을 지키면서 무단 복제만 막고 싶을 때 알맞습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 해내지 못하는 부분과 놓치기 쉬운 조건을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>자동 탐지는 텍스트 레이어만 봅니다.</b> 스캔 이미지 PDF, 글자를 그림으로 바꾼 문서, OCR하지 않은 스캔본에서는 아무것도 찾지 못합니다. 직접 끌어 영역을 지정하세요.</li>
+      <li><b>정규식이라 오탐·미탐이 가능합니다.</b> 후보 목록과 미리보기 박스를 보고 저장 전에 포함·제외를 확인하세요. 이 도구는 자동 탐지 결과를 최종 판정으로 보지 않습니다.</li>
+      <li><b>완전히 지우기는 가림 박스가 있는 쪽만 이미지로 다시 그립니다.</b> 나머지 쪽은 원본 텍스트가 유지됩니다. 문서 전체를 이미지로 만들고 싶다면 각 쪽에 작은 박스라도 하나 넣으세요.</li>
+      <li><b>이미지로 굳힌 쪽은 글자를 선택·복사·검색할 수 없습니다.</b> 대신 파일 용량이 원본보다 커질 수 있고, DPI가 낮으면 글자가 조금 부드러워집니다. 인쇄 제출은 200~300 DPI를 쓰세요.</li>
+      <li><b>워터마크는 캔버스에 그린 이미지입니다.</b> pdf-lib의 기본 글꼴은 한글을 그리지 못해 글꼴(Pretendard)로 캔버스에 그린 뒤 PNG로 합성합니다. 그래서 한글이 깨지지 않지만, 텍스트로 검색되지 않고 겉에만 덮기에서는 그림을 지우면 워터마크도 사라집니다.</li>
+      <li><b>겉에만 덮기의 박스·워터마크는 문서 편집기로 지울 수 있습니다.</b> 민감한 문서는 완전히 지우기를 고르세요.</li>
+      <li><b>90도·270도 회전된 페이지는 ‘겉에만 덮기’에서 위치가 어긋날 수 있습니다.</b> 완전히 지우기를 고르면 보이는 방향 그대로 저장되어 위치가 맞습니다.</li>
+      <li><b>비밀번호로 잠긴 PDF는 열지 못합니다.</b> 먼저 뷰어나 편집기에서 잠금을 푼 사본으로 작업하세요. 암호 해제 기능은 없습니다.</li>
+      <li><b>PDF 안에 한글 글꼴이 포함되지 않은 오래된 문서는</b> 미리보기에서 글자가 일부 보이지 않을 수 있습니다. 이때도 직접 박스를 그려 가리는 일은 됩니다.</li>
+      <li><b>모든 처리는 브라우저 메모리 안에서만 이뤄집니다.</b> 페이지를 새로고침하거나 닫으면 작업 상태가 사라지며, 내려받은 결과 파일만 남습니다.</li>
+      <li><b>원본 파일은 수정되지 않습니다.</b> 결과는 ‘원본이름_보안처리.pdf’라는 새 파일로 내려받습니다.</li>
+      <li><b>이 도구는 암호화나 접근 제한을 제공하지 않습니다.</b> 결과 PDF는 누구나 열 수 있으니 필요한 사람에게만 전달하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>PDF 파일이 서버로 업로드되나요?</summary>
+        <p class="faq__a">아니요. PDF를 읽어 화면에 그리는 pdf.js와 새 PDF를 만드는 pdf-lib를 페이지에 함께 내려받아 브라우저 탭 안에서만 처리합니다. 파일과 페이지 이미지, 가림 영역은 어디에도 전송되지 않으며 브라우저의 개발자 도구 네트워크 탭에서도 파일 업로드 요청을 볼 수 없습니다. 페이지를 새로고침하거나 닫으면 작업 중이던 내용은 사라집니다.</p>
+      </details>
+      <details>
+        <summary>‘완전히 지우기’와 ‘겉에만 덮기’는 무엇이 다른가요?</summary>
+        <p class="faq__a">겉에만 덮기는 원본 PDF 페이지 위에 검은(흰) 사각형이나 흐림 이미지를 얹는 방식이라, 화면에서는 가려져도 원본 글자 데이터가 그대로 남아 텍스트 복사·검색으로 읽을 수 있습니다. 완전히 지우기(이미지로 굳히기)는 가림 박스가 있는 쪽을 지정한 DPI(150·200·300)의 캔버스에 다시 그려 그 이미지만으로 새 쪽을 만듭니다. 그 쪽의 텍스트 레이어와 숨은 글자는 사라지고 남는 것은 픽셀뿐이라, 개인정보가 든 문서를 제출·공개할 때는 완전히 지우기를 권장합니다.</p>
+      </details>
+      <details>
+        <summary>정말 지워졌는지 어떻게 확인하나요?</summary>
+        <p class="faq__a">완전히 지우기로 저장한 PDF를 열어 주민등록번호나 전화번호를 드래그해 복사해 보거나 Ctrl+F로 검색해 보세요. 이미지로 굳힌 쪽에서는 글자가 잡히지 않습니다. 이 도구는 PDF에 암호를 걸지 않으므로, 민감한 문서는 완전히 지우기로 저장한 뒤 꼭 필요한 상대에게만 전달하세요.</p>
+      </details>
+      <details>
+        <summary>자동 탐지는 어떤 개인정보를 찾나요?</summary>
+        <p class="faq__a">텍스트 레이어에서 ① 주민등록번호(생년월일 6자리-뒤 7자리), ② 휴대폰번호(010·011·016·017·018·019), ③ 일반 전화번호(02·031 등 지역번호), ④ 카드번호(4자리 숫자 4묶음), ⑤ 계좌번호(하이픈으로 나뉜 세 마디 숫자), ⑥ 이메일 주소를 정규식 패턴으로 찾습니다. 찾은 곳은 미리보기 위에 점선 박스와 이름표로 표시되고, 목록에서 눌러 하나씩 포함·제외할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>자동 탐지가 못 찾거나 잘못 찾으면 어떻게 하나요?</summary>
+        <p class="faq__a">자동 탐지는 텍스트 레이어의 글자만 읽는 패턴 검사라서, 스캔한 이미지로만 된 PDF나 글자가 그림으로 들어 있는 문서에서는 아무것도 찾지 못합니다. 이때는 미리보기 위를 마우스나 손가락으로 끌어 검은 박스를 직접 그리세요. 반대로 날짜나 사업자번호처럼 개인정보가 아닌 숫자가 후보로 잡히면 목록이나 박스를 눌러 제외하면 됩니다.</p>
+      </details>
+      <details>
+        <summary>주민등록번호 뒷자리만 가리려면 어떻게 하나요?</summary>
+        <p class="faq__a">‘개인정보 가리기’의 주민등록번호 가리기 방식을 ‘뒷자리만’으로 두면 앞 6자리는 그대로 두고 하이픈 뒤 7자리만 덮습니다. 신분 확인이 필요한 서류에서 생년월일은 남기고 뒷자리만 지우는 방식입니다. 전체를 가리려면 ‘전체 가리기’를 고르세요.</p>
+      </details>
+      <details>
+        <summary>한글 워터마크가 네모(□)로 깨지지 않나요?</summary>
+        <p class="faq__a">깨지지 않습니다. pdf-lib의 기본 글꼴은 한글을 그릴 수 없기 때문에, 이 도구는 워터마크 문구를 캔버스에 Pretendard 한글 글꼴로 그린 뒤 이미지(PNG)로 만들어 페이지에 합성합니다. ‘본인 확인용’, ‘사본 · 제출용’, ‘대외비’, ‘복제 금지’ 프리셋과 직접 입력한 한글 모두 그대로 나옵니다. 완전히 지우기에서는 페이지 캔버스에 바로 그려 넣습니다.</p>
+      </details>
+      <details>
+        <summary>워터마크 문구와 배치는 어떻게 정하나요?</summary>
+        <p class="faq__a">문구를 직접 입력하거나 프리셋 4종(본인 확인용, 사본 · 제출용, 대외비, 복제 금지)을 누르고, 원하면 날짜를 자동으로 덧붙입니다. 배치는 대각선 중앙, 바둑판 반복, 하단 가운데 3가지이며 투명도·글자 크기·각도·색상 슬라이더로 조절합니다. 적용 범위는 전체 페이지 또는 쪽 목록에서 체크한 페이지만 고를 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>워터마크를 넣으면 원본 글자를 복사할 수 없게 되나요?</summary>
+        <p class="faq__a">아닙니다. 워터마크는 페이지 위에 얹은 그림일 뿐이라 ‘겉에만 덮기’에서는 원본 텍스트가 그대로 남습니다. 글자 복사까지 막으려면 개인정보 가리기에서 ‘완전히 지우기(이미지로 굳히기)’를 고르세요. 가림 박스가 있는 쪽은 통째로 이미지가 되어 글자를 선택·검색할 수 없습니다.</p>
+      </details>
+      <details>
+        <summary>쪽 번호는 어떻게 넣나요?</summary>
+        <p class="faq__a">위치 6곳(상단·하단 × 왼쪽·가운데·오른쪽) 중에서 고르고, 형식은 ‘1 / 10’, ‘1’, ‘- 1 -’, ‘Page 1 of 10’ 중 하나를 고릅니다. 시작 번호와 글자 크기를 정하고, 첫 쪽에는 번호를 빼는 옵션도 있습니다. 표지에는 번호를 붙이지 않고 2쪽부터 2번으로 시작할 때 쓰세요.</p>
+      </details>
+      <details>
+        <summary>모든 쪽에 같은 위치로 가리기 박스를 넣고 싶어요.</summary>
+        <p class="faq__a">직접 영역 지정에서 ‘적용 범위’를 ‘모든 쪽 같은 위치’로 두고 끌어 그리면 같은 좌표에 모든 페이지를 덮는 박스가 들어갑니다. 머리글·바닥글·로고처럼 모든 쪽 같은 자리에 있는 개인정보를 한 번에 가릴 때 쓰세요. 특정 쪽만 가리려면 ‘이 쪽만’을 고르고 그리면 됩니다.</p>
+      </details>
+      <details>
+        <summary>비밀번호가 걸린 PDF도 열 수 있나요?</summary>
+        <p class="faq__a">비밀번호로 암호화된 PDF는 열지 못하고 안내 문구를 보여 줍니다. 먼저 PDF 뷰어나 편집기에서 암호를 풀거나 인쇄→PDF로 새로 저장한 사본을 준비한 뒤 다시 올려 주세요. 암호를 푸는 기능은 이 도구에 없습니다.</p>
+      </details>
+      <details>
+        <summary>스캔한 PDF(이미지 PDF)도 가릴 수 있나요?</summary>
+        <p class="faq__a">네. 스캔본은 글자가 아니라 그림이라 자동 탐지는 되지 않지만 미리보기 위를 끌어 직접 박스를 그리면 가려집니다. 완전히 지우기를 고르면 그 쪽은 지정한 DPI로 다시 그려져 박스 아래의 그림까지 완전히 덮입니다.</p>
+      </details>
+      <details>
+        <summary>이미지로 굳히면 화질과 용량은 어떻게 되나요?</summary>
+        <p class="faq__a">가림 박스가 있는 쪽만 이미지로 다시 그리므로 글자는 DPI에 따라 조금 부드러워질 수 있습니다. 150 DPI면 화면 확인과 일반 제출용으로 충분하고 인쇄해서 낼 때는 200~300 DPI를 고르세요. 이미지로 바꾸면 파일 용량은 원본보다 커질 수 있으며, 저장 후 결과 용량을 원본과 함께 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>가린 부분을 나중에 되살릴 수 있나요?</summary>
+        <p class="faq__a">완전히 지우기로 저장한 파일에서는 되살릴 수 없습니다. 결과 파일은 픽셀만 남은 새 PDF이기 때문입니다. 원본 파일은 수정되지 않으니 마음에 들지 않으면 원본으로 다시 작업하세요. 겉에만 덮기로 만든 파일은 문서 편집기에서 사각형을 지우면 원래 글자가 드러납니다.</p>
+      </details>
+      <details>
+        <summary>회전된 페이지나 가로 페이지도 되나요?</summary>
+        <p class="faq__a">가로 페이지는 그대로 지원합니다. 90도나 270도로 회전된 페이지는 ‘완전히 지우기’를 고르면 보이는 방향 그대로 저장되어 박스와 워터마크·쪽 번호 위치가 맞습니다. ‘겉에만 덮기’에서는 회전된 페이지의 박스·쪽 번호가 어긋날 수 있으니 완전히 지우기를 권장합니다.</p>
+      </details>
+      <details>
+        <summary>가림 박스가 없는 다른 쪽도 텍스트가 없어지나요?</summary>
+        <p class="faq__a">아니요. 완전히 지우기는 가림 박스가 하나라도 있는 쪽만 이미지로 다시 그리고 나머지 쪽은 원본을 그대로 둡니다. 모든 쪽을 이미지로 만들고 싶다면 각 쪽에 작은 박스라도 하나 넣어 주세요. 워터마크와 쪽 번호는 텍스트가 남은 쪽에도 그림·글자로 얹힙니다.</p>
+      </details>
+      <details>
+        <summary>휴대폰에서도 쓸 수 있나요?</summary>
+        <p class="faq__a">네. 같은 페이지가 휴대폰 브라우저에서도 동작하며 손가락으로 끌어 영역을 가리고 쪽을 넘길 수 있습니다. 페이지가 아주 많거나 300 DPI로 저장하는 경우에는 기기 성능에 따라 시간이 걸릴 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>만든 파일은 어디에 저장되나요?</summary>
+        <p class="faq__a">결과는 브라우저의 다운로드 폴더에 ‘원본이름_보안처리.pdf’라는 이름으로 바로 저장됩니다. 이 도구는 서버도 데이터베이스도 쓰지 않으며 입력한 워터마크 문구와 설정도 어디로도 전송되지 않습니다.</p>
+      </details>
+      <details>
+        <summary>무료인가요? 만든 PDF를 상업적으로 써도 되나요?</summary>
+        <p class="faq__a">무료이며 회원가입·설치·결과물에 로고를 강제로 넣는 조건이 없습니다. 결과 PDF는 개인·업무 용도로 자유롭게 쓸 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">이미지·PDF</span> 사진과 PDF를 올리기 전에 가리고, 묶고, 바꾸는 도구입니다. <a class="sec__more" href="/image-pdf/">이미지·PDF 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/02-image-blur/">
+        <span class="row__no">02</span>
+        <span class="row__name">사진 모자이크 · 블러 처리기</span>
+        <span class="row__desc">얼굴·번호판·주소를 끌어서 모자이크·블러·단색으로 가리기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">EXIF(GPS) 삭제, 리사이즈, 용량 압축과 메타데이터 0건 검사</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/03-pdf-tools/">
+        <span class="row__no">03</span>
+        <span class="row__name">PDF 합치기 · 분할 · 이미지→PDF</span>
+        <span class="row__desc">여러 PDF를 순서대로 묶고, 페이지만 뽑고, 사진을 A4 PDF로</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/14-image-crop-convert/">
+        <span class="row__no">14</span>
+        <span class="row__name">이미지 포맷 변환 · 비율 크롭기</span>
+        <span class="row__desc">WebP·PNG·JPG 변환, 1:1·4:5·16:9·35×45mm 증명사진 크롭</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/vendor/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

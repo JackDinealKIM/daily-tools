@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이미지·PDF 도구 4종 — EXIF 삭제·모자이크·PDF 합치기 | 퀵툴즈</title>
-<meta name="description" content="설치·회원가입 없이 브라우저에서 사진의 EXIF(GPS)를 지우고 용량을 줄이며, 모자이크·블러, PDF 합치기·분할, 이미지 포맷 변환·비율 크롭을 처리합니다. 파일은 서버로 전송되지 않습니다.">
-<meta name="keywords" content="이미지 용량 줄이기, EXIF 삭제, 사진 위치정보 제거, 사진 모자이크, PDF 합치기, PDF 분할, 이미지 변환, WebP PNG JPG, 증명사진 크롭">
+<title>이미지·PDF 도구 5종 — EXIF 삭제·모자이크·PDF 개인정보 가리기 | 퀵툴즈</title>
+<meta name="description" content="브라우저에서 사진 EXIF(GPS) 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.">
+<meta name="keywords" content="이미지 용량 줄이기, EXIF 삭제, 사진 위치정보 제거, 사진 모자이크, PDF 합치기, PDF 분할, 이미지 변환, WebP PNG JPG, 증명사진 크롭, PDF 개인정보 가리기, PDF 워터마크, PDF 쪽번호">
 <meta name="author" content="QuickTools">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퀵툴즈 QuickTools">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="이미지·PDF 도구 4종 — EXIF 삭제·모자이크·PDF 합치기 | 퀵툴즈">
-<meta property="og:description" content="설치·회원가입 없이 브라우저에서 사진의 EXIF(GPS)를 지우고 용량을 줄이며, 모자이크·블러, PDF 합치기·분할, 이미지 포맷 변환·비율 크롭을 처리합니다. 파일은 서버로 전송되지 않습니다.">
+<meta property="og:title" content="이미지·PDF 도구 5종 — EXIF 삭제·모자이크·PDF 개인정보 가리기 | 퀵툴즈">
+<meta property="og:description" content="브라우저에서 사진 EXIF(GPS) 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.">
 <meta property="og:url" content="https://quicktool.kr/image-pdf/">
 <meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   "name": "이미지·PDF — 퀵툴즈",
   "url": "https://quicktool.kr/image-pdf/",
   "inLanguage": "ko",
-  "description": "설치·회원가입 없이 브라우저에서 사진의 EXIF(GPS)를 지우고 용량을 줄이며, 모자이크·블러, PDF 합치기·분할, 이미지 포맷 변환·비율 크롭을 처리합니다. 파일은 서버로 전송되지 않습니다.",
+  "description": "브라우저에서 사진 EXIF(GPS) 삭제·용량 압축, 모자이크·블러, PDF 합치기·분할, 이미지 변환·크롭, PDF 개인정보 가리기·워터마크·쪽 번호를 처리합니다. 파일은 서버로 전송되지 않습니다.",
   "isPartOf": {
     "@id": "https://quicktool.kr/#website"
   },
@@ -47,7 +47,7 @@
   "mainEntity": {
     "@id": "https://quicktool.kr/image-pdf/#itemlist"
   },
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -65,8 +65,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": "https://quicktool.kr/image-pdf/#itemlist",
-  "name": "이미지·PDF 도구 4종",
-  "numberOfItems": 4,
+  "name": "이미지·PDF 도구 5종",
+  "numberOfItems": 5,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -91,6 +91,12 @@
       "position": 4,
       "name": "이미지 포맷 변환 · 비율 크롭기",
       "url": "https://quicktool.kr/14-image-crop-convert/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "PDF 개인정보 가리기 · 워터마크 · 쪽 번호",
+      "url": "https://quicktool.kr/43-pdf-privacy-watermark/"
     }
   ]
 }
@@ -146,10 +152,10 @@
     },
     {
       "@type": "Question",
-      "name": "PNG와 JPEG는 어떤 기준으로 고르면 되나요?",
+      "name": "PDF에서 주민등록번호를 가리면 밑의 글자도 사라지나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "글자나 도형이 선명해야 하는 스크린샷·도장·서명은 PNG, 사진은 JPEG나 WebP가 용량 면에서 유리합니다. 이미지 포맷 변환·비율 크롭기(14호)에서 원본·크롭·출력 해상도와 저장 용량을 비교해 고르고, PNG에는 품질 값이 적용되지 않는다는 점도 함께 안내합니다."
+        "text": "‘겉에만 덮기’는 검은 사각형을 얹기만 해 원본 글자가 복사·검색됩니다. ‘완전히 지우기(이미지로 굳히기)’를 고르면 가림 박스가 있는 쪽을 이미지로 다시 그려 숨은 텍스트까지 사라집니다. PDF 개인정보 가리기·워터마크·쪽 번호(43호)에서 자동 탐지 후보를 확인하고 직접 박스를 그려 저장하세요."
       }
     }
   ]
@@ -188,7 +194,7 @@
   ],
   "url": "https://quicktool.kr/",
   "inLanguage": "ko",
-  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 42종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 43종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
   "publisher": {
     "@id": "https://quicktool.kr/#org"
   }
@@ -226,11 +232,11 @@
       <a href="../">퀵툴즈</a><span>/</span>
       <span>이미지·PDF</span>
     </nav>
-    <p class="kick">카테고리 05 · 이미지·PDF · 4종</p>
+    <p class="kick">카테고리 05 · 이미지·PDF · 5종</p>
     <h1 class="h1">이미지·PDF,<br>올리지 않고 <em>브라우저 안에서</em>.</h1>
-    <p class="lede">휴대폰 사진에는 찍은 위치와 기기 이름이 함께 저장되고, 계약서 PDF에는 개인정보가 들어 있습니다. 파일을 서버에 올리지 않고 지금 쓰는 브라우저 안에서만 EXIF를 지우고, 가리고, 자르고, PDF로 묶는 네 가지 도구입니다.</p>
+    <p class="lede">휴대폰 사진에는 찍은 위치와 기기 이름이 함께 저장되고, 계약서 PDF에는 개인정보가 들어 있습니다. 파일을 서버에 올리지 않고 지금 쓰는 브라우저 안에서만 EXIF를 지우고, 가리고, 자르고, PDF로 묶고, PDF 속 개인정보를 가려 워터마크·쪽 번호까지 넣는 다섯 가지 도구입니다.</p>
     <ul class="hero__meta">
-      <li><span class="k">도구</span><span class="v">4종 · 전부 무료</span></li>
+      <li><span class="k">도구</span><span class="v">5종 · 전부 무료</span></li>
       <li><span class="k">기준</span><span class="v">파일 서버 전송 없음</span></li>
       <li><span class="k">데이터</span><span class="v">서버 전송 없음 · 기기에서 처리</span></li>
       <li><span class="k">갱신</span><span class="v">2026.12.25.</span></li>
@@ -243,7 +249,7 @@
         <kbd class="qsearch__key" aria-hidden="true">/</kbd>
       </div>
       <div class="qsearch__meta">
-        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">이미지·PDF 도구 4종에서 검색합니다.</span>
+        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">이미지·PDF 도구 5종에서 검색합니다.</span>
         <span class="qsearch__hint" aria-hidden="true">/ 키로 바로 입력 · Esc 초기화</span>
       </div>
     </form>
@@ -251,7 +257,7 @@
       <span class="xfilter__k">속성 필터</span>
       <label class="xfilter__chip is-off"><input type="checkbox" data-xf value="year2026" disabled><span>2026 기준 반영 <b data-xf-count="year2026">0</b></span></label>
       <label class="xfilter__chip is-off"><input type="checkbox" data-xf value="revsim" disabled><span>역산·시뮬레이션 <b data-xf-count="revsim">0</b></span></label>
-      <label class="xfilter__chip"><input type="checkbox" data-xf value="fileout"><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">4</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="fileout"><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">5</b></span></label>
       <button type="button" class="xfilter__reset" id="xfilter-reset" hidden>선택 해제</button>
     </div>
     <section class="xnext" id="xnext" hidden aria-labelledby="xnext-h">
@@ -274,7 +280,7 @@
   <section class="wrap sec" id="cat-tools" aria-labelledby="cat-tools-h" data-qt-hide-when-search>
     <div class="sec__head">
       <span class="sec__no">01</span>
-      <h2 class="h2" id="cat-tools-h">이미지·PDF 도구 4종</h2>
+      <h2 class="h2" id="cat-tools-h">이미지·PDF 도구 5종</h2>
       <p class="sec__note">카드를 누르면 바로 열립니다. 설치·회원가입 없이 브라우저에서만 동작합니다.</p>
     </div>
     <div class="cards cards--v2">
@@ -302,6 +308,12 @@
         <span class="card__desc">WebP·PNG·JPG를 서로 바꾸고 인스타·유튜브·증명사진 비율로 잘라 바로 저장합니다.</span>
         <span class="card__go">열기 →</span>
       </a>
+      <a class="card" href="/43-pdf-privacy-watermark/">
+        <span class="card__top"><span class="card__no">43</span></span>
+        <span class="card__name">PDF 개인정보 가리기 · 워터마크 · 쪽 번호</span>
+        <span class="card__desc">PDF의 주민등록번호·전화번호·계좌번호·이메일을 자동으로 찾아 가리고, 한글 워터마크와 쪽 번호를 한 번에 넣어 새 PDF로 저장합니다.</span>
+        <span class="card__go">열기 →</span>
+      </a>
     </div>
   </section>
 
@@ -323,6 +335,10 @@
       <article>
         <h3>형식과 비율</h3>
         <p><a href="/14-image-crop-convert/">이미지 포맷 변환·비율 크롭기</a>로 WebP·PNG·JPG를 서로 바꾸고, 1:1·4:5·16:9·3:4·35×45mm(증명사진) 비율로 끌어서 잘라 바로 내려받습니다. 원본·크롭·출력 해상도와 저장 용량을 표시하고 저장 파일에서 EXIF도 함께 제거합니다.</p>
+      </article>
+      <article>
+        <h3>PDF 속 개인정보를 가리고</h3>
+        <p><a href="/43-pdf-privacy-watermark/">PDF 개인정보 가리기·워터마크·쪽 번호</a>는 주민등록번호·전화번호·계좌번호·카드번호·이메일을 텍스트 레이어에서 자동으로 찾아 가림 후보로 표시합니다. 가림 박스가 있는 쪽을 이미지로 굳히는 ‘완전히 지우기’를 고르면 밑에 숨은 글자까지 사라지고, ‘본인 확인용’ 같은 한글 워터마크와 쪽 번호를 한 번에 넣을 수 있습니다.</p>
       </article>
     </div>
   </section>
@@ -347,8 +363,8 @@
         <p class="faq__a">네. 같은 페이지가 휴대폰 브라우저에서도 동작하며 파일 앱에서 PDF나 사진을 바로 고를 수 있습니다. 페이지가 아주 많은 PDF는 기기 성능에 따라 처리 시간이 길어질 수 있습니다.</p>
       </details>
       <details>
-        <summary>PNG와 JPEG는 어떤 기준으로 고르면 되나요?</summary>
-        <p class="faq__a">글자나 도형이 선명해야 하는 스크린샷·도장·서명은 PNG, 사진은 JPEG나 WebP가 용량 면에서 유리합니다. 이미지 포맷 변환·비율 크롭기(14호)에서 원본·크롭·출력 해상도와 저장 용량을 비교해 고르고, PNG에는 품질 값이 적용되지 않는다는 점도 함께 안내합니다.</p>
+        <summary>PDF에서 주민등록번호를 가리면 밑의 글자도 사라지나요?</summary>
+        <p class="faq__a">‘겉에만 덮기’는 검은 사각형을 얹기만 해 원본 글자가 복사·검색됩니다. ‘완전히 지우기(이미지로 굳히기)’를 고르면 가림 박스가 있는 쪽을 이미지로 다시 그려 숨은 텍스트까지 사라집니다. PDF 개인정보 가리기·워터마크·쪽 번호(43호)에서 자동 탐지 후보를 확인하고 직접 박스를 그려 저장하세요.</p>
       </details>
     </div>
   </section>
@@ -360,7 +376,7 @@
       <p class="sec__note">목적이 다르면 다른 분류에서 찾아보세요.</p>
     </div>
     <nav class="catnext__grid" aria-label="다른 카테고리">
-    <a class="catnext__item" href="/">전체 도구 <span>42종</span></a>
+    <a class="catnext__item" href="/">전체 도구 <span>43종</span></a>
     <a class="catnext__item" href="/tax/">세금·연말정산 <span>8종</span></a>
     <a class="catnext__item" href="/realestate/">부동산·대출 <span>6종</span></a>
     <a class="catnext__item" href="/salary/">직장·급여·육아 <span>6종</span></a>

@@ -49,12 +49,12 @@
   },
   "featureList": [
     "상황 탭 4개 — 연말정산 D-7 · 부동산 전월세·매매 계약 · 이직·퇴사 정산 · 이미지·문서 제출 전",
-    "전체 36항목 체크리스트 · 탭별 진행률 바 · 완료 수 표시",
+    "전체 37항목 체크리스트 · 탭별 진행률 바 · 완료 수 표시",
     "항목마다 관련 퀵툴즈 계산기 바로가기 링크",
     "체크 상태 localStorage 저장(이 브라우저에만) · 이 탭 초기화 · 점검 요약 클립보드 복사",
     "?tab=yearend|housing|career|docs 주소로 탭 바로 열기"
   ],
-  "dateModified": "2026-12-28",
+  "dateModified": "2026-12-29",
   "datePublished": "2026-12-27",
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -167,7 +167,7 @@
   ],
   "url": "https://quicktool.kr/",
   "inLanguage": "ko",
-  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 42종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 43종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
   "publisher": {
     "@id": "https://quicktool.kr/#org"
   }
@@ -206,11 +206,11 @@
       <a href="../">퀵툴즈</a><span>/</span>
       <span>점검표</span>
     </nav>
-    <p class="kick">CHECKLIST · 상황별 자가점검 4탭 · 36항목</p>
+    <p class="kick">CHECKLIST · 상황별 자가점검 4탭 · 37항목</p>
     <h1 class="h1">연말정산·계약·이직·제출,<br>빠진 것만 <em>점검</em>하세요.</h1>
-    <p class="lede">12월 31일 연말정산 한도, 전월세·매매 계약, 이직·퇴사 정산, 서류 제출 전 확인까지 — 일이 생길 때마다 챙길 것이 달라집니다. 상황 탭 <strong>4가지·36항목</strong>을 하나씩 체크하면 <strong>진행률</strong>이 쌓이고, 각 항목에서 <strong>관련 계산기로 바로 이동</strong>해 내 숫자로 확인할 수 있습니다. 체크한 내용은 <strong>이 브라우저에만</strong> 저장됩니다.</p>
+    <p class="lede">12월 31일 연말정산 한도, 전월세·매매 계약, 이직·퇴사 정산, 서류 제출 전 확인까지 — 일이 생길 때마다 챙길 것이 달라집니다. 상황 탭 <strong>4가지·37항목</strong>을 하나씩 체크하면 <strong>진행률</strong>이 쌓이고, 각 항목에서 <strong>관련 계산기로 바로 이동</strong>해 내 숫자로 확인할 수 있습니다. 체크한 내용은 <strong>이 브라우저에만</strong> 저장됩니다.</p>
     <ul class="hero__meta">
-      <li><span class="k">상황</span><span class="v">4탭 · 36항목</span></li>
+      <li><span class="k">상황</span><span class="v">4탭 · 37항목</span></li>
       <li><span class="k">저장</span><span class="v">이 브라우저에만 (localStorage)</span></li>
       <li><span class="k">연결</span><span class="v">관련 계산기 바로가기</span></li>
       <li><span class="k">갱신</span><span class="v">2026.12.25.</span></li>
@@ -228,7 +228,7 @@
       <button type="button" class="tab" role="tab" id="tab-yearend" aria-controls="panel-yearend" aria-selected="true" data-cl-tabbtn="yearend"><span class="tab__no">01</span>연말정산 D-7<b class="cl-tabn" data-cl-tabbadge="yearend">0/8</b></button>
       <button type="button" class="tab" role="tab" id="tab-housing" aria-controls="panel-housing" aria-selected="false" data-cl-tabbtn="housing"><span class="tab__no">02</span>부동산 전월세·매매 계약<b class="cl-tabn" data-cl-tabbadge="housing">0/10</b></button>
       <button type="button" class="tab" role="tab" id="tab-career" aria-controls="panel-career" aria-selected="false" data-cl-tabbtn="career"><span class="tab__no">03</span>이직·퇴사 정산<b class="cl-tabn" data-cl-tabbadge="career">0/9</b></button>
-      <button type="button" class="tab" role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="false" data-cl-tabbtn="docs"><span class="tab__no">04</span>이미지·문서 제출 전<b class="cl-tabn" data-cl-tabbadge="docs">0/9</b></button>
+      <button type="button" class="tab" role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="false" data-cl-tabbtn="docs"><span class="tab__no">04</span>이미지·문서 제출 전<b class="cl-tabn" data-cl-tabbadge="docs">0/10</b></button>
       </div>
       <div class="cl-toolbar">
         <div class="cl-prog">
@@ -615,6 +615,16 @@
         <input type="checkbox" class="cl-item__cb" id="docs-09" data-cl-tab="docs" data-cl-id="docs-09">
         <div class="cl-item__body">
           <label class="cl-item__label" for="docs-09">
+            <span class="cl-item__t">PDF에 남은 주민등록번호·전화번호·계좌번호·이메일을 가렸나요?</span>
+            <span class="cl-item__d">자동 탐지 후보를 확인하고 빠진 곳은 직접 박스를 그린 뒤 ‘완전히 지우기(이미지로 굳히기)’로 저장하면 밑에 숨은 글자까지 지워집니다. 필요하면 ‘본인 확인용’ 워터마크와 쪽 번호도 함께 넣으세요.</span>
+          </label>
+          <div class="cl-item__links"><a href="/43-pdf-privacy-watermark/">43 PDF 개인정보 가리기 · 워터마크 · 쪽 번호 →</a></div>
+        </div>
+      </li>
+      <li class="cl-item">
+        <input type="checkbox" class="cl-item__cb" id="docs-10" data-cl-tab="docs" data-cl-id="docs-10">
+        <div class="cl-item__body">
+          <label class="cl-item__label" for="docs-10">
             <span class="cl-item__t">메일 본문·첨부 파일 이름에 주민번호·전화번호 같은 개인정보가 없나요?</span>
             <span class="cl-item__d">파일 이름과 본문도 제출 전 점검 대상입니다. 주소창에 담는 링크(#z=)에는 비밀번호 같은 민감 정보를 넣지 마세요.</span>
           </label>
