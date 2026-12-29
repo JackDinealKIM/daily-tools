@@ -102,6 +102,7 @@
   <url><loc>https://quicktool.kr/local/hanam/gift-card/photo/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/hanam/events/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/suwon/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/suwon/news/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/suwon/gift-card/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/suwon/gift-card/pediatrics/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/suwon/gift-card/internal/</loc><lastmod>2026-03-31</lastmod></url>
@@ -130,6 +131,7 @@
   <url><loc>https://quicktool.kr/local/suwon/gift-card/stationery/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/suwon/gift-card/photo/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/yongin/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/yongin/news/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/yongin/gift-card/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/yongin/gift-card/english/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/yongin/gift-card/math/</loc><lastmod>2026-03-31</lastmod></url>
@@ -137,6 +139,7 @@
   <url><loc>https://quicktool.kr/local/yongin/gift-card/music/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/yongin/gift-card/academy/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/seongnam/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/seongnam/news/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/seongnam/gift-card/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/seongnam/gift-card/english/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/seongnam/gift-card/math/</loc><lastmod>2026-03-31</lastmod></url>
@@ -712,10 +715,17 @@
   <url><loc>https://quicktool.kr/local/yeoncheon/gift-card/vet/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/yeoncheon/gift-card/stationery/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://quicktool.kr/local/yeoncheon/gift-card/photo/</loc><lastmod>2026-03-31</lastmod></url>
+  <url><loc>https://quicktool.kr/local/gyeonggi/news/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/yongin/news/yongin-sinbong-library-open-2026/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/suwon/news/suwon-newbit-care-2027/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/seongnam/news/seongnam-building-ordinance-2026/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/namyangju/news/namyangju-smart-crosswalk-2026/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/hanam/news/hanam-children-english-library-open-2026/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/gyeonggi/news/gyeonggi-old-city-plan-checklist-2027/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/gyeonggi/news/gyeonggi-integrated-care-2027/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/guri/news/guri-tour-guides-2027/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://quicktool.kr/local/guri/news/guri-price-stability-award-2026/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://quicktool.kr/local/suwon/news/suwon-pay-2027-reform/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://quicktool.kr/local/namyangju/news/namyangju-hygiene-support-2027/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://quicktool.kr/local/hanam/news/hanam-edu-bus-survey-2026/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://quicktool.kr/local/guri/news/guri-topyeong-library-exhibit-2026/</loc><lastmod>2026-12-28</lastmod></url>
@@ -732,6 +742,7 @@
   <url><loc>https://quicktool.kr/local/guri/news/guri-bus-routes-2027/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://quicktool.kr/local/hanam/news/hanam-hamoney-jan-2027/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://quicktool.kr/local/guri/news/guri-waste-collection-zones-2027/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://quicktool.kr/local/gyeonggi/news/gyeonggi-card-terms-2027/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://quicktool.kr/local/namyangju/news/namyangju-budget-2027/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quicktool.kr/local/hanam/news/hanam-hamoney-dec-end/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://quicktool.kr/local/namyangju/news/namyangju-card-dec/</loc><lastmod>2026-12-01</lastmod></url>
