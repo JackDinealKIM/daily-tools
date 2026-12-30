@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>재산·증여·상속 세금 계산기 5종 — 취득세·양도세·증여·상속 | 퀵툴즈</title>
-<meta name="description" content="2026년 지방세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
-<meta name="keywords" content="부동산 취득세 계산기, 양도소득세 계산기, 증여세 계산기, 상속세 계산기, 자동차세 연납, 자동차 취득세, 다주택 중과, 생애최초 감면">
+<title>재산·증여·상속 세금 계산기 6종 — 취득세·양도세·재산세·종부세·증여·상속 | 퀵툴즈</title>
+<meta name="description" content="2026년 지방세법·종부세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 재산세·종합부동산세(단독·부부 공동명의 비교), 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
+<meta name="keywords" content="부동산 취득세 계산기, 양도소득세 계산기, 재산세 계산기, 종부세 계산기, 종합부동산세, 부부 공동명의, 보유세 계산기, 증여세 계산기, 상속세 계산기, 자동차세 연납, 자동차 취득세, 다주택 중과, 생애최초 감면">
 <meta name="author" content="QuickTools">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="퀵툴즈 QuickTools">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="재산·증여·상속 세금 계산기 5종 — 취득세·양도세·증여·상속 | 퀵툴즈">
-<meta property="og:description" content="2026년 지방세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
+<meta property="og:title" content="재산·증여·상속 세금 계산기 6종 — 취득세·양도세·재산세·종부세·증여·상속 | 퀵툴즈">
+<meta property="og:description" content="2026년 지방세법·종부세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 재산세·종합부동산세(단독·부부 공동명의 비교), 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.">
 <meta property="og:url" content="https://quicktool.kr/asset-tax/">
 <meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
   "name": "재산·증여·상속 — 퀵툴즈",
   "url": "https://quicktool.kr/asset-tax/",
   "inLanguage": "ko",
-  "description": "2026년 지방세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.",
+  "description": "2026년 지방세법·종부세법·상속세 및 증여세법 기준. 부동산 취득세·양도소득세, 재산세·종합부동산세(단독·부부 공동명의 비교), 증여세, 상속세, 자동차세 연납·자동차 취득세를 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 처리됩니다.",
   "isPartOf": {
     "@id": "https://quicktool.kr/#website"
   },
@@ -47,7 +47,7 @@
   "mainEntity": {
     "@id": "https://quicktool.kr/asset-tax/#itemlist"
   },
-  "dateModified": "2026-12-29",
+  "dateModified": "2026-12-30",
   "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -65,8 +65,8 @@
   "@context": "https://schema.org",
   "@type": "ItemList",
   "@id": "https://quicktool.kr/asset-tax/#itemlist",
-  "name": "재산·증여·상속 도구 5종",
-  "numberOfItems": 5,
+  "name": "재산·증여·상속 도구 6종",
+  "numberOfItems": 6,
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -97,6 +97,12 @@
       "position": 5,
       "name": "상속세 계산기",
       "url": "https://quicktool.kr/28-inheritance-tax-calc/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "2026 재산세 & 종합부동산세(종부세) 계산기 — 단독·부부 공동명의 비교",
+      "url": "https://quicktool.kr/44-property-tax-jongbuse/"
     }
   ]
 }
@@ -152,15 +158,26 @@
     },
     {
       "@type": "Question",
-      "name": "자동차세 연납은 언제 하는 게 가장 유리한가요?",
+      "name": "재산세·종부세는 단독명의와 부부 공동명의 중 어느 쪽이 유리한가요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1월에 연납하면 연세액의 약 4.58%를 공제받아 가장 유리하고, 3월 3.77%, 6월 2.50%, 9월 1.25% 순으로 줄어듭니다. 자동차세 계산기(21호)에 배기량과 차령을 넣으면 본세·지방교육세와 시기별 연납 공제액을 나란히 비교할 수 있습니다."
+        "text": "공시가격과 나이·보유기간에 따라 갈립니다. 2026년 과세분은 1세대 1주택 12억 원, 그 밖의 개인(공동명의 각자 포함) 9억 원을 공제하고, 공동명의는 세액공제가 없는 대신 각자 9억 원을 공제받습니다. 재산세·종부세 계산기(44호)에 공시가격·지분율·나이·보유기간을 넣으면 두 방식의 총 보유세와 차액을 같은 화면에서 비교하고, 6억~40억 원 구간별 비교표로 확인할 수 있습니다."
       }
     }
   ]
 }
 </script>
+<!-- GA4 tag start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX16824PQH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX16824PQH');
+</script>
+<script src="../assets/js/qt-analytics.js" defer data-qt-surface="main"></script>
+<!-- GA4 tag end -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -194,23 +211,12 @@
   ],
   "url": "https://quicktool.kr/",
   "inLanguage": "ko",
-  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 43종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 44종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
   "publisher": {
     "@id": "https://quicktool.kr/#org"
   }
 }
 </script>
-<!-- GA4 tag start -->
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX16824PQH"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DX16824PQH');
-</script>
-<script src="../assets/js/qt-analytics.js" defer data-qt-surface="main"></script>
-<!-- GA4 tag end -->
 </head>
 <body data-qt-scope="asset-tax">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -243,12 +249,12 @@
       <a href="../">퀵툴즈</a><span>/</span>
       <span>재산·증여·상속</span>
     </nav>
-    <p class="kick">카테고리 04 · 재산·자동차·증여·상속 · 5종</p>
+    <p class="kick">카테고리 04 · 재산·자동차·증여·상속 · 6종</p>
     <h1 class="h1">재산·증여·상속,<br>사고 팔고 물려줄 때 <em>내는 세금</em>까지.</h1>
-    <p class="lede">집을 사고 팔고, 차를 사고, 자녀에게 재산을 넘기고 물려받을 때마다 세금이 붙습니다. 2026년 지방세법과 상속세 및 증여세법 기준으로 부동산 취득세, 양도소득세, 증여세, 상속세, 자동차세 연납과 자동차 취득세를 단계별 계산 과정과 함께 보여 줍니다.</p>
+    <p class="lede">집을 사고 팔고, 매년 보유세를 내고, 차를 사고, 자녀에게 재산을 넘기고 물려받을 때마다 세금이 붙습니다. 2026년 지방세법·종부세법과 상속세 및 증여세법 기준으로 부동산 취득세, 양도소득세, 재산세·종합부동산세(단독·부부 공동명의 비교), 증여세, 상속세, 자동차세 연납과 자동차 취득세를 단계별 계산 과정과 함께 보여 줍니다.</p>
     <ul class="hero__meta">
-      <li><span class="k">도구</span><span class="v">5종 · 전부 무료</span></li>
-      <li><span class="k">기준</span><span class="v">2026년 지방세법·상증세법 기준</span></li>
+      <li><span class="k">도구</span><span class="v">6종 · 전부 무료</span></li>
+      <li><span class="k">기준</span><span class="v">2026년 지방세법·종부세법·상증세법 기준</span></li>
       <li><span class="k">데이터</span><span class="v">서버 전송 없음 · 기기에서 처리</span></li>
       <li><span class="k">갱신</span><span class="v">2026.12.25.</span></li>
     </ul>
@@ -260,15 +266,15 @@
         <kbd class="qsearch__key" aria-hidden="true">/</kbd>
       </div>
       <div class="qsearch__meta">
-        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">재산·증여·상속 도구 5종에서 검색합니다.</span>
+        <span class="qsearch__count" id="qsearch-count" role="status" aria-live="polite">재산·증여·상속 도구 6종에서 검색합니다.</span>
         <span class="qsearch__hint" aria-hidden="true">/ 키로 바로 입력 · Esc 초기화</span>
       </div>
     </form>
     <div class="xfilter" id="xfilter" role="group" aria-label="속성으로 좁히기">
       <span class="xfilter__k">속성 필터</span>
-      <label class="xfilter__chip"><input type="checkbox" data-xf value="year2026"><span>2026 기준 반영 <b data-xf-count="year2026">5</b></span></label>
-      <label class="xfilter__chip is-off"><input type="checkbox" data-xf value="revsim" disabled><span>역산·시뮬레이션 <b data-xf-count="revsim">0</b></span></label>
-      <label class="xfilter__chip is-off"><input type="checkbox" data-xf value="fileout" disabled><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">0</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="year2026"><span>2026 기준 반영 <b data-xf-count="year2026">6</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="revsim"><span>역산·시뮬레이션 <b data-xf-count="revsim">1</b></span></label>
+      <label class="xfilter__chip"><input type="checkbox" data-xf value="fileout"><span>저장·공유 (#z=·CSV·파일) <b data-xf-count="fileout">1</b></span></label>
       <button type="button" class="xfilter__reset" id="xfilter-reset" hidden>선택 해제</button>
     </div>
     <section class="xnext" id="xnext" hidden aria-labelledby="xnext-h">
@@ -291,7 +297,7 @@
   <section class="wrap sec" id="cat-tools" aria-labelledby="cat-tools-h" data-qt-hide-when-search>
     <div class="sec__head">
       <span class="sec__no">01</span>
-      <h2 class="h2" id="cat-tools-h">재산·증여·상속 도구 5종</h2>
+      <h2 class="h2" id="cat-tools-h">재산·증여·상속 도구 6종</h2>
       <p class="sec__note">카드를 누르면 바로 열립니다. 설치·회원가입 없이 브라우저에서만 동작합니다.</p>
     </div>
     <div class="cards cards--v2">
@@ -325,6 +331,12 @@
         <span class="card__desc">일괄 5억·배우자 5~30억·동거주택 6억 공제와 세대생략 할증을 반영해 상속세를 계산합니다.</span>
         <span class="card__go">열기 →</span>
       </a>
+      <a class="card" href="/44-property-tax-jongbuse/">
+        <span class="card__top"><span class="card__no">44</span></span>
+        <span class="card__name">2026 재산세 &amp; 종합부동산세(종부세) 계산기 — 단독·부부 공동명의 비교</span>
+        <span class="card__desc">공시가격으로 2026년 재산세와 종부세·농어촌특별세를 계산하고 1세대 1주택 단독명의와 부부 공동명의(지분율)를 같은 화면에서 비교합니다.</span>
+        <span class="card__go">열기 →</span>
+      </a>
     </div>
   </section>
 
@@ -332,9 +344,13 @@
     <div class="sec__head">
       <span class="sec__no">02</span>
       <h2 class="h2" id="guide-h">재산·증여·상속, 이렇게 씁니다</h2>
-      <p class="sec__note">사고 파는 세금과 넘기고 물려받는 세금으로 나눠 정리했습니다.</p>
+      <p class="sec__note">보유·취득·양도·증여·상속 세금으로 나눠 정리했습니다.</p>
     </div>
     <div class="guide guide--cat">
+      <article>
+        <h3>살고 있는 집에 매년 내는 보유세</h3>
+        <p><a href="/44-property-tax-jongbuse/">재산세·종부세 계산기</a>는 6월 1일 공시가격을 기준으로 재산세(7월·9월 각 1/2)와 종합부동산세(12월 1~15일)를 계산합니다. 2026년 1세대 1주택은 재산세 공정시장가액비율 43~45%와 공시가격 9억 원 이하 세율 특례(0.05~0.35%)가 적용되고, 종부세는 1세대 1주택 12억 원·그 밖의 개인 9억 원을 공제한 뒤 공제할 재산세액·연령·보유기간 세액공제(최대 80%)를 반영합니다. 같은 공시가격으로 단독명의와 부부 공동명의(지분율)를 나란히 비교해 어느 쪽이 얼마 유리한지 보여 줍니다.</p>
+      </article>
       <article>
         <h3>집을 사고 팔 때</h3>
         <p>집을 살 때는 <a href="/25-house-acquisition-tax/">부동산 취득세 계산기</a>로 6억 원 이하 1%·6억~9억 원 슬라이딩·9억 원 초과 3%의 기본세율과 조정대상지역 2주택 8%·3주택 12% 중과, 생애최초 감면을 확인합니다. 팔 때는 <a href="/26-capital-gains-tax/">부동산 양도소득세 계산기</a>로 1세대 1주택 12억 원 비과세·초과분 안분, 장기보유특별공제 최대 80%, 다주택 중과를 계산하세요.</p>
@@ -370,8 +386,8 @@
         <p class="faq__a">증여세는 배우자 6억 원, 직계존속·직계비속 5,000만 원(미성년 2,000만 원)을 10년 합산으로 공제하고, 혼인·출산 공제 1억 원이 별도로 더해집니다. 상속세는 기초·인적공제 합계와 일괄공제 5억 원 중 큰 금액을 공제하고, 배우자가 있으면 최소 5억 원에서 최대 30억 원까지 배우자 상속공제를 받습니다.</p>
       </details>
       <details>
-        <summary>자동차세 연납은 언제 하는 게 가장 유리한가요?</summary>
-        <p class="faq__a">1월에 연납하면 연세액의 약 4.58%를 공제받아 가장 유리하고, 3월 3.77%, 6월 2.50%, 9월 1.25% 순으로 줄어듭니다. 자동차세 계산기(21호)에 배기량과 차령을 넣으면 본세·지방교육세와 시기별 연납 공제액을 나란히 비교할 수 있습니다.</p>
+        <summary>재산세·종부세는 단독명의와 부부 공동명의 중 어느 쪽이 유리한가요?</summary>
+        <p class="faq__a">공시가격과 나이·보유기간에 따라 갈립니다. 2026년 과세분은 1세대 1주택 12억 원, 그 밖의 개인(공동명의 각자 포함) 9억 원을 공제하고, 공동명의는 세액공제가 없는 대신 각자 9억 원을 공제받습니다. 재산세·종부세 계산기(44호)에 공시가격·지분율·나이·보유기간을 넣으면 두 방식의 총 보유세와 차액을 같은 화면에서 비교하고, 6억~40억 원 구간별 비교표로 확인할 수 있습니다.</p>
       </details>
     </div>
   </section>
@@ -383,7 +399,7 @@
       <p class="sec__note">목적이 다르면 다른 분류에서 찾아보세요.</p>
     </div>
     <nav class="catnext__grid" aria-label="다른 카테고리">
-    <a class="catnext__item" href="/">전체 도구 <span>43종</span></a>
+    <a class="catnext__item" href="/">전체 도구 <span>44종</span></a>
     <a class="catnext__item" href="/tax/">세금·연말정산 <span>8종</span></a>
     <a class="catnext__item" href="/realestate/">부동산·대출 <span>6종</span></a>
     <a class="catnext__item" href="/salary/">직장·급여·육아 <span>6종</span></a>

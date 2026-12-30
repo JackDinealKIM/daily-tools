@@ -6,7 +6,7 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 14:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:00:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
     <item>
       <title>상황별 자가점검표 — 연말정산 D-7·부동산 계약·이직·서류 제출</title>
@@ -15,6 +15,14 @@
       <pubDate>Fri, 25 Dec 2026 15:30:00 +0900</pubDate>
       <description>연말정산 D-7, 부동산 전월세·매매 계약, 이직·퇴사 정산, 이미지·문서 제출 전 4개 탭 체크리스트. 체크 상태와 진행률을 브라우저(localStorage)에만 저장하고, 항목마다 관련 퀵툴즈 계산기로 바로 이동합니다.</description>
       <category>점검표</category>
+    </item>
+    <item>
+      <title>2026 재산세·종부세 계산기 — 단독명의 vs 부부 공동명의 보유세 비교</title>
+      <link>https://quicktool.kr/44-property-tax-jongbuse/</link>
+      <guid isPermaLink="true">https://quicktool.kr/44-property-tax-jongbuse/</guid>
+      <pubDate>Wed, 30 Dec 2026 14:00:00 +0900</pubDate>
+      <description>공시가격과 보유 형태를 넣으면 2026년 재산세(1세대 1주택 공정시장가액비율 43~45%, 9억 이하 세율 특례)와 종부세(12억·9억 공제, 공제할 재산세액, 연령·보유기간 세액공제 최대 80%, 세부담상한 150%)·농어촌특별세를 단계별로 계산하고 1세대 1주택 단독명의와 부부 공동명의를 비교합니다. 6억~40억 구간별 비교표·CSV·#z= 공유, 100% 브라우저에서.</description>
+      <category>재산·증여·상속</category>
     </item>
     <item>
       <title>PDF 개인정보 가리기 · 워터마크 · 쪽 번호 — 주민등록번호·전화번호를 찾아 가리고 이미지로 굳히는 무료 PDF 도구</title>
