@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 연장·야간·휴일근로수당 계산기 — 5인 이상·미만 비교 | 퀵툴즈</title>
+<meta name="description" content="2027년 최저시급 10,700원과 근로기준법 제56조 가산율로 연장·야간·휴일근로수당을 계산합니다. 5인 이상과 5인 미만을 나란히 비교하고, 하루 근무 시간대 자동 분할·포괄임금 역검증·2027년 4대보험 요율까지. 브라우저에서만 계산.">
+<meta name="keywords" content="연장수당 계산기, 야간수당 계산기, 휴일수당 계산기, 연장근로수당, 야간근로수당, 휴일근로수당, 2027 최저시급, 2027 최저임금 10700원, 5인 이상 5인 미만 차이, 5인 미만 연장수당, 포괄임금, 고정 OT, 통상시급 계산, 월급제 연장수당, 시급제 야간수당, 연장 야간 중첩, 휴일 8시간 초과, 2027 4대보험 요율, 국민연금 10%, 고용보험 2.0%">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/45-overtime-holiday-pay/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 연장·야간·휴일근로수당 계산기 — 5인 이상·미만 비교 | 퀵툴즈">
+<meta property="og:description" content="2027년 최저시급 10,700원 기준. 연장·야간·휴일근로수당을 근로기준법 제56조 가산율로 계산하고 5인 이상 vs 5인 미만 차액, 포괄임금(고정 OT) 역검증, 2027년 4대보험 요율까지 한 화면에서 확인합니다.">
+<meta property="og:url" content="https://quicktool.kr/45-overtime-holiday-pay/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 45호 — 2027 연장·야간·휴일근로수당 계산기 */
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+#calc .workspace { margin-top: 0; }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .formulas__f, .fld__hint, .tbl td, .tbl th { word-break: keep-all; }
+.form-sep { display: flex; align-items: baseline; gap: 8px; margin: 24px 0 2px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.form-sep:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.form-sep b { font-size: 12px; font-weight: 680; letter-spacing: -.01em; color: var(--ink); }
+.form-sep span { font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em; color: var(--faint); }
+.form-sep + .fld, .form-sep + .fld2, .form-sep + .fld3, .form-sep + .seg { margin-top: 8px; }
+.fld2, .fld3 { margin-top: 12px; }
+.fld2 > .fld, .fld3 > .fld { margin-top: 0; }
+.seg { margin-bottom: 2px; }
+.seg button { padding: 9px 12px; font-size: 12px; }
+.tabs .tab { font-size: 13px; }
+#hourly-block[hidden], #monthly-block[hidden], .pane[hidden] { display: none !important; }
+.chips--presets .chip { text-align: left; line-height: 1.35; padding: 8px 10px; font-size: 11.5px; }
+.share-box { margin-top: 16px; padding: 13px 16px 14px; border: 1px solid var(--line); background: var(--white); border-radius: var(--r-sm); }
+.share-box .fld__label { margin-bottom: 7px; }
+.share-row { display: flex; gap: 8px; align-items: stretch; }
+.share-row .ipt { flex: 1; font-family: var(--mono); font-size: 11.5px; padding: 8px 10px; min-width: 0; }
+.share-row .btn { flex: none; white-space: nowrap; }
+.share-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 7px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.share-meta b { font-family: var(--mono); font-weight: 600; color: var(--ink-2); }
+#share-banner { margin-top: 10px; }
+#share-banner[hidden] { display: none; }
+#cmp-table th, #brk-table th, #pf-table th, #hour-table th, #ins-table th { white-space: normal; }
+#cmp-table td:first-child, #cmp-table th:first-child { min-width: 128px; }
+#brk-table td:first-child, #brk-table th:first-child { min-width: 132px; }
+#hour-table td:first-child, #hour-table th:first-child { min-width: 150px; }
+#ins-table td:first-child, #ins-table th:first-child { min-width: 120px; }
+.tbl tr.is-now td { background: var(--accent-soft); }
+.tbl tr.is-now td:first-child { box-shadow: inset 2px 0 0 var(--accent); }
+.tbl td small { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.table-note { padding: 0 20px 16px; }
+.cmp-verdict { padding: clamp(18px, 2.4vw, 26px); border-bottom: 1px solid var(--line-soft); background: var(--accent-soft); }
+.cmp-verdict__k { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); text-transform: uppercase; }
+.cmp-verdict__v { margin-top: 6px; font-size: clamp(17px, 2vw, 21px); font-weight: 750; letter-spacing: -.03em; line-height: 1.4; color: var(--ink); }
+.cmp-verdict__n { margin-top: 6px; font-size: 12.5px; line-height: 1.65; color: var(--ink-2); }
+.pf-box { padding: clamp(16px, 2.2vw, 22px) clamp(16px, 2.2vw, 22px) 4px; border-bottom: 1px solid var(--line-soft); }
+.pf-box__v { font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1.45; color: var(--ink); }
+.pf-box__d { margin-top: 5px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.pf--short { color: var(--warn); }
+.pf--over { color: var(--ok); }
+.pf--same { color: var(--ink); }
+.out-big { font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+  .calc__form { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+}
+@media (max-width: 720px) {
+  #cmp-table th, #cmp-table td, #brk-table th, #brk-table td, #pf-table th, #pf-table td,
+  #hour-table th, #hour-table td, #ins-table th, #ins-table td { padding: 8px 6px; font-size: 11px; }
+  #cmp-table td:first-child, #cmp-table th:first-child { min-width: 92px; }
+  #brk-table td:first-child, #brk-table th:first-child { min-width: 92px; }
+  #hour-table td:first-child, #hour-table th:first-child { min-width: 112px; }
+  #ins-table td:first-child, #ins-table th:first-child { min-width: 84px; }
+  .preset-strip { padding: 12px 18px; }
+  .share-row { flex-wrap: wrap; }
+  .share-row .ipt { flex: 1 1 100%; }
+  .seg button { padding: 8px 8px; font-size: 11px; }
+  .tabs .tab { padding: 11px 12px; font-size: 12px; }
+  .fld2, .fld3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+  #cmp-table th, #cmp-table td, #brk-table th, #brk-table td, #pf-table th, #pf-table td,
+  #hour-table th, #hour-table td, #ins-table th, #ins-table td { padding: 7px 4px; font-size: 10.2px; }
+  .seg button { padding: 7px 6px; font-size: 10px; }
+  .fld2, .fld3 { grid-template-columns: 1fr; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 연장·야간·휴일근로수당 계산기 — 5인 이상·미만 비교",
+  "url": "https://quicktool.kr/45-overtime-holiday-pay/",
+  "description": "2027년 최저시급 10,700원(고용노동부고시 제2026-60호, 월 환산 2,236,300원·209시간)과 근로기준법 제56조 가산율로 연장·야간·휴일근로수당을 계산하는 도구입니다. 시급제 또는 월급제(월 통상임금 ÷ 월 기준시간, 기본 209시간, 주 소정근로시간 변경 지원)로 통상시급을 구하고, 시간 합계 직접 입력(평일 연장·휴일 8시간 이내·휴일 8시간 초과·야간 전체) 또는 하루 근무 시간대 시뮬레이터(평일/휴일, 출근·퇴근 시각 자정 넘김, 휴게시간)로 일반 1.0배·연장 1.5배·야간 가산 +0.5배·연장+야간 2.0배·휴일 8시간 이내 1.5배·휴일 8시간 초과 2.0배·휴일 8시간 이내+야간 2.0배·휴일 8시간 초과+야간 2.5배를 자동 적용합니다. 상시 5인 이상과 5인 미만(근로기준법 제11조·시행령 제7조 별표1 — 제56조 가산 없음)을 동시에 비교해 차액과 월 환산 차액을 강조하고, 포괄임금제(월 고정 OT 수당) 역검증으로 실제 계산 수당과의 차이(미지급 의심분·여유분)를 보여 줍니다. 상황별 1시간 임금표 8종, 2026년 대비 2027년 4대보험 근로자 공제 참고표(국민연금 10.0%·건강보험 7.19% 동결·장기요양 건강보험료의 13.90%·고용보험 실업급여 2.0%), 프리셋 4종, 결과 요약 복사, CSV 다운로드(UTF-8 BOM), deflate-raw+Base64url 압축 공유 링크(#z=, 미지원 시 #u=), localStorage 자동 저장(주소 해시 우선)을 제공하며 100% 브라우저에서만 동작합니다.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "근로수당·임금 계산",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "시급제·월급제 임금 기준 — 2027년 최저시급 10,700원 원클릭 입력, 월 통상임금 ÷ 월 기준시간(기본 209시간, 주 소정근로시간 직접 변경 지원)",
+    "하루 근무 시간대 시뮬레이터 — 평일/휴일, 출근·퇴근 시각(자정 넘김 지원), 휴게시간으로 일반·연장·야간·휴일(8시간 이내/초과) 시간을 자동 분할",
+    "시간 합계 직접 입력 — 평일 연장근로, 휴일근로(8시간 이내), 휴일근로(8시간 초과), 야간근로(22:00~06:00 전체) 가산율 자동 합산",
+    "5인 이상 vs 5인 미만 동시 비교 — 근로기준법 제56조 가산수당과 차액, 하루 시뮬레이터의 월 환산 차액 강조",
+    "포괄임금제(월 고정 OT 수당) 역검증 — 실제 계산 수당과 비교해 미지급 의심분 또는 여유분 표시",
+    "상황별 1시간 임금표 8종(일반·연장·야간·연장+야간·휴일 8시간 이내·휴일 8시간 초과·휴일 이내+야간·휴일 초과+야간)",
+    "2026년 대비 2027년 4대보험 근로자 공제 참고표 — 국민연금 9.5%→10.0%, 건강보험 7.19% 동결, 장기요양 건보료의 13.14%→13.90%, 고용보험 실업급여 1.8%→2.0%",
+    "프리셋 4종 · 결과 요약 복사 · CSV 다운로드(UTF-8 BOM) · #z= 압축 공유 링크 · localStorage 자동 저장"
+  ],
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  },
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "직장·급여·육아",
+      "item": "https://quicktool.kr/salary/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "연장·야간·휴일근로수당 계산기",
+      "item": "https://quicktool.kr/45-overtime-holiday-pay/"
+    }
+  ]
+}
+</script>
+<!-- FAQ_JSON.begin -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 최저시급과 월급은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 1월 1일부터 12월 31일까지 적용되는 최저시급은 10,700원입니다(고용노동부고시 제2026-60호, 2026. 8. 5.). 주 소정근로 40시간을 기준으로 주휴 8시간을 포함한 월 209시간을 곱한 월 환산액은 2,236,300원입니다. 2026년 최저시급 10,320원보다 380원(3.7%) 올랐고, 사업의 종류별 구분 없이 모든 사업장에 똑같이 적용됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연장·야간·휴일근로수당은 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제56조에 따라 연장근로는 통상임금의 50% 이상(1.5배), 야간근로(22:00~06:00)는 50% 이상(1.5배), 휴일근로는 8시간 이내 50% 이상(1.5배), 8시간 초과는 100% 이상(2배)을 가산합니다. 겹치면 가산이 더해져 연장+야간은 2배, 휴일 8시간 이내+야간은 2배, 휴일 8시간 초과+야간은 2.5배가 됩니다. 통상시급 × 근로시간 × 배수로 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 이상과 5인 미만 사업장은 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제11조와 같은 법 시행령 제7조 별표1에 따라 상시 4명 이하(5인 미만) 사업장에는 제50조(근로시간), 제53조(연장근로 제한), 제56조(연장·야간·휴일 가산임금), 제57조(보상휴가), 제60조(연차유급휴가) 등이 적용되지 않습니다. 그래서 5인 미만은 연장·야간·휴일근로 가산수당(0.5~1.5배)이 법정 의무가 아니고, 실제 근무 시간에 대한 기본 임금(1배)만 지급 대상입니다. 이 도구는 두 경우를 나란히 계산해 차액을 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 미만에서도 연장·야간·휴일수당을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "법정 가산수당은 없지만 근로계약서·취업규칙에 가산수당을 지급하기로 정했다면 그 약정에 따라 지급해야 합니다. 또 5인 미만이라도 최저임금법은 적용되므로 2027년 최저시급 10,700원 이상은 받아야 하고, 근로계약서에 쓴 임금(기본 임금)은 실제 근무한 시간만큼 지급돼야 합니다. 약정이 없다면 이 도구의 '5인 미만' 금액(1배)이 기준입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "'통상임금'과 '통상시급'은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "통상임금은 정기적·일률적·고정적으로 지급하기로 정한 임금(기본급, 직무수당 등)이고, 통상시급은 그것을 시간급으로 환산한 금액입니다. 월급제 직장인의 일반적인 계산은 '월 통상임금 ÷ 월 기준시간(주 40시간이면 209시간)'입니다. 이 도구는 월 통상임금을 월 기준시간으로 나눠 통상시급을 구합니다(기본 209시간, 주 소정근로시간으로 변경 가능)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월급제와 시급제는 계산이 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "월급제는 소정근로(약정한 근무 시간)의 기본급이 이미 월급에 포함돼 있어, 결과 화면이 '월급 외 추가 수당'을 보여 줍니다. 연장·휴일근로는 그 시간 전체(1.5~2.5배)가 추가 수당이고, 소정근로 시간 안의 야간근로는 0.5배 가산분만 추가됩니다. 시급제는 근무한 시간 전체에 대한 임금(기본 1배 + 가산)을 보여 줍니다. 예를 들어 시급제 야간 정상 근무 1시간은 1.5배(기본 1배 + 가산 0.5배)입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "하루 시뮬레이터는 시간을 어떻게 나누나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "출근 시각부터 퇴근 시각까지(퇴근이 더 빠르면 자정을 넘긴 것으로 계산) 휴게시간을 뺀 시간을 1분 단위로 살펴 일반·연장·야간·휴일(8시간 이내/초과)을 자동으로 나눕니다. 평일은 근로 8시간까지를 일반, 그 초과를 연장으로 보고, 휴일은 8시간까지와 초과로 나눕니다. 휴게시간은 출근·퇴근 시각의 가운데에서 뺍니다. 예를 들어 16:00~03:00에 휴게 1시간이면 휴게는 21:00~22:00이 되어 야간(22:00~06:00)과 겹치지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "야간근로는 언제부터 언제까지인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제56조 제3항에 따라 오후 10시부터 다음 날 오전 6시 사이의 근로가 야간근로입니다. 이 도구는 22:00~24:00과 00:00~06:00을 야간으로 계산합니다. 야간근로에는 0.5배 이상의 가산이 붙고, 연장이나 휴일근로와 겹치면 각 가산이 더해집니다(연장+야간 2배, 휴일 8시간 초과+야간 2.5배)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "휴일근로 8시간 기준은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제56조 제2항은 휴일근로에 대해 8시간 이내는 통상임금의 50% 이상, 8시간을 초과한 시간은 100% 이상을 가산하도록 합니다. 그래서 휴일 8시간까지는 1.5배, 8시간을 넘는 부분은 2배(야간이면 2.5배)입니다. 이 도구의 시간 합계 입력에서는 휴일근로를 8시간 이내와 8시간 초과로 나눠 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "포괄임금제(고정 OT 수당)는 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'월 고정 OT 수당'에 매달 받는 고정 연장수당을 넣으면, 위에서 입력한 근무 시간 기준으로 계산한 5인 이상 추가·가산 수당과 비교해 차액을 보여 줍니다. 고정 수당이 더 적으면 '미지급 의심분', 더 많으면 '여유분'으로 표시합니다. 포괄임금제는 근로시간 산정이 어려운 경우 등에 계약서에 명시하고 근로자 동의가 있어야 하며, 수당이 실제 법정 수당에 못 미치면 차액을 지급해야 합니다. 약정한 연장근로 시간을 넘는 근무에는 별도로 수당을 지급해야 합니다(대법원 판례)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연장근로 한도는 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제53조에 따라 당사자 합의가 있으면 1주 12시간을 한도로 연장근로를 할 수 있습니다(휴게시간을 뺀 1일 8시간·1주 40시간 기준). 5인 이상 사업장에 적용되고, 5인 미만에는 이 한도 규정이 적용되지 않습니다. 이 도구는 연장근로 한도 위반 여부를 자동 판정하지 않으니 입력한 연장시간을 함께 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "보상휴가제는 어떻게 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법 제57조에 따라 사용자와 근로자대표가 서면 합의하면 연장·야간·휴일근로에 대한 가산임금 대신 보상휴가를 줄 수 있습니다. 보상휴가는 가산임금에 해당하는 시간만큼(예: 연장 1시간이면 1.5시간) 유급휴가로 부여합니다. 이 도구는 수당(금전) 기준으로만 계산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "월급제 직장인도 연장수당을 받을 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 월급은 약정한 소정근로 시간에 대한 대가이고, 그 시간을 넘는 연장근로와 휴일근로에는 별도 가산수당을 지급해야 합니다. 통상시급 = 월 통상임금 ÷ 209시간(주 40시간 기준)으로 구해 연장 1시간이면 통상시급 × 1.5를 받습니다. 다만 연봉 계약서에 '포괄임금'으로 수당이 포함된 경우에는 이 도구의 포괄임금 역검증으로 차액을 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 4대보험 요율은 2026년과 무엇이 다른가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2027년 1월분부터 국민연금이 9.5%에서 10.0%(근로자 4.75%→5.0%), 장기요양보험료가 건강보험료의 13.14%에서 13.90%(대통령령 제37003호), 고용보험 실업급여가 1.8%에서 2.0%(근로자 0.9%→1.0%, 대통령령 제37053호)로 오릅니다. 건강보험은 7.19%(근로자 3.595%)로 동결됩니다. 근로자 몫 합계는 9.7174%에서 10.0947%로 0.3773%p 오르고, 월 300만 원 기준으로는 월 291,520원에서 302,840원으로 11,320원 늘어납니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "최저시급으로 일하면 월급은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주 소정근로 40시간, 주 5일 근무 기준으로 2027년 최저시급 10,700원 × 209시간 = 2,236,300원입니다. 209시간은 주 40시간에 주휴 8시간을 더한 48시간을 월 평균 주 수(4.345)로 환산한 값입니다. 주 15시간 미만 단시간 근로자는 주휴수당이 없어 기준시간이 달라집니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "단시간 알바(주 15시간 미만)는 어떻게 계산하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주 15시간 미만이면 주휴수당이 적용되지 않고, 근로기준법 제56조의 가산수당은 사업장 규모(5인 이상)에 따라 적용됩니다. 5인 이상 사업장이라면 1일 8시간·1주 40시간을 기준으로 초과한 근로에 가산이 붙습니다. 이 도구의 시급제 모드에서 시급과 근무 시간을 넣으면 근무 시간 기준으로 계산합니다. 주휴수당은 퇴직금·실업급여·주휴수당 계산기(07호)에서 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 시급·월급 정보가 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 시급, 월급, 근무 시간, 고정 OT 수당은 브라우저 안에서만 계산하고 서버·DB로 보내지 않습니다. 조건은 이 브라우저의 localStorage에 자동 저장되고 주소의 #z= 부분에 압축되어 들어가며, 공유 링크를 받은 사람은 누구나 그 조건을 볼 수 있습니다. 이름·주민등록번호·계좌번호를 넣는 칸은 없습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산 결과가 실제 급여명세서와 다른 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "통상임금 범위(수당 포함 여부), 소정근로시간, 휴게시간 위치, 회사 규정의 반올림·절사, 포괄임금 약정, 각종 수당·상여, 세금·4대보험 공제에 따라 달라집니다. 이 도구는 입력한 시급·월급과 근무 시간을 근로기준법 제56조 가산율에 그대로 적용한 추정치입니다. 실제 급여명세서와 다르면 회사 인사·노무 담당자나 고용노동부(1350)에서 확인하세요."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ_JSON.end -->
+
+
+<!-- GA4 tag start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX16824PQH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX16824PQH');
+</script>
+<script src="../assets/js/qt-analytics.js" defer data-qt-surface="main" data-qt-tool="45" data-qt-cat="salary"></script>
+<!-- GA4 tag end -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 45종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/" aria-current="true">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/">이미지·PDF</a>
+    <a href="/life-docs/">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../salary/">직장·급여·육아</a><span>/</span>
+      <span>45 연장·야간·휴일수당</span>
+    </nav>
+    <h1 class="h1">연장·야간·휴일수당,<br><em>5인 이상과 5인 미만</em>을 한 화면에.</h1>
+    <p class="lede">2027년 최저시급은 10,700원(월 환산 2,236,300원·209시간)입니다. 시급 10,700원으로 평일 16:00~03:00(휴게 1시간) 근무하면 근로 10시간이 일반 5시간·야간(일반) 3시간·연장+야간 2시간으로 나뉘어, 5인 이상 사업장은 <strong>144,450원</strong>, 5인 미만은 <strong>107,000원</strong>, 차액은 <strong>37,450원</strong>입니다. 시급·월급과 근무 시간을 넣으면 근로기준법 제56조 가산율로 연장·야간·휴일근로수당을 계산하고 <strong>5인 이상과 5인 미만</strong>을 나란히 비교하며, 포괄임금(고정 OT 수당)이 실제 수당에 못 미치는지 역검증합니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>시급·월급·근무 시간은 브라우저 안에서만.</b> 서버로 전송되지 않고, 조건은 이 기기(브라우저)에만 저장됩니다. 이름과 주민등록번호, 계좌번호를 넣는 칸도 없습니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="직장·급여·육아 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:4">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">직장 허브</span>
+      <span class="funnel__links"><a href="/salary/">직장·급여·육아 7종</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">월급·수당·휴직</span>
+      <span class="funnel__links"><a href="/05-salary-calculator/">05 연봉 실수령액</a>
+        <a href="/45-overtime-holiday-pay/" aria-current="page">45 연장·야간·휴일수당</a>
+        <a href="/19-annual-leave-calc/">19 연차·연차수수</a>
+        <a href="/33-parental-leave-calc/">33 육아휴직급여</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">퇴사·보험·노후</span>
+      <span class="funnel__links"><a href="/07-severance-unemployment/">07 퇴직금·실업급여</a>
+        <a href="/29-health-insurance-calc/">29 건강보험료</a>
+        <a href="/30-national-pension-calc/">30 국민연금</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">퇴사·이직 점검</span>
+      <span class="funnel__links"><a href="/checklist/?tab=career">이직·퇴사 정산 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
+  <section class="wrap" id="calc" aria-label="2027 연장·야간·휴일근로수당 계산기">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">2027년 기준 · 연장·야간·휴일근로수당 계산</span>
+        <span class="ws__hint">시급·월급과 근무 시간을 넣으면 5인 이상 / 5인 미만 수당을 나란히 계산합니다.</span>
+      </div>
+      <div class="tabs" role="tablist" aria-label="계산 방식">
+        <button type="button" class="tab" role="tab" id="tab-direct" aria-selected="true" aria-controls="pane-direct" data-tab="direct"><span class="tab__no">01</span>시간 합계 직접 입력</button>
+        <button type="button" class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="pane-sim" data-tab="sim"><span class="tab__no">02</span>하루 시간대 시뮬레이터</button>
+      </div>
+      <div class="preset-strip">
+        <span class="fld__label">예시 <span class="q">누르면 입력값이 통째로 바뀝니다</span></span>
+        <div class="chips chips--presets">
+          <button type="button" class="chip" data-preset="p1" aria-pressed="true">① 2027 최저시급 야간 알바 · 16:00~03:00</button>
+          <button type="button" class="chip" data-preset="p2" aria-pressed="false">② 월급 300만 원 · 평일 연장 3시간</button>
+          <button type="button" class="chip" data-preset="p3" aria-pressed="false">③ 월급 300만 원 · 공휴일 10시간</button>
+          <button type="button" class="chip" data-preset="p4" aria-pressed="false">④ 주 20시간 알바 · 4시간 초과근무</button>
+        </div>
+      </div>
+      <div class="calc">
+        <div class="calc__form">
+          <div class="form-sep"><b>01 · 임금 기준</b><span>WAGE</span></div>
+          <div class="seg" role="group" aria-label="임금 형태">
+            <button type="button" data-wmode="hourly" aria-pressed="true">시급제</button>
+            <button type="button" data-wmode="monthly" aria-pressed="false">월급제</button>
+          </div>
+
+          <div id="hourly-block">
+            <div class="fld" style="margin-top:12px">
+              <label class="fld__label" for="w-hourly">시급 <span class="q">원 · 2027년 최저시급 10,700원</span></label>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="w-hourly" type="text" inputmode="numeric" value="10,700" aria-label="시급 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-wage="10700">2027 최저 10,700</button>
+                <button type="button" class="chip" data-wage="12000">12,000</button>
+                <button type="button" class="chip" data-wage="15000">15,000</button>
+                <button type="button" class="chip" data-wage="20000">20,000</button>
+              </div>
+              <p class="fld__hint">2027년 1월 1일~12월 31일 최저시급은 10,700원입니다(고용노동부고시 제2026-60호, 2026. 8. 5.). 주 40시간이면 월 2,236,300원(209시간)입니다.</p>
+            </div>
+          </div>
+
+          <div id="monthly-block" hidden>
+            <div class="fld" style="margin-top:12px">
+              <label class="fld__label" for="w-monthly">월 통상임금 <span class="q">원 · 기본급 등 통상임금</span></label>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="w-monthly" type="text" inputmode="numeric" value="" aria-label="월 통상임금 (원)">
+                <span class="suffix">원</span>
+              </div>
+              <div class="chips" style="margin-top:7px">
+                <button type="button" class="chip" data-mw="2500000">250만</button>
+                <button type="button" class="chip" data-mw="3000000">300만</button>
+                <button type="button" class="chip" data-mw="3500000">350만</button>
+                <button type="button" class="chip" data-mw="4000000">400만</button>
+                <button type="button" class="chip" data-mw="5000000">500만</button>
+              </div>
+            </div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="w-weekly">주 소정근로시간 <span class="q">시간</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="w-weekly" type="text" inputmode="decimal" value="40" aria-label="주 소정근로시간 (시간)">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="w-mhours">월 기준시간 <span class="q">기본 209</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="w-mhours" type="text" inputmode="decimal" value="209" aria-label="월 기준시간 (시간)">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint">통상시급 = 월 통상임금 ÷ 월 기준시간. 주 소정근로시간을 바꾸면 월 기준시간이 자동으로 다시 계산됩니다(주 40시간 → 209, 30시간 → 156, 20시간 → 104, 15시간 → 78시간). 공식은 (주 소정근로 + 주휴) × 365 ÷ 7 ÷ 12이고, 주 15시간 이상이면 주휴 = 주 소정근로 ÷ 5입니다. 월 기준시간은 직접 고칠 수도 있습니다.</p>
+          </div>
+
+          <div class="form-sep"><b>02 · 근무 시간</b><span>HOURS</span></div>
+
+          <div class="pane" id="pane-direct" role="tabpanel" aria-labelledby="tab-direct">
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="in-ot">평일 연장근로 <span class="q">시간</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="in-ot" type="text" inputmode="decimal" value="" aria-label="평일 연장근로 (시간)">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="in-night">야간근로 22:00~06:00 <span class="q">전체</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="in-night" type="text" inputmode="decimal" value="" aria-label="야간근로 전체 (시간)">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+            </div>
+            <div class="fld2">
+              <div class="fld">
+                <label class="fld__label" for="in-h1">휴일근로 8시간 이내 <span class="q">시간</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="in-h1" type="text" inputmode="decimal" value="" aria-label="휴일근로 8시간 이내 (시간)">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="in-h2">휴일근로 8시간 초과 <span class="q">시간</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="in-h2" type="text" inputmode="decimal" value="" aria-label="휴일근로 8시간 초과 (시간)">
+                  <span class="suffix">시간</span>
+                </div>
+              </div>
+            </div>
+            <p class="fld__hint">야간근로는 22:00~06:00 사이 <b>전체 시간</b>을 적습니다. 연장·휴일과 겹쳐도 전체 시간을 적으면 가산이 자동으로 더해집니다(연장+야간 2.0배, 휴일 8시간 초과+야간 2.5배). 30분은 0.5처럼 소수로 적습니다.</p>
+          </div>
+
+          <div class="pane" id="pane-sim" role="tabpanel" aria-labelledby="tab-sim" hidden>
+            <div class="seg" role="group" aria-label="근무 유형" style="margin-top:12px">
+              <button type="button" data-daytype="weekday" aria-pressed="true">평일</button>
+              <button type="button" data-daytype="holiday" aria-pressed="false">휴일·공휴일</button>
+            </div>
+            <div class="fld3">
+              <div class="fld">
+                <label class="fld__label" for="in-start">출근 시각</label>
+                <input class="ipt ipt--num" id="in-start" type="time" value="16:00" aria-label="출근 시각">
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="in-end">퇴근 시각</label>
+                <input class="ipt ipt--num" id="in-end" type="time" value="03:00" aria-label="퇴근 시각">
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="in-break">휴게시간 <span class="q">분</span></label>
+                <div class="unit-row">
+                  <input class="ipt ipt--num" id="in-break" type="text" inputmode="numeric" value="60" aria-label="휴게시간 (분)">
+                  <span class="suffix">분</span>
+                </div>
+              </div>
+            </div>
+            <div class="fld" style="max-width:220px">
+              <label class="fld__label" for="in-mdays">월 근무일수 <span class="q">월 환산용</span></label>
+              <div class="unit-row">
+                <input class="ipt ipt--num" id="in-mdays" type="text" inputmode="numeric" value="20" aria-label="월 근무일수">
+                <span class="suffix">일</span>
+              </div>
+            </div>
+            <p class="fld__hint">퇴근 시각이 출근 시각보다 빠르면 자정을 넘긴 것으로 봅니다(16:00 → 03:00은 다음 날). 휴게시간은 출근·퇴근 시각의 <b>가운데</b>에서 먼저 빼고, 평일은 근로 8시간까지를 일반, 그 초과를 연장으로 나눕니다. 휴일은 8시간 이내와 초과로 나눕니다.</p>
+          </div>
+
+          <div class="form-sep"><b>03 · 포괄임금 역검증</b><span>FIXED OT · 선택</span></div>
+          <div class="fld">
+            <label class="fld__label" for="in-fixed">월 고정 OT 수당 <span class="q">원 · 선택</span></label>
+            <div class="unit-row">
+              <input class="ipt ipt--num" id="in-fixed" type="text" inputmode="numeric" value="" aria-label="월 고정 OT 수당 (원)">
+              <span class="suffix">원</span>
+            </div>
+            <p class="fld__hint">포괄임금제로 매달 고정 연장수당을 받고 있다면 적어 보세요. 위 근무 시간 기준으로 계산한 5인 이상 추가·가산 수당과 비교해 <b>미지급 의심분</b> 또는 <b>여유분</b>을 보여 줍니다. 월급에 포함된 OT분만 적습니다.</p>
+          </div>
+
+          <div class="rowbtns" style="margin-top:18px">
+            <button type="button" class="btn btn--ghost btn--sm" id="sample">예시값으로</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="reset">초기화</button>
+          </div>
+
+          <div class="static-note static-note--warn" id="rwarn" style="display:none;margin-top:18px"></div>
+        </div>
+
+        <div class="calc__out">
+          <div class="out-lead">
+            <span class="out-k" id="out-k">5인 이상 · 시급제 임금 합계 (하루)</span>
+            <span class="out-big" id="rbig">—<small>원</small></span>
+            <p class="out-sub" id="rsub">—</p>
+          </div>
+          <div class="kv" id="rkv"></div>
+          <div class="acts">
+            <button type="button" class="btn btn--sm" id="copy-btn">결과 요약 복사</button>
+            <span id="copy-note" style="font-size:12px;color:var(--muted)"></span>
+          </div>
+          <p class="calc__note" id="rnote">2027년 최저시급 10,700원(고용노동부고시 제2026-60호)과 근로기준법 제56조 가산율을 적용한 추정치입니다. 통상임금 범위, 휴게시간 위치, 회사 규정의 절사·반올림에 따라 실제 급여명세서와 다를 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+    <p class="static-note" style="margin-top:10px"><span><b>계산 기준.</b> 2027년 기준 · 근로기준법 제50조(1일 8시간·1주 40시간)·제53조(연장근로 한도)·제56조(연장·야간 및 휴일근로 가산임금)·제57조(보상휴가), 같은 법 제11조·시행령 제7조 별표1(상시 4명 이하 사업장 미적용 규정), 고용노동부고시 제2026-60호(2027년 최저임금 10,700원, 2026. 8. 5.). 2027년 4대보험 근로자 부담: 국민연금 5.0% · 건강보험 3.595% · 장기요양 건강보험료의 13.90%(대통령령 제37003호) · 고용보험 실업급여 1.0%(대통령령 제37053호).</span></p>
+  </section>
+
+  <section class="wrap sec" aria-label="계산 결과" style="border-top:0;padding-top:8px">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">5인 이상 vs 5인 미만</span>
+        <span class="ws__hint">같은 근무 시간으로 두 경우를 나란히 계산하고 차액을 강조합니다.</span>
+      </div>
+      <div class="cmp-verdict">
+        <span class="cmp-verdict__k">판정</span>
+        <p class="cmp-verdict__v" id="verdict">—</p>
+        <p class="cmp-verdict__n" id="verdict-n">—</p>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="cmp-table">
+          <thead>
+            <tr><th>항목</th><th class="num">5인 이상</th><th class="num">5인 미만</th><th class="num">차액<br>(5인 이상 − 5인 미만)</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="cmp-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">시간대별 가산 계산</span>
+        <span class="ws__hint">입력한 근무 시간을 가산율별로 나눠 계산합니다. 단위는 원.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="brk-table">
+          <thead>
+            <tr><th>구분</th><th class="num">근로시간</th><th class="num">5인 이상 배수</th><th class="num">5인 이상</th><th class="num">5인 미만</th><th class="num">차액</th></tr>
+          </thead>
+          <tbody id="brk-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="brk-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">포괄임금 역검증</span>
+        <span class="ws__hint">월 고정 OT 수당과 위 근무 기준 실제 계산 수당을 비교합니다.</span>
+      </div>
+      <div class="pf-box">
+        <p class="pf-box__v" id="pf-verdict">—</p>
+        <p class="pf-box__d" id="pf-detail">—</p>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="pf-table">
+          <thead><tr><th>항목</th><th class="num">금액</th></tr></thead>
+          <tbody id="pf-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="pf-note">포괄임금제는 근로시간 산정이 어려운 경우 등에 근로계약서에 명시하고 근로자 동의가 있어야 하며, 고정 수당이 실제 법정 수당보다 적으면 차액을 지급해야 합니다. 약정한 연장근로 시간을 넘는 근무에는 별도로 수당을 지급해야 합니다(대법원 판례). 이 비교는 5인 이상 사업장 기준입니다.</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">상황별 1시간 임금표</span>
+        <span class="ws__hint">현재 통상시급 기준 · 5인 이상 / 5인 미만 · 단위는 원.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="hour-table">
+          <thead>
+            <tr><th>상황</th><th class="num">5인 이상 배수</th><th class="num">1시간 임금<br>(5인 이상)</th><th class="num">1시간 임금<br>(5인 미만)</th><th class="num">가산분<br>(차이)</th></tr>
+          </thead>
+          <tbody id="hour-body"></tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note" id="hour-note"></p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">2026 vs 2027년 4대보험 근로자 공제</span>
+        <span class="ws__hint">월급에서 공제되는 근로자 몫 · 10원 미만 절사 · 2026-12-31 기준 공포·고시 확정.</span>
+      </div>
+      <div class="tbl-wrap" style="margin-top:0;border:0;border-bottom:1px solid var(--line-soft)">
+        <table class="tbl" id="ins-table">
+          <thead>
+            <tr><th>항목</th><th>2026년</th><th>2027년</th><th>2027년 근로자 부담</th><th>근거</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금</td><td>9.5%<br><small>근로자 4.75%</small></td><td>10.0%<br><small>근로자 5.0%</small></td><td>급여 × 5.0%</td><td>국민연금법 부칙(법률 제20903호) 제4조</td></tr>
+            <tr><td>건강보험</td><td>7.19%<br><small>근로자 3.595%</small></td><td>7.19% 동결<br><small>근로자 3.595%</small></td><td>급여 × 3.595%</td><td>국민건강보험법 시행령 제44조 · 2026. 9. 8. 정책심의위원회</td></tr>
+            <tr><td>장기요양보험</td><td>건강보험료의 13.14%<br><small>소득의 0.9448%</small></td><td>건강보험료의 13.90%<br><small>소득의 0.9994%</small></td><td>건강보험료 × 13.90%<br><small>소득의 0.4997%</small></td><td>노인장기요양보험법 시행령 제4조 · 대통령령 제37003호(2026. 12. 29. 공포)</td></tr>
+            <tr><td>고용보험<br>(실업급여)</td><td>1.8%<br><small>근로자 0.9%</small></td><td>2.0%<br><small>근로자 1.0%</small></td><td>급여 × 1.0%</td><td>보험료징수법 시행령 제12조 · 대통령령 제37053호(2026. 12. 31. 공포)</td></tr>
+            <tr><td>근로자 부담 합계</td><td>9.7174%</td><td>10.0947%</td><td>+0.3773%p</td><td>5.0 + 3.595 + 0.4997 + 1.0</td></tr>
+            <tr class="is-now"><td><b>월 300만 원 기준</b></td><td>291,520원</td><td>302,840원</td><td><b>+11,320원</b></td><td>국민연금 150,000 + 건강 107,850 + 장기요양 14,990 + 고용 30,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="calc__note table-note">2027년 요율은 2026년 12월 31일 기준으로 모두 공포·고시가 끝났습니다. 산재보험료율과 고용안정·직업능력개발 보험료는 사업주 부담이라 근로자 공제에서 뺐습니다. 국민연금은 기준소득월액 상한(2026. 7.~2027. 6. 659만 원)이 적용됩니다. 이 표는 참고용이며, 급여명세서 공제액은 회사 신고·정산 방식에 따라 몇 원 차이 날 수 있습니다.</p>
+    </div>
+
+    <div class="workspace" style="margin-top:20px">
+      <div class="ws__head">
+        <span class="ws__title">링크 공유 · 저장 · 내려받기</span>
+        <span class="ws__hint">이 조건 그대로 다시 열거나 표로 내려받습니다.</span>
+      </div>
+      <div style="padding:0 20px 18px">
+        <div class="share-box">
+          <label class="fld__label" for="url-share">이 조건의 공유 링크 <span class="q">#z=… 압축</span></label>
+          <div class="share-row">
+            <input class="ipt" id="url-share" type="text" readonly aria-label="조건이 담긴 공유 링크">
+            <button type="button" class="btn btn--ghost btn--sm" id="copy-url">링크 복사</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="dl-csv">CSV 다운로드</button>
+          </div>
+          <div class="share-meta"><span id="share-state">주소창에 반영됨 — 이 주소를 북마크하거나 공유하세요.</span><span>길이 <b id="url-len">0</b>자</span></div>
+          <p class="static-note static-note--warn" id="share-banner" hidden><span>공유 링크에서 입력한 조건을 불러왔습니다. 링크를 아는 사람은 누구나 조건을 볼 수 있으니 민감한 정보는 넣지 마세요.</span></p>
+          <p class="calc__note">임금 형태·시급·월급·근무 시간·고정 OT 수당을 JSON으로 묶어 deflate-raw로 압축하고 Base64url로 <code>#z=…</code>에 넣습니다(미지원 브라우저는 <code>#u=…</code>). 조건은 이 브라우저 localStorage에도 자동 저장되며, 주소에 해시가 있으면 주소가 우선입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">시급이나 월급, 근무 시간만 알면 1분입니다. 모르는 칸은 비워 두어도 기본값으로 계산됩니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>시급제인지 월급제인지 고릅니다</h3>
+        <p>시급제는 시급을 원 단위로 적습니다. 2027년 최저시급 10,700원은 버튼 하나로 넣습니다. 월급제는 월 통상임금을 적으면 월 기준시간(기본 209시간)으로 나눠 통상시급을 계산합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>주 소정근로시간을 확인합니다</h3>
+        <p>월급제의 주 소정근로시간이 40시간이 아니면(주 30·20시간 등) 바꿔 주세요. 월 기준시간이 자동으로 다시 계산됩니다(40 → 209, 30 → 156, 20 → 104, 15 → 78시간).</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>시간 합계로 적거나, 하루를 시뮬레이션합니다</h3>
+        <p>‘시간 합계 직접 입력’은 평일 연장·휴일 8시간 이내·휴일 8시간 초과·야간 전체 시간을 적습니다. ‘하루 시간대 시뮬레이터’는 평일/휴일과 출근·퇴근 시각(자정 넘김), 휴게시간을 넣으면 시간대를 자동으로 나눕니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>5인 이상과 5인 미만을 나란히 봅니다</h3>
+        <p>같은 근무 시간으로 5인 이상(근로기준법 제56조 가산)과 5인 미만(가산 없음) 수당, 차액을 동시에 보여 줍니다. 하루 시뮬레이터에서는 월 근무일수로 월 환산 차액까지 계산합니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>포괄임금이면 고정 OT 수당을 넣어 봅니다</h3>
+        <p>매달 고정 연장수당을 받고 있다면 ‘월 고정 OT 수당’에 적습니다. 실제 계산 수당보다 적으면 ‘미지급 의심분’, 많으면 ‘여유분’으로 차액을 보여 줍니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>결과를 확인하고 보관합니다</h3>
+        <p>시간대별 가산 계산 표, 상황별 1시간 임금표, 2026 vs 2027년 4대보험 공제표를 확인합니다. ‘결과 요약 복사’, CSV 다운로드, 공유 링크로 남겨 두세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="formula-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="formula-h">계산식과 기준</h2>
+      <p class="sec__note">도구가 쓰는 식을 그대로 적어 둡니다. 숫자가 이상하면 여기서 확인하세요.</p>
+    </div>
+    <ul class="formulas">
+      <li class="formulas__row"><span class="formulas__k">통상시급</span><span class="formulas__f">시급제 = 시급 · 월급제 = 월 통상임금 ÷ 월 기준시간 <span style="color:var(--muted)">기본 209시간 = (주 40시간 + 주휴 8시간) × 4.345</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">월 기준시간</span><span class="formulas__f">(주 소정근로 + 주휴) × 365 ÷ 7 ÷ 12 <span style="color:var(--muted)">주 15시간 이상이면 주휴 = 주 소정근로 ÷ 5 · 반올림</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">연장근로 가산</span><span class="formulas__f">통상시급 × 연장시간 × 0.5 <span style="color:var(--muted)">근로기준법 제56조 제1항 — 50% 이상 가산(합계 1.5배)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">야간근로 가산</span><span class="formulas__f">통상시급 × 야간시간(22:00~06:00) × 0.5 <span style="color:var(--muted)">제56조 제3항 — 50% 이상 가산</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">휴일근로 가산</span><span class="formulas__f">통상시급 × (8시간 이내 × 0.5 + 8시간 초과 × 1.0) <span style="color:var(--muted)">제56조 제2항 — 8시간 이내 1.5배, 초과 2.0배</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">겹치는 경우</span><span class="formulas__f">연장+야간 2.0배 · 휴일 8시간 이내+야간 2.0배 · 휴일 8시간 초과+야간 2.5배 <span style="color:var(--muted)">가산율 자동 합산</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">5인 미만</span><span class="formulas__f">가산 없음 — 통상시급 × 근로시간 × 1.0 <span style="color:var(--muted)">시행령 제7조 별표1 · 제56조 미적용</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">월급제 표시</span><span class="formulas__f">월급 외 추가 수당만 — 소정근로 기본급은 월급에 포함 <span style="color:var(--muted)">평일 8시간 이내 일반 0원 · 그 안의 야간 0.5배만 · 연장·휴일은 1.5~2.5배 전체</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">시급제 표시</span><span class="formulas__f">근무 시간 전체 임금 = 기본 1.0 + 가산 <span style="color:var(--muted)">야간 정상 근무 1시간 = 1.5배(가산 0.5배)</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">하루 시뮬레이터</span><span class="formulas__f">출근~퇴근(자정 넘김) − 휴게(가운데 차감) → 1분 단위로 야간(22:00~06:00)과 누적 근로 8시간 기준 분류 <span style="color:var(--muted)">평일: 일반/연장 · 휴일: 8시간 이내/초과</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">포괄임금 역검증</span><span class="formulas__f">계산한 5인 이상 추가·가산 수당 − 입력한 월 고정 OT 수당 <span style="color:var(--muted)">양수면 미지급 의심분, 음수면 여유분</span></span></li>
+      <li class="formulas__row"><span class="formulas__k">공유 링크</span><span class="formulas__f">JSON → UTF-8 → CompressionStream('deflate-raw') → Base64url → <code>#z=…</code> · 미지원 시 <code>#u=…</code></span></li>
+      <li class="formulas__row"><span class="formulas__k">자동 저장</span><span class="formulas__f">localStorage <code>quicktools.overtime-holiday-pay.v1</code> — 주소 해시가 있으면 주소가 우선</span></li>
+    </ul>
+    <p class="fld__hint" style="margin-top:12px">근로기준법 제56조는 연장근로에 통상임금의 100분의 50 이상, 휴일근로는 8시간 이내 100분의 50 이상·8시간 초과 100분의 100 이상, 야간근로(오후 10시~다음 날 오전 6시)는 100분의 50 이상을 가산하도록 합니다. 상시 4명 이하(5인 미만) 사업장에는 제50조·제53조·제56조·제57조·제60조 등이 적용되지 않아(제11조·시행령 제7조 별표1) 법정 가산수당이 없습니다.</p>
+
+    <div class="rates">
+      <p class="fld__label">계산에 넣은 기준 (2027년)</p>
+      <ul class="rates__list">
+        <li><span>2027년 최저시급</span><b>10,700원 (월 환산 2,236,300원 · 209시간)</b></li>
+        <li><span>2026년 최저시급</span><b>10,320원 (380원 · 3.7% 인상)</b></li>
+        <li><span>근로시간</span><b>1일 8시간 · 1주 40시간 (제50조)</b></li>
+        <li><span>연장근로 한도</span><b>1주 12시간 (제53조, 5인 이상)</b></li>
+        <li><span>연장근로 가산</span><b>0.5배 이상 (합계 1.5배)</b></li>
+        <li><span>야간근로</span><b>22:00~06:00 · 0.5배 이상 가산</b></li>
+        <li><span>휴일근로 가산</span><b>8시간 이내 0.5배 · 8시간 초과 1.0배 이상</b></li>
+        <li><span>5인 이상 / 5인 미만</span><b>상시 5명 이상 / 상시 4명 이하 (제11조·시행령 별표1)</b></li>
+        <li><span>월 기준시간 기본값</span><b>209시간 (주 40시간 + 주휴 8시간)</b></li>
+        <li><span>국민연금 (2027)</span><b>10.0% — 근로자 5.0% (2026년 9.5% · 4.75%)</b></li>
+        <li><span>건강보험 (2027)</span><b>7.19% 동결 — 근로자 3.595%</b></li>
+        <li><span>장기요양 (2027)</span><b>건강보험료의 13.90% — 근로자 소득의 0.4997%</b></li>
+        <li><span>고용보험 실업급여 (2027)</span><b>2.0% — 근로자 1.0% (2026년 1.8% · 0.9%)</b></li>
+        <li><span>근로자 4대보험 합계 (2027)</span><b>10.0947% (2026년 9.7174%)</b></li>
+      </ul>
+      <p class="fld__hint">2027년 4대보험 요율은 2026년 12월 31일 기준으로 공포·고시가 끝난 값입니다(장기요양 대통령령 제37003호, 고용보험 대통령령 제37053호).</p>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="table-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="table-h">2027년 기준표</h2>
+      <p class="sec__note">계산기 없이 대조할 때 쓰는 표입니다.</p>
+    </div>
+
+    <p class="fld__label">가산율 표 — 근로기준법 제56조 (5인 이상)</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>상황</th><th class="num">가산</th><th class="num">합계 배수</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>일반 (평일 8시간 이내)</td><td class="num">—</td><td class="num">1.0배</td><td>기본 임금</td></tr>
+          <tr><td>연장근로</td><td class="num">+0.5배</td><td class="num">1.5배</td><td>제56조 제1항</td></tr>
+          <tr><td>야간근로 (22:00~06:00)</td><td class="num">+0.5배</td><td class="num">1.5배</td><td>제56조 제3항</td></tr>
+          <tr><td>연장 + 야간</td><td class="num">+1.0배</td><td class="num">2.0배</td><td>제56조 제1·3항 합산</td></tr>
+          <tr><td>휴일근로 8시간 이내</td><td class="num">+0.5배</td><td class="num">1.5배</td><td>제56조 제2항 제1호</td></tr>
+          <tr><td>휴일근로 8시간 초과</td><td class="num">+1.0배</td><td class="num">2.0배</td><td>제56조 제2항 제2호</td></tr>
+          <tr><td>휴일 8시간 이내 + 야간</td><td class="num">+1.0배</td><td class="num">2.0배</td><td>제56조 제2·3항 합산</td></tr>
+          <tr><td>휴일 8시간 초과 + 야간</td><td class="num">+1.5배</td><td class="num">2.5배</td><td>제56조 제2·3항 합산</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">5인 이상 사업장에 적용됩니다. 5인 미만은 가산이 없어 모든 근무가 기본 임금 1.0배입니다. 휴게시간은 근로시간에 넣지 않으며, 야간근로는 오후 10시부터 다음 날 오전 6시 사이의 근로입니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">5인 이상 vs 5인 미만 — 근로기준법 적용 차이</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>구분</th><th>5인 이상 (상시 5명 이상)</th><th>5인 미만 (상시 4명 이하)</th></tr></thead>
+        <tbody>
+          <tr><td>연장·야간·휴일 가산수당</td><td>제56조 적용 (0.5~1.5배 가산)</td><td>적용 안 됨 (가산 없음)</td></tr>
+          <tr><td>근로시간 (1일 8시간·1주 40시간)</td><td>적용 (제50조)</td><td>적용 안 됨</td></tr>
+          <tr><td>연장근로 한도 (1주 12시간)</td><td>적용 (제53조)</td><td>적용 안 됨</td></tr>
+          <tr><td>보상휴가제</td><td>적용 (제57조)</td><td>적용 안 됨</td></tr>
+          <tr><td>연차유급휴가</td><td>적용 (제60조)</td><td>적용 안 됨</td></tr>
+          <tr><td>최저임금·근로계약서·임금 지급</td><td>적용</td><td>적용</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">근로기준법 제11조와 같은 법 시행령 제7조 별표1에 따른 것입니다. 상시 근로자 수는 본인을 포함해 1개월 평균으로 따지며, 5인 미만이라도 최저임금법은 적용되고 근로계약·취업규칙에 가산수당을 정했다면 그 약정은 지켜야 합니다.</p>
+
+    <p class="fld__label" style="margin-top:26px">2027년 최저임금 (고용노동부고시 제2026-60호)</p>
+    <div class="tbl-wrap" style="margin-top:8px">
+      <table class="tbl tbl--fit">
+        <thead><tr><th>구분</th><th class="num">2027년</th><th class="num">2026년</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>시간급</td><td class="num">10,700원</td><td class="num">10,320원</td><td>380원(3.7%) 인상 · 2027. 1. 1.~12. 31.</td></tr>
+          <tr><td>월 환산액</td><td class="num">2,236,300원</td><td class="num">2,156,880원</td><td>주 소정근로 40시간 · 월 209시간(주휴 8시간 포함) 기준</td></tr>
+          <tr><td>적용 범위</td><td class="num">전 사업장</td><td class="num">전 사업장</td><td>사업의 종류별 구분 없이 동일 · 도급제 별도 적용 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fld__hint">고용노동부가 2026년 8월 5일 고시했습니다. 5인 미만 사업장에도 최저임금은 적용됩니다. 월 환산액 2,236,300원 = 10,700원 × 209시간.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">숫자로 보는 예시</h2>
+      <p class="sec__note">모두 이 도구의 프리셋 ①~④를 누르면 그대로 나오는 값입니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>① 2027 최저시급 야간 알바 · 평일 16:00~03:00 · 휴게 1시간</h3>
+        <p>출근 16:00, 퇴근 다음 날 03:00이면 11시간 중 가운데 휴게 1시간(21:00~22:00)을 빼고 <strong>근로 10시간</strong>입니다. 근무 시간을 8시간씩 세면 16:00~21:00의 일반 5시간, 22:00~01:00의 야간(일반) 3시간, 01:00~03:00의 연장+야간 2시간이 됩니다.</p>
+        <p>5인 이상은 일반 5 × 1.0 + 야간 3 × 1.5 + 연장+야간 2 × 2.0 = 13.5시간 몫으로 <strong>5×10,700 = 53,500원 + 3×16,050 = 48,150원 + 2×21,400 = 42,800원 = 144,450원</strong>입니다. 5인 미만은 가산 없이 10시간 × 10,700원 = <strong>107,000원</strong>으로, 차액은 <strong>37,450원</strong>입니다. 같은 근무를 월 20일 하면 5인 이상 2,889,000원, 5인 미만 2,140,000원으로 월 <strong>749,000원</strong> 차이입니다.</p>
+      </article>
+      <article>
+        <h3>② 월급 300만 원 · 평일 연장 3시간</h3>
+        <p>통상시급 = 3,000,000원 ÷ 209시간 = <strong>14,354.07원</strong>입니다. 평일 연장 3시간은 월급에 포함된 소정근로(8시간) 밖의 근무라 3 × 14,354.07 × 1.5 = <strong>64,593원</strong>을 월급 외에 더 받아야 합니다(5인 이상). 5인 미만은 3 × 14,354.07 = 43,062원으로, 차액 21,531원입니다.</p>
+        <p>이 직장인이 매달 고정 OT 수당으로 30,000원만 받고 있다면, 계산 수당 64,593원과 비교해 <strong>34,593원이 미지급 의심분</strong>으로 표시됩니다. ‘03 · 포괄임금 역검증’에 30,000을 넣어 확인해 보세요.</p>
+      </article>
+      <article>
+        <h3>③ 월급 300만 원 · 공휴일 10시간 근무</h3>
+        <p>휴일근로 10시간은 8시간 이내 8시간 + 8시간 초과 2시간으로 나뉩니다. 5인 이상은 8 × 14,354.07 × 1.5 = 172,249원, 2 × 14,354.07 × 2.0 = 57,416원으로 합계 <strong>229,665원</strong>입니다. 5인 미만은 10 × 14,354.07 = <strong>143,541원</strong>, 차액은 <strong>86,124원</strong>입니다.</p>
+        <p>공휴일 근무가 야간(22:00~06:00)까지 이어지면 8시간 초과 구간은 2.5배가 됩니다. 하루 시뮬레이터에서 ‘휴일·공휴일’과 출근·퇴근 시각을 넣으면 자동으로 나뉩니다.</p>
+      </article>
+      <article>
+        <h3>④ 주 20시간 단시간 알바 · 4시간 초과근무 (시급 10,700원)</h3>
+        <p>주 20시간 알바의 월 기준시간은 104시간(주휴 4시간 포함)입니다. 시급 10,700원으로 평일 연장 4시간을 더 일하면 5인 이상은 4 × 10,700 × 1.5 = <strong>64,200원</strong>, 5인 미만은 4 × 10,700 = 42,800원으로 차액 <strong>21,400원</strong>입니다.</p>
+        <p>단시간 근로자도 사업장이 5인 이상이면 1일 8시간·1주 40시간을 넘는 근로에 가산수당이 붙습니다. 계약상 하루 4시간만 일하기로 했다면 계약 시간을 넘은 부분부터 연장이므로, 시간 합계 직접 입력의 ‘평일 연장근로’에 그 시간을 적으면 됩니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 반영하지 못하는 부분과, 놓치기 쉬운 조건을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>2027년 기준입니다.</b> 2027년 최저시급 10,700원과 2027년 4대보험 요율을 적용했습니다. 2026년 요율은 4대보험 참고표에만 병기했습니다.</li>
+      <li><b>통상임금의 범위는 회사·판례에 따라 달라집니다.</b> 이 도구의 통상시급은 입력한 시급 또는 월 통상임금 ÷ 월 기준시간(기본 209시간)으로 계산합니다. 상여·수당을 통상임금에 넣을지에 따라 금액이 달라질 수 있습니다.</li>
+      <li><b>월 기준시간 209시간은 주 40시간 + 주휴 8시간을 월 평균 주 수(4.345)로 환산한 값입니다.</b> 주 소정근로시간이 40시간이 아니면 바꿔 주세요(30시간 → 156, 20시간 → 104, 15시간 → 78시간). 주 15시간 미만은 주휴를 넣지 않습니다. 월 기준시간은 직접 고칠 수도 있습니다.</li>
+      <li><b>평일은 근로 8시간을 기준으로 그 이내를 일반, 초과를 연장으로 나눕니다.</b> 계약상 소정근로시간이 8시간보다 짧다면(예: 하루 4시간 알바) 8시간이 아니라 계약 시간을 넘은 부분부터 연장이므로, ‘시간 합계 직접 입력’에서 연장 시간을 직접 적으세요.</li>
+      <li><b>휴게시간은 근로 시간에서 빠지며(무급), 하루 시뮬레이터에서는 출근·퇴근 시각의 가운데에서 먼저 뺍니다.</b> 실제 휴게 시각이 다르면 야간 시간이 달라질 수 있으니, 정확한 계산은 ‘시간 합계 직접 입력’을 쓰세요.</li>
+      <li><b>야간근로는 22:00~06:00입니다.</b> 시간 합계 직접 입력에서는 야간 시간 ‘전체’를 적습니다(연장·휴일과 겹쳐도 전체). 그래서 연장+야간은 2.0배, 휴일 8시간 초과+야간은 2.5배가 됩니다.</li>
+      <li><b>5인 미만은 근로기준법 제56조 가산이 적용되지 않아 가산수당이 법정 의무가 아닙니다.</b> 이 도구는 5인 미만을 ‘기본 임금 1배’로 계산합니다. 회사 규정·근로계약에 가산수당을 정했다면 그 약정이 우선합니다.</li>
+      <li><b>5인 이상 여부는 상시 근로자 수(본인 포함, 1개월 평균) 기준입니다.</b> 상시 4명 이하 사업장에는 제50조·제53조·제56조·제57조·제60조 등이 적용되지 않습니다(제11조·시행령 제7조 별표1).</li>
+      <li><b>연장근로 한도(1주 12시간) 위반 여부는 자동 판정하지 않습니다.</b> 5인 이상 사업장은 당사자 합의가 있어도 1주 12시간을 넘길 수 없습니다(제53조). 입력한 연장 시간을 함께 확인하세요.</li>
+      <li><b>월급제의 ‘월급 외 추가 수당’은 소정근로 기본급이 월급에 포함돼 있다고 보는 가정입니다.</b> 휴일근로에 대해 유급휴일수당(1배)이 월급에 이미 들어 있는지에 따라 회사 관행이 다를 수 있습니다. 이 도구는 휴일근로 8시간 이내 1.5배·초과 2배를 월급 외 추가 수당으로 계산합니다.</li>
+      <li><b>포괄임금제는 요건과 한도가 있습니다.</b> 근로시간 산정이 어려운 경우 등에 근로계약서에 명시하고 근로자 동의가 있어야 하며, 고정 수당이 실제 법정 수당보다 적으면 차액을 지급해야 합니다. 약정한 연장근로 시간을 넘는 근무에는 별도로 수당을 지급해야 합니다(대법원 판례). 이 도구는 입력한 고정 OT 수당과 계산 수당을 비교만 합니다.</li>
+      <li><b>4대보험은 근로자 공제분만 참고로 보여 줍니다.</b> 2027년 요율은 2026년 12월 31일 기준 공포·고시된 값입니다(국민연금 10.0%·건강보험 7.19% 동결·장기요양 건보료의 13.90%·고용보험 실업급여 2.0%). 국민연금은 기준소득월액 상한(2027년 6월까지 659만 원)이 적용되고, 산재보험·고용안정·직업능력개발 보험료는 사업주 부담이라 뺐습니다.</li>
+      <li><b>세금·지방소득세·각종 수당·상여는 반영하지 않았습니다.</b> 이 도구는 근로기준법 제56조 가산임금을 중심으로 한 세전 추정치입니다.</li>
+      <li><b>이 도구는 추정치입니다.</b> 실제 급여명세서와 다르면 회사 인사·노무 담당자, 고용노동부(1350), 공인노무사와 확인하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+<!-- FAQ_HTML.begin -->
+      <details>
+        <summary>2027년 최저시급과 월급은 얼마인가요?</summary>
+        <p class="faq__a">2027년 1월 1일부터 12월 31일까지 적용되는 최저시급은 10,700원입니다(고용노동부고시 제2026-60호, 2026. 8. 5.). 주 소정근로 40시간을 기준으로 주휴 8시간을 포함한 월 209시간을 곱한 월 환산액은 2,236,300원입니다. 2026년 최저시급 10,320원보다 380원(3.7%) 올랐고, 사업의 종류별 구분 없이 모든 사업장에 똑같이 적용됩니다.</p>
+      </details>
+      <details>
+        <summary>연장·야간·휴일근로수당은 어떻게 계산하나요?</summary>
+        <p class="faq__a">근로기준법 제56조에 따라 연장근로는 통상임금의 50% 이상(1.5배), 야간근로(22:00~06:00)는 50% 이상(1.5배), 휴일근로는 8시간 이내 50% 이상(1.5배), 8시간 초과는 100% 이상(2배)을 가산합니다. 겹치면 가산이 더해져 연장+야간은 2배, 휴일 8시간 이내+야간은 2배, 휴일 8시간 초과+야간은 2.5배가 됩니다. 통상시급 × 근로시간 × 배수로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>5인 이상과 5인 미만 사업장은 무엇이 다른가요?</summary>
+        <p class="faq__a">근로기준법 제11조와 같은 법 시행령 제7조 별표1에 따라 상시 4명 이하(5인 미만) 사업장에는 제50조(근로시간), 제53조(연장근로 제한), 제56조(연장·야간·휴일 가산임금), 제57조(보상휴가), 제60조(연차유급휴가) 등이 적용되지 않습니다. 그래서 5인 미만은 연장·야간·휴일근로 가산수당(0.5~1.5배)이 법정 의무가 아니고, 실제 근무 시간에 대한 기본 임금(1배)만 지급 대상입니다. 이 도구는 두 경우를 나란히 계산해 차액을 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>5인 미만에서도 연장·야간·휴일수당을 받을 수 있나요?</summary>
+        <p class="faq__a">법정 가산수당은 없지만 근로계약서·취업규칙에 가산수당을 지급하기로 정했다면 그 약정에 따라 지급해야 합니다. 또 5인 미만이라도 최저임금법은 적용되므로 2027년 최저시급 10,700원 이상은 받아야 하고, 근로계약서에 쓴 임금(기본 임금)은 실제 근무한 시간만큼 지급돼야 합니다. 약정이 없다면 이 도구의 &#x27;5인 미만&#x27; 금액(1배)이 기준입니다.</p>
+      </details>
+      <details>
+        <summary>&#x27;통상임금&#x27;과 &#x27;통상시급&#x27;은 무엇인가요?</summary>
+        <p class="faq__a">통상임금은 정기적·일률적·고정적으로 지급하기로 정한 임금(기본급, 직무수당 등)이고, 통상시급은 그것을 시간급으로 환산한 금액입니다. 월급제 직장인의 일반적인 계산은 &#x27;월 통상임금 ÷ 월 기준시간(주 40시간이면 209시간)&#x27;입니다. 이 도구는 월 통상임금을 월 기준시간으로 나눠 통상시급을 구합니다(기본 209시간, 주 소정근로시간으로 변경 가능).</p>
+      </details>
+      <details>
+        <summary>월급제와 시급제는 계산이 어떻게 다른가요?</summary>
+        <p class="faq__a">월급제는 소정근로(약정한 근무 시간)의 기본급이 이미 월급에 포함돼 있어, 결과 화면이 &#x27;월급 외 추가 수당&#x27;을 보여 줍니다. 연장·휴일근로는 그 시간 전체(1.5~2.5배)가 추가 수당이고, 소정근로 시간 안의 야간근로는 0.5배 가산분만 추가됩니다. 시급제는 근무한 시간 전체에 대한 임금(기본 1배 + 가산)을 보여 줍니다. 예를 들어 시급제 야간 정상 근무 1시간은 1.5배(기본 1배 + 가산 0.5배)입니다.</p>
+      </details>
+      <details>
+        <summary>하루 시뮬레이터는 시간을 어떻게 나누나요?</summary>
+        <p class="faq__a">출근 시각부터 퇴근 시각까지(퇴근이 더 빠르면 자정을 넘긴 것으로 계산) 휴게시간을 뺀 시간을 1분 단위로 살펴 일반·연장·야간·휴일(8시간 이내/초과)을 자동으로 나눕니다. 평일은 근로 8시간까지를 일반, 그 초과를 연장으로 보고, 휴일은 8시간까지와 초과로 나눕니다. 휴게시간은 출근·퇴근 시각의 가운데에서 뺍니다. 예를 들어 16:00~03:00에 휴게 1시간이면 휴게는 21:00~22:00이 되어 야간(22:00~06:00)과 겹치지 않습니다.</p>
+      </details>
+      <details>
+        <summary>야간근로는 언제부터 언제까지인가요?</summary>
+        <p class="faq__a">근로기준법 제56조 제3항에 따라 오후 10시부터 다음 날 오전 6시 사이의 근로가 야간근로입니다. 이 도구는 22:00~24:00과 00:00~06:00을 야간으로 계산합니다. 야간근로에는 0.5배 이상의 가산이 붙고, 연장이나 휴일근로와 겹치면 각 가산이 더해집니다(연장+야간 2배, 휴일 8시간 초과+야간 2.5배).</p>
+      </details>
+      <details>
+        <summary>휴일근로 8시간 기준은 어떻게 되나요?</summary>
+        <p class="faq__a">근로기준법 제56조 제2항은 휴일근로에 대해 8시간 이내는 통상임금의 50% 이상, 8시간을 초과한 시간은 100% 이상을 가산하도록 합니다. 그래서 휴일 8시간까지는 1.5배, 8시간을 넘는 부분은 2배(야간이면 2.5배)입니다. 이 도구의 시간 합계 입력에서는 휴일근로를 8시간 이내와 8시간 초과로 나눠 적습니다.</p>
+      </details>
+      <details>
+        <summary>포괄임금제(고정 OT 수당)는 어떻게 확인하나요?</summary>
+        <p class="faq__a">&#x27;월 고정 OT 수당&#x27;에 매달 받는 고정 연장수당을 넣으면, 위에서 입력한 근무 시간 기준으로 계산한 5인 이상 추가·가산 수당과 비교해 차액을 보여 줍니다. 고정 수당이 더 적으면 &#x27;미지급 의심분&#x27;, 더 많으면 &#x27;여유분&#x27;으로 표시합니다. 포괄임금제는 근로시간 산정이 어려운 경우 등에 계약서에 명시하고 근로자 동의가 있어야 하며, 수당이 실제 법정 수당에 못 미치면 차액을 지급해야 합니다. 약정한 연장근로 시간을 넘는 근무에는 별도로 수당을 지급해야 합니다(대법원 판례).</p>
+      </details>
+      <details>
+        <summary>연장근로 한도는 얼마인가요?</summary>
+        <p class="faq__a">근로기준법 제53조에 따라 당사자 합의가 있으면 1주 12시간을 한도로 연장근로를 할 수 있습니다(휴게시간을 뺀 1일 8시간·1주 40시간 기준). 5인 이상 사업장에 적용되고, 5인 미만에는 이 한도 규정이 적용되지 않습니다. 이 도구는 연장근로 한도 위반 여부를 자동 판정하지 않으니 입력한 연장시간을 함께 확인하세요.</p>
+      </details>
+      <details>
+        <summary>보상휴가제는 어떻게 다른가요?</summary>
+        <p class="faq__a">근로기준법 제57조에 따라 사용자와 근로자대표가 서면 합의하면 연장·야간·휴일근로에 대한 가산임금 대신 보상휴가를 줄 수 있습니다. 보상휴가는 가산임금에 해당하는 시간만큼(예: 연장 1시간이면 1.5시간) 유급휴가로 부여합니다. 이 도구는 수당(금전) 기준으로만 계산합니다.</p>
+      </details>
+      <details>
+        <summary>월급제 직장인도 연장수당을 받을 수 있나요?</summary>
+        <p class="faq__a">네. 월급은 약정한 소정근로 시간에 대한 대가이고, 그 시간을 넘는 연장근로와 휴일근로에는 별도 가산수당을 지급해야 합니다. 통상시급 = 월 통상임금 ÷ 209시간(주 40시간 기준)으로 구해 연장 1시간이면 통상시급 × 1.5를 받습니다. 다만 연봉 계약서에 &#x27;포괄임금&#x27;으로 수당이 포함된 경우에는 이 도구의 포괄임금 역검증으로 차액을 확인하세요.</p>
+      </details>
+      <details>
+        <summary>2027년 4대보험 요율은 2026년과 무엇이 다른가요?</summary>
+        <p class="faq__a">2027년 1월분부터 국민연금이 9.5%에서 10.0%(근로자 4.75%→5.0%), 장기요양보험료가 건강보험료의 13.14%에서 13.90%(대통령령 제37003호), 고용보험 실업급여가 1.8%에서 2.0%(근로자 0.9%→1.0%, 대통령령 제37053호)로 오릅니다. 건강보험은 7.19%(근로자 3.595%)로 동결됩니다. 근로자 몫 합계는 9.7174%에서 10.0947%로 0.3773%p 오르고, 월 300만 원 기준으로는 월 291,520원에서 302,840원으로 11,320원 늘어납니다.</p>
+      </details>
+      <details>
+        <summary>최저시급으로 일하면 월급은 얼마인가요?</summary>
+        <p class="faq__a">주 소정근로 40시간, 주 5일 근무 기준으로 2027년 최저시급 10,700원 × 209시간 = 2,236,300원입니다. 209시간은 주 40시간에 주휴 8시간을 더한 48시간을 월 평균 주 수(4.345)로 환산한 값입니다. 주 15시간 미만 단시간 근로자는 주휴수당이 없어 기준시간이 달라집니다.</p>
+      </details>
+      <details>
+        <summary>단시간 알바(주 15시간 미만)는 어떻게 계산하나요?</summary>
+        <p class="faq__a">주 15시간 미만이면 주휴수당이 적용되지 않고, 근로기준법 제56조의 가산수당은 사업장 규모(5인 이상)에 따라 적용됩니다. 5인 이상 사업장이라면 1일 8시간·1주 40시간을 기준으로 초과한 근로에 가산이 붙습니다. 이 도구의 시급제 모드에서 시급과 근무 시간을 넣으면 근무 시간 기준으로 계산합니다. 주휴수당은 퇴직금·실업급여·주휴수당 계산기(07호)에서 확인하세요.</p>
+      </details>
+      <details>
+        <summary>입력한 시급·월급 정보가 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 시급, 월급, 근무 시간, 고정 OT 수당은 브라우저 안에서만 계산하고 서버·DB로 보내지 않습니다. 조건은 이 브라우저의 localStorage에 자동 저장되고 주소의 #z= 부분에 압축되어 들어가며, 공유 링크를 받은 사람은 누구나 그 조건을 볼 수 있습니다. 이름·주민등록번호·계좌번호를 넣는 칸은 없습니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과가 실제 급여명세서와 다른 이유는 무엇인가요?</summary>
+        <p class="faq__a">통상임금 범위(수당 포함 여부), 소정근로시간, 휴게시간 위치, 회사 규정의 반올림·절사, 포괄임금 약정, 각종 수당·상여, 세금·4대보험 공제에 따라 달라집니다. 이 도구는 입력한 시급·월급과 근무 시간을 근로기준법 제56조 가산율에 그대로 적용한 추정치입니다. 실제 급여명세서와 다르면 회사 인사·노무 담당자나 고용노동부(1350)에서 확인하세요.</p>
+      </details>
+<!-- FAQ_HTML.end -->
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">직장·급여·육아</span> 월급봉투와 퇴직·휴직 계산을 함께 보세요. <a class="sec__more" href="/salary/">직장·급여·육아 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/05-salary-calculator/">
+        <span class="row__no">05</span>
+        <span class="row__name">2026 연봉 실수령액 계산기</span>
+        <span class="row__desc">4대보험·근로소득세를 빼고 월 실수령액과 연봉별 비교표</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/07-severance-unemployment/">
+        <span class="row__no">07</span>
+        <span class="row__name">퇴직금 · 실업급여 · 주휴수당 계산기</span>
+        <span class="row__desc">평균임금으로 퇴직금, 가입기간으로 실업급여, 시급으로 주휴수당</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/19-annual-leave-calc/">
+        <span class="row__no">19</span>
+        <span class="row__name">연차 · 미사용 연차수당 계산기</span>
+        <span class="row__desc">입사일·회계연도 기준 연차 발생일수와 남은 연차수당</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/33-parental-leave-calc/">
+        <span class="row__no">33</span>
+        <span class="row__name">육아휴직급여 계산기 · 6+6 부모함께</span>
+        <span class="row__desc">일반·6+6·한부모 육아휴직 급여를 월별로 비교</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 입력값을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
