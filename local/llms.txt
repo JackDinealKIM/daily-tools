@@ -18,7 +18,7 @@
 
 - [허브 · 전체 가맹점 검색](https://quicktool.kr/local/): 31개 시·군 가맹점 388,161곳의 업종별 통계와 자주 묻는 질문
 - [전체 지역 허브](https://quicktool.kr/local/regions/): 경기 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색하는 페이지
-- [퀵툴즈 로컬 새 소식](https://quicktool.kr/local/news/): 경기도 공통과 31개 시·군의 지역화폐·행정·생활 최신 소식 65건(2026-12-31 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일
+- [퀵툴즈 로컬 새 소식](https://quicktool.kr/local/news/): 경기도 공통과 31개 시·군의 지역화폐·행정·생활 최신 소식 90건(2027-01-01 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일
 - [지역화폐 인센티브 절약 계산기](https://quicktool.kr/local/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산
 - [개인정보 처리방침](https://quicktool.kr/local/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내
 - [착한가격업소](https://quicktool.kr/local/good-price/): 경기 31개 시·군 착한가격업소 1,906곳 — 대표 메뉴·가격, 지역화폐 사용 가능 표시, 지도 (행정안전부 3045247 · 2026-09-30 기준)
@@ -27,11 +27,11 @@
 - [도서관](https://quicktool.kr/local/library/): 경기 31개 시·군 도서관 501곳(공공 307곳·작은 183곳) 운영시간·휴관일·좌석·장서 (전국도서관표준데이터 15013109)
 - [생활쓰레기·대형폐기물·의류수거함](https://quicktool.kr/local/waste/): 31개 시·군 생활쓰레기 배출요일 1,219건, 대형폐기물 수수료 3,934항목(20개 시·군), 의류수거함 4,016곳(7개 시·군)
 - [지역 축제](https://quicktool.kr/local/festivals/): 경기 31개 시·군 축제·행사 243건 — 2026년 월별 달력, 지난 축제는 연례 참고로 구분 (전국문화축제표준데이터 15013104)
-- [전시·박람회·축제·공연](https://quicktool.kr/local/expo/): 오늘부터 4개월 축제·공연·전시 95건과 수도권 전시관·박람회장 36곳 — 지역·유형·진행 여부 필터 (한국관광공사 KorService2 15101578 · 문화축제 15013104 · 공연행사 15013106)
+- [전시·박람회·축제·공연](https://quicktool.kr/local/expo/): 오늘부터 4개월 축제·공연·전시 57건과 수도권 전시관·박람회장 36곳 — 지역·유형·진행 여부 필터 (한국관광공사 KorService2 15101578 · 문화축제 15013104 · 공연행사 15013106)
 - [2027 공휴일·대체공휴일·황금연휴 달력](https://quicktool.kr/local/holidays/): 2027년 공휴일 24일(대체공휴일 포함) 월별 달력과 연차 1~3일 황금연휴 추천 (한국천문연구원 특일 정보 15012690)
 - [경기 날씨·미세먼지·기상특보](https://quicktool.kr/local/weather/): 경기 31개 시·군 오늘 단기예보(기상청 15084084)와 에어코리아 실시간 PM10·PM2.5 등급(15073861), 기상특보(15000415)
 - [경기 아파트 실거래가](https://quicktool.kr/local/real-estate/): 경기 31개 시·군 최근 2개월 아파트 매매·전월세 실거래 건수·중위가격·대표 거래 (국토교통부 15126469 · 15126474)
-- [나라장터 입찰공고](https://quicktool.kr/local/bids/): 최근 7일 경기 관련 입찰공고 1,119건 — 물품·용역·공사 필터와 키워드 검색, 공고 원문 링크 (조달청 15129394)
+- [나라장터 입찰공고](https://quicktool.kr/local/bids/): 최근 7일 경기 관련 입찰공고 1,231건 — 물품·용역·공사 필터와 키워드 검색, 공고 원문 링크 (조달청 15129394)
 - [경기 31개 시·군 한눈에 비교](https://quicktool.kr/local/compare/): 가맹점·착한가격업소·도서관·달빛어린이병원·공영주차장·실거래가·미세먼지·약국·무인민원발급기·어린이놀이시설·축제 비교표(정렬·공유)
 - [경기 약국](https://quicktool.kr/local/pharmacy/): 경기 31개 시·군 약국 6,439곳 — 시·군별 약국 수, 일요일·야간 영업 약국 수와 표본 (국립중앙의료원 15000576)
 - [경기 무인민원발급기](https://quicktool.kr/local/kiosk/): 경기 31개 시·군 무인민원발급기 1,146대 설치장소·평일/공휴일 운영시간 (행정안전부 15076764 파일데이터)
@@ -42,34 +42,50 @@
 - [경기데이터드림 지역화폐 가맹점 현황](https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&amp;infSeq=1): 데이터 출처, 데이터 기준일 2026-03-31, 상업적이용허용 및 콘텐츠변경허용
 - [경기지역화폐 가맹점 찾기](https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4): 공식 가맹점 조회 지도
 
-## 새 소식 (2026-12-31 기준)
+## 새 소식 (2027-01-01 기준)
 
+- [평택 · 평택시, 2027년 달라지는 제도 26개 항목…출산축하금·봉투값 인상](https://quicktool.kr/local/pyeongtaek/news/pyeongtaek-2027-changes/): 2027-01-01 · 출처 AI경기방송 (2027-01-01) · 확인일 2027-01-01
+- [군포 · 군포시, 2027 신년사…'대전환 실행의 해' GTX-C·신분당선 추진](https://quicktool.kr/local/gunpo/news/gunpo-newyear-2027/): 2027-01-01 · 출처 뉴스핌 (2027-01-01) · 확인일 2027-01-01
+- [용인 · 용인시, 한파·눈길에 석성산 해맞이 행사 취소…대피소는 운영](https://quicktool.kr/local/yongin/news/yongin-seokseongsan-newyear-2027-cancelled/): 2026-12-31 · 출처 연합뉴스 (2026-12-31) · 확인일 2027-01-01
 - [용인 · 용인시, 민선 9기 공약사업 206건 확정…반도체·균형발전 중심](https://quicktool.kr/local/yongin/news/yongin-mayor-policy-206-2027/): 2026-12-31 · 출처 연합뉴스 (2026-12-31) · 확인일 2026-12-31
 - [용인 · 용인 강남대역~서울역 M4166번 광역급행버스 1월 11일 개통](https://quicktool.kr/local/yongin/news/yongin-m4166-bus-2027/): 2026-12-31 · 출처 연합뉴스 (2026-12-31) · 확인일 2026-12-31
 - [양평 · 양평통보 내년부터 인센티브 11%…월 30만 원 충전 시 최대 3만 3천 원](https://quicktool.kr/local/yangpyeong/news/yangpyeong-card-11-2027/): 2026-12-31 · 출처 경강일보 (2026-12-31) · 확인일 2026-12-31
 - [수원 · 수원시, 2027년 공공심야약국 5곳 운영…매일 밤 10시~새벽 1시](https://quicktool.kr/local/suwon/news/suwon-night-pharmacy-2027/): 2026-12-31 · 출처 수원시청 보도자료 (2026-12-31) · 확인일 2026-12-31
 - [수원 · 한파에 수원시 '2027 새해 해맞이 행사' 취소…제야 행사도 모두 취소](https://quicktool.kr/local/suwon/news/suwon-newyear-2027-cancelled/): 2026-12-31 · 출처 수원시청 보도자료 (2026-12-31) · 확인일 2026-12-31
 - [성남 · 성남시, 한파로 판교 마당바위 해맞이 행사 취소…입산 자제 당부](https://quicktool.kr/local/seongnam/news/seongnam-newyear-2027-cancelled/): 2026-12-31 · 출처 뉴시스 (2026-12-31) · 확인일 2026-12-31
+- [성남 · 성남시, 1월 1일부터 준예산 체제 돌입…법정 경비만 집행](https://quicktool.kr/local/seongnam/news/seongnam-junye-san-2027/): 2026-12-31 · 출처 경기일보 (2026-12-31) · 확인일 2027-01-01
 - [오산 · 오산시, 한파로 독산성 해맞이 행사 취소…안전관리는 유지](https://quicktool.kr/local/osan/news/osan-newyear-2027-cancelled/): 2026-12-31 · 출처 데일리안 (2026-12-31) · 확인일 2026-12-31
 - [남양주 · 남양주시, 내년 시즌형 캐릭터 '남양이' 제작…양의 해 정미년 홍보](https://quicktool.kr/local/namyangju/news/namyangju-mascot-namangi-2027/): 2026-12-31 · 출처 연합뉴스 (2026-12-31) · 확인일 2026-12-31
 - [경기도 · 경기도, 외국인 이웃 위해 겨울외투 882벌 기부…전국 3위](https://quicktool.kr/local/gyeonggi/news/gyeonggi-winter-coat-donation-2026/): 2026-12-31 · 출처 경기도청 보도자료 (2026-12-31) · 확인일 2026-12-31
 - [경기도 · 아파트 소나무재선충병 예방나무주사 3월까지 적기…경기도 안내서 공개](https://quicktool.kr/local/gyeonggi/news/gyeonggi-park-tree-pest-guide-2026/): 2026-12-31 · 출처 경기도청 보도자료 (2026-12-31) · 확인일 2026-12-31
 - [경기도 · 경기도 어린이 독서코칭, 아동 문해력 16.5%p 향상](https://quicktool.kr/local/gyeonggi/news/gyeonggi-child-reading-coaching-2026/): 2026-12-31 · 출처 경기도청 보도자료 (2026-12-31) · 확인일 2026-12-31
+- [경기도 · 아이맞이지원금·아동기본수당 도입…1월 1일생부터 첫째 1,000만 원](https://quicktool.kr/local/gyeonggi/news/gyeonggi-child-grant-2027/): 2026-12-31 · 출처 연합뉴스 (2026-12-31) · 확인일 2027-01-01
 - [경기도 · 경기도, 공동주택관리 감사사례집 10년 연속 발간](https://quicktool.kr/local/gyeonggi/news/gyeonggi-apartment-audit-book-2026/): 2026-12-31 · 출처 경기도청 보도자료 (2026-12-31) · 확인일 2026-12-31
 - [광명 · 광명사랑화폐 내년에도 10% 인센티브…발행 2,500억·1월 4일 충전 재개](https://quicktool.kr/local/gwangmyeong/news/gwangmyeong-card-10-2027/): 2026-12-31 · 출처 뉴시스 (2026-12-31) · 확인일 2026-12-31
+- [구리 · 구리시, 눈·결빙·한파에 '2027 정미년 새해맞이 행사' 취소](https://quicktool.kr/local/guri/news/guri-newyear-2027-cancelled/): 2026-12-31 · 출처 뉴시스 (2026-12-31) · 확인일 2027-01-01
 - [고양 · 고양시, 1월 4일 민선9기 조직개편…AI전략담당관·안전건설국 신설](https://quicktool.kr/local/goyang/news/goyang-org-reform-2027/): 2026-12-31 · 출처 메트로신문 (2026-12-31) · 확인일 2026-12-31
+- [고양 · 고양시, 행주산성 해맞이 행사 취소…고봉산 전망대도 임시 폐쇄](https://quicktool.kr/local/goyang/news/goyang-haengju-newyear-2027-cancelled/): 2026-12-31 · 출처 고양특례시 행주산성 공지 (2026-12-31) · 확인일 2027-01-01
 - [김포 · 김포페이 내년부터 월 50만 원 충전…명절 할인 15%·가맹점 기준 완화](https://quicktool.kr/local/gimpo/news/gimpo-pay-2027-expansion/): 2026-12-31 · 출처 김포시뉴스포털 보도자료 (2026-12-31) · 확인일 2026-12-31
 - [김포 · 김포시, 첫째아 출산축하금 50만 원 신설…산후조리비도 50만 원](https://quicktool.kr/local/gimpo/news/gimpo-first-child-grant-2027/): 2026-12-31 · 출처 김포시뉴스포털 보도자료 (2026-12-31) · 확인일 2026-12-31
+- [김포 · 김포시, 강설·한파에 봉성산 해맞이 행사 취소…입산 자제 당부](https://quicktool.kr/local/gimpo/news/gimpo-bongseongsan-newyear-2027-cancelled/): 2026-12-31 · 출처 김포시뉴스포털 보도자료 (2026-12-31) · 확인일 2027-01-01
+- [부천 · 부천역 남부광장 잔디광장 음주 땐 과태료 5만 원…1월 1일부터](https://quicktool.kr/local/bucheon/news/bucheon-street-drinking-fine-2027/): 2026-12-31 · 출처 생생부천 (2026-12-31) · 확인일 2027-01-01
 - [부천 · 부천페이 내년 1월 6일부터 결제 캐시백 전환…2월은 13%](https://quicktool.kr/local/bucheon/news/bucheon-pay-cashback-2027/): 2026-12-31 · 출처 머니투데이 (2026-12-31) · 확인일 2026-12-31
+- [부천 · 부천 공공심야약국 4곳→5곳…상2동 늘픔온누리약국 추가](https://quicktool.kr/local/bucheon/news/bucheon-night-pharmacy-5/): 2026-12-31 · 출처 생생부천 (2026-12-31) · 확인일 2027-01-01
+- [부천 · 부천시, 2027년 달라지는 제도…혼인지원금 100만 원 신설](https://quicktool.kr/local/bucheon/news/bucheon-2027-changes/): 2026-12-31 · 출처 생생부천 (2026-12-31) · 확인일 2027-01-01
+- [안양 · 안양시, 한파·강풍에 와룡산 해맞이 행사 전면 취소](https://quicktool.kr/local/anyang/news/anyang-waryongsan-newyear-2027-cancelled/): 2026-12-31 · 출처 뉴시스 (2026-12-31) · 확인일 2027-01-01
 - [안산 · 안산화폐 다온 내년에도 10% 인센티브…월 30만 원·1월 4일 충전 시작](https://quicktool.kr/local/ansan/news/ansan-da-on-10-2027/): 2026-12-31 · 출처 뉴스다컴 (2026-12-31) · 확인일 2026-12-31
 - [수원 · 수원시, 2027년 1월 1일부터 박물관 3곳 관람료 무료화](https://quicktool.kr/local/suwon/news/suwon-museum-free-admission-2027/): 2026-12-30 · 출처 수원시 보도자료 (2026-12-30) · 확인일 2026-12-30
 - [수원 · 제7차 공항개발 종합계획에 '경기국제공항' 명시…수원시 환영](https://quicktool.kr/local/suwon/news/suwon-airport-plan-2026/): 2026-12-30 · 출처 수원시청 보도자료 (2026-12-30) · 확인일 2026-12-31
 - [성남 · 성남시의회, 내년 예산안 또 삭감…4년 만에 준예산 가능성](https://quicktool.kr/local/seongnam/news/seongnam-budget-2027-standoff/): 2026-12-30 · 출처 연합뉴스 (2026-12-30) · 확인일 2026-12-31
+- [경기도 · 경기도, 1월 1일부터 청소년 교통비 'The 경기패스'로 통합](https://quicktool.kr/local/gyeonggi/news/gyeonggi-youth-pass-2027/): 2026-12-30 · 출처 경기뉴스광장 (2026-12-30) · 확인일 2027-01-01
 - [경기도 · 경기도민 삶 만족도 6.5점 역대 최고…저출산 원인 1위 '일·가정 양립'](https://quicktool.kr/local/gyeonggi/news/gyeonggi-social-survey-2026/): 2026-12-30 · 출처 경기도청 보도자료 (2026-12-30) · 확인일 2026-12-30
 - [경기도 · 경기도, 2027년 달라지는 정책 공개…무상보육 3~5세·언제나 어린이집 확대](https://quicktool.kr/local/gyeonggi/news/gyeonggi-monthly-meeting-2027-policy-2026/): 2026-12-30 · 출처 경기도청 보도자료 (2026-12-30) · 확인일 2026-12-31
 - [경기도 · G마크 학교급식 '종이 없는 검수' 2027년 1월 1일 전면 시행](https://quicktool.kr/local/gyeonggi/news/gyeonggi-gmark-paperless-school-meal-2027/): 2026-12-30 · 출처 경기도청 보도자료 (2026-12-30) · 확인일 2026-12-30
+- [경기도 · 경기도 초등시설형 '언제나돌봄' 1월 1일 재개…의정부는 종료](https://quicktool.kr/local/gyeonggi/news/gyeonggi-elementary-care-2027/): 2026-12-30 · 출처 경기도아동언제나돌봄 공지 (2026-12-30) · 확인일 2027-01-01
 - [경기도 · 경기도-국방부, 군 관련 주민 불편 해소 논의…양평·파주·연천·여주 참석](https://quicktool.kr/local/gyeonggi/news/gyeonggi-defense-council-2026/): 2026-12-30 · 출처 경기도청 보도자료 (2026-12-30) · 확인일 2026-12-31
+- [경기도 · 경기도 청년기본소득 30개 시군으로 확대…고양시 지급 재개](https://quicktool.kr/local/gyeonggi/news/gyeonggi-cheongnyeon-gibon-2027/): 2026-12-30 · 출처 경기뉴스광장 (2026-12-30) · 확인일 2027-01-01
 - [광명 · 광명시·경기도주식회사, '녹색배달' 협약…2030년까지 전기이륜차 300대](https://quicktool.kr/local/gwangmyeong/news/gwangmyeong-green-delivery-2026/): 2026-12-30 · 출처 경기도청 보도자료 (2026-12-30) · 확인일 2026-12-31
+- [고양 · 제2 경기 독립영화전용관, 고양 장항동에 하반기 개관](https://quicktool.kr/local/goyang/news/goyang-independent-cinema-2027/): 2026-12-30 · 출처 경기뉴스광장 (2026-12-30) · 확인일 2027-01-01
 - [김포 · 김포골드라인 출근시간대 배차 2분 10초로…12월 31일부터 1편성 추가](https://quicktool.kr/local/gimpo/news/gimpo-goldline-interval-2026/): 2026-12-30 · 출처 김포시뉴스포털 보도자료 (2026-12-30) · 확인일 2026-12-31
 - [가평 · 가평GP페이 내년부터 인센티브 13%…월 충전 한도 60만 원](https://quicktool.kr/local/gapyeong/news/gapyeong-gp-pay-13-2027/): 2026-12-30 · 출처 가평군 보도자료 (2026-12-30) · 확인일 2026-12-30
 - [부천 · 부천 송내역에 이동노동자 간이쉼터 1월 4일 개소…경기도 31곳](https://quicktool.kr/local/bucheon/news/bucheon-mobile-worker-shelter-2027/): 2026-12-30 · 출처 경기도청 보도자료 (2026-12-30) · 확인일 2026-12-30
@@ -87,14 +103,18 @@
 - [구리 · 구리시, 문화관광해설사 21명 관광지 6곳 배치…2027년 1월부터](https://quicktool.kr/local/guri/news/guri-tour-guides-2027/): 2026-12-29 · 출처 구리시청 보도자료 (2026-12-29) · 확인일 2026-12-29
 - [구리 · 구리시, '2026년 지방물가 안정관리 평가' 우수기관…특별교부세 5천만 원](https://quicktool.kr/local/guri/news/guri-price-stability-award-2026/): 2026-12-29 · 출처 구리시청 보도자료 (2026-12-29) · 확인일 2026-12-29
 - [부천 · 부천시, 생성형 AI 챗봇 2027년 1월 1일 정식 운영](https://quicktool.kr/local/bucheon/news/bucheon-ai-chatbot-2027/): 2026-12-29 · 출처 생생부천 (2026-12-29) · 확인일 2026-12-30
+- [수원 · 수원시, 65세 이상 국가보훈대상자 보훈명예수당 월 13만 원](https://quicktool.kr/local/suwon/news/suwon-veteran-allowance-2027/): 2026-12-28 · 출처 수원시청 보도자료 (2026-12-28) · 확인일 2027-01-01
+- [수원 · 수원시, 임신부 가사지원 서비스 1월 4일 접수…최대 20만 원](https://quicktool.kr/local/suwon/news/suwon-pregnancy-housework-2027/): 2026-12-28 · 출처 수원시청 보도자료 (2026-12-28) · 확인일 2027-01-01
 - [수원 · 수원페이 2027년 개편…월 한도 30만 원·인센티브 10% 연중 유지](https://quicktool.kr/local/suwon/news/suwon-pay-2027-reform/): 2026-12-28 · 출처 수원시청 보도자료 (2026-12-28) · 확인일 2026-12-29
 - [남양주 · 남양주시, 2027년부터 여성청소년 생리용품 연 10만 원 보편지원](https://quicktool.kr/local/namyangju/news/namyangju-hygiene-support-2027/): 2026-12-28 · 출처 뉴스다컴 (2026-12-28) · 확인일 2026-12-29
 - [하남 · 하남 안심에듀버스 첫해 만족도 93.5%…내년 3월 노선 개편](https://quicktool.kr/local/hanam/news/hanam-edu-bus-survey-2026/): 2026-12-28 · 출처 아시아경제 (2026-12-28) · 확인일 2026-12-28
+- [경기도 · 경기도, 저소득층 전세금 대출보증·이자지원 1월 1일부터 중단](https://quicktool.kr/local/gyeonggi/news/gyeonggi-jeonse-loan-suspend-2027/): 2026-12-28 · 출처 경기도 고시공고 (2026-12-24) · 확인일 2027-01-01
 - [구리 · 구리 토평도서관, 수강생 작품전 ‘읽다, 짓다’…전자책·시화 18점](https://quicktool.kr/local/guri/news/guri-topyeong-library-exhibit-2026/): 2026-12-28 · 출처 구리시청 보도자료 (2026-12-28) · 확인일 2026-12-28
 - [구리 · 구리시, 2027년부터 어르신 대상포진 예방접종 전면 무료 확대](https://quicktool.kr/local/guri/news/guri-shingles-vaccine-free-2027/): 2026-12-28 · 출처 구리시청 보도자료 (2026-12-28) · 확인일 2026-12-28
 - [구리 · 구리 한강서 2027 정미년 새해맞이…1월 1일 오전 7시 인라인광장](https://quicktool.kr/local/guri/news/guri-newyear-2027-sunrise/): 2026-12-28 · 출처 구리시청 보도자료 (2026-12-28) · 확인일 2026-12-28
 - [구리 · 구리시·남양주시·경기도, 노후 자원회수시설 개선 협력 논의](https://quicktool.kr/local/guri/news/guri-namyangju-incinerator-meeting-2026/): 2026-12-28 · 출처 구리시청 보도자료 (2026-12-28) · 확인일 2026-12-28
 - [남양주 · 팔당대교~와부 5.1㎞ 12월 29일 오전 9시 개통…와부읍 6차로](https://quicktool.kr/local/namyangju/news/namyangju-paldang-bridge-open-2026/): 2026-12-27 · 출처 연합뉴스 (2026-12-27) · 확인일 2026-12-28
+- [화성 · 화성시, 희망화성지역화폐 상시 10%로…월 한도 50만 원·발행 1조](https://quicktool.kr/local/hwaseong/news/hwaseong-card-10-2027/): 2026-12-27 · 출처 아시아투데이 (2026-12-27) · 확인일 2027-01-01
 - [구리 · 구리시, 연체된 공공청사 위탁개발 상환금 납부 내년부터 정상화](https://quicktool.kr/local/guri/news/guri-kamco-repayment-2027/): 2026-12-26 · 출처 뉴시스 (2026-12-26) · 확인일 2026-12-27
 - [남양주 · 남양주시, 다산한강초·한별초 사거리에 AI '우회전 알리미' 첫 설치](https://quicktool.kr/local/namyangju/news/namyangju-right-turn-ai/): 2026-12-24 · 출처 연합뉴스 (2026-12-24) · 확인일 2026-12-24
 - [남양주 · 남양주시, 2027년 출생아부터 출산축하금 150만 원 지원](https://quicktool.kr/local/namyangju/news/namyangju-birth-grant-2027/): 2026-12-24 · 출처 뉴스핌 (2026-12-24) · 확인일 2026-12-25
@@ -103,13 +123,18 @@
 - [구리 · 구리시, 행안부 '우리동네 새단장' 우수 지방정부 선정…특별교부세 5천만 원](https://quicktool.kr/local/guri/news/guri-saedanjang-award/): 2026-12-24 · 출처 구리시 보도자료 · 치안경찰신문 (2026-12-24) · 확인일 2026-12-24
 - [구리 · 구리 시내버스 75·75-1·79번, 2027년 1월 1일 첫차부터 운행경로 바뀐다](https://quicktool.kr/local/guri/news/guri-bus-routes-2027/): 2026-12-24 · 출처 구리시청 공지사항 (2026-12-24) · 확인일 2026-12-24
 - [하남 · 2027년 1월 하머니 할인 8%·충전 한도 20만 원…1월 4일 오전 9시 시작](https://quicktool.kr/local/hanam/news/hanam-hamoney-jan-2027/): 2026-12-23 · 출처 하남시청 하머니 알림판 (2026-12-23) · 확인일 2026-12-24
+- [평택 · 평택역~고덕신도시 순환마을버스 1월 개통…888A·888B·777번](https://quicktool.kr/local/pyeongtaek/news/pyeongtaek-village-bus-2027/): 2026-12-21 · 출처 뉴시스 (2026-12-21) · 확인일 2027-01-01
 - [구리 · 구리 생활폐기물 수거 대행 2곳→3곳…2027년 1월 1일부터 구역 변경](https://quicktool.kr/local/guri/news/guri-waste-collection-zones-2027/): 2026-12-18 · 출처 구리시청 공지사항 (2026-12-18) · 확인일 2026-12-27
+- [시흥 · 시흥화폐 시루, 2027년부터 평시 월 20만 원…충전은 오전 9시](https://quicktool.kr/local/siheung/news/siheung-siru-2027-reform/): 2026-12-16 · 출처 시흥신문 (2026-12-16) · 확인일 2027-01-01
+- [파주 · 파주페이 내년부터 월 충전한도 평달 50만 원·명절 70만 원](https://quicktool.kr/local/paju/news/paju-pay-2027-limit/): 2026-12-15 · 출처 파주시 새소식 (2026-12-15) · 확인일 2027-01-01
 - [경기도 · 경기지역화폐 새 이용약관 2027년 1월 시행…캐시백·쪼개기 결제 기준 명확화](https://quicktool.kr/local/gyeonggi/news/gyeonggi-card-terms-2027/): 2026-12-13 · 출처 경기지역화폐 누리집·경기도 약관 개정 (2026-12-13) · 확인일 2026-12-29
+- [경기도 · 경기도, 1월 1일 민선9기 첫 조직개편…26개 실·국 142개 과](https://quicktool.kr/local/gyeonggi/news/gyeonggi-org-reform-2027/): 2026-12-11 · 출처 경기도 보도자료 (2026-12-11) · 확인일 2027-01-01
 - [남양주 · 남양주시, 2027년 국비 1조 6603억 원 확보…상품권 국비 49.5억·적립금 환급 신설](https://quicktool.kr/local/namyangju/news/namyangju-budget-2027/): 2026-12-07 · 출처 뉴데일리 (2026-12-07) · 확인일 2026-12-24
 - [하남 · 하남 하머니 12월 할인 예산 소진…12월 6일부로 할인 조기 종료](https://quicktool.kr/local/hanam/news/hanam-hamoney-dec-end/): 2026-12-07 · 출처 하남시청 하머니 알림판 (2026-12-07) · 확인일 2026-12-24
+- [경기도 · 종이팩 별도 분리배출, 1월 1일부터 의무관리 공동주택 의무화](https://quicktool.kr/local/gyeonggi/news/gyeonggi-paperpack-2027/): 2026-12-02 · 출처 경기뉴스광장 (2026-12-02) · 확인일 2027-01-01
 - [남양주 · 남양주사랑상품권 12월 인센티브 10%…월 30만 원까지 최대 3만 원](https://quicktool.kr/local/namyangju/news/namyangju-card-dec/): 2026-12-01 · 출처 남양주시청 남양주사랑상품권 소개 · 확인일 2026-12-24
 - [구리 · 구리사랑카드 12월 충전 인센티브 8%…월 50만 원까지 최대 4만 원](https://quicktool.kr/local/guri/news/guri-card-dec/): 2026-12-01 · 출처 구리시청 구리사랑카드 안내 · 확인일 2026-12-24
-- [경기도 공통 새 소식](https://quicktool.kr/local/gyeonggi/news/): 12건 — 출처 링크와 확인일
+- [경기도 공통 새 소식](https://quicktool.kr/local/gyeonggi/news/): 19건 — 출처 링크와 확인일
 
 새 소식과 행사 페이지는 공식 소식·일정을 확인한 시·군에만 있습니다. 나머지 시·군은 지역 안내·가맹점 지도·업종별 페이지와 시청 공식 안내 링크를 제공합니다.
 
@@ -117,7 +142,7 @@
 
 - [구리시 구리사랑카드 안내](https://quicktool.kr/local/guri/): 가맹점 6,080곳, 동네 9곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [구리 가맹점 지도·검색](https://quicktool.kr/local/guri/gift-card/): 6,080곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [구리 새 소식](https://quicktool.kr/local/guri/news/): 구리시 최신 소식 11건 — 출처 링크와 확인일
+- [구리 새 소식](https://quicktool.kr/local/guri/news/): 구리시 최신 소식 12건 — 출처 링크와 확인일
 - [구리 새 소식 RSS](https://quicktool.kr/local/guri/rss.xml): 구리시 소식만 담은 RSS 2.0 피드
 - [구리 이번 주 행사·공연·전시](https://quicktool.kr/local/guri/events/): 공식 누리집에서 확인한 이번 주 일정과 출처 링크
 - [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615): 구리시 공식 안내
@@ -246,7 +271,7 @@
 
 - [수원시 수원페이 안내](https://quicktool.kr/local/suwon/): 가맹점 34,467곳, 동네 57곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [수원 가맹점 지도·검색](https://quicktool.kr/local/suwon/gift-card/): 34,467곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [수원 새 소식](https://quicktool.kr/local/suwon/news/): 수원시 최신 소식 6건 — 출처 링크와 확인일
+- [수원 새 소식](https://quicktool.kr/local/suwon/news/): 수원시 최신 소식 8건 — 출처 링크와 확인일
 - [수원 새 소식 RSS](https://quicktool.kr/local/suwon/rss.xml): 수원시 소식만 담은 RSS 2.0 피드
 - [수원시청 수원페이 안내](https://www.suwon.go.kr/sw-www/deptHome/dep_eco/eco11/eco11_01.jsp): 수원시 공식 안내
 - [수원 착한가격업소](https://quicktool.kr/local/suwon/good-price/): 182곳 — 대표 메뉴·가격, 지역화폐 가능 표시 140곳
@@ -286,7 +311,7 @@
 
 - [용인시 용인와이페이 안내](https://quicktool.kr/local/yongin/): 가맹점 26,041곳, 동네 54곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [용인 가맹점 지도·검색](https://quicktool.kr/local/yongin/gift-card/): 26,041곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [용인 새 소식](https://quicktool.kr/local/yongin/news/): 용인시 최신 소식 3건 — 출처 링크와 확인일
+- [용인 새 소식](https://quicktool.kr/local/yongin/news/): 용인시 최신 소식 4건 — 출처 링크와 확인일
 - [용인 새 소식 RSS](https://quicktool.kr/local/yongin/rss.xml): 용인시 소식만 담은 RSS 2.0 피드
 - [용인시청 용인와이페이 안내](https://www.yongin.go.kr/home/www/www08/www08_03/www08_03_07.jsp): 용인시 공식 안내
 - [용인 착한가격업소](https://quicktool.kr/local/yongin/good-price/): 117곳 — 대표 메뉴·가격, 지역화폐 가능 표시 90곳
@@ -305,7 +330,7 @@
 
 - [성남시 성남사랑상품권 안내](https://quicktool.kr/local/seongnam/): 가맹점 21,538곳, 동네 49곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [성남 가맹점 지도·검색](https://quicktool.kr/local/seongnam/gift-card/): 21,538곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [성남 새 소식](https://quicktool.kr/local/seongnam/news/): 성남시 최신 소식 3건 — 출처 링크와 확인일
+- [성남 새 소식](https://quicktool.kr/local/seongnam/news/): 성남시 최신 소식 4건 — 출처 링크와 확인일
 - [성남 새 소식 RSS](https://quicktool.kr/local/seongnam/rss.xml): 성남시 소식만 담은 RSS 2.0 피드
 - [성남시청 성남사랑상품권 안내](https://www.seongnam.go.kr/ec010200): 성남시 공식 안내
 - [성남 착한가격업소](https://quicktool.kr/local/seongnam/good-price/): 66곳 — 대표 메뉴·가격, 지역화폐 가능 표시 34곳
@@ -326,7 +351,7 @@
 
 - [부천시 부천페이 안내](https://quicktool.kr/local/bucheon/): 가맹점 24,186곳, 동네 26곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [부천 가맹점 지도·검색](https://quicktool.kr/local/bucheon/gift-card/): 24,186곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [부천 새 소식](https://quicktool.kr/local/bucheon/news/): 부천시 최신 소식 3건 — 출처 링크와 확인일
+- [부천 새 소식](https://quicktool.kr/local/bucheon/news/): 부천시 최신 소식 6건 — 출처 링크와 확인일
 - [부천 새 소식 RSS](https://quicktool.kr/local/bucheon/rss.xml): 부천시 소식만 담은 RSS 2.0 피드
 - [부천시청 부천페이 안내](https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006004013001): 부천시 공식 안내
 - [부천 착한가격업소](https://quicktool.kr/local/bucheon/good-price/): 63곳 — 대표 메뉴·가격, 지역화폐 가능 표시 45곳
@@ -406,7 +431,7 @@
 
 - [화성시 희망화성지역화폐 안내](https://quicktool.kr/local/hwaseong/): 가맹점 28,000곳, 동네 50곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [화성 가맹점 지도·검색](https://quicktool.kr/local/hwaseong/gift-card/): 28,000곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [화성 새 소식](https://quicktool.kr/local/hwaseong/news/): 화성시 최신 소식 1건 — 출처 링크와 확인일
+- [화성 새 소식](https://quicktool.kr/local/hwaseong/news/): 화성시 최신 소식 2건 — 출처 링크와 확인일
 - [화성 새 소식 RSS](https://quicktool.kr/local/hwaseong/rss.xml): 화성시 소식만 담은 RSS 2.0 피드
 - [화성시청 희망화성지역화폐 안내](https://www.hscity.go.kr/www/information/ntcnInfo/hhcLocal/localInfo.jsp): 화성시 공식 안내
 - [화성 착한가격업소](https://quicktool.kr/local/hwaseong/good-price/): 122곳 — 대표 메뉴·가격, 지역화폐 가능 표시 104곳
@@ -446,6 +471,8 @@
 
 - [안양시 안양사랑상품권 안내](https://quicktool.kr/local/anyang/): 가맹점 15,956곳, 동네 18곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [안양 가맹점 지도·검색](https://quicktool.kr/local/anyang/gift-card/): 15,956곳을 가게 이름·업종·동네로 검색하는 지도와 목록
+- [안양 새 소식](https://quicktool.kr/local/anyang/news/): 안양시 최신 소식 1건 — 출처 링크와 확인일
+- [안양 새 소식 RSS](https://quicktool.kr/local/anyang/rss.xml): 안양시 소식만 담은 RSS 2.0 피드
 - [안양시청 안양사랑상품권 안내](https://www.anyang.go.kr/main/contents.do?key=367): 안양시 공식 안내
 - [안양 착한가격업소](https://quicktool.kr/local/anyang/good-price/): 76곳 — 대표 메뉴·가격, 지역화폐 가능 표시 53곳
 - [안양 공영주차장·EV](https://quicktool.kr/local/anyang/parking/): 공영주차장 117곳(무료 39곳) · 한전 EV 17곳 · 환경공단 충전기 1,444기
@@ -486,6 +513,8 @@
 
 - [평택시 평택사랑상품권 안내](https://quicktool.kr/local/pyeongtaek/): 가맹점 18,453곳, 동네 40곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [평택 가맹점 지도·검색](https://quicktool.kr/local/pyeongtaek/gift-card/): 18,453곳을 가게 이름·업종·동네로 검색하는 지도와 목록
+- [평택 새 소식](https://quicktool.kr/local/pyeongtaek/news/): 평택시 최신 소식 2건 — 출처 링크와 확인일
+- [평택 새 소식 RSS](https://quicktool.kr/local/pyeongtaek/rss.xml): 평택시 소식만 담은 RSS 2.0 피드
 - [평택시청 평택사랑상품권 안내](https://www.pyeongtaek.go.kr/depart/contents.do?mid=1305010000): 평택시 공식 안내
 - [평택 착한가격업소](https://quicktool.kr/local/pyeongtaek/good-price/): 76곳 — 대표 메뉴·가격, 지역화폐 가능 표시 62곳
 - [평택 공영주차장·EV](https://quicktool.kr/local/pyeongtaek/parking/): 공영주차장 161곳(무료 109곳) · 한전 EV 23곳 · 환경공단 충전기 2,975기
@@ -524,6 +553,8 @@
 
 - [시흥시 시흥화폐 시루 안내](https://quicktool.kr/local/siheung/): 가맹점 13,020곳, 동네 33곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [시흥 가맹점 지도·검색](https://quicktool.kr/local/siheung/gift-card/): 13,020곳을 가게 이름·업종·동네로 검색하는 지도와 목록
+- [시흥 새 소식](https://quicktool.kr/local/siheung/news/): 시흥시 최신 소식 1건 — 출처 링크와 확인일
+- [시흥 새 소식 RSS](https://quicktool.kr/local/siheung/rss.xml): 시흥시 소식만 담은 RSS 2.0 피드
 - [시흥시청 시흥화폐 시루 안내](https://www.si-ru.kr/): 시흥시 공식 안내
 - [시흥 착한가격업소](https://quicktool.kr/local/siheung/good-price/): 68곳 — 대표 메뉴·가격, 지역화폐 가능 표시 43곳
 - [시흥 공영주차장·EV](https://quicktool.kr/local/siheung/parking/): 공영주차장 199곳(무료 106곳) · 한전 EV 21곳 · 환경공단 충전기 1,906기
@@ -542,7 +573,7 @@
 
 - [김포시 김포페이 안내](https://quicktool.kr/local/gimpo/): 가맹점 13,529곳, 동네 17곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [김포 가맹점 지도·검색](https://quicktool.kr/local/gimpo/gift-card/): 13,529곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [김포 새 소식](https://quicktool.kr/local/gimpo/news/): 김포시 최신 소식 3건 — 출처 링크와 확인일
+- [김포 새 소식](https://quicktool.kr/local/gimpo/news/): 김포시 최신 소식 4건 — 출처 링크와 확인일
 - [김포 새 소식 RSS](https://quicktool.kr/local/gimpo/rss.xml): 김포시 소식만 담은 RSS 2.0 피드
 - [김포시청 김포페이 안내](https://www.gimpo.go.kr/portal/contents.do?key=1281): 김포시 공식 안내
 - [김포 착한가격업소](https://quicktool.kr/local/gimpo/good-price/): 83곳 — 대표 메뉴·가격, 지역화폐 가능 표시 62곳
@@ -622,6 +653,8 @@
 
 - [군포시 군포애머니 안내](https://quicktool.kr/local/gunpo/): 가맹점 6,876곳, 동네 15곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [군포 가맹점 지도·검색](https://quicktool.kr/local/gunpo/gift-card/): 6,876곳을 가게 이름·업종·동네로 검색하는 지도와 목록
+- [군포 새 소식](https://quicktool.kr/local/gunpo/news/): 군포시 최신 소식 1건 — 출처 링크와 확인일
+- [군포 새 소식 RSS](https://quicktool.kr/local/gunpo/rss.xml): 군포시 소식만 담은 RSS 2.0 피드
 - [군포시청 군포애머니 안내](https://www.gunpo.go.kr/www/contents.do?key=1005979): 군포시 공식 안내
 - [군포 착한가격업소](https://quicktool.kr/local/gunpo/good-price/): 39곳 — 대표 메뉴·가격, 지역화폐 가능 표시 28곳
 - [군포 공영주차장·EV](https://quicktool.kr/local/gunpo/parking/): 공영주차장 80곳(무료 36곳) · 한전 EV 5곳 · 환경공단 충전기 594기
@@ -895,7 +928,7 @@
 
 - [고양시 고양페이 안내](https://quicktool.kr/local/goyang/): 가맹점 25,303곳, 동네 53곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [고양 가맹점 지도·검색](https://quicktool.kr/local/goyang/gift-card/): 25,303곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [고양 새 소식](https://quicktool.kr/local/goyang/news/): 고양시 최신 소식 1건 — 출처 링크와 확인일
+- [고양 새 소식](https://quicktool.kr/local/goyang/news/): 고양시 최신 소식 3건 — 출처 링크와 확인일
 - [고양 새 소식 RSS](https://quicktool.kr/local/goyang/rss.xml): 고양시 소식만 담은 RSS 2.0 피드
 - [고양시청 고양페이 안내](https://www.goyang.go.kr/www/www03/www03_4/www03_4_12/www03_4_12_tab1.jsp): 고양시 공식 안내
 - [고양 착한가격업소](https://quicktool.kr/local/goyang/good-price/): 96곳 — 대표 메뉴·가격, 지역화폐 가능 표시 86곳
@@ -954,7 +987,7 @@
 
 - [파주시 파주페이 안내](https://quicktool.kr/local/paju/): 가맹점 15,744곳, 동네 36곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [파주 가맹점 지도·검색](https://quicktool.kr/local/paju/gift-card/): 15,744곳을 가게 이름·업종·동네로 검색하는 지도와 목록
-- [파주 새 소식](https://quicktool.kr/local/paju/news/): 파주시 최신 소식 1건 — 출처 링크와 확인일
+- [파주 새 소식](https://quicktool.kr/local/paju/news/): 파주시 최신 소식 2건 — 출처 링크와 확인일
 - [파주 새 소식 RSS](https://quicktool.kr/local/paju/rss.xml): 파주시 소식만 담은 RSS 2.0 피드
 - [파주시청 파주페이 안내](https://www.paju.go.kr/www/www_02/industry/industry_01/industry_01_06.jsp): 파주시 공식 안내
 - [파주 착한가격업소](https://quicktool.kr/local/paju/good-price/): 82곳 — 대표 메뉴·가격, 지역화폐 가능 표시 61곳
