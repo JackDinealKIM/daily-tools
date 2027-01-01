@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여권·증명사진 규격 맞추기 · 4×6 인화 배치 | 퀵툴즈</title>
+<meta name="description" content="대한민국 여권(413×531px·300DPI·500KB 이하)·반명함·명함판·미국·일본·중국 비자 규격에 맞춰 자르고, 머리 길이 가이드선으로 정렬해 4×6 인화지 배치판으로 저장합니다. 배경 지우기·AI 보정 없이 브라우저에서만 처리.">
+<meta name="keywords" content="여권사진 규격, 여권 사진 만들기, 증명사진 만들기, 반명함 사진, 명함판 사진, 증명사진 크기, 3.5x4.5 사진, 413x531, 300dpi, 500kb 이하, 머리 길이 3.2 3.6, 미국 비자 사진, 2x2 사진 600x600, 일본 비자 사진, 중국 비자 사진, 4x6 인화 배치, 4x6 인화지, 증명사진 인화, 자르기 점선, 여권 사진 가이드선, 여권사진 반려">
+<meta name="author" content="QuickTools">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://quicktool.kr/46-id-photo-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퀵툴즈 QuickTools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="여권·증명사진 규격 맞추기 · 4×6 인화 배치 | 퀵툴즈">
+<meta property="og:description" content="여권 413×531px·300DPI·500KB 이하, 반명함·명함판·미국·일본·중국 비자 7종 프리셋. 머리 길이 가이드 밴드로 정렬하고 4×6 인화지 배치판까지 브라우저에서 저장합니다.">
+<meta property="og:url" content="https://quicktool.kr/46-id-photo-maker/">
+<meta property="og:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="퀵툴즈 QuickTools — 설치·회원가입 없는 무료 생활·금융·세금·이미지·문서 도구">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quicktool.kr/assets/og-quicktools.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="preload" href="/assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* 46호 — 여권·증명사진 규격 맞추기 & 4×6 인화 배치 */
+.tool-head .h1 em { font-style: normal; color: var(--accent); }
+.lede, .step3 p, .guide p, .limits li, .faq__a, .fld__hint, .tbl td, .tbl th { word-break: keep-all; }
+.ip-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 20px 16px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.ip-demo span { max-width: 62ch; }
+.ip-filebar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 20px; border-bottom: 1px solid var(--line-soft); background: var(--surface); }
+.ip-filebar__name { font-size: 13px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); overflow-wrap: anywhere; }
+.ip-filebar__meta { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.ip-filebar .btn { margin-left: auto; }
+.ip-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 16px 20px 4px; }
+.ip-preset { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); background: var(--white); text-align: left; cursor: pointer; transition: border-color .18s var(--ease), background .18s var(--ease); }
+.ip-preset:hover { border-color: var(--ink); }
+.ip-preset b { font-size: 13px; font-weight: 650; letter-spacing: -.02em; color: var(--ink); }
+.ip-preset span { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.ip-preset[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.ip-preset[aria-pressed="true"] b { color: var(--accent); }
+.ip-preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ip-preset-note { padding: 9px 20px 0; font-size: 12px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+.ip-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 26px; padding: 18px 20px 22px; align-items: start; }
+.ip-stage { min-width: 0; }
+.ip-frame { display: flex; justify-content: center; padding: 14px; background: var(--surface-2); border: 1px solid var(--line-soft); }
+#preview { display: block; touch-action: none; cursor: grab; max-width: 100%; background: #FFFFFF; box-shadow: 0 1px 4px rgba(15, 23, 42, .20); }
+#preview:active { cursor: grabbing; }
+#preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ip-stage__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.ip-stage__tip { font-family: var(--sans); font-size: 11.5px; }
+.ip-panel { min-width: 0; border-left: 1px solid var(--line-soft); padding-left: 26px; }
+.ip-sec + .ip-sec { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+.ip-h { margin-bottom: 10px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ip-switch { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); cursor: pointer; }
+.ip-switch input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--accent); }
+.ip-switch + .ip-switch { margin-top: 8px; }
+.ip-guide-key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.ip-guide-key i { display: inline-block; width: 11px; height: 11px; margin-right: 4px; vertical-align: -1px; border: 1px solid rgba(29, 78, 216, .5); border-radius: 2px; background: rgba(29, 78, 216, .16); }
+.ip-guide-key i.is-line { height: 0; width: 14px; vertical-align: 3px; border: 0; border-top: 1px dashed var(--accent); border-radius: 0; background: none; }
+.ip-panel .fld { margin-top: 12px; }
+.ip-panel .fld:first-of-type { margin-top: 0; }
+.ip-btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ip-pad { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+.ip-pad .btn { min-width: 34px; padding: 5px 8px; font-family: var(--mono); }
+.ip-colors { display: flex; flex-wrap: wrap; gap: 9px; }
+.ip-color { position: relative; width: 30px; height: 30px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--c); cursor: pointer; }
+.ip-color[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--accent); }
+.ip-color:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ip-status { margin-top: 12px; border-top: 1px solid var(--line-soft); }
+.ip-status div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line-soft); font-size: 12px; }
+.ip-status dt { color: var(--muted); }
+.ip-status dd { font-family: var(--mono); color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.ip-verdict { margin-top: 10px; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--accent-soft); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); word-break: keep-all; }
+.ip-verdict.is-bad { border-left-color: var(--warn); background: #FEF3F2; }
+.ip-verdict[hidden] { display: none; }
+#work[hidden], #print-panel[hidden], .ip-pipe[hidden] { display: none !important; }
+.ip-printwrap { margin-top: 18px; }
+.ip-print-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 296px); gap: 26px; padding: 18px 20px 22px; align-items: start; }
+.ip-print-stage { display: flex; justify-content: center; align-items: flex-start; padding: 14px; border: 1px solid var(--line-soft); background: var(--surface-2); }
+#print-preview { display: block; background: #FFFFFF; box-shadow: 0 1px 4px rgba(15, 23, 42, .20); }
+.ip-print-ctrl { min-width: 0; }
+.ip-orient { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); background: var(--white); }
+.ip-orient button { padding: 7px 10px; border: 0; border-right: 1px solid var(--line-soft); background: transparent; font-size: 12px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.ip-orient button:last-child { border-right: 0; }
+.ip-orient button:hover { background: var(--surface); color: var(--ink); }
+.ip-orient button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ip-print-ctrl .ip-switch { margin-top: 10px; }
+.ip-print-ctrl .ip-colors { margin-top: 8px; }
+.ip-sheet-note { margin-top: 10px; font-size: 11.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+.ip-pipe { margin-top: 18px; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; }
+#spec-table th, #spec-table td { white-space: normal; }
+#spec-table td:first-child { min-width: 118px; }
+#warn-table th, #warn-table td { white-space: normal; text-align: left; }
+#warn-table td:first-child { min-width: 104px; font-weight: 600; color: var(--ink); }
+#warn-table th:first-child { text-align: left; }
+.ip-honest { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; line-height: 1.75; color: var(--ink-2); word-break: keep-all; }
+.ip-honest b { color: var(--ink); font-weight: 650; }
+@media (max-width: 900px) {
+  .ip-grid, .ip-print-grid { grid-template-columns: 1fr; gap: 18px; }
+  .ip-panel { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-soft); padding-top: 16px; }
+  .ip-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ip-presets { grid-template-columns: 1fr; padding: 12px 16px 2px; }
+  .ip-preset { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .ip-grid, .ip-print-grid { padding: 14px 16px 18px; }
+  .ip-preset-note { padding: 8px 16px 0; }
+  .ip-filebar { padding: 10px 16px; }
+  .ip-filebar .btn { margin-left: 0; }
+  .ip-demo { padding: 0 16px 14px; }
+  #spec-table td:first-child, #warn-table td:first-child { min-width: 76px; }
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "여권·증명사진 규격 맞추기 · 4×6 인화 배치",
+  "url": "https://quicktool.kr/46-id-photo-maker/",
+  "description": "대한민국 여권·주민등록증·운전면허증(35×45mm·413×531px·300DPI·500KB 이하 JPG), 반명함·이력서(30×40mm·354×472px), 명함판(50×70mm·591×827px), 미국 비자(51×51mm·600×600px), 일본 비자(45×45mm·531×531px), 중국 비자(33×48mm·390×567px), 온라인 이력서(150×200px) 7종 규격 프리셋으로 사진을 자르는 도구입니다. 정수리~턱 길이(여권 3.2~3.6cm, 미국 25~35mm, 일본 34±2mm, 중국 28~33mm)·눈높이·머리 너비·중앙선 가이드 오버레이를 켜고 끄며 드래그 이동·확대/축소(50~300%)·미세 회전(−10°~+10°)·좌우 반전으로 정렬하고, JPEG 품질을 자동 조절해 규격 용량 이하로 저장하며 JFIF 헤더에 300 DPI를 기록합니다. 4×6인치 인화지(1200×1800px·300DPI)에 선택한 규격을 자동으로 최대 매수 배치(35×45mm 8매, 30×40mm 10매)하고 자르기 점선·바깥 여백(4mm)·바탕색을 고를 수 있습니다. 배경 제거·AI 보정은 넣지 않았고 100% 브라우저에서만 동작합니다.",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "여권·증명사진 규격·4×6 인화 배치",
+  "operatingSystem": "Web",
+  "browserRequirements": "최신 Chrome·Edge·Safari·Firefox",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "featureList": [
+    "국가·용도별 규격 프리셋 7종 — 대한민국 여권·주민등록증·운전면허증(35×45mm·413×531px·300DPI·500KB 이하), 반명함·이력서(30×40mm·354×472px), 명함판(50×70mm·591×827px), 미국 비자(51×51mm·600×600px), 일본 비자(45×45mm·531×531px), 중국 비자(33×48mm·390×567px), 온라인 이력서(150×200px)",
+    "실시간 규격 가이드 오버레이 — 정수리~턱 길이 밴드(여권 3.2~3.6cm, 미국 25~35mm, 일본 34±2mm, 중국 28~33mm)·눈높이 밴드·머리 너비(중국 비자)·중앙 수직선을 켜고 끄기",
+    "드래그 이동 · 확대/축소 50~300% · 미세 회전 −10°~+10° · 좌우 반전 · 미세 이동 버튼 · 키보드 방향키 미세 조정",
+    "규격 픽셀 출력 — 413×531px 등 프리셋 해상도 그대로 JPG/PNG 저장, JPEG JFIF 헤더에 300 DPI 기록",
+    "JPEG 품질 자동 조절로 규격 용량 이하 보장(여권 500KB, 미국 비자 240KB, 중국 비자 120KB)과 실제 파일 용량·해상도·규격 통과 표시",
+    "4×6인치(10.2×15.2cm·1200×1800px·300DPI) 인화지 자동 배치판 — 최대 매수 자동 배치(35×45mm 8매, 30×40mm 10매), 방향·바깥 여백 4mm·자르기 점선·바탕색 선택, JPG/PNG 저장",
+    "여권사진 반려 주의 체크리스트(외교부 안내 기준)와 규격 7종 비교표",
+    "샘플 실루엣 즉시 체험 · 100% 브라우저 로컬 처리(서버·회원가입·업로드 0건)"
+  ],
+  "author": {
+    "@id": "https://quicktool.kr/#org"
+  },
+  "isPartOf": {
+    "@id": "https://quicktool.kr/#website"
+  },
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+      ".lede",
+      "h1"
+    ]
+  },
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "퀵툴즈",
+      "item": "https://quicktool.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "이미지·PDF",
+      "item": "https://quicktool.kr/image-pdf/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "여권·증명사진 규격 맞추기 · 4×6 인화 배치",
+      "item": "https://quicktool.kr/46-id-photo-maker/"
+    }
+  ]
+}
+</script>
+<!-- FAQ_JSON.begin -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "여권사진 규격은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외교부 온라인 여권 안내 기준으로 인화 크기는 가로 3.5×세로 4.5cm이고, 머리 길이(정수리~턱)는 3.2~3.6cm입니다. 온라인 업로드는 가로 413×세로 531px을 권장하며(가로 395~431px, 세로 507~550px 이내만 업로드 가능) 300DPI 권장, JPG/JPEG 500KB 이하입니다. 신청일 전 6개월 이내에 촬영한 사진이어야 하고 배경은 균일한 흰색에 테두리가 없어야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "머리 길이 3.2~3.6cm는 어떻게 맞추나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "사진 높이 4.5cm를 기준으로 3.2~3.6cm는 사진 높이의 약 71~80%입니다. 이 도구는 머리 꼭대기와 턱 끝이 와야 하는 자리에 ‘정수리’와 ‘턱’ 밴드를 그리고, 그 사이에 머리 길이 기준 막대를 표시합니다. 밴드 안에 머리 꼭대기와 턱 끝을 맞추면 인화했을 때 머리 길이가 3.2~3.6cm 안에 들어옵니다. 밴드는 안내선이므로 저장 전에 눈으로 한 번 더 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "가이드 밴드와 중앙선은 무엇을 뜻하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "파란 ‘정수리’ 밴드는 머리 꼭대기가 와야 하는 위치, ‘턱’ 밴드는 턱 끝이 와야 하는 위치, ‘눈높이’ 밴드는 눈 높이의 참고 위치입니다. 가운데 세로 점선은 머리를 사진 가운데에 두는 기준입니다. 중국 비자 프리셋에는 머리 너비(21~24mm)를 맞추는 좌우 세로 밴드가 함께 나옵니다. ‘규격 가이드 밴드·중앙선 보이기’를 끄면 깨끗한 사진만 보여 줍니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주민등록증·운전면허증 사진도 같은 규격인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "인화 크기 3.5×4.5cm와 머리 길이 3.2~3.6cm 기준이 같아 ‘여권·주민등록증·운전면허증’ 프리셋(413×531px·300DPI·500KB 이하)을 그대로 쓸 수 있습니다. 다만 온라인으로 내는 곳마다 요구 픽셀과 용량이 조금씩 다를 수 있으니, 접수 사이트가 안내하는 규격이 우선입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "반명함·명함판·온라인 이력서 규격은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "반명함·이력서는 30×40mm(300DPI 354×472px), 명함판은 50×70mm(591×827px), 온라인 이력서는 150×200px입니다. 반명함·명함판의 머리 비율(70~80%)은 공식 규정이 아니라 참고용 가이드 밴드입니다. 제출처가 별도의 픽셀·머리 기준을 안내하면 그 기준을 따르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미국 비자 사진 규격은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미국 비자·여권 사진은 2×2인치(51×51mm) 정사각형입니다. 300DPI 기준 600×600px이고, 턱에서 머리 꼭대기까지 25~35mm(1~1⅜인치), 눈은 사진 아래에서 28~35mm(1⅛~1⅜인치) 높이에 와야 합니다. DS-160 온라인 업로드용은 600×600~1200×1200px JPEG, 240KB 이하를 안내하므로 이 프리셋의 용량 상한은 240KB입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "일본 비자 사진은 3.5×4.5cm인가요, 45×45mm인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주한 일본 대사관·총영사관 안내는 3.5×4.5cm(사진 1매, 6개월 이내 촬영)이고 부산 총영사관 안내는 머리 길이 약 34mm를 적고 있습니다. 반면 일부 다른 국가의 일본 공관은 45×45mm를 안내합니다. 이 도구의 ‘일본 비자’ 프리셋은 45×45mm(머리 34±2mm·위 여백 4±2mm) 기준이고, 국내 공관에 낼 때는 ‘여권·주민등록증·운전면허증’ 프리셋(3.5×4.5cm)에 머리 34±2mm 가이드를 참고하세요. 신청 공관의 최신 안내가 우선입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "중국 비자 사진 규격은 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중국 비자 사진은 가로 33×세로 48mm이고 머리 높이 28~33mm, 머리 너비 21~24mm, 위 여백 3~5mm를 안내합니다. 이 도구는 300DPI 기준 390×567px과 120KB 용량 상한으로 저장하고 머리 높이·너비 밴드를 표시합니다. 다만 중국 비자 온라인 신청 포털은 354×472~420×560px·40~120KB를 안내하는 경우가 있어, 업로드 화면이 크기를 요구하면 포털 안내를 따라 주세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "4×6 인화지에 사진이 몇 장 나오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "4×6인치(10.2×15.2cm) 인화지를 300DPI로 계산하면 가로 1800×1200px 또는 세로 1200×1800px입니다. 도구가 두 방향을 모두 계산해 최대 매수가 나오는 방향을 자동으로 고릅니다. 35×45mm(413×531px)는 8매(가로 4×2), 30×40mm(354×472px)는 10매(가로 5×2), 50×70mm는 4매(세로 2×2), 51×51mm·45×45mm는 6매, 33×48mm는 9매(세로 3×3), 150×200px는 72매입니다. 바깥 여백 4mm를 켜면 매수가 줄 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "300DPI는 실제 파일에 반영되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPG로 저장할 때 JPEG의 JFIF 헤더에 해상도 단위(DPI)와 X·Y 밀도 300을 기록합니다. 그래서 인화 주문·제출 프로그램이 파일을 300DPI로 인식합니다. 픽셀 수는 프리셋 해상도(여권 413×531px) 그대로이며, DPI를 바꿔도 픽셀은 달라지지 않습니다. PNG 저장은 DPI 정보를 파일에 쓰지 않으므로 제출용은 JPG를 쓰세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "파일 용량 500KB 이하는 어떻게 보장하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "‘규격 사진 JPG 저장’을 누르면 JPEG 품질을 0.95에서 시작해 0.05씩 낮춰 가며 인코딩하고, 프리셋 용량 상한(여권 500KB, 미국 비자 240KB, 중국 비자 120KB) 이하가 되는 첫 결과를 저장합니다. 실제 저장 용량과 사용한 품질을 화면에 표시합니다. 413×531px은 보통 품질 0.9대에서 수십 KB로 저장되며, 최저 품질(0.30)에서도 기준을 넘으면 ‘용량 초과’로 표시합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배경을 흰색으로 바꾸거나 지울 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 외교부 여권사진 규격은 사진 편집 프로그램으로 배경을 지우거나 흰 배경에 인물을 합성한 사진을 제출할 수 없다고 안내합니다. 이 도구의 ‘여백 색’은 사진을 축소·회전해 생긴 빈 곳만 채우는 기능이며, 원본 배경은 그대로 둡니다. 배경 제거·합성·AI 보정 기능은 제공하지 않습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "여권사진이 반려되는 대표적인 이유는 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외교부 안내에서 자주 걸리는 항목은 6개월이 지난 사진, 머리 길이(3.2~3.6cm)가 범위를 벗어남, 흰색이 아니거나 그림자·테두리가 있는 배경, 배경 제거·합성·필터·AI 보정, 입을 벌리거나 치아가 보이는 표정, 안경 빛 반사·컬러렌즈, 모자·머리띠·이어폰, 머리카락이 눈·눈썹·얼굴 윤곽을 가리는 경우, 흐릿하거나 주름·얼룩이 있는 인화 사진입니다. 본문 ‘여권사진 반려 주의 체크리스트’에서 항목별로 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "안경을 써도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "외교부 기준으로 안경 빛 반사가 없고 안경테가 눈을 가리지 않으면 착용할 수 있습니다. 미용·컬러·서클렌즈, 색이 들어간 안경, 선글라스는 착용할 수 없습니다. 미국 비자는 일반적으로 안경 착용을 허용하지 않으니(의학적 사유 제외) 프리셋과 관계없이 제출처 안내를 확인하세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "회전과 좌우 반전은 언제 쓰나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "회전(−10°~+10°)은 카메라를 살짝 기울여 찍어 수평이 어긋난 사진을 바로잡을 때만 쓰세요. 머리를 기울인 사진은 규격상 반려 사유가 될 수 있습니다. 좌우 반전은 거울 모드(셀카)로 좌우가 뒤집혀 저장된 사진을 실제 모습으로 되돌릴 때 쓰고, 얼굴을 변형하는 용도로는 쓰지 마세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "사진이 서버로 전송되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전송되지 않습니다. 사진 파일은 지금 쓰는 브라우저 안에서만 읽고, 캔버스에서 자르기·회전·용량 조절·인화 배치를 처리합니다. 서버·DB·API로 보내는 요청은 0건입니다. 페이지를 새로고침하거나 닫으면 작업 상태가 사라지고 내려받은 파일만 남습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 사진 파일을 열 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "브라우저가 읽을 수 있는 JPG·PNG·WebP 등을 열 수 있습니다. 아이폰 기본 형식인 HEIC는 브라우저에 따라 열리지 않을 수 있으니 사진 앱에서 JPG로 내보내거나 변환한 뒤 여세요. 사진 크기가 커도 브라우저 메모리에서 처리하며, 결과물은 프리셋 해상도(예: 413×531px)로 저장됩니다."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ_JSON.end -->
+<!-- GA4 tag start -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX16824PQH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DX16824PQH');
+</script>
+<script src="../assets/js/qt-analytics.js" defer data-qt-surface="main" data-qt-tool="46" data-qt-cat="image-pdf"></script>
+<!-- GA4 tag end -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://quicktool.kr/#org",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "logo": "https://quicktool.kr/assets/icon-512.png",
+  "email": "longsnake.kr@gmail.com",
+  "sameAs": [
+    "https://local.quicktool.kr/",
+    "https://jackdinealkim.github.io/jd-portfolio/",
+    "https://open.kakao.com/o/sjAtvLKh",
+    "https://quicktool.kr/rss.xml"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://quicktool.kr/#website",
+  "name": "퀵툴즈 (QuickTools)",
+  "alternateName": [
+    "퀵툴즈",
+    "QuickTools"
+  ],
+  "url": "https://quicktool.kr/",
+  "inLanguage": "ko",
+  "description": "설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활 도구 46종 — 세금·부동산·급여·재산·이미지·PDF·문서·교실·추첨 게임 도구.",
+  "publisher": {
+    "@id": "https://quicktool.kr/#org"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <a class="mark" href="../"><b>퀵툴즈</b><span>QuickTools</span></a>
+  <nav class="bar__nav" aria-label="이동">
+    <a href="../">도구 전체</a>
+    <a href="#howto">사용법</a>
+    <a href="#faq">질문</a>
+    <a href="https://jackdinealkim.github.io/jd-portfolio/">포트폴리오</a>
+    <a href="/local/">지역 정보</a>
+  </nav>
+  <a class="bar__mail" href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+</header>
+
+<nav class="catnav" aria-label="도구 카테고리">
+  <div class="wrap catnav__in">
+    <a href="/">전체</a>
+    <a href="/tax/">세금·연말정산</a>
+    <a href="/realestate/">부동산·대출</a>
+    <a href="/salary/">직장·급여·육아</a>
+    <a href="/asset-tax/">재산·증여·상속</a>
+    <a href="/image-pdf/" aria-current="true">이미지·PDF</a>
+    <a href="/life-docs/">문서·생활·판매</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="wrap tool-head">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="../">퀵툴즈</a><span>/</span>
+      <a href="../image-pdf/">이미지·PDF</a><span>/</span>
+      <span>46 여권·증명사진 규격</span>
+    </nav>
+    <h1 class="h1">여권·증명사진,<br><em>규격 그대로</em> 4×6 인화까지.</h1>
+    <p class="lede">대한민국 여권은 가로 3.5×세로 4.5cm·413×531px·300DPI·JPG 500KB 이하, 머리 길이(정수리~턱) 3.2~3.6cm입니다. 사진을 열고 프리셋을 고른 뒤 <strong>정수리·턱·눈높이 가이드 밴드</strong>에 얼굴을 맞추면 규격 픽셀에 용량 기준 이하로 저장하고, <strong>4×6인치 인화지 배치판</strong>까지 한 번에 만듭니다. 배경 지우기·AI 보정은 넣지 않았습니다 — 여권 반려 사유이기 때문입니다.</p>
+    <p class="privacy-line"><span class="privacy-line__dot" aria-hidden="true"></span><span><b>사진은 이 브라우저 탭 안에서만 처리되며 어디에도 업로드되지 않습니다.</b> 자르기·회전·용량 조절·인화 배치가 모두 기기 안에서 이뤄지고, 서버 요청은 0바이트입니다.</span></p>
+  </section>
+
+<nav class="wrap funnel" aria-label="이미지·PDF 도구 이용 순서">
+  <ol class="funnel__list" style="--fn:4">
+    <li class="funnel__step">
+      <span class="funnel__no">01</span>
+      <span class="funnel__t">이미지·PDF 허브</span>
+      <span class="funnel__links"><a href="/image-pdf/">이미지·PDF 6종</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">02</span>
+      <span class="funnel__t">올리기 전 가리기</span>
+      <span class="funnel__links"><a href="/01-image-cleaner/">01 EXIF 삭제·해시 변경</a>
+        <a href="/02-image-blur/">02 모자이크·블러</a>
+        <a href="/43-pdf-privacy-watermark/">43 PDF 개인정보 가리기</a></span>
+    </li>
+    <li class="funnel__step" aria-current="step">
+      <span class="funnel__no">03</span>
+      <span class="funnel__t">형식·PDF 정리</span>
+      <span class="funnel__links"><a href="/14-image-crop-convert/">14 포맷 변환·크롭</a>
+        <a href="/46-id-photo-maker/" aria-current="page">46 여권·증명사진 규격</a>
+        <a href="/03-pdf-tools/">03 PDF 합치기·분할</a></span>
+    </li>
+    <li class="funnel__step">
+      <span class="funnel__no">04</span>
+      <span class="funnel__t">제출 전 점검표</span>
+      <span class="funnel__links"><a href="/checklist/?tab=docs">제출 전 점검표</a></span>
+    </li>
+  </ol>
+</nav>
+
+
+  <section class="wrap" id="tool" aria-label="여권·증명사진 규격 도구">
+    <div class="workspace">
+      <div class="ws__head">
+        <span class="ws__title">ID Photo · Spec &amp; 4×6 Print Sheet</span>
+        <span class="ws__hint">사진 1장 · 서버 업로드 0바이트 · 100% 브라우저 처리</span>
+      </div>
+
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="사진 파일 선택 또는 끌어다 놓기">
+        <span class="drop__plus" aria-hidden="true">+</span>
+        <span class="drop__main">사진을 끌어다 놓거나, 눌러서 선택</span>
+        <span class="drop__sub">열면 규격 미리보기와 가이드 밴드가 나옵니다 · 사진은 서버로 올라가지 않습니다</span>
+        <span class="drop__formats">JPG · PNG · WEBP</span>
+        <input type="file" id="file-input" accept="image/*">
+      </div>
+
+      <div class="ip-demo">
+        <button type="button" class="btn btn--ghost btn--sm" id="demo-btn">샘플 사진으로 바로 체험</button>
+        <span>본인 사진이 없어도 괜찮습니다. 이 브라우저에서 중립 실루엣 샘플을 바로 그려 열어 규격·가이드·인화 배치를 확인할 수 있습니다.</span>
+      </div>
+
+      <p class="notice" id="notice" hidden></p>
+
+      <div id="work" hidden>
+        <div class="ip-filebar">
+          <span class="ip-filebar__name" id="file-name">—</span>
+          <span class="ip-filebar__meta" id="file-meta">—</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="reset-btn">다른 사진 열기</button>
+        </div>
+
+        <div class="ip-presets" id="presets" role="group" aria-label="규격 프리셋 7종">
+          <button type="button" class="ip-preset" data-preset="kr-passport" aria-pressed="true"><b>여권·주민등록증·운전면허증</b><span>35×45mm · 413×531px</span></button>
+          <button type="button" class="ip-preset" data-preset="kr-half" aria-pressed="false"><b>반명함·이력서</b><span>30×40mm · 354×472px</span></button>
+          <button type="button" class="ip-preset" data-preset="kr-namecard" aria-pressed="false"><b>명함판</b><span>50×70mm · 591×827px</span></button>
+          <button type="button" class="ip-preset" data-preset="us-visa" aria-pressed="false"><b>미국 비자</b><span>51×51mm · 600×600px</span></button>
+          <button type="button" class="ip-preset" data-preset="jp-visa" aria-pressed="false"><b>일본 비자</b><span>45×45mm · 531×531px</span></button>
+          <button type="button" class="ip-preset" data-preset="cn-visa" aria-pressed="false"><b>중국 비자</b><span>33×48mm · 390×567px</span></button>
+          <button type="button" class="ip-preset" data-preset="resume" aria-pressed="false"><b>온라인 이력서</b><span>150×200px</span></button>
+        </div>
+        <p class="ip-preset-note" id="preset-note"></p>
+
+        <div class="ip-grid">
+          <div class="ip-stage">
+            <div class="ip-frame" id="frame-wrap">
+              <canvas id="preview" tabindex="0" aria-label="규격 미리보기 — 사진을 끌어 옮기고 방향키로 미세 조정합니다"></canvas>
+            </div>
+            <div class="ip-stage__bar">
+              <span id="stage-size">413 × 531 px</span>
+              <span class="ip-stage__tip">사진을 끌어 옮기고, 방향키로 1px씩 미세 조정합니다.</span>
+            </div>
+          </div>
+
+          <div class="ip-panel">
+            <section class="ip-sec" aria-labelledby="g-h">
+              <h3 class="ip-h" id="g-h">규격 가이드</h3>
+              <label class="ip-switch" for="guide-toggle"><input type="checkbox" id="guide-toggle" checked><span>규격 가이드 밴드·중앙선 보이기</span></label>
+              <div class="ip-guide-key" id="guide-key"></div>
+            </section>
+
+            <section class="ip-sec" aria-labelledby="t-h">
+              <h3 class="ip-h" id="t-h">위치 · 크기</h3>
+              <div class="fld">
+                <label class="fld__label" for="zoom">확대·축소 <span class="q">50~300% · 100%는 사진 전체 맞춤</span></label>
+                <div class="range-row">
+                  <input class="range" type="range" id="zoom" min="50" max="300" step="1" value="100">
+                  <span class="range-val" id="zoom-val">100%</span>
+                </div>
+              </div>
+              <div class="fld">
+                <label class="fld__label" for="rotate">미세 회전 <span class="q">−10° ~ +10°</span></label>
+                <div class="range-row">
+                  <input class="range" type="range" id="rotate" min="-10" max="10" step="0.5" value="0">
+                  <span class="range-val" id="rotate-val">0°</span>
+                </div>
+              </div>
+              <div class="ip-btnrow">
+                <button type="button" class="btn btn--ghost btn--sm" id="flip-btn" aria-pressed="false">좌우 반전</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="fit-btn">기준 위치로</button>
+              </div>
+              <div class="ip-pad" role="group" aria-label="미세 이동">
+                <span>미세 이동</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-nudge="left" aria-label="왼쪽으로">←</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-nudge="up" aria-label="위로">↑</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-nudge="down" aria-label="아래로">↓</button>
+                <button type="button" class="btn btn--ghost btn--sm" data-nudge="right" aria-label="오른쪽으로">→</button>
+              </div>
+            </section>
+
+            <section class="ip-sec" aria-labelledby="c-h">
+              <h3 class="ip-h" id="c-h">여백(빈 곳) 색</h3>
+              <div class="ip-colors" id="bg-colors" role="group" aria-label="여백 색">
+                <button type="button" class="ip-color" style="--c:#FFFFFF" data-bg="#FFFFFF" aria-label="흰색" aria-pressed="true"></button>
+                <button type="button" class="ip-color" style="--c:#F1F5F9" data-bg="#F1F5F9" aria-label="밝은 회색" aria-pressed="false"></button>
+                <button type="button" class="ip-color" style="--c:#E2E8F0" data-bg="#E2E8F0" aria-label="연한 청회색" aria-pressed="false"></button>
+                <button type="button" class="ip-color" style="--c:#CBD5E1" data-bg="#CBD5E1" aria-label="사진관 회색" aria-pressed="false"></button>
+              </div>
+              <p class="field__note">사진을 축소하거나 회전해 생긴 빈 곳만 이 색으로 채웁니다. 원본 배경을 지우거나 다른 배경으로 합성하지는 않습니다.</p>
+            </section>
+
+            <section class="ip-sec" aria-labelledby="s-h">
+              <h3 class="ip-h" id="s-h">규격 사진 저장</h3>
+              <div class="ip-btnrow">
+                <button type="button" class="btn" id="save-jpg">규격 사진 JPG 저장</button>
+                <button type="button" class="btn btn--ghost" id="save-png">PNG 저장</button>
+              </div>
+              <dl class="ip-status" id="status">
+                <div><dt>규격 해상도</dt><dd id="st-res">413 × 531 px</dd></div>
+                <div><dt>DPI</dt><dd id="st-dpi">저장 시 300 DPI 기록</dd></div>
+                <div><dt>형식</dt><dd id="st-fmt">JPG 권장</dd></div>
+                <div><dt>파일 용량</dt><dd id="st-size">저장 시 계산</dd></div>
+                <div><dt>JPEG 품질</dt><dd id="st-q">자동 조절</dd></div>
+              </dl>
+              <p class="ip-verdict" id="verdict" role="status" hidden></p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace ip-printwrap" id="print-panel" hidden>
+      <div class="ws__head">
+        <span class="ws__title">4×6 인화지 배치판 · 300DPI</span>
+        <span class="ws__hint" id="print-info">—</span>
+      </div>
+      <div class="ip-print-grid">
+        <div class="ip-print-stage" id="print-stage">
+          <canvas id="print-preview" aria-label="4×6 인화지 배치 미리보기"></canvas>
+        </div>
+        <div class="ip-print-ctrl">
+          <div class="fld">
+            <span class="fld__label">인화지 방향 <span class="q">4×6인치 = 10.2×15.2cm</span></span>
+            <div class="ip-orient" id="orient-seg" role="group" aria-label="인화지 방향">
+              <button type="button" data-orient="auto" aria-pressed="true">자동 (최대 매수)</button>
+              <button type="button" data-orient="landscape" aria-pressed="false">가로 6×4in</button>
+              <button type="button" data-orient="portrait" aria-pressed="false">세로 4×6in</button>
+            </div>
+          </div>
+          <label class="ip-switch" for="margin-toggle"><input type="checkbox" id="margin-toggle"><span>바깥 여백 4mm 두기 (인화소 재단 여유)</span></label>
+          <label class="ip-switch" for="cutline-toggle"><input type="checkbox" id="cutline-toggle" checked><span>자르기 점선 표시 (점선도 인쇄됩니다)</span></label>
+          <div class="fld">
+            <span class="fld__label">바탕색</span>
+            <div class="ip-colors" id="print-bg-colors" role="group" aria-label="배치판 바탕색">
+              <button type="button" class="ip-color" style="--c:#FFFFFF" data-pbg="#FFFFFF" aria-label="흰색" aria-pressed="true"></button>
+              <button type="button" class="ip-color" style="--c:#F8FAFC" data-pbg="#F8FAFC" aria-label="밝은 회색" aria-pressed="false"></button>
+              <button type="button" class="ip-color" style="--c:#E2E8F0" data-pbg="#E2E8F0" aria-label="연한 청회색" aria-pressed="false"></button>
+            </div>
+          </div>
+          <div class="ip-btnrow">
+            <button type="button" class="btn" id="save-sheet-jpg">배치판 JPG 저장</button>
+            <button type="button" class="btn btn--ghost" id="save-sheet-png">PNG 저장</button>
+          </div>
+          <p class="ip-sheet-note" id="sheet-note">4×6인치 인화지(1200×1800px·300DPI)에 규격 사진을 빈틈없이 배치합니다. 편의점·사진관에 맡길 때는 ‘4×6 인화, 여백 없이 꽉 차게’로 요청하세요.</p>
+        </div>
+      </div>
+    </div>
+    <p class="ip-pipe" id="pipe-hint">사진을 열면 규격 미리보기와 함께 4×6 인화지 배치판이 나타납니다.</p>
+  </section>
+
+  <section class="wrap sec" id="howto" aria-labelledby="howto-h">
+    <div class="sec__head">
+      <span class="sec__no">01</span>
+      <h2 class="h2" id="howto-h">사용법</h2>
+      <p class="sec__note">사진을 열고 규격을 고른 뒤 가이드 밴드에 맞추면 끝납니다. 여섯 단계입니다.</p>
+    </div>
+    <div class="steps3">
+      <div class="step3">
+        <span class="step3__no">STEP 01</span>
+        <h3>사진을 엽니다</h3>
+        <p>JPG·PNG·WebP 사진을 끌어다 놓거나 눌러서 고릅니다. 본인 사진이 없으면 ‘샘플 사진으로 바로 체험’을 누르세요. 이 브라우저에서 중립 실루엣 샘플을 바로 그려 엽니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 02</span>
+        <h3>규격 프리셋을 고릅니다</h3>
+        <p>대한민국 여권·신분증(413×531px), 반명함(354×472px), 명함판(591×827px), 미국 비자(600×600px), 일본 비자(531×531px), 중국 비자(390×567px), 온라인 이력서(150×200px) 가운데 고르면 프레임 비율·가이드 밴드·용량 기준이 함께 바뀝니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 03</span>
+        <h3>가이드 밴드로 얼굴을 맞춥니다</h3>
+        <p>‘정수리’ 밴드에 머리 꼭대기, ‘턱’ 밴드에 턱 끝이 오도록 사진을 끌어 옮깁니다. 확대·축소(50~300%)와 미세 회전(−10°~+10°), 방향키 1px 미세 이동으로 맞추고, 중앙 점선에 머리를 가운데로 둡니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 04</span>
+        <h3>여백 색을 고릅니다</h3>
+        <p>사진을 줄이거나 돌려 생긴 빈 곳은 여백 색(흰색·회색 등)으로 채워집니다. 원본 배경을 지우거나 합성하지는 않으므로, 흰 배경 사진은 배경이 이미 흰 원본을 쓰세요.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 05</span>
+        <h3>규격 사진 저장</h3>
+        <p>‘규격 사진 JPG 저장’을 누르면 프리셋 픽셀 그대로 자르고, JPEG 품질을 자동으로 낮춰 용량 기준(여권 500KB) 이하로 저장합니다. JFIF 헤더에 300DPI를 기록하고 실제 용량·해상도·통과 여부를 아래에 보여 줍니다.</p>
+      </div>
+      <div class="step3">
+        <span class="step3__no">STEP 06</span>
+        <h3>4×6 인화지 배치판 저장</h3>
+        <p>아래 배치판에서 방향·바깥 여백(4mm)·자르기 점선·바탕색을 고르고 JPG나 PNG로 저장합니다. 35×45mm는 4×6인치 한 장에 8매, 30×40mm는 10매가 들어갑니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="spec-h">
+    <div class="sec__head">
+      <span class="sec__no">02</span>
+      <h2 class="h2" id="spec-h">규격 프리셋 7종 한눈에</h2>
+      <p class="sec__note">인화 크기와 300DPI 기준 픽셀, 머리·여백 기준, 용량 상한을 정리했습니다.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="spec-table">
+        <thead>
+          <tr><th>규격</th><th>인화 크기</th><th>픽셀(300DPI)</th><th>머리·여백 기준</th><th>용량 상한</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>대한민국 여권·주민등록증·운전면허증</td><td>35×45mm</td><td class="num">413×531px</td><td>머리 3.2~3.6cm, 균일한 흰 배경</td><td>JPG 500KB 이하</td></tr>
+          <tr><td>반명함·이력서</td><td>30×40mm</td><td class="num">354×472px</td><td>머리 70~80% (참고 비율)</td><td>500KB 이하</td></tr>
+          <tr><td>명함판</td><td>50×70mm</td><td class="num">591×827px</td><td>머리 70~80% (참고 비율)</td><td>500KB 이하</td></tr>
+          <tr><td>미국 비자(2×2in)</td><td>51×51mm</td><td class="num">600×600px</td><td>머리 25~35mm, 눈높이 아래에서 28~35mm</td><td>JPG 240KB 이하</td></tr>
+          <tr><td>일본 비자(일부 공관)</td><td>45×45mm</td><td class="num">531×531px</td><td>머리 34±2mm, 위 여백 4±2mm</td><td>500KB 이하</td></tr>
+          <tr><td>중국 비자</td><td>33×48mm</td><td class="num">390×567px</td><td>머리 높이 28~33mm, 너비 21~24mm</td><td>120KB 이하</td></tr>
+          <tr><td>온라인 이력서</td><td>—</td><td class="num">150×200px</td><td>머리 70~80% (참고 비율)</td><td>100KB 이하</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="limits" style="margin-top:18px">
+      <li><b>대한민국 여권:</b> 외교부 온라인 여권 안내 기준입니다. 온라인 업로드는 가로 395~431px·세로 507~550px 이내, 파일 500KB 이하 JPG/JPEG, 300DPI 권장이며 413×531px을 권장합니다. 인화 기준 3.5×4.5cm에 머리 길이 3.2~3.6cm입니다.</li>
+      <li><b>반명함·명함판:</b> 머리 비율은 공식 규정이 아니라 일반 사진관 관행을 참고한 가이드 밴드입니다. 제출처가 별도 픽셀·머리 기준을 안내하면 그 기준을 우선하세요.</li>
+      <li><b>일본 비자:</b> 주한 일본 대사관·총영사관 안내는 3.5×4.5cm(여권 규격)이고, 일부 다른 국가의 일본 공관은 45×45mm를 안내합니다. 국내 공관 제출용은 ‘여권·주민등록증·운전면허증’ 프리셋에 머리 34±2mm 가이드를 참고하세요.</li>
+      <li><b>중국 비자:</b> 온라인 비자 신청 포털은 354×472~420×560px·40~120KB를 안내하는 경우가 있습니다. 이 프리셋은 33×48mm 인화 기준의 300DPI 픽셀(390×567px)과 120KB 상한으로 만들었으니, 업로드 화면에서 크기를 요구하면 포털 안내를 따르세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="warn-h">
+    <div class="sec__head">
+      <span class="sec__no">03</span>
+      <h2 class="h2" id="warn-h">여권사진 반려 주의 체크리스트</h2>
+      <p class="sec__note">외교부 여권안내(여권사진 규격 안내, 2022년 10월 개정 기준)에서 자주 걸리는 항목만 추렸습니다. 저장한 사진을 아래 항목으로 한 번 더 확인하세요.</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl" id="warn-table">
+        <thead>
+          <tr><th>항목</th><th>기준 (제출 전에 확인)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>촬영 시기</td><td>신청일 전 6개월 이내에 촬영한 천연색 상반신 정면 사진. 다른 용도의 오래된 사진을 재사용하면 해상도·기한에서 걸립니다.</td></tr>
+          <tr><td>머리 길이</td><td>정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm. 인화한 사진이 가로 3.5cm·세로 4.5cm일 때의 기준입니다.</td></tr>
+          <tr><td>크기·파일</td><td>인화 3.5×4.5cm, 온라인 413×531px 권장(가로 395~431px, 세로 507~550px 이내만 업로드 가능), 300DPI 권장, JPG/JPEG 500KB 이하.</td></tr>
+          <tr><td>배경</td><td>균일하고 잉크 자국이 없는 흰색, 테두리 없음. 사진 편집 프로그램으로 배경을 지우거나 흰 배경에 인물을 합성한 사진은 제출할 수 없습니다.</td></tr>
+          <tr><td>보정 금지</td><td>사진 편집 프로그램·필터로 임의 보정한 사진은 허용되지 않습니다. AI를 활용한 편집·가공·합성·창조 제작물도 허용 불가입니다. 얼굴을 좌우·상하로 납작하게 변형한 사진도 반려 사유입니다.</td></tr>
+          <tr><td>표정</td><td>입을 다물고 무표정(치아 노출 불가). 눈을 가늘게 뜨거나 찡그리거나 눈썹을 올리지 않습니다.</td></tr>
+          <tr><td>얼굴·시선</td><td>머리를 가운데 두고 정면 응시. 얼굴 전체(이마~턱, 광대·볼 윤곽)가 완전히 보여야 하고 머리카락이 눈·눈썹·얼굴 윤곽을 가리면 안 됩니다. 머리를 앞뒤로 기울이거나 얼굴을 가까이 근접 촬영한 사진은 불가.</td></tr>
+          <tr><td>눈·안경</td><td>안경 빛 반사가 없고 안경테가 눈을 가리지 않으면 착용 가능. 미용·컬러·서클렌즈, 색이 들어간 안경, 선글라스는 착용 불가. 눈동자에 빛 반사가 있어도 본인 확인이 가능하면 허용됩니다.</td></tr>
+          <tr><td>의상·장신구</td><td>모자·머리띠·머리 덮개 불가. 이어폰·헤드폰 같은 무선 핸즈프리 불가. 빛이 반사되거나 얼굴 윤곽을 가리는 귀걸이·피어싱도 불가.</td></tr>
+          <tr><td>화질</td><td>인화지(유광 또는 무광)에 선명하게 인화된 사진만 제출. 흐릿하거나 픽셀이 깨지는 저해상도, 주름·얼룩이 있는 사진은 불가. 일반 종이 인쇄는 사용할 수 없습니다.</td></tr>
+          <tr><td>영·유아</td><td>기준은 성인과 같습니다. 보호자·장난감·사물이 노출되면 안 되고, 입을 다물기 어려운 36개월 이하 신생아·유아만 입을 조금 벌리는 것이 허용됩니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ip-honest"><b>이 도구가 하는 일과 하지 않는 일.</b> 규격 자르기·회전·좌우 반전·여백 색 채우기·용량 맞춤·300DPI 기록·4×6 인화 배치만 합니다. <b>배경 지우기, 피부·얼굴 보정, 필터, AI 합성 기능은 제공하지 않습니다</b> — 외교부 안내상 그러한 편집은 여권 반려 사유이기 때문입니다. 가이드 밴드는 촬영·인화 기준을 눈으로 맞추도록 돕는 안내선이며 자동 판정이 아닙니다. 최종 접수 결과는 신청 기관의 심사에 따릅니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="guide-h">
+    <div class="sec__head">
+      <span class="sec__no">04</span>
+      <h2 class="h2" id="guide-h">이럴 때 이렇게 씁니다</h2>
+      <p class="sec__note">자주 있는 네 가지 상황에 맞춘 설정입니다.</p>
+    </div>
+    <div class="guide">
+      <article>
+        <h3>여권·주민등록증·운전면허증 재발급용</h3>
+        <p>‘여권·주민등록증·운전면허증’ 프리셋(413×531px·300DPI·500KB 이하)을 고르고 가이드 밴드를 켭니다. ‘정수리’ 밴드에 머리 꼭대기, ‘턱’ 밴드에 턱 끝을 맞추고 중앙 점선에 머리를 둡니다. ‘규격 사진 JPG 저장’으로 413×531px 파일을 받고, 인화가 필요하면 4×6 배치판을 8매로 저장해 사진관·편의점에서 4×6 인화지로 출력하세요.</p>
+      </article>
+      <article>
+        <h3>반명함·이력서·명함판</h3>
+        <p>이력서·사원증에는 반명함(30×40mm·354×472px), 교회·모임 명부나 상장에는 명함판(50×70mm·591×827px)을 고릅니다. 4×6 배치판은 반명함 10매, 명함판 4매가 들어가며, 방향은 자동으로 최대 매수를 고릅니다. 바깥 여백 4mm를 켜면 인화소 재단이 조금 편해집니다.</p>
+      </article>
+      <article>
+        <h3>미국·일본·중국 비자</h3>
+        <p>미국 비자는 51×51mm·600×600px, 머리 25~35mm·눈높이 28~35mm(아래에서) 기준이며 240KB 이하로 저장됩니다. 중국 비자는 33×48mm·390×567px에 머리 높이·너비 밴드가 함께 나옵니다. 일본 비자는 45×45mm 프리셋이지만 주한 공관 안내는 3.5×4.5cm이므로, 국내 공관에 낼 때는 여권 프리셋에 머리 34±2mm를 참고하세요. 제출 전 신청 공관·포털의 최신 안내를 확인하세요.</p>
+      </article>
+      <article>
+        <h3>온라인 이력서·프로필 사진</h3>
+        <p>온라인 이력서 프리셋(150×200px·100KB 이하)은 작은 화면용이라 머리 비율이 조금 작아 보일 수 있습니다. 눈높이 밴드와 중앙선만 참고해 맞추고, 4×6 배치판에 72매를 배치하면 작은 사진을 대량으로 인쇄할 때 편합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="limits-h">
+    <div class="sec__head">
+      <span class="sec__no">05</span>
+      <h2 class="h2" id="limits-h">알아 두실 점</h2>
+      <p class="sec__note">도구가 하지 못하는 일과 놓치기 쉬운 조건을 먼저 적어 둡니다.</p>
+    </div>
+    <ul class="limits">
+      <li><b>배경 제거·AI 보정 기능은 없습니다.</b> 외교부 여권사진 규격에서 배경을 인위적으로 제거·합성하거나 AI로 편집·가공·합성하는 것은 허용되지 않습니다. 이 도구는 자르기·회전·여백 색 채우기만 합니다.</li>
+      <li><b>얼굴을 자동으로 찾지 않습니다.</b> 가이드 밴드는 안내선입니다. 정수리·턱·눈높이에 맞추는 일은 끌기·확대·회전으로 직접 합니다.</li>
+      <li><b>가이드 밴드의 머리 길이는 비율 기준입니다.</b> 여권 3.2~3.6cm, 미국 25~35mm, 일본 34±2mm, 중국 28~33mm는 공식 안내 수치이고, 반명함·명함판·온라인 이력서는 일반 비율을 참고로 표시합니다. 인화 후 자로 한 번 더 재 보는 것이 가장 확실합니다.</li>
+      <li><b>회전은 −10°~+10° 미세 보정용입니다.</b> 머리를 기울여 찍은 사진은 규격상 반려 사유가 될 수 있으니, 회전은 카메라 수평을 맞추는 정도로만 쓰세요.</li>
+      <li><b>좌우 반전은 거울 모드 셀카를 바로잡을 때만 쓰세요.</b> 실제 얼굴과 다르게 좌우·상하를 변형하는 편집은 반려 사유입니다.</li>
+      <li><b>JPEG 품질을 자동으로 낮춰 용량 기준을 맞춥니다.</b> 실제 저장 용량과 사용한 품질을 표시하고, 최저 품질(0.30)에서도 기준을 넘으면 ‘용량 초과’로 알려 줍니다.</li>
+      <li><b>300DPI는 JPEG(JFIF) 헤더에 기록합니다.</b> PNG 저장은 DPI 정보를 파일에 쓰지 않으므로, 제출·인화용 파일은 JPG 저장을 권장합니다.</li>
+      <li><b>HEIC(아이폰 기본 형식)는 브라우저에 따라 열리지 않을 수 있습니다.</b> 열리지 않으면 사진 앱에서 JPG로 내보내거나 다른 형식으로 변환한 뒤 여세요.</li>
+      <li><b>4×6 배치판의 자르기 점선은 사진에 함께 인쇄됩니다.</b> 깔끔하게 자르고 싶으면 점선을 끄고, 점선이 있어야 편하면 켜둔 채 출력하세요. 배치판은 300DPI 기준으로 1800×1200px(가로) 또는 1200×1800px(세로)입니다.</li>
+      <li><b>파일은 브라우저 메모리 안에서만 처리됩니다.</b> 서버·DB로 보내지 않으며, 페이지를 새로고침하거나 닫으면 작업 상태가 사라지고 내려받은 결과 파일만 남습니다.</li>
+      <li><b>원본 파일은 수정되지 않습니다.</b> 결과는 ‘idphoto_규격_가로x세로.jpg’ 이름의 새 파일로 내려받습니다.</li>
+      <li><b>편의점·사진관 인화 주문 시</b> ‘4×6 인화, 여백 없이 꽉 차게(테두리 없음)’로 요청해야 배치판 비율 그대로 나옵니다. 주문 전에 배치판 여백과 잘림을 확인하세요.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="faq" aria-labelledby="faq-h">
+    <div class="sec__head">
+      <span class="sec__no">06</span>
+      <h2 class="h2" id="faq-h">자주 묻는 질문</h2>
+    </div>
+    <div class="faq">
+<!-- FAQ_HTML.begin -->
+      <details>
+        <summary>여권사진 규격은 어떻게 되나요?</summary>
+        <p class="faq__a">외교부 온라인 여권 안내 기준으로 인화 크기는 가로 3.5×세로 4.5cm이고, 머리 길이(정수리~턱)는 3.2~3.6cm입니다. 온라인 업로드는 가로 413×세로 531px을 권장하며(가로 395~431px, 세로 507~550px 이내만 업로드 가능) 300DPI 권장, JPG/JPEG 500KB 이하입니다. 신청일 전 6개월 이내에 촬영한 사진이어야 하고 배경은 균일한 흰색에 테두리가 없어야 합니다.</p>
+      </details>
+      <details>
+        <summary>머리 길이 3.2~3.6cm는 어떻게 맞추나요?</summary>
+        <p class="faq__a">사진 높이 4.5cm를 기준으로 3.2~3.6cm는 사진 높이의 약 71~80%입니다. 이 도구는 머리 꼭대기와 턱 끝이 와야 하는 자리에 ‘정수리’와 ‘턱’ 밴드를 그리고, 그 사이에 머리 길이 기준 막대를 표시합니다. 밴드 안에 머리 꼭대기와 턱 끝을 맞추면 인화했을 때 머리 길이가 3.2~3.6cm 안에 들어옵니다. 밴드는 안내선이므로 저장 전에 눈으로 한 번 더 확인하세요.</p>
+      </details>
+      <details>
+        <summary>가이드 밴드와 중앙선은 무엇을 뜻하나요?</summary>
+        <p class="faq__a">파란 ‘정수리’ 밴드는 머리 꼭대기가 와야 하는 위치, ‘턱’ 밴드는 턱 끝이 와야 하는 위치, ‘눈높이’ 밴드는 눈 높이의 참고 위치입니다. 가운데 세로 점선은 머리를 사진 가운데에 두는 기준입니다. 중국 비자 프리셋에는 머리 너비(21~24mm)를 맞추는 좌우 세로 밴드가 함께 나옵니다. ‘규격 가이드 밴드·중앙선 보이기’를 끄면 깨끗한 사진만 보여 줍니다.</p>
+      </details>
+      <details>
+        <summary>주민등록증·운전면허증 사진도 같은 규격인가요?</summary>
+        <p class="faq__a">인화 크기 3.5×4.5cm와 머리 길이 3.2~3.6cm 기준이 같아 ‘여권·주민등록증·운전면허증’ 프리셋(413×531px·300DPI·500KB 이하)을 그대로 쓸 수 있습니다. 다만 온라인으로 내는 곳마다 요구 픽셀과 용량이 조금씩 다를 수 있으니, 접수 사이트가 안내하는 규격이 우선입니다.</p>
+      </details>
+      <details>
+        <summary>반명함·명함판·온라인 이력서 규격은 얼마인가요?</summary>
+        <p class="faq__a">반명함·이력서는 30×40mm(300DPI 354×472px), 명함판은 50×70mm(591×827px), 온라인 이력서는 150×200px입니다. 반명함·명함판의 머리 비율(70~80%)은 공식 규정이 아니라 참고용 가이드 밴드입니다. 제출처가 별도의 픽셀·머리 기준을 안내하면 그 기준을 따르세요.</p>
+      </details>
+      <details>
+        <summary>미국 비자 사진 규격은 어떻게 되나요?</summary>
+        <p class="faq__a">미국 비자·여권 사진은 2×2인치(51×51mm) 정사각형입니다. 300DPI 기준 600×600px이고, 턱에서 머리 꼭대기까지 25~35mm(1~1⅜인치), 눈은 사진 아래에서 28~35mm(1⅛~1⅜인치) 높이에 와야 합니다. DS-160 온라인 업로드용은 600×600~1200×1200px JPEG, 240KB 이하를 안내하므로 이 프리셋의 용량 상한은 240KB입니다.</p>
+      </details>
+      <details>
+        <summary>일본 비자 사진은 3.5×4.5cm인가요, 45×45mm인가요?</summary>
+        <p class="faq__a">주한 일본 대사관·총영사관 안내는 3.5×4.5cm(사진 1매, 6개월 이내 촬영)이고 부산 총영사관 안내는 머리 길이 약 34mm를 적고 있습니다. 반면 일부 다른 국가의 일본 공관은 45×45mm를 안내합니다. 이 도구의 ‘일본 비자’ 프리셋은 45×45mm(머리 34±2mm·위 여백 4±2mm) 기준이고, 국내 공관에 낼 때는 ‘여권·주민등록증·운전면허증’ 프리셋(3.5×4.5cm)에 머리 34±2mm 가이드를 참고하세요. 신청 공관의 최신 안내가 우선입니다.</p>
+      </details>
+      <details>
+        <summary>중국 비자 사진 규격은 어떻게 되나요?</summary>
+        <p class="faq__a">중국 비자 사진은 가로 33×세로 48mm이고 머리 높이 28~33mm, 머리 너비 21~24mm, 위 여백 3~5mm를 안내합니다. 이 도구는 300DPI 기준 390×567px과 120KB 용량 상한으로 저장하고 머리 높이·너비 밴드를 표시합니다. 다만 중국 비자 온라인 신청 포털은 354×472~420×560px·40~120KB를 안내하는 경우가 있어, 업로드 화면이 크기를 요구하면 포털 안내를 따라 주세요.</p>
+      </details>
+      <details>
+        <summary>4×6 인화지에 사진이 몇 장 나오나요?</summary>
+        <p class="faq__a">4×6인치(10.2×15.2cm) 인화지를 300DPI로 계산하면 가로 1800×1200px 또는 세로 1200×1800px입니다. 도구가 두 방향을 모두 계산해 최대 매수가 나오는 방향을 자동으로 고릅니다. 35×45mm(413×531px)는 8매(가로 4×2), 30×40mm(354×472px)는 10매(가로 5×2), 50×70mm는 4매(세로 2×2), 51×51mm·45×45mm는 6매, 33×48mm는 9매(세로 3×3), 150×200px는 72매입니다. 바깥 여백 4mm를 켜면 매수가 줄 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>300DPI는 실제 파일에 반영되나요?</summary>
+        <p class="faq__a">JPG로 저장할 때 JPEG의 JFIF 헤더에 해상도 단위(DPI)와 X·Y 밀도 300을 기록합니다. 그래서 인화 주문·제출 프로그램이 파일을 300DPI로 인식합니다. 픽셀 수는 프리셋 해상도(여권 413×531px) 그대로이며, DPI를 바꿔도 픽셀은 달라지지 않습니다. PNG 저장은 DPI 정보를 파일에 쓰지 않으므로 제출용은 JPG를 쓰세요.</p>
+      </details>
+      <details>
+        <summary>파일 용량 500KB 이하는 어떻게 보장하나요?</summary>
+        <p class="faq__a">‘규격 사진 JPG 저장’을 누르면 JPEG 품질을 0.95에서 시작해 0.05씩 낮춰 가며 인코딩하고, 프리셋 용량 상한(여권 500KB, 미국 비자 240KB, 중국 비자 120KB) 이하가 되는 첫 결과를 저장합니다. 실제 저장 용량과 사용한 품질을 화면에 표시합니다. 413×531px은 보통 품질 0.9대에서 수십 KB로 저장되며, 최저 품질(0.30)에서도 기준을 넘으면 ‘용량 초과’로 표시합니다.</p>
+      </details>
+      <details>
+        <summary>배경을 흰색으로 바꾸거나 지울 수 있나요?</summary>
+        <p class="faq__a">아니요. 외교부 여권사진 규격은 사진 편집 프로그램으로 배경을 지우거나 흰 배경에 인물을 합성한 사진을 제출할 수 없다고 안내합니다. 이 도구의 ‘여백 색’은 사진을 축소·회전해 생긴 빈 곳만 채우는 기능이며, 원본 배경은 그대로 둡니다. 배경 제거·합성·AI 보정 기능은 제공하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>여권사진이 반려되는 대표적인 이유는 무엇인가요?</summary>
+        <p class="faq__a">외교부 안내에서 자주 걸리는 항목은 6개월이 지난 사진, 머리 길이(3.2~3.6cm)가 범위를 벗어남, 흰색이 아니거나 그림자·테두리가 있는 배경, 배경 제거·합성·필터·AI 보정, 입을 벌리거나 치아가 보이는 표정, 안경 빛 반사·컬러렌즈, 모자·머리띠·이어폰, 머리카락이 눈·눈썹·얼굴 윤곽을 가리는 경우, 흐릿하거나 주름·얼룩이 있는 인화 사진입니다. 본문 ‘여권사진 반려 주의 체크리스트’에서 항목별로 확인하세요.</p>
+      </details>
+      <details>
+        <summary>안경을 써도 되나요?</summary>
+        <p class="faq__a">외교부 기준으로 안경 빛 반사가 없고 안경테가 눈을 가리지 않으면 착용할 수 있습니다. 미용·컬러·서클렌즈, 색이 들어간 안경, 선글라스는 착용할 수 없습니다. 미국 비자는 일반적으로 안경 착용을 허용하지 않으니(의학적 사유 제외) 프리셋과 관계없이 제출처 안내를 확인하세요.</p>
+      </details>
+      <details>
+        <summary>회전과 좌우 반전은 언제 쓰나요?</summary>
+        <p class="faq__a">회전(−10°~+10°)은 카메라를 살짝 기울여 찍어 수평이 어긋난 사진을 바로잡을 때만 쓰세요. 머리를 기울인 사진은 규격상 반려 사유가 될 수 있습니다. 좌우 반전은 거울 모드(셀카)로 좌우가 뒤집혀 저장된 사진을 실제 모습으로 되돌릴 때 쓰고, 얼굴을 변형하는 용도로는 쓰지 마세요.</p>
+      </details>
+      <details>
+        <summary>사진이 서버로 전송되나요?</summary>
+        <p class="faq__a">전송되지 않습니다. 사진 파일은 지금 쓰는 브라우저 안에서만 읽고, 캔버스에서 자르기·회전·용량 조절·인화 배치를 처리합니다. 서버·DB·API로 보내는 요청은 0건입니다. 페이지를 새로고침하거나 닫으면 작업 상태가 사라지고 내려받은 파일만 남습니다.</p>
+      </details>
+      <details>
+        <summary>어떤 사진 파일을 열 수 있나요?</summary>
+        <p class="faq__a">브라우저가 읽을 수 있는 JPG·PNG·WebP 등을 열 수 있습니다. 아이폰 기본 형식인 HEIC는 브라우저에 따라 열리지 않을 수 있으니 사진 앱에서 JPG로 내보내거나 변환한 뒤 여세요. 사진 크기가 커도 브라우저 메모리에서 처리하며, 결과물은 프리셋 해상도(예: 413×531px)로 저장됩니다.</p>
+      </details>
+<!-- FAQ_HTML.end -->
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="rel-h">
+    <div class="sec__head">
+      <span class="sec__no">07</span>
+      <h2 class="h2" id="rel-h">같이 쓰는 도구</h2>
+      <p class="sec__note"><span class="sec__tag">이미지·PDF</span> 사진을 자르고 규격에 맞춘 뒤, 위치 정보를 지우고 가리는 도구입니다. <a class="sec__more" href="/image-pdf/">이미지·PDF 전체 보기 →</a></p>
+    </div>
+    <div class="rows">
+      <a class="row" href="/14-image-crop-convert/">
+        <span class="row__no">14</span>
+        <span class="row__name">이미지 포맷 변환 · 비율 크롭기</span>
+        <span class="row__desc">WebP·PNG·JPG 변환, 1:1·4:5·16:9·35×45mm 증명사진 크롭</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/43-pdf-privacy-watermark/">
+        <span class="row__no">43</span>
+        <span class="row__name">PDF 개인정보 가리기 · 워터마크 · 쪽 번호</span>
+        <span class="row__desc">주민등록번호·전화번호·계좌번호·이메일 자동 탐지 후 가리기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/01-image-cleaner/">
+        <span class="row__no">01</span>
+        <span class="row__name">이미지 세탁기 · 압축기</span>
+        <span class="row__desc">EXIF(GPS) 삭제, 리사이즈, 용량 압축과 메타데이터 0건 검사</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+      <a class="row" href="/02-image-blur/">
+        <span class="row__no">02</span>
+        <span class="row__name">사진 모자이크 · 블러 처리기</span>
+        <span class="row__desc">얼굴·번호판·주소를 끌어서 모자이크·블러·단색으로 가리기</span>
+        <span class="row__state row__state--live">열기 →</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__base">
+    <span>© 2026 퀵툴즈</span>
+    <span>도구는 브라우저에서만 동작하며 파일을 저장·전송하지 않습니다</span>
+    <a href="../privacy.html">개인정보 처리방침</a>
+    <a href="/local/">지역 정보</a>
+    <a href="mailto:longsnake.kr@gmail.com">longsnake.kr@gmail.com</a>
+    <a href="https://open.kakao.com/o/sjAtvLKh" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
