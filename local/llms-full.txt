@@ -1,8 +1,8 @@
 # 퀵툴즈 로컬 (quicktool.kr/local) — 전체 요약 (llms-full.txt)
 
-> 경기도 31개 시·군의 지역화폐(수원페이·용인와이페이·고양페이·구리사랑카드 등) 가맹점을 동네·업종·지도로 찾아보는 지역 정보 사이트입니다.
+> 경기도 31개 시·군의 지역화폐(수원페이·용인와이페이·고양페이·구리사랑카드 등) 혜택과 사용 안내, 시·군별 새 소식, 생활 공공데이터, 실시간 공공데이터 허브를 정리한 지역 정보 사이트입니다.
 > [llms.txt](https://quicktool.kr/local/llms.txt)의 페이지 목록을 넘어, 31개 시·군 인센티브와 최신 소식, 주요 허브 링크를 한 문서에 모은 전체 버전입니다.
-> 가맹점 기준일 2026-03-31 · 인센티브 확인일 2026-12-24 · 소식 2027-01-01 · 사이트 빌드 2027-01-01
+> 인센티브 확인일 2026-12-24 · 소식 2027-01-01 · 사이트 빌드 2027-01-01
 > 운영: 퀵툴즈 로컬 · 문의: longsnake.kr@gmail.com · 개인정보 처리방침: https://quicktool.kr/local/privacy/
 
 ## 핵심 사실
@@ -10,21 +10,20 @@
 - 사이트: 퀵툴즈 로컬 (QuickTools Local), https://quicktool.kr/local/ — 무료, 회원가입·로그인 없음
 - 같은 팀 사이트: 퀵툴즈 (QuickTools), https://quicktool.kr/
 - 다루는 지역: 경기도 31개 시·군 전체
-- 가맹점 수: 388,161곳 (경기도 공공데이터 2026-03-31 기준, 계속사업자로 확인된 곳만 · 휴업·폐업·상태 미확인 제외)
-- 업종 분류: 28개 생활 업종(학원은 과목 키워드로 세분화), 한 가게는 대표 업종 하나로만 셉니다
-- 데이터 출처: 경기데이터드림 「지역화폐 가맹점 현황」(경기도 (경기데이터드림, 제공 부서 지역금융과)), [데이터셋 페이지](https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&infSeq=1), 이용 허락 상업적이용허용 및 콘텐츠변경허용
-- 개인정보: 단골 즐겨찾기는 브라우저 localStorage(qlocal.favs.v1)에만 저장하고, 위치(navigator.geolocation)는 브라우저 안 거리 계산에만 쓰며 서버로 보내지 않습니다. 자세한 내용은 [개인정보 처리방침](https://quicktool.kr/local/privacy/)에 있습니다.
-- 전화번호·영업시간·결제 가능 여부는 원본 공공데이터에 없거나 바뀔 수 있으므로 추정하지 마세요.
+- 다루는 내용: 지역화폐 충전 인센티브·월 한도·사용 제한·문의처, 시·군 새 소식, 생활 공공데이터 6종, 실시간 공공데이터 허브 10곳
+- 가맹점 목록: 이 사이트는 개별 가맹점 목록을 제공하지 않습니다. 가맹점 확인은 경기지역화폐 공식 가맹점 찾기 지도(gmoney.or.kr)나 각 지역화폐 앱을 안내합니다.
+- 데이터 출처: 경기도시장상권진흥원 경기지역화폐 인센티브 현황·시·군 공식 안내, 공공데이터포털(행정안전부·국토교통부·국립중앙의료원·한국관광공사·조달청 등)
+- 개인정보: 계산기에 입력한 값은 브라우저 안에서만 계산하고 서버로 보내지 않습니다. 위치정보 기능은 사용하지 않습니다. 자세한 내용은 [개인정보 처리방침](https://quicktool.kr/local/privacy/)에 있습니다.
 
 ## 주요 허브 링크
 
-- [허브(홈) · 전체 가맹점 검색](https://quicktool.kr/local/): 31개 시·군 가맹점 388,161곳의 업종별 통계, 권역 타일, 최신 소식, 자주 묻는 질문
+- [허브(홈)](https://quicktool.kr/local/): 31개 시·군 지역화폐 안내·새 소식·생활 정보·실시간 공공데이터 허브로 가는 길잡이
 - [전체 지역 허브 /regions/](https://quicktool.kr/local/regions/): 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색
 - [새 소식 /news/](https://quicktool.kr/local/news/): 경기도 공통과 31개 시·군의 지역화폐·행정·생활 최신 소식 90건(2027-01-01 기준), 소식마다 상세 페이지·출처 링크·확인일
 - [절약 계산기 /calculator/](https://quicktool.kr/local/calculator/): 31개 시·군 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산
-- [개인정보 처리방침 /privacy/](https://quicktool.kr/local/privacy/): 브라우저 저장·위치 미전송·공공데이터 출처·오류 제보 안내
+- [개인정보 처리방침 /privacy/](https://quicktool.kr/local/privacy/): 브라우저 안 계산·위치정보 미사용·공공데이터 출처·문의 안내
 - [사이트맵](https://quicktool.kr/local/sitemap.xml) · [새 소식 RSS](https://quicktool.kr/local/rss.xml) · [llms.txt](https://quicktool.kr/local/llms.txt) · [llms-full.txt](https://quicktool.kr/local/llms-full.txt)
-- 공식 출처: [경기데이터드림 지역화폐 가맹점 현황](https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&infSeq=1) · [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72) · [경기지역화폐 가맹점 찾기](https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4)
+- 공식 출처: [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72) · [경기지역화폐 가맹점 찾기](https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4)
 
 ## 생활 공공데이터 6종 (사이트 빌드 2027-01-01)
 
@@ -79,39 +78,39 @@
 
 출처: [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72) (경기도시장상권진흥원 운영 경기지역화폐 포털) · 확인일 2026-12-24 · 시·군 공식 안내를 함께 대조했습니다. 인센티브율과 월 한도는 달마다·예산에 따라 바뀝니다.
 
-| 시·군 | 지역화폐 | 인센티브율 | 월 충전(구매) 한도 | 최대 인센티브 | 가맹점 수 | 안내 페이지 |
-|---|---|---:|---:|---:|---:|---|
-| 구리시 | 구리사랑카드 | 8% (특별 10%) | 500,000원 (특별 700,000원) | 40,000원 / 특별 70,000원 | 6,080곳 | [안내](https://quicktool.kr/local/guri/) |
-| 남양주시 | 남양주사랑상품권 | 10% | 300,000원 (특별 500,000원) | 30,000원 | 19,658곳 | [안내](https://quicktool.kr/local/namyangju/) |
-| 하남시 | 하머니 | 8% | 200,000원 | 16,000원 | 8,410곳 | [안내](https://quicktool.kr/local/hanam/) |
-| 수원시 | 수원페이 | 10% | 300,000원 | 30,000원 | 34,467곳 | [안내](https://quicktool.kr/local/suwon/) |
-| 용인시 | 용인와이페이 | 10% | 300,000원 | 30,000원 | 26,041곳 | [안내](https://quicktool.kr/local/yongin/) |
-| 성남시 | 성남사랑상품권 | 8% | 300,000원 | 24,000원 | 21,538곳 | [안내](https://quicktool.kr/local/seongnam/) |
-| 부천시 | 부천페이 | 10% (특별 13%) | 300,000원 (특별 500,000원) | 30,000원 / 특별 65,000원 | 24,186곳 | [안내](https://quicktool.kr/local/bucheon/) |
-| 안산시 | 안산화폐 다온 | 10% | 300,000원 | 30,000원 | 20,357곳 | [안내](https://quicktool.kr/local/ansan/) |
-| 화성시 | 희망화성지역화폐 | 10% | 500,000원 | 50,000원 | 28,000곳 | [안내](https://quicktool.kr/local/hwaseong/) |
-| 안양시 | 안양사랑상품권 | 8% | 200,000원 | 16,000원 | 15,956곳 | [안내](https://quicktool.kr/local/anyang/) |
-| 평택시 | 평택사랑상품권 | 8% | 500,000원 | 40,000원 | 18,453곳 | [안내](https://quicktool.kr/local/pyeongtaek/) |
-| 시흥시 | 시흥화폐 시루 | 8% | 200,000원 (특별 300,000원) | 16,000원 | 13,020곳 | [안내](https://quicktool.kr/local/siheung/) |
-| 김포시 | 김포페이 | 8% (특별 15%) | 500,000원 (특별 500,000원) | 40,000원 / 특별 75,000원 | 13,529곳 | [안내](https://quicktool.kr/local/gimpo/) |
-| 광명시 | 광명사랑화폐 | 10% | 500,000원 | 50,000원 | 7,663곳 | [안내](https://quicktool.kr/local/gwangmyeong/) |
-| 광주시 | 광주사랑카드 | 10% | 500,000원 | 50,000원 | 10,590곳 | [안내](https://quicktool.kr/local/gwangju/) |
-| 군포시 | 군포애머니 | 8% | 400,000원 | 32,000원 | 6,876곳 | [안내](https://quicktool.kr/local/gunpo/) |
-| 이천시 | 이천사랑지역화폐 | 10% | 1,000,000원 | 100,000원 | 8,351곳 | [안내](https://quicktool.kr/local/icheon/) |
-| 오산시 | 오산화폐 오색전 | 8% | 500,000원 | 40,000원 | 6,692곳 | [안내](https://quicktool.kr/local/osan/) |
-| 안성시 | 안성사랑카드 | 10% | 2,000,000원 | 200,000원 | 7,513곳 | [안내](https://quicktool.kr/local/anseong/) |
-| 의왕시 | 의왕사랑상품권 | 8% | 300,000원 | 24,000원 | 3,310곳 | [안내](https://quicktool.kr/local/uiwang/) |
-| 여주시 | 여주사랑카드 | 8% | 1,000,000원 | 80,000원 | 4,709곳 | [안내](https://quicktool.kr/local/yeoju/) |
-| 양평군 | 양평통보 | 11% | 300,000원 | 33,000원 | 4,210곳 | [안내](https://quicktool.kr/local/yangpyeong/) |
-| 과천시 | 과천화폐 과천토리 | 8% | 400,000원 | 32,000원 | 1,740곳 | [안내](https://quicktool.kr/local/gwacheon/) |
-| 고양시 | 고양페이 | 8% | 400,000원 | 32,000원 | 25,303곳 | [안내](https://quicktool.kr/local/goyang/) |
-| 의정부시 | 의정부사랑카드 | 10% | 300,000원 | 30,000원 | 12,910곳 | [안내](https://quicktool.kr/local/uijeongbu/) |
-| 파주시 | 파주페이 | 10% (특별 10%) | 500,000원 (특별 700,000원) | 50,000원 / 특별 70,000원 | 15,744곳 | [안내](https://quicktool.kr/local/paju/) |
-| 양주시 | 양주사랑카드 | 8% | 200,000원 | 16,000원 | 8,259곳 | [안내](https://quicktool.kr/local/yangju/) |
-| 포천시 | 포천사랑상품권 | 10% | 800,000원 | 80,000원 | 6,128곳 | [안내](https://quicktool.kr/local/pocheon/) |
-| 동두천시 | 동두천사랑카드 | 8% | 1,000,000원 | 80,000원 | 3,124곳 | [안내](https://quicktool.kr/local/dongducheon/) |
-| 가평군 | 가평GP페이 | 13% | 600,000원 | 78,000원 | 3,380곳 | [안내](https://quicktool.kr/local/gapyeong/) |
-| 연천군 | 연천사랑상품권 | 12% | 2,000,000원 | 240,000원 | 1,964곳 | [안내](https://quicktool.kr/local/yeoncheon/) |
+| 시·군 | 지역화폐 | 인센티브율 | 월 충전(구매) 한도 | 최대 인센티브 | 안내 페이지 |
+|---|---|---:|---:|---:|---|
+| 구리시 | 구리사랑카드 | 8% (특별 10%) | 500,000원 (특별 700,000원) | 40,000원 / 특별 70,000원 | [안내](https://quicktool.kr/local/guri/) |
+| 남양주시 | 남양주사랑상품권 | 10% | 300,000원 (특별 500,000원) | 30,000원 | [안내](https://quicktool.kr/local/namyangju/) |
+| 하남시 | 하머니 | 8% | 200,000원 | 16,000원 | [안내](https://quicktool.kr/local/hanam/) |
+| 수원시 | 수원페이 | 10% | 300,000원 | 30,000원 | [안내](https://quicktool.kr/local/suwon/) |
+| 용인시 | 용인와이페이 | 10% | 300,000원 | 30,000원 | [안내](https://quicktool.kr/local/yongin/) |
+| 성남시 | 성남사랑상품권 | 8% | 300,000원 | 24,000원 | [안내](https://quicktool.kr/local/seongnam/) |
+| 부천시 | 부천페이 | 10% (특별 13%) | 300,000원 (특별 500,000원) | 30,000원 / 특별 65,000원 | [안내](https://quicktool.kr/local/bucheon/) |
+| 안산시 | 안산화폐 다온 | 10% | 300,000원 | 30,000원 | [안내](https://quicktool.kr/local/ansan/) |
+| 화성시 | 희망화성지역화폐 | 10% | 500,000원 | 50,000원 | [안내](https://quicktool.kr/local/hwaseong/) |
+| 안양시 | 안양사랑상품권 | 8% | 200,000원 | 16,000원 | [안내](https://quicktool.kr/local/anyang/) |
+| 평택시 | 평택사랑상품권 | 8% | 500,000원 | 40,000원 | [안내](https://quicktool.kr/local/pyeongtaek/) |
+| 시흥시 | 시흥화폐 시루 | 8% | 200,000원 (특별 300,000원) | 16,000원 | [안내](https://quicktool.kr/local/siheung/) |
+| 김포시 | 김포페이 | 8% (특별 15%) | 500,000원 (특별 500,000원) | 40,000원 / 특별 75,000원 | [안내](https://quicktool.kr/local/gimpo/) |
+| 광명시 | 광명사랑화폐 | 10% | 500,000원 | 50,000원 | [안내](https://quicktool.kr/local/gwangmyeong/) |
+| 광주시 | 광주사랑카드 | 10% | 500,000원 | 50,000원 | [안내](https://quicktool.kr/local/gwangju/) |
+| 군포시 | 군포애머니 | 8% | 400,000원 | 32,000원 | [안내](https://quicktool.kr/local/gunpo/) |
+| 이천시 | 이천사랑지역화폐 | 10% | 1,000,000원 | 100,000원 | [안내](https://quicktool.kr/local/icheon/) |
+| 오산시 | 오산화폐 오색전 | 8% | 500,000원 | 40,000원 | [안내](https://quicktool.kr/local/osan/) |
+| 안성시 | 안성사랑카드 | 10% | 2,000,000원 | 200,000원 | [안내](https://quicktool.kr/local/anseong/) |
+| 의왕시 | 의왕사랑상품권 | 8% | 300,000원 | 24,000원 | [안내](https://quicktool.kr/local/uiwang/) |
+| 여주시 | 여주사랑카드 | 8% | 1,000,000원 | 80,000원 | [안내](https://quicktool.kr/local/yeoju/) |
+| 양평군 | 양평통보 | 11% | 300,000원 | 33,000원 | [안내](https://quicktool.kr/local/yangpyeong/) |
+| 과천시 | 과천화폐 과천토리 | 8% | 400,000원 | 32,000원 | [안내](https://quicktool.kr/local/gwacheon/) |
+| 고양시 | 고양페이 | 8% | 400,000원 | 32,000원 | [안내](https://quicktool.kr/local/goyang/) |
+| 의정부시 | 의정부사랑카드 | 10% | 300,000원 | 30,000원 | [안내](https://quicktool.kr/local/uijeongbu/) |
+| 파주시 | 파주페이 | 10% (특별 10%) | 500,000원 (특별 700,000원) | 50,000원 / 특별 70,000원 | [안내](https://quicktool.kr/local/paju/) |
+| 양주시 | 양주사랑카드 | 8% | 200,000원 | 16,000원 | [안내](https://quicktool.kr/local/yangju/) |
+| 포천시 | 포천사랑상품권 | 10% | 800,000원 | 80,000원 | [안내](https://quicktool.kr/local/pocheon/) |
+| 동두천시 | 동두천사랑카드 | 8% | 1,000,000원 | 80,000원 | [안내](https://quicktool.kr/local/dongducheon/) |
+| 가평군 | 가평GP페이 | 13% | 600,000원 | 78,000원 | [안내](https://quicktool.kr/local/gapyeong/) |
+| 연천군 | 연천사랑상품권 | 12% | 2,000,000원 | 240,000원 | [안내](https://quicktool.kr/local/yeoncheon/) |
 
 ### 시·군별 상세
 
@@ -119,7 +118,7 @@
 
 - 인센티브: 상시 8% · 월 50만 원 한도(최대 4만 원). 가정의 달·명절 등 특별 기간에는 10% · 월 70만 원 한도(최대 7만 원)가 운영됩니다. 2026년 12월은 상시 8%가 적용됐습니다.
 - 확인일 2026-12-24 · 출처: [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615)
-- 가맹점: 6,080곳 · 동네 9곳 · 업종 28개 — [구리 안내](https://quicktool.kr/local/guri/), [가맹점 지도](https://quicktool.kr/local/guri/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [구리 안내](https://quicktool.kr/local/guri/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/guri/good-price/) · [공영주차장·EV](https://quicktool.kr/local/guri/parking/) · [달빛어린이병원](https://quicktool.kr/local/guri/night-clinic/) · [도서관](https://quicktool.kr/local/guri/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/guri/waste/) · [지역 축제](https://quicktool.kr/local/guri/festivals/)
 
@@ -127,7 +126,7 @@
 
 - 인센티브: 상시 10% · 월 30만 원 한도(최대 3만 원). 설·추석이 있는 달에는 월 50만 원 한도로 올라갑니다. 2026년 12월은 10% · 월 30만 원이 적용됐습니다. 특별할인가맹점에서는 매장 할인이 따로 붙습니다.
 - 확인일 2026-12-24 · 출처: [남양주시청 남양주사랑상품권 소개](https://www.nyj.go.kr/www/contents.do?key=2961)
-- 가맹점: 19,658곳 · 동네 22곳 · 업종 28개 — [남양주 안내](https://quicktool.kr/local/namyangju/), [가맹점 지도](https://quicktool.kr/local/namyangju/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [남양주 안내](https://quicktool.kr/local/namyangju/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [남양주시청 남양주사랑상품권 소개](https://www.nyj.go.kr/www/contents.do?key=2961)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/namyangju/good-price/) · [공영주차장·EV](https://quicktool.kr/local/namyangju/parking/) · [달빛어린이병원](https://quicktool.kr/local/namyangju/night-clinic/) · [도서관](https://quicktool.kr/local/namyangju/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/namyangju/waste/) · [지역 축제](https://quicktool.kr/local/namyangju/festivals/)
 
@@ -135,7 +134,7 @@
 
 - 인센티브: 2027년 1월 할인 8% · 월 20만 원 한도(최대 1만 6천 원), 1월 4일 오전 9시 시작. 2026년 12월은 예산이 소진돼 할인이 조기 종료됐습니다. 달마다 할인율·한도가 달라집니다.
 - 확인일 2026-12-24 · 출처: [하남시청 하머니 알림판 (2026-12-23)](https://www.hanam.go.kr/www/selectBbsNttView.do?key=3782&bbsNo=964&nttNo=505138&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=&selectPageUnit=)
-- 가맹점: 8,410곳 · 동네 24곳 · 업종 28개 — [하남 안내](https://quicktool.kr/local/hanam/), [가맹점 지도](https://quicktool.kr/local/hanam/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [하남 안내](https://quicktool.kr/local/hanam/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [하남시청 하머니 소개](https://www.hanam.go.kr/www/contents.do?key=3781)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/hanam/good-price/) · [공영주차장·EV](https://quicktool.kr/local/hanam/parking/) · [달빛어린이병원](https://quicktool.kr/local/hanam/night-clinic/) · [도서관](https://quicktool.kr/local/hanam/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/hanam/waste/) · [지역 축제](https://quicktool.kr/local/hanam/festivals/)
 
@@ -143,7 +142,7 @@
 
 - 인센티브: 2027년 1월 1일부터 10% · 월 30만 원 한도(최대 3만 원), 연중 유지. 2·5·9·11월 특별 소비촉진 기간에는 결제액의 10%를 캐시백으로 지급해 30만 원 충전·전액 결제 시 최대 6만 원 혜택. 2027년 예산 500억 원·발행 4,200억 원.
 - 확인일 2026-12-29 · 출처: [수원시청 보도자료 (2026-12-28)](https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20261228161520521)
-- 가맹점: 34,467곳 · 동네 57곳 · 업종 26개 — [수원 안내](https://quicktool.kr/local/suwon/), [가맹점 지도](https://quicktool.kr/local/suwon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [수원 안내](https://quicktool.kr/local/suwon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [수원시청 수원페이 안내](https://www.suwon.go.kr/sw-www/deptHome/dep_eco/eco11/eco11_01.jsp)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/suwon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/suwon/parking/) · [달빛어린이병원](https://quicktool.kr/local/suwon/night-clinic/) · [도서관](https://quicktool.kr/local/suwon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/suwon/waste/) · [지역 축제](https://quicktool.kr/local/suwon/festivals/)
 
@@ -151,7 +150,7 @@
 
 - 인센티브: 2026년 12월 기준 10% · 월 300,000원 한도(최대 30,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 26,041곳 · 동네 54곳 · 업종 5개 — [용인 안내](https://quicktool.kr/local/yongin/), [가맹점 지도](https://quicktool.kr/local/yongin/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [용인 안내](https://quicktool.kr/local/yongin/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [용인시청 용인와이페이 안내](https://www.yongin.go.kr/home/www/www08/www08_03/www08_03_07.jsp)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/yongin/good-price/) · [공영주차장·EV](https://quicktool.kr/local/yongin/parking/) · [달빛어린이병원](https://quicktool.kr/local/yongin/night-clinic/) · [도서관](https://quicktool.kr/local/yongin/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/yongin/waste/) · [지역 축제](https://quicktool.kr/local/yongin/festivals/)
 
@@ -159,7 +158,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 300,000원 한도(최대 24,000원). 할인된 가격으로 구매하는 할인형입니다. 예산이 소진되면 조기에 끝날 수 있습니다. 같은 달 추가 혜택: 모바일 할인 판매는 2026-12-02 07:00, 지류는 2026-12-01 09:00 시작.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 21,538곳 · 동네 49곳 · 업종 7개 — [성남 안내](https://quicktool.kr/local/seongnam/), [가맹점 지도](https://quicktool.kr/local/seongnam/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [성남 안내](https://quicktool.kr/local/seongnam/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [성남시청 성남사랑상품권 안내](https://www.seongnam.go.kr/ec010200)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/seongnam/good-price/) · [공영주차장·EV](https://quicktool.kr/local/seongnam/parking/) · [달빛어린이병원](https://quicktool.kr/local/seongnam/night-clinic/) · [도서관](https://quicktool.kr/local/seongnam/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/seongnam/waste/) · [지역 축제](https://quicktool.kr/local/seongnam/festivals/)
 
@@ -168,7 +167,7 @@
 - 인센티브: 2027년 1월 6일 9시부터 충전 인센티브 대신 결제 캐시백. 1월·3~6월 월 결제액 30만 원까지 10%(최대 3만 원), 2월은 월 50만 원까지 13%(최대 6만 5,000원). 기존 충전금·인센티브는 전환캐시로 전환.
 - 확인일 2026-12-31 · 출처: [부천시청 새소식·머니투데이 (2026-12-31)](https://www.mt.co.kr/policy/2026/12/31/2026123110324610375)
 - 특별 기간: 13% · 월 500,000원 한도(최대 65,000원)
-- 가맹점: 24,186곳 · 동네 26곳 · 업종 26개 — [부천 안내](https://quicktool.kr/local/bucheon/), [가맹점 지도](https://quicktool.kr/local/bucheon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [부천 안내](https://quicktool.kr/local/bucheon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [부천시청 부천페이 안내](https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006004013001)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/bucheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/bucheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/bucheon/night-clinic/) · [도서관](https://quicktool.kr/local/bucheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/bucheon/waste/) · [지역 축제](https://quicktool.kr/local/bucheon/festivals/)
 
@@ -176,7 +175,7 @@
 
 - 인센티브: 2027년에도 10% · 월 30만 원 한도(최대 3만 원) 유지. 1월 4일 0시 충전 시작, 카드 재발급 3,000원 사용자 부담, 대규모점포 내 입점 개별 점포 가맹 등록 허용.
 - 확인일 2026-12-31 · 출처: [뉴스다컴 (2026-12-31)](https://www.newsdacom.com/news/view/1065572472334553)
-- 가맹점: 20,357곳 · 동네 32곳 · 업종 26개 — [안산 안내](https://quicktool.kr/local/ansan/), [가맹점 지도](https://quicktool.kr/local/ansan/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [안산 안내](https://quicktool.kr/local/ansan/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [안산시청 안산화폐 다온 안내](https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001274)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/ansan/good-price/) · [공영주차장·EV](https://quicktool.kr/local/ansan/parking/) · [달빛어린이병원](https://quicktool.kr/local/ansan/night-clinic/) · [도서관](https://quicktool.kr/local/ansan/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/ansan/waste/) · [지역 축제](https://quicktool.kr/local/ansan/festivals/)
 
@@ -184,7 +183,7 @@
 
 - 인센티브: 2027년부터 상시 10% · 월 50만 원 한도(최대 5만 원). 2026년에는 7~10% 적용, 2027년 발행 목표 1조 원(2026년 7,700억 원).
 - 확인일 2027-01-01 · 출처: [아시아투데이 (2026-12-27)](https://www.asiatoday.co.kr/kn/view.php?key=20261227010010511)
-- 가맹점: 28,000곳 · 동네 50곳 · 업종 26개 — [화성 안내](https://quicktool.kr/local/hwaseong/), [가맹점 지도](https://quicktool.kr/local/hwaseong/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [화성 안내](https://quicktool.kr/local/hwaseong/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [화성시청 희망화성지역화폐 안내](https://www.hscity.go.kr/www/information/ntcnInfo/hhcLocal/localInfo.jsp)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/hwaseong/good-price/) · [공영주차장·EV](https://quicktool.kr/local/hwaseong/parking/) · [달빛어린이병원](https://quicktool.kr/local/hwaseong/night-clinic/) · [도서관](https://quicktool.kr/local/hwaseong/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/hwaseong/waste/) · [지역 축제](https://quicktool.kr/local/hwaseong/festivals/)
 
@@ -192,7 +191,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 200,000원 한도(최대 16,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 15,956곳 · 동네 18곳 · 업종 28개 — [안양 안내](https://quicktool.kr/local/anyang/), [가맹점 지도](https://quicktool.kr/local/anyang/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [안양 안내](https://quicktool.kr/local/anyang/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [안양시청 안양사랑상품권 안내](https://www.anyang.go.kr/main/contents.do?key=367)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/anyang/good-price/) · [공영주차장·EV](https://quicktool.kr/local/anyang/parking/) · [달빛어린이병원](https://quicktool.kr/local/anyang/night-clinic/) · [도서관](https://quicktool.kr/local/anyang/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/anyang/waste/) · [지역 축제](https://quicktool.kr/local/anyang/festivals/)
 
@@ -200,7 +199,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 500,000원 한도(최대 40,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 18,453곳 · 동네 40곳 · 업종 26개 — [평택 안내](https://quicktool.kr/local/pyeongtaek/), [가맹점 지도](https://quicktool.kr/local/pyeongtaek/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [평택 안내](https://quicktool.kr/local/pyeongtaek/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [평택시청 평택사랑상품권 안내](https://www.pyeongtaek.go.kr/depart/contents.do?mid=1305010000)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/pyeongtaek/good-price/) · [공영주차장·EV](https://quicktool.kr/local/pyeongtaek/parking/) · [달빛어린이병원](https://quicktool.kr/local/pyeongtaek/night-clinic/) · [도서관](https://quicktool.kr/local/pyeongtaek/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/pyeongtaek/waste/) · [지역 축제](https://quicktool.kr/local/pyeongtaek/festivals/)
 
@@ -208,7 +207,7 @@
 
 - 인센티브: 2027년 1월 1일부터 평시 8% · 월 20만 원 한도(최대 1만 6,000원). 설·추석이 포함된 달은 월 30만 원 한도(최대 2만 4,000원) 유지. 모바일 충전은 매월 1일 오전 9시 시작, 선물 한도 월 10만 원. 월 발행 평시 100억·명절 달 200억 원.
 - 확인일 2027-01-01 · 출처: [시흥신문·노컷뉴스 (2026-12-16)](https://www.shnews.net/news/articleView.html?idxno=60667)
-- 가맹점: 13,020곳 · 동네 33곳 · 업종 6개 — [시흥 안내](https://quicktool.kr/local/siheung/), [가맹점 지도](https://quicktool.kr/local/siheung/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [시흥 안내](https://quicktool.kr/local/siheung/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [시흥시청 시흥화폐 시루 안내](https://www.si-ru.kr/)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/siheung/good-price/) · [공영주차장·EV](https://quicktool.kr/local/siheung/parking/) · [달빛어린이병원](https://quicktool.kr/local/siheung/night-clinic/) · [도서관](https://quicktool.kr/local/siheung/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/siheung/waste/) · [지역 축제](https://quicktool.kr/local/siheung/festivals/)
 
@@ -217,7 +216,7 @@
 - 인센티브: 2027년 1월부터 평월 8% · 명절 15% 할인, 월 50만 원 한도(평월 최대 4만 원, 명절 최대 7만 5,000원). 보유 한도 200만→100만 원, 자동충전 폐지, 가맹점 기준 연매출 15억 원 이하로 완화.
 - 확인일 2026-12-31 · 출처: [김포시뉴스포털 보도자료 (2026-12-31)](https://www.gimpo.go.kr/news/selectBbsNttView.do?key=9377&bbsNo=466&nttNo=1041470&pageUnit=10&pageIndex=1&searchCnd=all)
 - 특별 기간: 15% · 월 500,000원 한도(최대 75,000원)
-- 가맹점: 13,529곳 · 동네 17곳 · 업종 9개 — [김포 안내](https://quicktool.kr/local/gimpo/), [가맹점 지도](https://quicktool.kr/local/gimpo/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [김포 안내](https://quicktool.kr/local/gimpo/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [김포시청 김포페이 안내](https://www.gimpo.go.kr/portal/contents.do?key=1281)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/gimpo/good-price/) · [공영주차장·EV](https://quicktool.kr/local/gimpo/parking/) · [달빛어린이병원](https://quicktool.kr/local/gimpo/night-clinic/) · [도서관](https://quicktool.kr/local/gimpo/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/gimpo/waste/) · [지역 축제](https://quicktool.kr/local/gimpo/festivals/)
 
@@ -225,7 +224,7 @@
 
 - 인센티브: 2027년 1월 10% · 월 50만 원 한도(최대 5만 원). 1월 1~3일 충전 중단 후 1월 4일 0시 재개. 2027년 발행 2,500억 원, 1인당 보유 한도 150만 원. 명절·가정의 달 특별 캐시백 별도.
 - 확인일 2026-12-31 · 출처: [뉴시스 (2026-12-31)](https://www.newsis.com/view/NISX20261231_0003931054)
-- 가맹점: 7,663곳 · 동네 9곳 · 업종 5개 — [광명 안내](https://quicktool.kr/local/gwangmyeong/), [가맹점 지도](https://quicktool.kr/local/gwangmyeong/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [광명 안내](https://quicktool.kr/local/gwangmyeong/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [광명시청 광명사랑화폐 안내](https://www.gm.go.kr/pt/partInfo/re/gmPay/gmPay1.jsp)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/gwangmyeong/good-price/) · [공영주차장·EV](https://quicktool.kr/local/gwangmyeong/parking/) · [달빛어린이병원](https://quicktool.kr/local/gwangmyeong/night-clinic/) · [도서관](https://quicktool.kr/local/gwangmyeong/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/gwangmyeong/waste/) · [지역 축제](https://quicktool.kr/local/gwangmyeong/festivals/)
 
@@ -233,7 +232,7 @@
 
 - 인센티브: 2026년 12월 기준 10% · 월 500,000원 한도(최대 50,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 10,590곳 · 동네 26곳 · 업종 26개 — [광주 안내](https://quicktool.kr/local/gwangju/), [가맹점 지도](https://quicktool.kr/local/gwangju/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [광주 안내](https://quicktool.kr/local/gwangju/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [광주시청 광주사랑카드 안내](https://www.gjcity.go.kr/depart/contents.do?mId=0106010000)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/gwangju/good-price/) · [공영주차장·EV](https://quicktool.kr/local/gwangju/parking/) · [달빛어린이병원](https://quicktool.kr/local/gwangju/night-clinic/) · [도서관](https://quicktool.kr/local/gwangju/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/gwangju/waste/) · [지역 축제](https://quicktool.kr/local/gwangju/festivals/)
 
@@ -241,7 +240,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 400,000원 한도(최대 32,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 6,876곳 · 동네 15곳 · 업종 28개 — [군포 안내](https://quicktool.kr/local/gunpo/), [가맹점 지도](https://quicktool.kr/local/gunpo/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [군포 안내](https://quicktool.kr/local/gunpo/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [군포시청 군포애머니 안내](https://www.gunpo.go.kr/www/contents.do?key=1005979)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/gunpo/good-price/) · [공영주차장·EV](https://quicktool.kr/local/gunpo/parking/) · [달빛어린이병원](https://quicktool.kr/local/gunpo/night-clinic/) · [도서관](https://quicktool.kr/local/gunpo/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/gunpo/waste/) · [지역 축제](https://quicktool.kr/local/gunpo/festivals/)
 
@@ -249,7 +248,7 @@
 
 - 인센티브: 2026년 12월 기준 10% · 월 1,000,000원 한도(최대 100,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 8,351곳 · 동네 25곳 · 업종 5개 — [이천 안내](https://quicktool.kr/local/icheon/), [가맹점 지도](https://quicktool.kr/local/icheon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [이천 안내](https://quicktool.kr/local/icheon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [이천시청 이천사랑지역화폐 안내](https://www.icheon.go.kr/biz/contents.do?mid=0300000000)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/icheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/icheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/icheon/night-clinic/) · [도서관](https://quicktool.kr/local/icheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/icheon/waste/) · [지역 축제](https://quicktool.kr/local/icheon/festivals/)
 
@@ -257,7 +256,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 500,000원 한도(최대 40,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 6,692곳 · 동네 25곳 · 업종 5개 — [오산 안내](https://quicktool.kr/local/osan/), [가맹점 지도](https://quicktool.kr/local/osan/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [오산 안내](https://quicktool.kr/local/osan/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [오산시청 오산화폐 오색전 안내](https://www.osan.go.kr/money/front/main.do)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/osan/good-price/) · [공영주차장·EV](https://quicktool.kr/local/osan/parking/) · [달빛어린이병원](https://quicktool.kr/local/osan/night-clinic/) · [도서관](https://quicktool.kr/local/osan/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/osan/waste/) · [지역 축제](https://quicktool.kr/local/osan/festivals/)
 
@@ -265,7 +264,7 @@
 
 - 인센티브: 2026년 12월 기준 10% · 월 2,000,000원 한도(최대 200,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 7,513곳 · 동네 44곳 · 업종 25개 — [안성 안내](https://quicktool.kr/local/anseong/), [가맹점 지도](https://quicktool.kr/local/anseong/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [안성 안내](https://quicktool.kr/local/anseong/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [안성시청 안성사랑카드 안내](https://www.anseong.go.kr/depart/contents.do?mId=0108000000)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/anseong/good-price/) · [공영주차장·EV](https://quicktool.kr/local/anseong/parking/) · [달빛어린이병원](https://quicktool.kr/local/anseong/night-clinic/) · [도서관](https://quicktool.kr/local/anseong/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/anseong/waste/) · [지역 축제](https://quicktool.kr/local/anseong/festivals/)
 
@@ -273,7 +272,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 300,000원 한도(최대 24,000원). 할인된 가격으로 구매하는 할인형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 3,310곳 · 동네 11곳 · 업종 27개 — [의왕 안내](https://quicktool.kr/local/uiwang/), [가맹점 지도](https://quicktool.kr/local/uiwang/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [의왕 안내](https://quicktool.kr/local/uiwang/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [의왕시청 의왕사랑상품권 안내](https://www.uiwang.go.kr/UWKORECO0801)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/uiwang/good-price/) · [공영주차장·EV](https://quicktool.kr/local/uiwang/parking/) · [달빛어린이병원](https://quicktool.kr/local/uiwang/night-clinic/) · [도서관](https://quicktool.kr/local/uiwang/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/uiwang/waste/) · [지역 축제](https://quicktool.kr/local/uiwang/festivals/)
 
@@ -281,7 +280,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 1,000,000원 한도(최대 80,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 4,709곳 · 동네 33곳 · 업종 28개 — [여주 안내](https://quicktool.kr/local/yeoju/), [가맹점 지도](https://quicktool.kr/local/yeoju/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [여주 안내](https://quicktool.kr/local/yeoju/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [여주시청 여주사랑카드 안내](https://www.yeoju.go.kr/www/selectBbsNttList.do?bbsNo=71&key=1974)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/yeoju/good-price/) · [공영주차장·EV](https://quicktool.kr/local/yeoju/parking/) · [달빛어린이병원](https://quicktool.kr/local/yeoju/night-clinic/) · [도서관](https://quicktool.kr/local/yeoju/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/yeoju/waste/) · [지역 축제](https://quicktool.kr/local/yeoju/festivals/)
 
@@ -289,7 +288,7 @@
 
 - 인센티브: 2027년 1월 1일~12월 31일 11% · 월 30만 원 한도(최대 3만 3,000원). 2026년에는 8%가 적용됐습니다. 예산이 소진되면 조기 종료될 수 있습니다.
 - 확인일 2026-12-31 · 출처: [경강일보·중도일보 (2026-12-31)](https://ggilbo.kr/View.aspx?No=4381352)
-- 가맹점: 4,210곳 · 동네 13곳 · 업종 28개 — [양평 안내](https://quicktool.kr/local/yangpyeong/), [가맹점 지도](https://quicktool.kr/local/yangpyeong/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [양평 안내](https://quicktool.kr/local/yangpyeong/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [양평군청 양평통보 안내](https://www.yp21.go.kr/www/contents.do?key=1506)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/yangpyeong/good-price/) · [공영주차장·EV](https://quicktool.kr/local/yangpyeong/parking/) · [달빛어린이병원](https://quicktool.kr/local/yangpyeong/night-clinic/) · [도서관](https://quicktool.kr/local/yangpyeong/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/yangpyeong/waste/) · [지역 축제](https://quicktool.kr/local/yangpyeong/festivals/)
 
@@ -297,7 +296,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 400,000원 한도(최대 32,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 1,740곳 · 동네 11곳 · 업종 27개 — [과천 안내](https://quicktool.kr/local/gwacheon/), [가맹점 지도](https://quicktool.kr/local/gwacheon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [과천 안내](https://quicktool.kr/local/gwacheon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [과천시청 과천화폐 과천토리 안내](https://www.gccity.go.kr/dept/contents.do?mId=0104010100)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/gwacheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/gwacheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/gwacheon/night-clinic/) · [도서관](https://quicktool.kr/local/gwacheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/gwacheon/waste/) · [지역 축제](https://quicktool.kr/local/gwacheon/festivals/)
 
@@ -305,7 +304,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 400,000원 한도(최대 32,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다. 같은 달 추가 혜택: 고양시는 2026년 12월 한 달만 인센티브 지급 한도를 월 40만 원으로 확대했다고 밝혔습니다(고양시 시정회의 보도, 2026-12-02).
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 25,303곳 · 동네 53곳 · 업종 5개 — [고양 안내](https://quicktool.kr/local/goyang/), [가맹점 지도](https://quicktool.kr/local/goyang/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [고양 안내](https://quicktool.kr/local/goyang/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [고양시청 고양페이 안내](https://www.goyang.go.kr/www/www03/www03_4/www03_4_12/www03_4_12_tab1.jsp)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/goyang/good-price/) · [공영주차장·EV](https://quicktool.kr/local/goyang/parking/) · [달빛어린이병원](https://quicktool.kr/local/goyang/night-clinic/) · [도서관](https://quicktool.kr/local/goyang/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/goyang/waste/) · [지역 축제](https://quicktool.kr/local/goyang/festivals/)
 
@@ -313,7 +312,7 @@
 
 - 인센티브: 2026년 12월 기준 10% · 월 300,000원 한도(최대 30,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다. 같은 달 추가 혜택: 2026년 의정부 소비자의 날 5% 캐시백 2026/12/01~2026/12/05.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 12,910곳 · 동네 14곳 · 업종 28개 — [의정부 안내](https://quicktool.kr/local/uijeongbu/), [가맹점 지도](https://quicktool.kr/local/uijeongbu/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [의정부 안내](https://quicktool.kr/local/uijeongbu/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [의정부시청 의정부사랑카드 안내](https://www.ui4u.go.kr/depart/contents.do?mId=0408000000)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/uijeongbu/good-price/) · [공영주차장·EV](https://quicktool.kr/local/uijeongbu/parking/) · [달빛어린이병원](https://quicktool.kr/local/uijeongbu/night-clinic/) · [도서관](https://quicktool.kr/local/uijeongbu/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/uijeongbu/waste/) · [지역 축제](https://quicktool.kr/local/uijeongbu/festivals/)
 
@@ -321,7 +320,7 @@
 
 - 인센티브: 2027년 1월 1일부터 평달 10% · 월 50만 원 한도(최대 5만 원), 명절·가정의 달(2·5·9월)은 월 70만 원 한도(최대 7만 원). 2026년에는 평달 70만 원·특별기간 100만 원. 1인 보유 한도 200만 원 유지.
 - 확인일 2027-01-01 · 출처: [파주시 새소식 (2026-12-15)](https://www.paju.go.kr/user/industry_04/board/BD_board.view.do?bbsCd=2001&q_ctgCd=1005&seq=20261215091919473)
-- 가맹점: 15,744곳 · 동네 36곳 · 업종 28개 — [파주 안내](https://quicktool.kr/local/paju/), [가맹점 지도](https://quicktool.kr/local/paju/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [파주 안내](https://quicktool.kr/local/paju/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [파주시청 파주페이 안내](https://www.paju.go.kr/www/www_02/industry/industry_01/industry_01_06.jsp)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/paju/good-price/) · [공영주차장·EV](https://quicktool.kr/local/paju/parking/) · [달빛어린이병원](https://quicktool.kr/local/paju/night-clinic/) · [도서관](https://quicktool.kr/local/paju/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/paju/waste/) · [지역 축제](https://quicktool.kr/local/paju/festivals/)
 
@@ -329,7 +328,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 200,000원 한도(최대 16,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 8,259곳 · 동네 22곳 · 업종 28개 — [양주 안내](https://quicktool.kr/local/yangju/), [가맹점 지도](https://quicktool.kr/local/yangju/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [양주 안내](https://quicktool.kr/local/yangju/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [양주시청 양주사랑카드 안내](https://www.yangju.go.kr/www/contents.do?key=2643)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/yangju/good-price/) · [공영주차장·EV](https://quicktool.kr/local/yangju/parking/) · [달빛어린이병원](https://quicktool.kr/local/yangju/night-clinic/) · [도서관](https://quicktool.kr/local/yangju/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/yangju/waste/) · [지역 축제](https://quicktool.kr/local/yangju/festivals/)
 
@@ -337,7 +336,7 @@
 
 - 인센티브: 2026년 12월 기준 10% · 월 800,000원 한도(최대 80,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다. 같은 달 추가 혜택: 2026년 12월 포천시 소비지원금 10% 캐시백 리워드 2026/12/01~2026/12/31.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 6,128곳 · 동네 18곳 · 업종 26개 — [포천 안내](https://quicktool.kr/local/pocheon/), [가맹점 지도](https://quicktool.kr/local/pocheon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [포천 안내](https://quicktool.kr/local/pocheon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [포천시청 포천사랑상품권 안내](https://www.pocheon.go.kr/www/contents.do?key=3881)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/pocheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/pocheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/pocheon/night-clinic/) · [도서관](https://quicktool.kr/local/pocheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/pocheon/waste/) · [지역 축제](https://quicktool.kr/local/pocheon/festivals/)
 
@@ -345,7 +344,7 @@
 
 - 인센티브: 2026년 12월 기준 8% · 월 1,000,000원 한도(최대 80,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 3,124곳 · 동네 12곳 · 업종 5개 — [동두천 안내](https://quicktool.kr/local/dongducheon/), [가맹점 지도](https://quicktool.kr/local/dongducheon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [동두천 안내](https://quicktool.kr/local/dongducheon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [동두천시청 동두천사랑카드 안내](https://www.ddc.go.kr/ddc/selectBbsNttView.do?key=104&bbsNo=24&nttNo=93422)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/dongducheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/dongducheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/dongducheon/night-clinic/) · [도서관](https://quicktool.kr/local/dongducheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/dongducheon/waste/) · [지역 축제](https://quicktool.kr/local/dongducheon/festivals/)
 
@@ -353,7 +352,7 @@
 
 - 인센티브: 2027년 1월 1일 충전분부터 13% · 월 60만 원 한도(최대 7만 8,000원). 설·추석·코리아그랜드페스티벌 기간에는 월 100만 원 한도에 결제액의 5% 캐시백(최대 5만 원)을 더해 최대 18% 혜택. 2026년 12월까지는 한시적으로 12%·월 100만 원 한도였습니다.
 - 확인일 2026-12-30 · 출처: [가평군 보도자료 (2026-12-30)](https://www.gp.go.kr/portal/selectBbsNttView.do?key=787&bbsNo=127&nttNo=291329&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=)
-- 가맹점: 3,380곳 · 동네 6곳 · 업종 23개 — [가평 안내](https://quicktool.kr/local/gapyeong/), [가맹점 지도](https://quicktool.kr/local/gapyeong/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [가평 안내](https://quicktool.kr/local/gapyeong/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [가평군청 가평GP페이 안내](https://www.gp.go.kr/portal/selectBbsNttList.do?bbsNo=528&key=2141)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/gapyeong/good-price/) · [공영주차장·EV](https://quicktool.kr/local/gapyeong/parking/) · [달빛어린이병원](https://quicktool.kr/local/gapyeong/night-clinic/) · [도서관](https://quicktool.kr/local/gapyeong/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/gapyeong/waste/) · [지역 축제](https://quicktool.kr/local/gapyeong/festivals/)
 
@@ -361,7 +360,7 @@
 
 - 인센티브: 2026년 12월 기준 12% · 월 2,000,000원 한도(최대 240,000원). 충전하면 비율만큼 추가로 지급되는 추가형입니다. 예산이 소진되면 조기에 끝날 수 있습니다. 같은 달 추가 혜택: 2026 연천군 통큰세일 2026/12/04~2026/12/10.
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
-- 가맹점: 1,964곳 · 동네 10곳 · 업종 23개 — [연천 안내](https://quicktool.kr/local/yeoncheon/), [가맹점 지도](https://quicktool.kr/local/yeoncheon/gift-card/), [절약 계산기](https://quicktool.kr/local/calculator/)
+- 지역 안내: [연천 안내](https://quicktool.kr/local/yeoncheon/), [절약 계산기](https://quicktool.kr/local/calculator/)
 - 공식 안내: [연천군청 연천사랑상품권 안내](https://www.yeoncheon.go.kr/www/contents.do?key=3517)
 - 생활 정보 6종: [착한가격업소](https://quicktool.kr/local/yeoncheon/good-price/) · [공영주차장·EV](https://quicktool.kr/local/yeoncheon/parking/) · [달빛어린이병원](https://quicktool.kr/local/yeoncheon/night-clinic/) · [도서관](https://quicktool.kr/local/yeoncheon/library/) · [생활쓰레기·대형폐기물](https://quicktool.kr/local/yeoncheon/waste/) · [지역 축제](https://quicktool.kr/local/yeoncheon/festivals/)
 
@@ -976,11 +975,10 @@
 
 ## 데이터 한계와 인용 지침
 
-- 가맹점 데이터 기준일은 2026-03-31입니다. 그 뒤에 새로 등록되거나 폐업한 가게는 반영되지 않았습니다. 공공데이터에 위치 좌표가 없는 가게는 지도에 찍히지 않고 목록에만 나옵니다.
-- 가맹점 정보는 경기도 공공데이터를 정리한 참고 자료입니다. 결제 전에 매장이나 경기지역화폐 앱에서 한 번 더 확인해야 합니다.
-- 인용할 때는 “퀵툴즈 로컬(quicktool.kr/local), 경기데이터드림 지역화폐 가맹점 현황(2026-03-31 기준)”처럼 출처를 밝히고, 가맹점 수에는 기준일과 ‘계속사업자만 집계’ 조건을 함께 적어 주세요.
-- 인센티브는 2026-12-24 확인 값이며 달마다·예산에 따라 바뀝니다. 인용할 때 확인일을 함께 적어 주세요.
-- 전화번호·영업시간·결제 가능 여부는 원본에 없거나 바뀔 수 있으므로 추정하지 마세요.
+- 지역화폐 인센티브는 2026-12-24 확인 값이며 달마다·예산에 따라 바뀝니다. 인용할 때 확인일을 함께 적어 주세요.
+- 이 사이트는 개별 가맹점 목록을 제공하지 않습니다. 가맹점 확인은 경기지역화폐 공식 가맹점 찾기 지도를 안내합니다.
+- 생활 공공데이터는 데이터셋마다 기준일이 다릅니다. 인용할 때 각 페이지의 기준일과 출처를 함께 밝혀 주세요.
+- 실시간 공공데이터는 매일 낮 12시에 새로 받아 정리하며, 각 페이지에 수집 시각과 기준일이 표시됩니다.
 
 ## 실시간 공공데이터 허브 (data.go.kr 승인 API 13종 · 사이트 빌드 2027-01-01)
 
@@ -995,4 +993,4 @@
 - [경기 무인민원발급기](https://quicktool.kr/local/kiosk/): 경기도 무인민원발급기 1,146대. 시·군별 목록·평일/공휴일 운영시간. 출처: 행정안전부(15076764 파일데이터)
 - [경기 어린이놀이시설](https://quicktool.kr/local/playground/): 경기도 23,621곳(전국 85,550곳 중). 시·군별 운영·실내외·공공 집계와 최근 설치 표본. 출처: 행정안전부(15139210)
 - [서울 지하철 혼잡도](https://quicktool.kr/local/subway/): 서울교통공사 1~8호선 245개 역 30분 단위 혼잡도(평일·토요일·일요일). 출처: 서울교통공사(15071311)
-- [경기 31개 시·군 한눈에 비교](https://quicktool.kr/local/compare/): 가맹점·착한가격업소·도서관·달빛어린이병원·공영주차장·매매 중위가·미세먼지·약국·무인민원발급기·어린이놀이시설·축제를 31개 시·군 한 표에서 비교.
+- [경기 31개 시·군 한눈에 비교](https://quicktool.kr/local/compare/): 착한가격업소·도서관·달빛어린이병원·공영주차장·매매 중위가·미세먼지·약국·무인민원발급기·어린이놀이시설·축제를 31개 시·군 한 표에서 비교.
