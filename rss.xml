@@ -6,7 +6,7 @@
     <description>설치·회원가입 없이 브라우저에서 바로 쓰는 무료 생활·금융·세금·이미지·문서 도구 모음</description>
     <language>ko</language>
     <atom:link href="https://quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 14:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 14:00:00 +0900</lastBuildDate>
     <generator>퀵툴즈 (QuickTools)</generator>
     <item>
       <title>상황별 자가점검표 — 연말정산 D-7·부동산 계약·이직·서류 제출</title>
@@ -15,6 +15,14 @@
       <pubDate>Fri, 25 Dec 2026 15:30:00 +0900</pubDate>
       <description>연말정산 D-7, 부동산 전월세·매매 계약, 이직·퇴사 정산, 이미지·문서 제출 전 4개 탭 체크리스트. 체크 상태와 진행률을 브라우저(localStorage)에만 저장하고, 항목마다 관련 퀵툴즈 계산기로 바로 이동합니다.</description>
       <category>점검표</category>
+    </item>
+    <item>
+      <title>2027 전기요금 계산기 — 주택용 누진제·가전 추가요금 시뮬레이터</title>
+      <link>https://quicktool.kr/47-electricity-bill-calc/</link>
+      <guid isPermaLink="true">https://quicktool.kr/47-electricity-bill-calc/</guid>
+      <pubDate>Sat, 02 Jan 2027 14:00:00 +0900</pubDate>
+      <description>2027년 1분기 한국전력 주택용 전기요금을 저압·고압 누진 3단계와 하계·동계 슈퍼유저요금, 기후환경요금 9.0원·연료비조정 +5.0원, 복지할인까지 계산합니다. 전기히터·건조기 등 가전 추가 요금과 다음 누진 구간 경고, 저압·고압 비교표까지. 100% 브라우저에서.</description>
+      <category>문서·생활·판매</category>
     </item>
     <item>
       <title>여권·증명사진 규격 맞추기 · 4×6 인화 배치 — 여권 413×531px·300DPI·500KB 이하</title>
