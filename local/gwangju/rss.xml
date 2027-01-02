@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 광주 새 소식 — 광주사랑카드</title>
+    <link>https://quicktool.kr/local/gwangju/news/</link>
+    <atom:link href="https://quicktool.kr/local/gwangju/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>광주시의 지역화폐·행정·생활 소식을 공식 출처와 함께 정리한 피드입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>경기 광주시, 특별조정교부금 152억 원 확보…지역 현안 29건 추진</title>
+      <link>https://quicktool.kr/local/gwangju/news/gwangju-special-grant-2026/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/gwangju/news/gwangju-special-grant-2026/</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>광주 · 행정</category>
+      <description>경기 광주시가 경기도로부터 2026년 특별조정교부금 152억 원을 확보해 29개 사업에 투입한다. 너른골 자연휴양림, 탄소중립 목재교육종합센터, 곤지암천 수변공원 주차타워, 목현~회덕 도로 개설, 광남 건강복지센터 건립 등에 각 10억 원이 배정됐다. 도로 재포장과 보도 정비, 가로등 설치·교체 등 보행환경 개선 사업도 포함됐다. 원문 출처: 매일일보 (2027-01-02) (https://www.m-i.kr/news/articleView.html?idxno=2037554)</description>
+    </item>
+  </channel>
+</rss>

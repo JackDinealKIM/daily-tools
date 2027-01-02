@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 여주 새 소식 — 여주사랑카드</title>
+    <link>https://quicktool.kr/local/yeoju/news/</link>
+    <atom:link href="https://quicktool.kr/local/yeoju/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>여주시의 지역화폐·행정·생활 소식을 공식 출처와 함께 정리한 피드입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>여주시, 고령자·청년 특화주택 300호 공급…2030년 입주 목표</title>
+      <link>https://quicktool.kr/local/yeoju/news/yeoju-special-housing-2030/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/yeoju/news/yeoju-special-housing-2030/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>여주 · 주거</category>
+      <description>여주시가 능서역세권 도시개발지구 9,287㎡에 고령자 복지주택 100호와 청년 특화주택 200호를 짓는다. 국토교통부 &#x27;2026년 하반기 특화주택 공모&#x27;에 두 사업이 모두 선정됐으며 고령자 복지주택은 전국 선정 사업 가운데 여주가 유일하다. LH와 함께 2028년 착공, 2030년 준공·입주를 목표로 한다. 원문 출처: 전자신문 (2027-01-01) (https://www.etnews.com/20270101000114)</description>
+    </item>
+  </channel>
+</rss>

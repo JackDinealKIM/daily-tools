@@ -1,5 +1,5 @@
 {
-  "build_date": "2027-01-01",
+  "build_date": "2027-01-02",
   "incentive_checked": "2026-12-24",
   "incentive_source": {
     "name": "경기지역화폐 인센티브 현황",
@@ -7,7 +7,7 @@
   },
   "merchant_directory": false,
   "public_data": {
-    "build_date": "2027-01-01",
+    "build_date": "2027-01-02",
     "summary": {
       "goodprice": {
         "basis": "2026-09-30",

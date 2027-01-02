@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 의정부 새 소식 — 의정부사랑카드</title>
+    <link>https://quicktool.kr/local/uijeongbu/news/</link>
+    <atom:link href="https://quicktool.kr/local/uijeongbu/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>의정부시의 지역화폐·행정·생활 소식을 공식 출처와 함께 정리한 피드입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>김원기 의정부시장, 경기도에 반환공여구역 개발 지원 건의</title>
+      <link>https://quicktool.kr/local/uijeongbu/news/uijeongbu-returned-base-2027/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/uijeongbu/news/uijeongbu-returned-base-2027/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>의정부 · 행정</category>
+      <description>김원기 의정부시장이 지난달 30일 손임성 경기도 행정2부지사와 만나 캠프 잭슨·캠프 스탠리 등 반환공여구역 개발을 위한 제도·행정 지원을 건의했다. 입지 여건은 좋지만 토지매입비와 법적 절차·규제로 개발이 지연되고 있다며, 기업 유치와 일자리 창출 기반으로 삼겠다고 설명했다. 원문 출처: 국제뉴스 (2027-01-01) (https://www.gukjenews.com/news/articleView.html?idxno=3798773)</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 안성 새 소식 — 안성사랑카드</title>
+    <link>https://quicktool.kr/local/anseong/news/</link>
+    <atom:link href="https://quicktool.kr/local/anseong/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>안성시의 지역화폐·행정·생활 소식을 공식 출처와 함께 정리한 피드입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>안성 &#x27;반도체 소부장 안성캠퍼스&#x27; 산단계획 최종 승인…7,568억 원</title>
+      <link>https://quicktool.kr/local/anseong/news/anseong-semiconductor-park-2027/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/anseong/news/anseong-semiconductor-park-2027/</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>안성 · 행정</category>
+      <description>안성시 보개·금광면 일원 약 117만㎡에 조성하는 &#x27;반도체 소부장 안성캠퍼스&#x27;(옛 동신일반산단)의 산업단지계획이 지난달 31일 최종 승인·고시됐다. 한국산업단지공단이 사업시행자로 7,568억 원을 투입해 2032년 준공을 목표로 한다. 올해 상반기 감정평가를 거쳐 토지·건축물 협의보상에 들어간다. 원문 출처: 전자신문 (2027-01-02) (https://www.etnews.com/20270102000003)</description>
+    </item>
+    <item>
+      <title>안성사랑카드 인센티브 11%로 상향…월 200만 원 충전 시 최대 22만 원</title>
+      <link>https://quicktool.kr/local/anseong/news/anseong-card-11-2027/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/anseong/news/anseong-card-11-2027/</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <category>안성 · 지역화폐</category>
+      <description>안성시가 2027년 1월 1일부터 지역화폐 안성사랑카드의 충전 인센티브를 기존 10%에서 11%로 올린다. 월 충전 한도는 200만 원으로 유지되며 한도까지 충전하면 1인당 월 최대 22만 원을 받는다. 인센티브는 예산 소진 시 조기 종료될 수 있다. 원문 출처: 이뉴스투데이 (2026-12-31) (http://www.enewstoday.co.kr/news/articleView.html?idxno=2510832)</description>
+    </item>
+  </channel>
+</rss>

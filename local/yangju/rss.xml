@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 양주 새 소식 — 양주사랑카드</title>
+    <link>https://quicktool.kr/local/yangju/news/</link>
+    <atom:link href="https://quicktool.kr/local/yangju/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>양주시의 지역화폐·행정·생활 소식을 공식 출처와 함께 정리한 피드입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>양주시, GTX-C·7호선 연장 속도…3호선 양주 연장·교외선 전철화는 추가 검토</title>
+      <link>https://quicktool.kr/local/yangju/news/yangju-rail-plan-2027/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/yangju/news/yangju-rail-plan-2027/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>양주 · 교통</category>
+      <description>제5차 국가철도망 구축계획과 제5차 광역교통시행계획이 고시되면서 양주시가 광역철도망 확충에 나선다. GTX-C(수원~덕정)와 7호선 도봉산~옥정·옥정~포천 연장은 계속사업으로 반영됐고, 서울 3호선 양주 연장과 교외선 전철화는 추가 검토사업에 포함돼 경제성 확보 방안을 마련한다. 덕정역 환승센터와 양주역 환승주차장 조성도 계획에 담겼다. 원문 출처: 스포츠동아 (2027-01-01) (https://sports.donga.com/region/article/all/20270101/135301332/1)</description>
+    </item>
+  </channel>
+</rss>

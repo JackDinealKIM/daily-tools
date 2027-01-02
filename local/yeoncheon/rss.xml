@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 연천 새 소식 — 연천사랑상품권</title>
+    <link>https://quicktool.kr/local/yeoncheon/news/</link>
+    <atom:link href="https://quicktool.kr/local/yeoncheon/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>연천군의 지역화폐·행정·생활 소식을 공식 출처와 함께 정리한 피드입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>연천군, 5일 전곡 전통시장 고객센터 개관…상권 활성화 기대</title>
+      <link>https://quicktool.kr/local/yeoncheon/news/yeoncheon-jeongok-market-2027/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/yeoncheon/news/yeoncheon-jeongok-market-2027/</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <category>연천 · 행정</category>
+      <description>연천군이 1월 5일 전곡 전통시장에서 지상 3층 규모 고객센터 개관식을 연다. 1층은 누구나 이용하는 고객 쉼터, 2층은 공유주방, 3층은 상권 관련 사무·교육 공간이다. 전통시장과 인근 골목형 상점가가 함께 쓰는 공동 이용시설로 운영한다. 원문 출처: KBS (2027-01-01) (https://news.kbs.co.kr/news/pc/view/view.do?ncd=8754018)</description>
+    </item>
+    <item>
+      <title>연천사랑상품권 2027년 인센티브 13%로…발행 규모 300억 원</title>
+      <link>https://quicktool.kr/local/yeoncheon/news/yeoncheon-card-13-2027/</link>
+      <guid isPermaLink="true">https://quicktool.kr/local/yeoncheon/news/yeoncheon-card-13-2027/</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <category>연천 · 지역화폐</category>
+      <description>연천군이 2027년 연천사랑상품권 인센티브를 기존 12%에서 13%로 올리고 일반발행 규모를 300억 원으로 늘린다. 2026년에는 인센티브 예산 27억6,000만 원이 12월 14일 모두 소진돼 발행 이후 처음으로 조기 종료됐고, 2027년 1월 1일부터 지급이 재개됐다. 원문 출처: 경인일보 (2026-12-28) (https://www.kyeongin.com/article/1777712)</description>
+    </item>
+  </channel>
+</rss>
